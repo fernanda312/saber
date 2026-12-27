@@ -2,243 +2,346 @@
 <html lang="pt"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ÁTRIO — clube de trabalho</title>
+<meta name="description" content="ÁTRIO — clube de trabalho e vida social para criativos em Moçambique. Salão, galeria, atelier e estúdios privados.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#101613;--verde:#1c2a23;--latao:#c49a5c;--marfim:#f3ede2;--barro:#b4653a}
-*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{font-family:Archivo,system-ui,sans-serif;background:var(--marfim);color:var(--ink);overflow-x:hidden}
-h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:600}em{font-style:italic;color:var(--barro)}
-a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+:root{--papel:#ece5d8;--papel2:#e2d9c6;--tinta:#16130e;--barro:#b5502a;--verde:#22392e;--linha:1px solid #16130e}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0!important}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--papel);color:var(--tinta);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img{display:block;width:100%;height:100%;object-fit:cover}
-/* MENU próprio: barra dividida + ecrã inteiro numerado */
-.top{position:fixed;inset:0 0 auto;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 20px;color:#fff;transition:.4s}
-.top.solida{background:rgba(16,22,19,.92);backdrop-filter:blur(12px);padding:11px 20px}
-.menuBtn{justify-self:start;background:none;border:0;color:inherit;font-size:12px;letter-spacing:.34em;text-transform:uppercase;display:flex;gap:10px;align-items:center}
-.menuBtn i{display:block;width:26px;height:1px;background:var(--latao);box-shadow:0 7px 0 var(--latao);margin-bottom:7px;transition:.35s}
-.logo{justify-self:center;font-size:24px;letter-spacing:.52em;text-indent:.52em;font-weight:700}
-.logo b{color:var(--latao);font-weight:700}.logo img{width:auto;height:38px;object-fit:contain}
-.top .visitaBtn{justify-self:end;border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:9px 18px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;transition:.3s}
-.top .visitaBtn:hover{background:var(--latao);border-color:var(--latao);color:var(--ink)}
-.overlay{position:fixed;inset:0;z-index:50;background:var(--verde);color:var(--marfim);clip-path:inset(0 0 100% 0);transition:clip-path .65s cubic-bezier(.76,0,.24,1);display:flex;flex-direction:column;padding:22px}
-.overlay.aberto{clip-path:inset(0 0 0 0)}
-.overlay .fechar{align-self:flex-end;background:none;border:1px solid rgba(243,237,226,.4);color:inherit;border-radius:999px;padding:10px 20px;letter-spacing:.3em;font-size:11px;text-transform:uppercase}
-.overlay nav{margin:auto 0;display:grid;gap:4px}
-.overlay nav a{font-family:Fraunces,Georgia,serif;font-size:clamp(40px,11vw,72px);line-height:1.08;display:flex;gap:18px;align-items:baseline;opacity:0;transform:translateY(34px);transition:.55s}
-.overlay.aberto nav a{opacity:1;transform:none}
-.overlay nav a small{font-family:Archivo;font-size:12px;letter-spacing:.3em;color:var(--latao)}
-.overlay nav a:hover{color:var(--latao);font-style:italic}
-.overlay .tira{height:110px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.overlay .tira div{overflow:hidden}.overlay .tira img{transition:transform 1.2s}.overlay.aberto .tira img{transform:scale(1.08)}
-/* HERO único: cortina diagonal + índice vertical + linha de latão */
-.hero{position:relative;height:100svh;min-height:640px;background:var(--ink);color:#fff;overflow:hidden}
-.slide{position:absolute;inset:0;clip-path:inset(0 0 0 100%);transition:clip-path 1.05s cubic-bezier(.76,0,.24,1)}
-.slide.ativo{clip-path:inset(0 0 0 0);z-index:1}.slide.sai{clip-path:inset(0 100% 0 0);z-index:2}
-.slide img{transform:scale(1.14);transition:transform 6s ease}.slide.ativo img{transform:scale(1.02)}
-.hero:after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(90deg,rgba(10,15,12,.72),transparent 62%),linear-gradient(0deg,rgba(10,15,12,.66),transparent 46%)}
-.hero-conteudo{position:absolute;z-index:4;left:24px;right:84px;bottom:64px}
-.hero .linha{width:2px;height:64px;background:var(--latao);margin-bottom:18px;transform-origin:top;animation:cresce 1.1s .3s both}
-@keyframes cresce{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-.kicker{font-size:11px;letter-spacing:.44em;text-transform:uppercase;color:var(--latao)}
-.hero h1{font-size:clamp(56px,15vw,124px);line-height:.94;margin:12px 0 24px}
-.hero h1 em{color:var(--latao)}
-.hero h1 span{display:block;animation:sobe .9s both}.hero h1 span:nth-child(2){animation-delay:.14s}
-@keyframes sobe{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
-.btn{display:inline-block;background:var(--latao);color:var(--ink);border:1px solid var(--latao);border-radius:999px;padding:15px 32px;font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;transition:.3s}
-.btn:hover{transform:translateY(-3px);background:var(--marfim)}
-.indice{position:absolute;z-index:4;right:20px;top:50%;transform:translateY(-50%);display:grid;gap:20px;text-align:right}
-.indice button{background:none;border:0;color:rgba(255,255,255,.55);font-size:11px;letter-spacing:.24em;display:flex;gap:10px;align-items:center;justify-content:flex-end;transition:.3s}
-.indice button:after{content:"";width:22px;height:1px;background:currentColor;transition:.35s}
-.indice button.ativo{color:var(--latao)}.indice button.ativo:after{width:46px}
-.contador{position:absolute;z-index:4;right:24px;bottom:64px;font-family:Fraunces,Georgia,serif;font-size:20px;color:rgba(255,255,255,.85)}
-.desce{position:absolute;z-index:4;left:24px;bottom:22px;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.7)}
-.faixa{overflow:hidden;background:var(--ink);color:var(--marfim);padding:15px 0;border-block:1px solid var(--latao)}
-.faixa-trilho{display:flex;width:max-content;animation:corre 22s linear infinite;font-family:Fraunces,Georgia,serif;font-size:24px;white-space:nowrap}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+::selection{background:var(--barro);color:var(--papel)}
+header{position:fixed;inset:0 0 auto 0;z-index:60;background:var(--papel);border-bottom:var(--linha)}
+.barra{display:flex;align-items:stretch;justify-content:space-between;height:52px}
+.marca{display:flex;align-items:center;gap:10px;padding:0 16px;font-weight:900;letter-spacing:.22em;font-size:17px}
+.marca img{width:auto;height:30px;object-fit:contain}
+.marca small{white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:.65}
+nav.topo{display:none}
+.barra .acoes{display:flex}
+.barra button,.barra a.cta{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:none;border:0;border-left:var(--linha);padding:0 13px;cursor:pointer;white-space:nowrap;color:var(--tinta);display:flex;align-items:center}
+.barra a.cta{background:var(--tinta);color:var(--papel)}
+.barra button:hover{background:var(--papel2)}
+.barra a.cta:hover{background:var(--barro)}
+#menu{position:fixed;inset:0;z-index:70;background:var(--verde);color:var(--papel);transform:translateY(-102%);transition:transform .55s cubic-bezier(.76,0,.24,1);display:flex;flex-direction:column}
+#menu.aberto{transform:none}
+#menu .cab{display:flex;justify-content:space-between;align-items:center;height:52px;border-bottom:1px solid #ece5d855;padding:0 16px}
+#menu .cab button{background:none;border:0;color:var(--papel);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;cursor:pointer;text-transform:uppercase}
+#menu nav{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 20px}
+#menu nav a{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px solid #ece5d833;font-weight:800;text-transform:uppercase;font-size:clamp(26px,7.4vw,44px);letter-spacing:-.01em;line-height:1;opacity:0;transform:translateY(18px);transition:.45s}
+#menu.aberto nav a{opacity:1;transform:none}
+#menu nav a .n{font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:11px;color:#e08a5f}
+#menu nav a .pontos{flex:1;border-bottom:2px dotted #ece5d866;transform:translateY(-6px)}
+#menu nav a .pg{font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:11px;opacity:.7}
+#menu nav a:hover{color:#e8b48f;padding-left:8px}
+#menu .tira{display:grid;grid-template-columns:repeat(3,1fr);height:104px;border-top:1px solid #ece5d855}
+#menu .tira div{overflow:hidden}
+#menu .tira div+div{border-left:1px solid #ece5d855}
+.hero{height:100svh;min-height:620px;padding:66px 14px 0;display:flex;flex-direction:column}
+.hero .meta{display:flex;flex-wrap:nowrap;white-space:nowrap;font-size:10px;justify-content:space-between;gap:10px;padding:8px 2px;border-top:var(--linha)}
+.hero .meta .dir{color:var(--barro)}
+.prancha{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--papel2)}
+.prancha figure{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+.prancha figure.on{opacity:1}
+.prancha figure img{transform:scale(1.06);transition:transform 4.5s ease}
+.prancha figure.on img{transform:scale(1)}
+.prancha .selo{position:absolute;top:0;left:0;background:var(--barro);color:var(--papel);padding:7px 12px;z-index:3}
+.legenda{display:flex;white-space:nowrap;font-size:10px;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:var(--linha)}
+.legenda .dots{display:flex;gap:6px}
+.legenda .dots button{width:26px;height:3px;border:0;background:#16130e33;cursor:pointer;padding:0}
+.legenda .dots button.on{background:var(--barro)}
+.hero h1{font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.025em;font-size:clamp(48px,13.6vw,170px);white-space:nowrap;padding:14px 0 4px}
+.hero h1 .l2{display:flex;align-items:center;gap:.18em}
+.hero h1 .ast{color:var(--barro);font-size:.62em;animation:gira 9s linear infinite;display:inline-block}
+@keyframes gira{to{transform:rotate(360deg)}}
+.hero h1 .chip{flex:none;display:inline-block;width:1.05em;height:.62em;overflow:hidden;vertical-align:baseline;transform:translateY(.06em)}
+.hero .baixo{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;padding:10px 0 22px;border-top:var(--linha);margin-top:10px}
+.hero .baixo p{font-size:15px;line-height:1.45;max-width:34ch;font-weight:500}
+.botao{display:inline-flex;align-items:center;gap:10px;background:var(--tinta);color:var(--papel);padding:16px 22px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:var(--linha);cursor:pointer;transition:.25s;white-space:nowrap}
+.botao:hover{background:var(--barro);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--tinta)}
+.faixa{border-top:var(--linha);border-bottom:var(--linha);overflow:hidden;background:var(--papel);padding:10px 0}
+.faixa .corre{display:flex;width:max-content;animation:corre 22s linear infinite;font-weight:800;letter-spacing:.1em;font-size:14px;text-transform:uppercase;white-space:nowrap}
 @keyframes corre{to{transform:translateX(-50%)}}
-section{padding:70px 20px;max-width:1160px;margin:auto}
-section .kicker{text-align:left}h2{font-size:clamp(42px,10.5vw,72px);line-height:.98;margin:12px 0 38px}
-.revelar{opacity:0;transform:translateY(42px);clip-path:inset(0 0 12% 0);transition:opacity .7s ease,transform .7s ease,clip-path .7s ease}
-.revelar.visivel{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
-/* CARDS próprios 1: índice editorial de espaços */
-.espaco{display:grid;grid-template-columns:52px 1fr;gap:6px 14px;padding:26px 0;border-top:1px solid rgba(16,22,19,.28);cursor:pointer;position:relative}
-.espaco:last-child{border-bottom:1px solid rgba(16,22,19,.28)}
-.espaco .num{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:24px;color:var(--barro)}
-.espaco h3{font-size:clamp(36px,9vw,58px);line-height:1;transition:.35s}
-.espaco:hover h3,.espaco:focus h3{transform:translateX(10px);color:var(--verde)}
-.espaco p{color:#5a6157;margin:8px 0}
-.espaco .preco{font-weight:700;letter-spacing:.06em}.espaco .preco span{color:var(--barro)}
-.espaco .foto{grid-column:2;height:210px;overflow:hidden;margin-top:12px;clip-path:inset(0 18% 0 0);transition:clip-path .65s cubic-bezier(.76,0,.24,1)}
-.espaco:hover .foto,.espaco:focus .foto{clip-path:inset(0 0 0 0)}
-.espaco .foto img{transition:transform 1s}.espaco:hover .foto img{transform:scale(1.07)}
-.espaco .seta{position:absolute;right:2px;top:34px;width:46px;height:46px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:.35s}
-.espaco:hover .seta{background:var(--latao);transform:rotate(-38deg)}
-@media(min-width:760px){.espaco{grid-template-columns:70px 1fr 380px}.espaco .foto{grid-column:3;grid-row:1;height:230px;margin:0}}
-/* galeria desencontrada */
-.galeria{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.galeria figure{overflow:hidden;height:250px}.galeria figure:nth-child(odd){transform:translateY(28px)}
-.galeria figure:nth-child(3){height:330px}.galeria figure:nth-child(4){height:330px}
-.galeria img{transition:transform 1s}.galeria figure:hover img{transform:scale(1.08)}
-.galeria{margin-bottom:34px}
-/* CARDS próprios 2: cartão de membro picotado */
-.planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.plano{background:var(--verde);color:var(--marfim);border-radius:18px;overflow:hidden;cursor:pointer;transform:rotate(-1.1deg);transition:.45s;position:relative}
-.plano:nth-child(even){transform:rotate(1.1deg) translateY(14px)}
-.plano:hover{transform:rotate(0) translateY(-6px);box-shadow:0 26px 50px rgba(16,22,19,.28)}
-.plano .foto{height:150px}.plano .foto img{transition:transform 1s}.plano:hover .foto img{transform:scale(1.09)}
-.plano .corpo{padding:22px;position:relative}
-.plano .corpo:before{content:"";position:absolute;left:0;right:0;top:-1px;border-top:2px dashed rgba(243,237,226,.45)}
-.plano h3{font-size:34px}.plano .valor{font-family:Fraunces,Georgia,serif;font-size:40px;color:var(--latao);margin:8px 0 2px}
-.plano ul{list-style:none;line-height:2;color:#cfd6cc;font-size:14px;margin:12px 0 18px}
-.plano .selo{position:absolute;top:14px;right:14px;background:var(--latao);color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
-.plano .btn{padding:11px 22px}
-/* CARDS próprios 3: tira horizontal de experiências */
-.expTira{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 22px;margin:0 -20px;scrollbar-width:none}
-.expTira::-webkit-scrollbar{display:none}
-.exp{flex:0 0 78%;max-width:360px;height:480px;position:relative;overflow:hidden;scroll-snap-align:start;cursor:pointer;color:#fff}
-.exp img{transition:transform 1.1s}.exp:hover img{transform:scale(1.08)}
-.exp:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,15,12,.82),transparent 55%)}
-.exp .rotulo{position:absolute;z-index:2;top:18px;left:16px;writing-mode:vertical-rl;letter-spacing:.42em;font-size:10px;text-transform:uppercase;color:var(--latao)}
-.exp .info{position:absolute;z-index:2;left:20px;right:20px;bottom:20px}
-.exp h3{font-size:42px}.exp p{margin:6px 0 10px;color:#e7dfd0}.exp .preco{font-weight:700;color:var(--latao)}
-.testemunhos{text-align:left}.testemunhos blockquote{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,7vw,46px);line-height:1.22;max-width:760px;transition:.4s}
-.testemunhos cite{display:block;margin-top:16px;font-style:normal;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--barro)}
-/* visita + chat */
-.visita{background:var(--ink);color:var(--marfim);border-radius:26px;overflow:hidden;display:grid}
-.visita .foto{min-height:240px}.visita .corpo{padding:38px 24px}
-@media(min-width:820px){.visita{grid-template-columns:1fr 1fr}.visita .foto{min-height:100%}}
-form{display:grid;gap:11px;margin-top:22px}
-input,select,textarea{font-family:Archivo;font-size:15px;padding:15px 18px;border-radius:14px;border:1px solid rgba(243,237,226,.3);background:rgba(243,237,226,.08);color:inherit;width:100%}
-select option{color:var(--ink)}textarea{resize:vertical}
-.chatCaixa{border:1px solid rgba(16,22,19,.25);border-radius:22px;padding:20px;background:#fffdf7}
-.mensagens{display:grid;gap:10px;max-height:300px;overflow:auto;margin:16px 0}
-.msg{max-width:82%;padding:12px 16px;border-radius:18px;line-height:1.5;font-size:15px}
-.msg.eu{justify-self:end;background:var(--verde);color:var(--marfim);border-bottom-right-radius:4px}
-.msg.casa{justify-self:start;background:#ece2cf;border-bottom-left-radius:4px}
-.chatForm{display:flex;gap:10px;margin:0}.chatForm input{border-color:rgba(16,22,19,.3);background:#fff;color:var(--ink);border-radius:999px}
-footer{background:var(--verde);color:#cfd6cc;padding:56px 22px;text-align:center;line-height:2}
-footer .logo{color:var(--marfim);font-size:34px}footer .kicker{color:var(--latao)}
-/* detalhe: folha que sobe */
-.fundo{position:fixed;inset:0;z-index:60;background:rgba(10,15,12,.62);opacity:0;pointer-events:none;transition:.4s}
-.fundo.aberto{opacity:1;pointer-events:auto}
-.folha{position:absolute;left:0;right:0;bottom:0;max-height:92svh;overflow:auto;background:var(--marfim);border-radius:28px 28px 0 0;transform:translateY(105%);transition:transform .55s cubic-bezier(.76,0,.24,1)}
-.fundo.aberto .folha{transform:none}
-.folha .foto{height:300px;position:relative}
-.folha .fechar{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:0;background:var(--marfim);font-size:20px}
-.folha .corpo{padding:26px 24px 38px;max-width:720px;margin:auto}
-.folha h3{font-size:46px;line-height:1}.folha .valor{font-family:Fraunces,Georgia,serif;font-size:36px;color:var(--barro);margin:12px 0}
-.folha ul{list-style:none;line-height:2.1;margin:14px 0 22px}.folha li:before{content:"✦ ";color:var(--latao)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.revelar{opacity:1;transform:none;clip-path:none}}
+section{padding:64px 14px 10px}
+.cab-sec{display:flex;justify-content:space-between;align-items:baseline;border-top:3px solid var(--tinta);padding-top:12px;margin-bottom:26px;gap:12px}
+.cab-sec h2{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.92;font-size:clamp(34px,9.5vw,76px)}
+.cab-sec .mono{color:var(--barro);white-space:nowrap}
+.manifesto p.grande{font-size:clamp(26px,6.6vw,52px);font-weight:700;line-height:1.14;letter-spacing:-.015em;max-width:22ch}
+.manifesto p.grande em{font-style:normal;color:var(--barro)}
+.manifesto .fotos{display:grid;grid-template-columns:1.25fr .75fr;gap:12px;margin-top:30px}
+.manifesto .fotos figure{overflow:hidden}
+.manifesto .fotos .a{aspect-ratio:4/3}
+.manifesto .fotos .b{aspect-ratio:3/4.1;margin-top:44px}
+.manifesto .fotos span{display:block;height:100%}
+figcaption{padding:8px 2px 0}
+.planta{border:var(--linha);margin-bottom:14px;background:var(--papel);cursor:pointer;transition:.25s}
+.planta:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--tinta)}
+.planta .foto{aspect-ratio:16/10;overflow:hidden;position:relative}
+.planta .foto img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.planta:hover .foto img{transform:scale(1.05)}
+.planta .foto .num{position:absolute;top:0;left:0;background:var(--papel);border-right:var(--linha);border-bottom:var(--linha);padding:7px 12px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em}
+.planta .corpo{padding:16px;border-top:var(--linha);display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:start}
+.planta h3{font-size:26px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:1}
+.planta .preco{font-family:"IBM Plex Mono",monospace;font-size:13px;text-align:right}
+.planta .preco b{display:block;font-family:Archivo;font-size:22px;font-weight:900}
+.planta p{grid-column:1/-1;font-size:15px;line-height:1.5;opacity:.85}
+.planta .det{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.planta .det span{border:var(--linha);padding:5px 10px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.planta .abrir{grid-column:1/-1;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--barro);margin-top:6px}
+.tabela{border:var(--linha)}
+.tabela .cabecalho{display:grid;grid-template-columns:1fr auto;background:var(--tinta);color:var(--papel);padding:10px 16px}
+.escalao{border-top:var(--linha)}
+.escalao .linha{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;width:100%;background:none;border:0;padding:20px 16px;cursor:pointer;text-align:left;font-family:inherit;color:inherit;transition:background .2s}
+.escalao .linha:hover{background:var(--papel2)}
+.escalao .n{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--barro)}
+.escalao .nome{font-size:clamp(28px,8vw,52px);font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.02em;display:block}
+.escalao .acesso{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-top:4px;display:block}
+.escalao .valor{text-align:right}
+.escalao .valor b{font-size:clamp(20px,5.6vw,32px);font-weight:900;white-space:nowrap}
+.escalao .valor span{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.escalao .sinal{display:inline-block;font-size:16px;transition:transform .3s}
+.escalao.aberto .sinal{transform:rotate(45deg)}
+.escalao .painel{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.76,0,.24,1)}
+.escalao .dentro{display:grid;grid-template-columns:1fr;border-top:1px dashed #16130e66}
+.escalao .dentro .foto{aspect-ratio:16/9;overflow:hidden}
+.escalao .dentro .txt{padding:18px 16px 22px}
+.escalao .dentro p{font-size:16px;line-height:1.55;margin-bottom:14px}
+.escalao .dentro ul{list-style:none;margin-bottom:20px}
+.escalao .dentro li{padding:9px 0;border-top:1px solid #16130e2b;font-size:15px}
+.escalao .dentro li::before{content:"✳ ";color:var(--barro)}
+.escalao.dest .linha{background:var(--verde);color:var(--papel)}
+.escalao.dest .acesso,.escalao.dest .valor span{opacity:.75}
+.nota-planos{padding:14px 2px 0;font-size:14px;line-height:1.55}
+.nota-planos b{color:var(--barro)}
+.agenda{border-top:var(--linha)}
+.evento{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:18px 4px;border-bottom:var(--linha);cursor:pointer;transition:.2s;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font-family:inherit;color:inherit}
+.evento:hover{background:var(--papel2)}
+.evento .quando{text-align:center;border:var(--linha);padding:9px 0}
+.evento .quando b{display:block;font-size:17px;font-weight:900;letter-spacing:.06em}
+.evento .quando span{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em}
+.evento h3{font-size:21px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
+.evento p{font-size:14px;opacity:.8;margin-top:3px;line-height:1.4}
+.evento .preco{font-family:"IBM Plex Mono",monospace;font-size:12px;text-align:right;white-space:nowrap}
+.evento .preco b{display:block;font-family:Archivo;font-size:18px;font-weight:900}
+.evento .mini{grid-column:1/-1;display:none;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+.evento.aberto .mini{display:grid}
+.evento .mini .foto{aspect-ratio:4/3;overflow:hidden;display:block}
+.evento .mini ul{list-style:none;font-size:14px;line-height:1.9}
+.evento .mini li::before{content:"✳ ";color:var(--barro)}
+.contactos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.contactos figure{position:relative;overflow:hidden;aspect-ratio:3/4;cursor:pointer;background:var(--tinta)}
+.contactos figure img{opacity:.94;transition:.5s}
+.contactos figure:hover img{opacity:1;transform:scale(1.06)}
+.contactos figcaption{position:absolute;left:0;bottom:0;background:var(--papel);padding:3px 8px;font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.12em}
+.contactos figure.larga{grid-column:span 2;aspect-ratio:auto}
+.vozes{border:var(--linha);padding:30px 20px;background:var(--verde);color:var(--papel);position:relative;overflow:hidden}
+.vozes .aspas{font-size:70px;font-weight:900;line-height:.6;color:#e08a5f}
+.vozes blockquote{font-size:clamp(24px,6.4vw,42px);font-weight:700;line-height:1.18;letter-spacing:-.01em;min-height:2.4em;transition:opacity .4s}
+.vozes .quem{margin-top:16px;opacity:.75}
+.vozes .setas{display:flex;margin-top:22px}
+.vozes .setas button{background:none;border:1px solid #ece5d888;color:var(--papel);width:52px;height:44px;font-size:18px;cursor:pointer}
+.vozes .setas button+button{border-left:0}
+.vozes .setas button:hover{background:var(--barro)}
+.registo{border:var(--linha);background:#f4eee1}
+.registo .topo{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:var(--linha);background:var(--papel2)}
+.registo form{padding:8px 16px 20px}
+.campo{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;border-bottom:1px dashed #16130e55;padding:13px 0}
+.campo label{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+.campo input,.campo select,.campo textarea{border:0;background:transparent;font-family:Archivo;font-size:17px;font-weight:600;padding:4px 0;width:100%;color:var(--tinta);outline:none}
+.campo textarea{resize:vertical;min-height:26px}
+.campo:focus-within{border-bottom:2px solid var(--barro)}
+.registo .rodape-form{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-top:18px}
+#okVisita{font-weight:700;color:var(--verde);display:none}
+.chat{border:var(--linha)}
+.chat .topo{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:var(--linha)}
+#mensagens{max-height:320px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.bolha{max-width:82%;padding:11px 14px;font-size:15px;line-height:1.45;border:var(--linha)}
+.bolha.eu{align-self:flex-end;background:var(--tinta);color:var(--papel)}
+.bolha.casa{align-self:flex-start;background:#f4eee1}
+.chat form{display:flex;border-top:var(--linha)}
+.chat input{flex:1;border:0;background:transparent;padding:16px;font-family:Archivo;font-size:16px;outline:none;min-width:0}
+.chat button{background:var(--barro);color:var(--papel);border:0;border-left:var(--linha);padding:0 22px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+footer{margin-top:70px;background:var(--tinta);color:var(--papel);padding:34px 14px 26px}
+footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-bottom:26px;border-bottom:1px solid #ece5d844}
+footer h4{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#e08a5f;margin-bottom:12px;font-weight:500}
+footer p,footer a{font-size:15px;line-height:1.75;display:block}
+footer a:hover{color:#e8b48f}
+footer .gigante{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.82;font-size:clamp(76px,23vw,300px);text-align:center;padding:26px 0 6px}
+footer .gigante sup{font-size:.18em;color:#e08a5f}
+footer .base{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:1px solid #ece5d844;opacity:.8}
+#detalhe{position:fixed;inset:0;z-index:80;display:none}
+#detalhe.aberto{display:block}
+#detalhe .fundo{position:absolute;inset:0;background:#16130ecc}
+#detalhe .folha{position:absolute;left:0;right:0;bottom:0;max-height:92svh;overflow:auto;background:var(--papel);border-top:3px solid var(--tinta);animation:sobe .45s cubic-bezier(.76,0,.24,1)}
+@keyframes sobe{from{transform:translateY(60px);opacity:0}}
+#detalhe .foto{aspect-ratio:16/10;overflow:hidden;position:relative}
+#detalhe .fechar{position:absolute;top:0;right:0;background:var(--papel);border:0;border-left:var(--linha);border-bottom:var(--linha);width:52px;height:52px;font-size:20px;cursor:pointer;z-index:2}
+#detalhe .corpo{padding:20px 16px 30px}
+#detalhe h3{font-size:34px;font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.02em}
+#detalhe .preco{font-family:"IBM Plex Mono",monospace;margin:10px 0;color:var(--barro);font-size:14px}
+#detalhe p{font-size:16px;line-height:1.6;margin-bottom:14px}
+#detalhe ul{list-style:none;margin-bottom:22px}
+#detalhe li{padding:10px 0;border-top:1px solid #16130e2b;font-size:15px}
+#detalhe li::before{content:"✳ ";color:var(--barro)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.rv.vis{opacity:1;transform:none}
+.clip{clip-path:inset(0 0 100% 0);transition:clip-path .8s cubic-bezier(.76,0,.24,1)}
+.clip.vis{clip-path:inset(0 0 0 0)}
+@media(min-width:860px){
+  .hero,section{padding-left:34px;padding-right:34px}
+  nav.topo{display:flex;align-items:stretch}
+  nav.topo a{display:flex;align-items:center;padding:0 16px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-left:var(--linha)}
+  nav.topo a:hover{background:var(--papel2)}
+  .plantas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .planta{margin-bottom:0}
+  .planta:nth-child(odd){transform:translateY(34px)}
+  .planta:nth-child(odd):hover{transform:translate(-3px,31px)}
+  .escalao .dentro{grid-template-columns:1fr 1fr}
+  .escalao .dentro .foto{aspect-ratio:auto;min-height:300px}
+  .contactos{grid-template-columns:repeat(5,1fr)}
+  #detalhe .folha{left:auto;width:min(560px,92vw);top:0;max-height:none}
+  footer .cols{grid-template-columns:repeat(4,1fr)}
+  .manifesto p.grande{max-width:26ch}
+}
 </style></head><body>
-<header class="top" id="topo">
-<button class="menuBtn" onclick="abrirMenu(true)" aria-label="abrir menu"><i></i>menu</button>
-<a class="logo" href="#" id="logoTopo"></a>
-<a class="visitaBtn" href="#visita">visita</a></header>
-
-<div class="overlay" id="overlay">
-<button class="fechar" onclick="abrirMenu(false)">fechar ✕</button>
-<nav id="menuLinks"></nav>
-<div class="tira" id="menuTira"></div></div>
-
-<main>
-<div class="hero"><div id="slides"></div>
-<div class="hero-conteudo"><div class="linha"></div>
-<p class="kicker" data-k="heroKicker"></p>
-<h1><span data-k="heroTitulo1"></span><span><em data-k="heroTitulo2"></em></span></h1>
-<a class="btn" href="#visita" data-k="heroBotao"></a></div>
-<div class="indice" id="indice"></div>
-<div class="contador" id="contador"></div>
-<div class="desce">desça ↓</div></div>
-
-<div class="faixa"><div class="faixa-trilho" id="faixa"></div></div>
-
-<section id="espacos" class="revelar"><p class="kicker" data-k="espacosKicker"></p>
-<h2><span data-k="espacosTitulo1"></span><br><em data-k="espacosTitulo2"></em></h2>
-<div id="listaEspacos"></div></section>
-
-<section id="casa" class="revelar"><p class="kicker" data-k="galeriaKicker"></p>
-<h2><span data-k="galeriaTitulo1"></span><br><em data-k="galeriaTitulo2"></em></h2>
-<div class="galeria" id="galeria"></div></section>
-
-<section id="planos" class="revelar"><p class="kicker" data-k="planosKicker"></p>
-<h2><span data-k="planosTitulo1"></span><br><em data-k="planosTitulo2"></em></h2>
-<div class="planos" id="listaPlanos"></div>
-<p style="margin-top:26px;color:#5a6157" id="taxaNota"></p></section>
-
-<section id="experiencias" class="revelar"><p class="kicker" data-k="expKicker"></p>
-<h2><span data-k="expTitulo1"></span><br><em data-k="expTitulo2"></em></h2>
-<div class="expTira" id="listaExp"></div></section>
-
-<section class="testemunhos revelar"><p class="kicker">membros</p>
-<blockquote id="testTexto"></blockquote><cite id="testNome"></cite></section>
-
-<section id="visita" class="revelar"><div class="visita">
-<div class="foto"><img id="visitaFoto" alt="Membros a trabalhar no ÁTRIO"></div>
-<div class="corpo"><p class="kicker" data-k="visitaKicker"></p>
-<h2 style="margin-bottom:6px"><span data-k="visitaTitulo1"></span><br><em data-k="visitaTitulo2"></em></h2>
-<form onsubmit="return reservar(event)">
-<input id="rNome" placeholder="O seu nome" required>
-<select id="rTipo"><option>Visita à casa</option><option>Plano de membro</option><option>Espaço / sala</option><option>Evento</option></select>
-<select id="rEscolha"></select>
-<input id="rData" type="date" required>
-<input id="rPessoas" type="number" min="1" value="1" aria-label="número de pessoas">
-<textarea id="rNota" rows="2" placeholder="Alguma nota?"></textarea>
-<button class="btn" type="submit" data-k="visitaBotao"></button></form></div></div></section>
-
-<section id="chat" class="revelar"><p class="kicker">chat</p>
-<h2 data-k="chatTitulo"></h2>
-<div class="chatCaixa"><div class="mensagens" id="mensagens"></div>
-<form class="chatForm" onsubmit="return enviarChat(event)">
-<input id="chatNome" placeholder="O seu nome" required style="flex:0 0 34%">
-<input id="chatTexto" placeholder="Escreva a sua mensagem…" required>
-<button class="btn" type="submit">enviar</button></form></div></section>
+<header><div class="barra">
+  <a class="marca" href="#topo"><span id="marcaNome">ÁTRIO</span><small id="marcaSub">clube de trabalho</small></a>
+  <nav class="topo"><a href="#espacos">Espaços</a><a href="#membros">Membros</a><a href="#programa">Programa</a><a href="#arquivo">Arquivo</a></nav>
+  <div class="acoes"><button onclick="menu(true)" aria-label="Abrir índice">Índice +</button><a class="cta" href="#visita">Visita ↗</a></div>
+</div></header>
+<div id="menu" aria-hidden="true">
+  <div class="cab"><span class="mono">ÁTRIO — índice</span><button onclick="menu(false)">Fechar ✕</button></div>
+  <nav id="menuNav"></nav>
+  <div class="tira" id="menuTira"></div>
+</div>
+<main id="topo">
+<div class="hero">
+  <div class="meta mono"><span id="heroKicker">coworking premium — moçambique</span><span class="dir">para criativos ✳</span></div>
+  <div class="prancha" id="prancha"><span class="selo mono">membros &amp; convidados</span></div>
+  <div class="legenda"><span class="mono" id="legendaFoto">FIG. 01</span><span class="dots" id="dots"></span></div>
+  <h1><span id="heroT1">A CASA</span><span class="l2"><span class="chip" id="heroChip"></span><span id="heroT2">DO NOVO</span><span class="ast">✳</span></span></h1>
+  <div class="baixo"><p id="heroTexto"></p><a class="botao" href="#visita"><span id="heroBotao">Pedir visita</span> ↗</a></div>
+</div>
+<div class="faixa"><div class="corre" id="faixa"></div></div>
+<section class="manifesto" id="casa">
+  <div class="cab-sec rv"><h2>A casa</h2><span class="mono" id="manifestoKicker">01 — A casa</span></div>
+  <p class="grande rv" id="manifesto"></p>
+  <div class="fotos">
+    <figure class="a clip"><span data-foto="3"></span><figcaption class="mono">FIG. 04 — A sala de estar</figcaption></figure>
+    <figure class="b clip"><span data-foto="10"></span><figcaption class="mono">FIG. 05 — Café &amp; bar</figcaption></figure>
+  </div>
+</section>
+<section id="espacos">
+  <div class="cab-sec rv"><h2 id="espacosTitulo">Plantas da casa</h2><span class="mono" id="espacosKicker">02 — Espaços</span></div>
+  <div class="plantas" id="listaEspacos"></div>
+</section>
+<section id="membros">
+  <div class="cab-sec rv"><h2 id="planosTitulo">Quatro formas de pertencer</h2><span class="mono" id="planosKicker">03 — Membros</span></div>
+  <div class="tabela rv">
+    <div class="cabecalho mono"><span>Escalão / acesso</span><span>Mensalidade</span></div>
+    <div id="listaPlanos"></div>
+  </div>
+  <p class="nota-planos" id="planosNota"></p>
+</section>
+<section id="programa">
+  <div class="cab-sec rv"><h2 id="programaTitulo">O último da casa</h2><span class="mono" id="programaKicker">04 — Programa</span></div>
+  <div class="agenda" id="listaPrograma"></div>
+</section>
+<section id="arquivo">
+  <div class="cab-sec rv"><h2 id="galeriaTitulo">Folha de contactos</h2><span class="mono" id="galeriaKicker">05 — Arquivo</span></div>
+  <div class="contactos" id="galeria"></div>
+  <div class="vozes rv" style="margin-top:26px">
+    <div class="aspas">“</div>
+    <blockquote id="vozTexto"></blockquote>
+    <p class="quem mono" id="vozQuem"></p>
+    <div class="setas"><button onclick="voz(-1)" aria-label="Anterior">←</button><button onclick="voz(1)" aria-label="Seguinte">→</button></div>
+  </div>
+</section>
+<section id="visita">
+  <div class="cab-sec rv"><h2 id="visitaTitulo">Venha conhecer a casa</h2><span class="mono" id="visitaKicker">06 — Visita</span></div>
+  <div class="registo rv">
+    <div class="topo mono"><span>Livro de visitas</span><span id="taxaVisitaTxt"></span></div>
+    <form id="formVisita">
+      <div class="campo"><label>Nome</label><input required id="vNome" placeholder="O seu nome" autocomplete="name"></div>
+      <div class="campo"><label>Contacto</label><input required id="vContacto" placeholder="84 000 0000" autocomplete="tel"></div>
+      <div class="campo"><label>Interesse</label><select id="vInteresse"></select></div>
+      <div class="campo"><label>Data</label><input type="date" id="vData"></div>
+      <div class="campo"><label>Mensagem</label><textarea id="vMsg" placeholder="Conte-nos o que procura…"></textarea></div>
+      <div class="rodape-form"><span id="okVisita">Pedido registado ✓ Abrimos o WhatsApp para confirmar.</span>
+      <button class="botao" type="submit"><span id="visitaBotao">Enviar pedido</span> ↗</button></div>
+    </form>
+  </div>
+  <div class="chat rv" style="margin-top:26px" id="chat">
+    <div class="topo"><span class="mono" id="chatTitulo">Perguntar à casa</span><span class="mono" style="color:var(--barro)">● responde a casa</span></div>
+    <div id="mensagens"></div>
+    <form id="formChat"><input id="chatInput" placeholder="Escreva a sua pergunta…" autocomplete="off"><button type="submit">Enviar</button></form>
+  </div>
+</section>
 </main>
-
-<footer><div class="logo" id="logoRodape"></div>
-<p class="kicker" data-k="marcaSub"></p>
-<p data-k="morada"></p><p data-k="horarios"></p>
-<p><span data-k="telefone"></span> · <span data-k="email"></span></p>
-<p data-k="rodape"></p></footer>
-
-<div class="fundo" id="fundo" onclick="if(event.target===this)fecharDetalhe()">
-<div class="folha" id="folha"></div></div>
-
+<footer>
+  <div class="cols">
+    <div><h4>A casa</h4><p id="fMorada"></p><p id="fHorarios"></p></div>
+    <div><h4>Contactos</h4><a id="fTel" href="#"></a><a id="fEmail" href="#"></a><a id="fWhats" href="#" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+    <div><h4>Índice</h4><a href="#espacos">Espaços</a><a href="#membros">Membros</a><a href="#programa">Programa</a><a href="#visita">Pedir visita</a></div>
+    <div><h4>Gestão</h4><a href="admin.html">Admin da casa ↗</a><p id="fRodape"></p></div>
+  </div>
+  <div class="gigante"><span id="marcaGigante">ÁTRIO</span><sup>®</sup></div>
+  <div class="base mono"><span id="baseMarca">ÁTRIO — clube de trabalho</span><span>Moçambique ✳ <span id="ano"></span></span></div>
+</footer>
+<div id="detalhe"><div class="fundo" onclick="fecharDetalhe()"></div>
+  <div class="folha"><button class="fechar" onclick="fecharDetalhe()" aria-label="Fechar">✕</button>
+  <div class="foto" id="detFoto"></div>
+  <div class="corpo"><span class="mono" id="detKicker" style="color:var(--barro)"></span>
+  <h3 id="detNome"></h3><p class="preco" id="detPreco"></p><p id="detTexto"></p>
+  <ul id="detLista"></ul>
+  <button class="botao" id="detBotao">Quero este ↗</button></div></div>
+</div>
 <script>
-/* ÁTRIO — dados editáveis no admin (localStorage até ligar Supabase) */
+/* ÁTRIO v2 — dados editáveis no admin (localStorage até ligar Supabase) */
 const ATRIO_PADRAO = {
   marca: "ÁTRIO", marcaSub: "clube de trabalho", logo: "",
-  heroKicker: "coworking premium · moçambique",
-  heroTitulo1: "a sua casa", heroTitulo2: "de trabalho",
-  heroBotao: "pedir visita",
-  faixa: "salão ✦ atelier ✦ estúdio privado ✦ podcast ✦ auditório ✦ café ✦ eventos ✦",
-  espacosKicker: "espaços", espacosTitulo1: "escolha onde", espacosTitulo2: "o dia acontece",
-  galeriaKicker: "a casa", galeriaTitulo1: "luz, madeira", galeriaTitulo2: "e gente boa",
-  planosKicker: "membros", planosTitulo1: "planos simples,", planosTitulo2: "sem letras pequenas",
-  expKicker: "experiências", expTitulo1: "mais do que", expTitulo2: "uma secretária",
-  visitaKicker: "visita", visitaTitulo1: "venha ver", visitaTitulo2: "com os seus olhos",
-  visitaBotao: "pedir visita pelo whatsapp",
-  chatTitulo: "falar connosco",
-  fotos: ["asset:0","asset:1","asset:2","asset:3","asset:4","asset:5","asset:6","asset:7","asset:8","asset:9","asset:10","asset:11","asset:12","asset:13"],
+  heroKicker: "coworking premium — moçambique",
+  heroTitulo1: "A CASA", heroTitulo2: "DO NOVO",
+  heroTexto: "Trabalho, gente e cultura debaixo do mesmo tecto. Um clube para quem está a construir o que vem a seguir.",
+  heroBotao: "Pedir visita",
+  faixa: "SALÃO ✳ GALERIA ✳ ATELIER ✳ ESTÚDIO ✳ PODCAST ✳ AUDITÓRIO ✳ CAFÉ & BAR ✳ PROGRAMA CULTURAL ✳ ",
+  manifestoKicker: "01 — A casa",
+  manifesto: "Não é um escritório. É a casa onde o trabalho encontra a vida social: mesas de biblioteca, café de especialidade, talks ao fim da tarde e gente que puxa por si.",
+  espacosKicker: "02 — Espaços", espacosTitulo: "PLANTAS DA CASA",
+  planosKicker: "03 — Membros", planosTitulo: "QUATRO FORMAS DE PERTENCER",
+  planosNota: "Inscrição única de membro: {inscricao} MT. Primeira visita gratuita, com marcação.",
+  programaKicker: "04 — Programa", programaTitulo: "O ÚLTIMO DA CASA",
+  galeriaKicker: "05 — Arquivo", galeriaTitulo: "FOLHA DE CONTACTOS",
+  visitaKicker: "06 — Visita", visitaTitulo: "VENHA CONHECER A CASA",
+  visitaBotao: "Enviar pedido pelo WhatsApp",
+  chatTitulo: "Perguntar à casa",
+  fotos: ["asset:0","asset:1","asset:2","asset:3","asset:4","asset:5","asset:6","asset:7","asset:8","asset:9","asset:10","asset:11","asset:12","asset:13","asset:14","asset:15","asset:16","asset:17","asset:18","asset:19"],
+  legendas: ["FIG. 01 — O salão","FIG. 02 — A biblioteca","FIG. 03 — Membro em residência"],
   espacos: [
-    {nome:"O Salão", texto:"Mesas livres, sofás e café.", preco:9500, unidade:"/ mês", foto:1, detalhes:["10 dias por mês","salas de reunião","eventos de membros"]},
-    {nome:"O Atelier", texto:"A sua mesa, sempre sua.", preco:28000, unidade:"/ mês", foto:3, detalhes:["mesa fixa","armário com chave","acesso todos os dias"]},
-    {nome:"Estúdio Privado", texto:"Porta que fecha. Equipa dentro.", preco:65000, unidade:"/ mês", foto:4, detalhes:["2 a 10 pessoas","logo na porta","salas incluídas"]},
-    {nome:"Sala de Reunião", texto:"Para fechar o negócio.", preco:2500, unidade:"/ hora", foto:5, detalhes:["até 12 pessoas","ecrã e quadro","café incluído"]}
+    {nome:"O Salão", texto:"Mesas livres, sofás fundos e café sempre quente. Chegue, sente-se, comece.", preco:9500, unidade:"/ mês", foto:14, detalhes:["10 dias por mês","salas de reunião à hora","programa cultural incluído"]},
+    {nome:"A Galeria", texto:"Mesas de biblioteca e luz o dia inteiro, para quem trabalha todos os dias.", preco:16500, unidade:"/ mês", foto:4, detalhes:["acesso todos os dias","2 h de sala / mês","até 3 convidados / dia"]},
+    {nome:"O Atelier", texto:"A sua mesa, o seu armário, o seu canto. Ninguém mexe nas suas coisas.", preco:28000, unidade:"/ mês", foto:5, detalhes:["mesa fixa só sua","armário com chave","6 h de sala / mês"]},
+    {nome:"Estúdio Privado", texto:"Porta que fecha, equipa dentro, nome na porta. A casa dentro da casa.", preco:65000, unidade:"/ mês", foto:6, detalhes:["equipas de 2 a 10","logo na porta","salas e programa incluídos"]},
+    {nome:"Sala de Reunião", texto:"Vidro, ecrã grande e café incluído. Para fechar o negócio com calma.", preco:2500, unidade:"/ hora", foto:7, detalhes:["até 12 pessoas","ecrã e quadro","café incluído"]}
   ],
   planos: [
-    {nome:"Salão", preco:9500, texto:"10 dias / mês", foto:0, detalhes:["mesas livres","café e internet rápida","eventos de membros"], destaque:false},
-    {nome:"Galeria", preco:16500, texto:"todos os dias", foto:2, detalhes:["acesso livre","2 h de sala / mês","convidados bem-vindos"], destaque:true},
-    {nome:"Atelier", preco:28000, texto:"mesa fixa", foto:11, detalhes:["mesa só sua","armário com chave","6 h de sala / mês"], destaque:false},
-    {nome:"Estúdio", preco:65000, texto:"escritório privado", foto:9, detalhes:["equipa de 2 a 10","logo na porta","tudo incluído"], destaque:false}
+    {nome:"SALÃO", acesso:"10 dias / mês", preco:9500, texto:"Para quem vem buscar inspiração e gente boa, sem compromisso diário.", foto:0, detalhes:["mesas livres do salão","café e internet rápida","programa cultural e eventos","convidados bem-vindos"], destaque:false},
+    {nome:"GALERIA", acesso:"todos os dias", preco:16500, texto:"A casa aberta todos os dias: mesas de biblioteca, sofás e salas à hora.", foto:11, detalhes:["acesso livre todos os dias","2 h de sala de reunião / mês","café e internet rápida","programa cultural incluído"], destaque:true},
+    {nome:"ATELIER", acesso:"mesa fixa", preco:28000, texto:"Mesa só sua dentro do salão, com armário e a energia da casa à volta.", foto:12, detalhes:["mesa fixa e armário com chave","acesso todos os dias","6 h de sala de reunião / mês","morada comercial da casa"], destaque:false},
+    {nome:"ESTÚDIO", acesso:"escritório privado", preco:65000, texto:"Escritório privado para a sua equipa, com tudo da casa incluído.", foto:3, detalhes:["equipas de 2 a 10 pessoas","logo na porta do estúdio","salas e programa incluídos","concierge da casa"], destaque:false}
   ],
-  experiencias: [
-    {nome:"Podcast", texto:"Grave como profissional.", preco:3500, unidade:"/ hora", foto:6, detalhes:["microfones de estúdio","vídeo incluído"]},
-    {nome:"Auditório", texto:"Lançamentos e talks.", preco:45000, unidade:"/ evento", foto:7, detalhes:["até 120 pessoas","som e ecrã gigante"]},
-    {nome:"Café & Bar", texto:"O encontro começa aqui.", preco:0, unidade:"para membros", foto:8, detalhes:["café de especialidade","fins de tarde de membros"]}
+  programa: [
+    {dia:"QUA", hora:"18:30", nome:"Talk de membros", texto:"Uma história, uma lição, um copo no fim.", preco:0, unidade:"membros", foto:9, detalhes:["auditório da casa","entrada livre para membros"]},
+    {dia:"QUI", hora:"17:00", nome:"Estúdio de podcast", texto:"Grave como profissional, com vídeo incluído.", preco:3500, unidade:"/ hora", foto:8, detalhes:["microfones de estúdio","vídeo e som tratados"]},
+    {dia:"SEX", hora:"19:00", nome:"Café & bar da casa", texto:"O fim de tarde onde os negócios nascem.", preco:0, unidade:"membros", foto:10, detalhes:["café de especialidade","carta curta de bar"]},
+    {dia:"SÁB", hora:"10:00", nome:"Auditório & lançamentos", texto:"Apresente ao mundo, com som e ecrã gigante.", preco:45000, unidade:"/ evento", foto:9, detalhes:["até 120 pessoas","som, luz e ecrã gigante"]}
   ],
   testemunhos: [
-    {texto:"“Entrei para trabalhar. Fiquei pela gente.”", nome:"— membro ÁTRIO"},
-    {texto:"“A minha equipa cresceu sem mudar de casa.”", nome:"— fundadora, estúdio privado"},
-    {texto:"“O podcast saiu daqui direto para o mundo.”", nome:"— criadora de conteúdo"}
+    {texto:"Entrei para trabalhar. Fiquei pela gente.", nome:"membro do salão"},
+    {texto:"A minha equipa cresceu sem mudar de casa.", nome:"fundadora, estúdio privado"},
+    {texto:"O podcast saiu daqui directo para o mundo.", nome:"criadora de conteúdo"}
   ],
   taxaInscricao: 5000, taxaVisita: 0,
   whatsapp: "258840000000", telefone: "84 000 0000", email: "ola@atrio.co.mz",
@@ -248,7 +351,7 @@ const ATRIO_PADRAO = {
 };
 function atrioDados(){
   let g = {};
-  try { g = JSON.parse(localStorage.getItem("atrio-site") || "{}"); } catch(e){}
+  try { g = JSON.parse(localStorage.getItem("atrio-site-v2") || "{}"); } catch(e){}
   const D = Object.assign({}, ATRIO_PADRAO, g);
   if (!g.fotos || g.fotos.some(f => /^https?:/.test(f))) D.fotos = ATRIO_PADRAO.fotos;
   return D;
@@ -257,143 +360,189 @@ function atrioDados(){
 </script>
 <script>
 const D = atrioDados();
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const F = D.fotos, foto = i => F[((i % F.length) + F.length) % F.length];
-const fmt = n => String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " MT";
-document.querySelectorAll("[data-k]").forEach(el => { if (D[el.dataset.k] != null) el.textContent = D[el.dataset.k]; });
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mt = v => Number(v||0).toLocaleString("pt-PT").replace(/,/g," ") + " MT";
+const foto = i => D.fotos[((i % D.fotos.length) + D.fotos.length) % D.fotos.length];
+const img = (i, alt) => `<img src="${esc(foto(i))}" alt="${esc(alt||"ÁTRIO — clube de trabalho")}" loading="lazy">`;
+if (D.logo) $("marcaNome").innerHTML = `<img src="${esc(D.logo)}" alt="${esc(D.marca)}">`;
+else $("marcaNome").textContent = D.marca;
+$("marcaSub").textContent = D.marcaSub;
+$("marcaGigante").textContent = D.marca;
+$("baseMarca").textContent = D.marca + " — " + D.marcaSub;
 document.title = D.marca + " — " + D.marcaSub;
-const logoHTML = D.logo ? `<img src="${esc(D.logo)}" alt="${esc(D.marca)}">`
-  : esc(D.marca).replace(/Á/, "<b>Á</b>");
-logoTopo.innerHTML = logoHTML; logoRodape.innerHTML = logoHTML;
-
-/* menu ecrã inteiro */
-const LINKS = [["espaços","#espacos"],["a casa","#casa"],["planos","#planos"],["experiências","#experiencias"],["visita","#visita"],["chat","#chat"]];
-menuLinks.innerHTML = LINKS.map((l,i)=>`<a href="${l[1]}" style="transition-delay:${.08*i+.15}s" onclick="abrirMenu(false)"><small>0${i+1}</small>${l[0]}</a>`).join("");
-menuTira.innerHTML = [1,6,8].map(i=>`<div><img src="${foto(i)}" alt=""></div>`).join("");
-function abrirMenu(abrir){ overlay.classList.toggle("aberto", abrir); document.body.style.overflow = abrir ? "hidden" : ""; }
-
-/* hero: cortina diagonal rápida */
-const HERO = [1,2,3];
-slides.innerHTML = HERO.map((f,i)=>`<div class="slide${i?"":" ativo"}"><img src="${foto(f)}" alt="Espaço e membros do ÁTRIO"></div>`).join("");
-indice.innerHTML = ["salão","lounge","atelier"].map((n,i)=>`<button class="${i?"":"ativo"}" onclick="irSlide(${i})">0${i+1} ${n}</button>`).join("");
-let si = 0, heroTimer;
-function irSlide(n){
-  const slidesEl = document.querySelectorAll(".slide");
-  slidesEl[si].classList.add("sai"); slidesEl[si].classList.remove("ativo");
-  const antigo = si; si = n;
-  slidesEl[si].classList.remove("sai"); slidesEl[si].classList.add("ativo");
-  setTimeout(()=>slidesEl[antigo].classList.remove("sai"), 1100);
-  document.querySelectorAll(".indice button").forEach((b,i)=>b.classList.toggle("ativo", i===si));
-  contador.textContent = "0" + (si+1) + " / 03";
-  clearInterval(heroTimer); heroTimer = setInterval(()=>irSlide((si+1)%3), 4200);
+$("heroKicker").textContent = D.heroKicker;
+$("heroT1").textContent = D.heroTitulo1;
+$("heroT2").textContent = D.heroTitulo2;
+$("heroTexto").textContent = D.heroTexto;
+$("heroBotao").textContent = D.heroBotao;
+$("heroChip").innerHTML = img(15, "Membro da casa");
+$("faixa").innerHTML = `<span>${esc(D.faixa)}</span><span>${esc(D.faixa)}</span>`;
+$("manifestoKicker").textContent = D.manifestoKicker;
+$("manifesto").innerHTML = esc(D.manifesto).replace(/casa/i, "<em>casa</em>");
+$("espacosKicker").textContent = D.espacosKicker; $("espacosTitulo").textContent = D.espacosTitulo;
+$("planosKicker").textContent = D.planosKicker; $("planosTitulo").textContent = D.planosTitulo;
+$("planosNota").innerHTML = esc(D.planosNota).replace("{inscricao}", "<b>" + mt(D.taxaInscricao).replace(" MT","") + "</b>");
+$("programaKicker").textContent = D.programaKicker; $("programaTitulo").textContent = D.programaTitulo;
+$("galeriaKicker").textContent = D.galeriaKicker; $("galeriaTitulo").textContent = D.galeriaTitulo;
+$("visitaKicker").textContent = D.visitaKicker; $("visitaTitulo").textContent = D.visitaTitulo;
+$("visitaBotao").textContent = D.visitaBotao;
+$("chatTitulo").textContent = D.chatTitulo;
+$("taxaVisitaTxt").textContent = D.taxaVisita > 0 ? "visita " + mt(D.taxaVisita) : "primeira visita gratuita";
+$("fMorada").textContent = D.morada; $("fHorarios").textContent = D.horarios; $("fRodape").textContent = D.rodape;
+$("fTel").textContent = D.telefone; $("fTel").href = "tel:+" + D.whatsapp;
+$("fEmail").textContent = D.email; $("fEmail").href = "mailto:" + D.email;
+$("fWhats").href = "https://wa.me/" + D.whatsapp;
+$("ano").textContent = new Date().getFullYear();
+document.querySelectorAll("[data-foto]").forEach(el => el.innerHTML = img(+el.dataset.foto));
+const pranchas = [0,1,2];
+$("prancha").insertAdjacentHTML("beforeend", pranchas.map((f,i) =>
+  `<figure class="${i===0?"on":""}">${img(f, D.legendas[i]||"")}</figure>`).join(""));
+$("dots").innerHTML = pranchas.map((_,i) =>
+  `<button class="${i===0?"on":""}" onclick="prancha(${i})" aria-label="Foto ${i+1}"></button>`).join("");
+let pi = 0, pTimer;
+function prancha(i){
+  pi = i;
+  document.querySelectorAll("#prancha figure").forEach((f,k) => f.classList.toggle("on", k===i));
+  document.querySelectorAll("#dots button").forEach((b,k) => b.classList.toggle("on", k===i));
+  $("legendaFoto").textContent = D.legendas[i] || ("FIG. 0" + (i+1));
+  clearInterval(pTimer); pTimer = setInterval(() => prancha((pi+1)%pranchas.length), 3600);
 }
-contador.textContent = "01 / 03";
-heroTimer = setInterval(()=>irSlide((si+1)%3), 4200);
-
-faixa.innerHTML = Array(2).fill(`<span>${esc(D.faixa)}&nbsp;</span>`).join("");
-
-/* espaços: índice editorial */
-listaEspacos.innerHTML = D.espacos.map((e,i)=>`
-<article class="espaco" tabindex="0" onclick="detalhe('espacos',${i})" onkeydown="if(event.key==='Enter')detalhe('espacos',${i})">
-<div class="num">0${i+1}</div>
-<div><h3>${esc(e.nome)}</h3><p>${esc(e.texto)}</p>
-<p class="preco">desde <span>${fmt(e.preco)}</span> ${esc(e.unidade||"")}</p></div>
-<div class="foto"><img src="${foto(e.foto)}" alt="${esc(e.nome)}" loading="lazy"></div>
-<div class="seta">→</div></article>`).join("");
-
-galeria.innerHTML = [10,12,13,0,11,9].map(i=>`<figure><img src="${foto(i)}" alt="A casa ÁTRIO" loading="lazy"></figure>`).join("");
-
-/* planos: cartão de membro */
-listaPlanos.innerHTML = D.planos.map((p,i)=>`
-<article class="plano" onclick="detalhe('planos',${i})">
-${p.destaque?'<div class="selo">o favorito</div>':""}
-<div class="foto"><img src="${foto(p.foto)}" alt="Plano ${esc(p.nome)}" loading="lazy"></div>
-<div class="corpo"><h3>${esc(p.nome)}</h3>
-<div class="valor">${fmt(p.preco)}</div><p>${esc(p.texto)} · por mês</p>
-<ul>${p.detalhes.map(d=>`<li>✦ ${esc(d)}</li>`).join("")}</ul>
-<button class="btn" type="button">ver plano</button></div></article>`).join("");
-taxaNota.textContent = "Inscrição única de membro: " + fmt(D.taxaInscricao) + (Number(D.taxaVisita) ? " · visita: " + fmt(D.taxaVisita) : " · primeira visita gratuita") + ".";
-
-/* experiências: tira horizontal */
-listaExp.innerHTML = D.experiencias.map((e,i)=>`
-<article class="exp" onclick="detalhe('experiencias',${i})">
-<img src="${foto(e.foto)}" alt="${esc(e.nome)}" loading="lazy">
-<div class="rotulo">${esc(D.marca)} · 0${i+1}</div>
-<div class="info"><h3>${esc(e.nome)}</h3><p>${esc(e.texto)}</p>
-<p class="preco">${e.preco ? "desde " + fmt(e.preco) + " " + esc(e.unidade||"") : esc(e.unidade||"")}</p></div></article>`).join("");
-
-/* detalhe plano/espaço/experiência */
-let escolhaAtual = "";
+prancha(0);
+const INDICE = [["A casa","#casa","p.01"],["Espaços","#espacos","p.02"],["Membros","#membros","p.03"],["Programa","#programa","p.04"],["Arquivo","#arquivo","p.05"],["Visita","#visita","p.06"]];
+$("menuNav").innerHTML = INDICE.map(([t,h,p],i) =>
+  `<a href="${h}" onclick="menu(false)" style="transition-delay:${i*60}ms"><span class="n">0${i+1}</span>${t}<span class="pontos"></span><span class="pg">${p}</span></a>`).join("");
+$("menuTira").innerHTML = [1,10,15].map(f => `<div>${img(f)}</div>`).join("");
+function menu(abrir){
+  $("menu").classList.toggle("aberto", abrir);
+  $("menu").setAttribute("aria-hidden", !abrir);
+  document.body.style.overflow = abrir ? "hidden" : "";
+}
+$("listaEspacos").innerHTML = D.espacos.map((e,i) => `
+<article class="planta rv" onclick="detalhe('espaco',${i})">
+  <div class="foto">${img(e.foto, e.nome)}<span class="num">PLANTA 0${i+1}</span></div>
+  <div class="corpo"><h3>${esc(e.nome)}</h3>
+  <div class="preco"><b>${mt(e.preco)}</b>${esc(e.unidade)}</div>
+  <p>${esc(e.texto)}</p>
+  <div class="det">${(e.detalhes||[]).map(d=>`<span>${esc(d)}</span>`).join("")}</div>
+  <span class="abrir">Abrir ficha ↗</span></div>
+</article>`).join("");
+$("listaPlanos").innerHTML = D.planos.map((p,i) => `
+<div class="escalao ${p.destaque?"dest":""}" id="esc${i}">
+  <button class="linha" onclick="escalao(${i})" aria-expanded="false">
+    <span class="n">0${i+1}</span>
+    <span><span class="nome">${esc(p.nome)}</span><span class="acesso">${esc(p.acesso)}${p.destaque?" · o mais escolhido":""}</span></span>
+    <span class="valor"><b>${mt(p.preco)}</b><span>/ mês <span class="sinal">+</span></span></span>
+  </button>
+  <div class="painel"><div class="dentro">
+    <div class="foto">${img(p.foto, "Plano " + p.nome)}</div>
+    <div class="txt"><p>${esc(p.texto)}</p>
+    <ul>${(p.detalhes||[]).map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
+    <button class="botao" onclick="quero('${esc(p.nome)}')">Quero ser ${esc(p.nome.toLowerCase())} ↗</button></div>
+  </div></div>
+</div>`).join("");
+function escalao(i){
+  document.querySelectorAll(".escalao").forEach((el,k) => {
+    const aberto = k===i && !el.classList.contains("aberto");
+    el.classList.toggle("aberto", aberto);
+    el.querySelector(".painel").style.maxHeight = aberto ? el.querySelector(".dentro").scrollHeight + "px" : "0";
+    el.querySelector(".linha").setAttribute("aria-expanded", aberto);
+  });
+}
+$("listaPrograma").innerHTML = D.programa.map((e,i) => `
+<button class="evento rv" onclick="this.classList.toggle('aberto')">
+  <span class="quando"><b>${esc(e.dia)}</b><span>${esc(e.hora)}</span></span>
+  <span><h3>${esc(e.nome)}</h3><p>${esc(e.texto)}</p></span>
+  <span class="preco"><b>${e.preco>0?mt(e.preco):"—"}</b>${esc(e.unidade)}</span>
+  <span class="mini"><span class="foto">${img(e.foto, e.nome)}</span>
+  <span><ul>${(e.detalhes||[]).map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
+  <span class="mono" style="color:var(--barro)" onclick="event.stopPropagation();quero('${esc(e.nome)}')">Reservar ↗</span></span></span>
+</button>`).join("");
+const ordem = [0,1,15,3,10,5,11,8,19,12,4,2,14,6,9];
+$("galeria").innerHTML = ordem.map((f,i) => `
+<figure class="${i===0?"larga":""} rv" onclick="detalheFoto(${f},${i})">${img(f,"Arquivo ÁTRIO "+(i+1))}<figcaption>ÁTRIO/${String(i+1).padStart(2,"0")}</figcaption></figure>`).join("");
+let vi = 0;
+function voz(d){
+  vi = (vi + d + D.testemunhos.length) % D.testemunhos.length;
+  const t = D.testemunhos[vi];
+  $("vozTexto").style.opacity = 0;
+  setTimeout(() => { $("vozTexto").textContent = t.texto; $("vozQuem").textContent = "— " + t.nome; $("vozTexto").style.opacity = 1; }, 220);
+}
+$("vozTexto").textContent = D.testemunhos[0].texto;
+$("vozQuem").textContent = "— " + D.testemunhos[0].nome;
+setInterval(() => voz(1), 6000);
+let detInteresse = "";
+function abrirFolha(kicker, nome, preco, texto, detalhes, fotoIdx, interesse){
+  $("detKicker").textContent = kicker;
+  $("detNome").textContent = nome;
+  $("detPreco").textContent = preco;
+  $("detTexto").textContent = texto;
+  $("detLista").innerHTML = (detalhes||[]).map(d=>`<li>${esc(d)}</li>`).join("");
+  $("detFoto").innerHTML = img(fotoIdx, nome);
+  detInteresse = interesse || nome;
+  $("detalhe").classList.add("aberto");
+  document.body.style.overflow = "hidden";
+}
 function detalhe(tipo, i){
-  const e = D[tipo][i]; escolhaAtual = e.nome;
-  const preco = e.preco ? fmt(e.preco) + " " + esc(e.unidade || (tipo==="planos" ? "/ mês" : "")) : esc(e.unidade||"");
-  folha.innerHTML = `
-  <div class="foto"><img src="${foto(e.foto)}" alt="${esc(e.nome)}">
-  <button class="fechar" onclick="fecharDetalhe()" aria-label="fechar">✕</button></div>
-  <div class="corpo"><p class="kicker">${tipo==="planos"?"plano de membro":tipo==="espacos"?"espaço":"experiência"}</p>
-  <h3>${esc(e.nome)}</h3><p style="margin-top:8px;color:#5a6157">${esc(e.texto||"")}</p>
-  <div class="valor">${preco}</div>
-  <ul>${(e.detalhes||[]).map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
-  ${tipo!=="experiencias" && Number(D.taxaInscricao) ? `<p style="color:#5a6157;margin-bottom:20px">Inscrição única: ${fmt(D.taxaInscricao)}.</p>` : ""}
-  <button class="btn" onclick="queroEste('${esc(e.nome).replace(/'/g,"")}')">quero este</button></div>`;
-  fundo.classList.add("aberto"); document.body.style.overflow = "hidden";
+  const e = D.espacos[i];
+  abrirFolha("Planta 0"+(i+1)+" — espaços", e.nome, mt(e.preco)+" "+e.unidade, e.texto, e.detalhes, e.foto, e.nome);
 }
-function fecharDetalhe(){ fundo.classList.remove("aberto"); document.body.style.overflow = ""; }
-function queroEste(nome){
-  fecharDetalhe();
-  [...rEscolha.options].forEach(o => { if (o.text.startsWith(nome)) rEscolha.value = o.value; });
+function detalheFoto(f, i){
+  abrirFolha("Arquivo ÁTRIO/"+String(i+1).padStart(2,"0"), "A casa, por dentro", D.morada,
+    "Fotografia do arquivo da casa. Venha ver ao vivo — a primeira visita é gratuita.",
+    ["visitas com marcação","membros todos os dias", D.horarios], f, "Visita à casa");
+}
+function fecharDetalhe(){ $("detalhe").classList.remove("aberto"); document.body.style.overflow = ""; }
+$("detBotao").onclick = () => { fecharDetalhe(); quero(detInteresse); };
+document.addEventListener("keydown", e => { if (e.key === "Escape"){ fecharDetalhe(); menu(false); } });
+const interesses = [...D.planos.map(p=>"Plano "+p.nome), ...D.espacos.map(e=>e.nome), ...D.programa.map(e=>e.nome), "Visita à casa", "Outro"];
+$("vInteresse").innerHTML = interesses.map(x=>`<option>${esc(x)}</option>`).join("");
+function quero(nome){
+  const sel = $("vInteresse");
+  [...sel.options].forEach(o => { if (o.text.toLowerCase().includes(nome.toLowerCase()) || nome.toLowerCase().includes(o.text.toLowerCase().replace("plano ",""))) sel.value = o.text; });
   document.getElementById("visita").scrollIntoView({behavior:"smooth"});
+  setTimeout(() => $("vNome").focus({preventScroll:true}), 650);
 }
-
-let ti = 0;
-function mostrarTest(){ testTexto.style.opacity = 0; testTexto.style.transform = "translateY(14px)";
-  setTimeout(()=>{ testTexto.textContent = D.testemunhos[ti].texto; testNome.textContent = D.testemunhos[ti].nome;
-  testTexto.style.opacity = 1; testTexto.style.transform = "none"; }, 320); }
-mostrarTest(); setInterval(()=>{ ti = (ti+1) % D.testemunhos.length; mostrarTest(); }, 5200);
-
-rEscolha.innerHTML =
-  D.planos.map(p=>`<option>Plano ${esc(p.nome)} — ${fmt(p.preco)}/mês</option>`).join("") +
-  D.espacos.map(e=>`<option>${esc(e.nome)} — ${fmt(e.preco)} ${esc(e.unidade||"")}</option>`).join("") +
-  D.experiencias.map(e=>`<option>${esc(e.nome)}${e.preco ? " — " + fmt(e.preco) + " " + esc(e.unidade||"") : ""}</option>`).join("");
-visitaFoto.src = foto(13);
-
-function guardarLista(chave, item){
-  let l = []; try { l = JSON.parse(localStorage.getItem(chave) || "[]"); } catch(e){}
-  l.push(item); localStorage.setItem(chave, JSON.stringify(l)); return l;
-}
-function reservar(e){
+$("formVisita").addEventListener("submit", e => {
   e.preventDefault();
-  const item = {nome:rNome.value, tipo:rTipo.value, escolha:rEscolha.value, data:rData.value,
-    pessoas:rPessoas.value, nota:rNota.value, estado:"nova", quando:new Date().toISOString()};
-  guardarLista("atrio-reservas", item);
-  guardarLista("atrio-clientes", {nome:rNome.value, contacto:"", plano:rEscolha.value, quando:item.quando});
-  const msg = `Olá ${D.marca}! Sou ${rNome.value}. Quero: ${rTipo.value} — ${rEscolha.value}, no dia ${rData.value}, ${rPessoas.value} pessoa(s).${rNota.value ? " Nota: " + rNota.value : ""}`;
+  const r = {nome:$("vNome").value.trim(), contacto:$("vContacto").value.trim(),
+    interesse:$("vInteresse").value, data:$("vData").value, mensagem:$("vMsg").value.trim(),
+    estado:"nova", quando:new Date().toISOString()};
+  const lista = JSON.parse(localStorage.getItem("atrio-reservas") || "[]");
+  lista.unshift(r); localStorage.setItem("atrio-reservas", JSON.stringify(lista));
+  const clientes = JSON.parse(localStorage.getItem("atrio-clientes") || "[]");
+  if (!clientes.some(c => c.contacto === r.contacto)){
+    clientes.unshift({nome:r.nome, contacto:r.contacto, plano:r.interesse});
+    localStorage.setItem("atrio-clientes", JSON.stringify(clientes));
+  }
+  $("okVisita").style.display = "inline";
+  const msg = `Olá ${D.marca}! Sou ${r.nome}. Quero ${r.interesse}${r.data ? " no dia " + r.data : ""}.${r.mensagem ? " " + r.mensagem : ""} (contacto: ${r.contacto})`;
   window.open("https://wa.me/" + D.whatsapp + "?text=" + encodeURIComponent(msg), "_blank");
-  return false;
+});
+function bolhas(){
+  const msgs = JSON.parse(localStorage.getItem("atrio-chat") || "[]");
+  $("mensagens").innerHTML = (msgs.length ? msgs : [{de:"casa", texto:"Olá! Pergunte o que quiser sobre espaços, planos e visitas."}])
+    .map(m => `<div class="bolha ${m.de==="eu"?"eu":"casa"}">${esc(m.texto)}</div>`).join("");
+  $("mensagens").scrollTop = $("mensagens").scrollHeight;
 }
-
-/* chat da casa (secção própria, sem botão flutuante) */
-function lerChat(){ try { return JSON.parse(localStorage.getItem("atrio-chat") || "[]"); } catch(e){ return []; } }
-function mostrarChat(){
-  const l = lerChat();
-  mensagens.innerHTML = `<div class="msg casa">Olá, bem-vindo ao ${esc(D.marca)}. Pergunte o que quiser — respondemos aqui e no WhatsApp.</div>` +
-    l.map(m=>`<div class="msg ${m.de==="casa"?"casa":"eu"}"><b>${esc(m.nome)}:</b> ${esc(m.texto)}</div>`).join("");
-  mensagens.scrollTop = mensagens.scrollHeight;
-}
-function enviarChat(e){
+bolhas();
+$("formChat").addEventListener("submit", e => {
   e.preventDefault();
-  guardarLista("atrio-chat", {nome:chatNome.value, texto:chatTexto.value, de:"cliente", quando:new Date().toISOString()});
-  guardarLista("atrio-clientes", {nome:chatNome.value, contacto:"chat", plano:"", quando:new Date().toISOString()});
-  chatTexto.value = ""; mostrarChat();
-  setTimeout(()=>{ guardarLista("atrio-chat", {nome:D.marca, texto:"Recebido, obrigado! Já respondemos. Para visita rápida, use o formulário acima ou o WhatsApp " + D.telefone + ".", de:"casa", quando:new Date().toISOString()}); mostrarChat(); }, 900);
-  return false;
-}
-mostrarChat();
-
-addEventListener("scroll", ()=>topo.classList.toggle("solida", scrollY > innerHeight * .82), {passive:true});
-const obs = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add("visivel"); }), {threshold:.04, rootMargin:"0px 0px -6% 0px"});
-document.querySelectorAll(".revelar").forEach(el=>obs.observe(el));
-addEventListener("keydown", e=>{ if(e.key==="Escape"){ fecharDetalhe(); abrirMenu(false); } });
+  const texto = $("chatInput").value.trim(); if (!texto) return;
+  const msgs = JSON.parse(localStorage.getItem("atrio-chat") || "[]");
+  msgs.push({de:"eu", texto});
+  const t = texto.toLowerCase();
+  let resp = "Obrigado pela mensagem! A casa responde já já. Se for urgente, fale connosco no WhatsApp " + D.telefone + ".";
+  if (/pre[çc]o|plano|mensal|quanto/.test(t)) resp = "Planos: " + D.planos.map(p=>p.nome+" "+mt(p.preco)+"/mês").join(" · ") + ". Inscrição única de " + mt(D.taxaInscricao) + ".";
+  else if (/visita|conhecer|ver/.test(t)) resp = "A primeira visita é gratuita, com marcação. Preencha o livro de visitas aqui na página ou fale no WhatsApp " + D.telefone + ".";
+  else if (/onde|morada|local/.test(t)) resp = "Estamos na " + D.morada + ". " + D.horarios + ".";
+  else if (/podcast|audit|evento|sala/.test(t)) resp = D.programa.map(p=>p.nome+": "+(p.preco>0?mt(p.preco)+" "+p.unidade:p.unidade)).join(" · ") + ".";
+  msgs.push({de:"casa", texto:resp});
+  localStorage.setItem("atrio-chat", JSON.stringify(msgs));
+  $("chatInput").value = ""; bolhas();
+});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("vis"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".rv,.clip").forEach(el => io.observe(el));
 </script><script src="a1.js"></script>
 <script src="a2.js"></script>
 <script>
@@ -402,11 +551,9 @@ function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return A[k]||m})}
 function fixEl(el){if(!el||el.nodeType!==1)return;
  ['src','poster','href'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('asset:')>-1)el.setAttribute(a,rep(v))});
  var st=el.getAttribute&&el.getAttribute('style');if(st&&st.indexOf('asset:')>-1)el.setAttribute('style',rep(st));
- if(el.tagName==='STYLE'&&el.textContent.indexOf('asset:')>-1)el.textContent=rep(el.textContent);
- if(el.querySelectorAll)el.querySelectorAll('img,source,video,[style],style').forEach(fixEl);}
-function fix(){fixEl(document.documentElement)}
-fix();
+ if(el.querySelectorAll)el.querySelectorAll('img,source,video,[style]').forEach(fixEl);}
+function fix(){document.querySelectorAll('img,source,video,[style]').forEach(fixEl)}
 new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(fixEl)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','poster']});
-setInterval(fix,800);setTimeout(function(){},0);
+setInterval(fix,800);
 })();
 </script></body></html>
