@@ -263,7 +263,7 @@ h1,h2,h3,.dept h2,.cardsSec h2,.pack h2,.insc h2,.hero h1,.sheet h3{text-transfo
 <script>
 const IMG=n=>(window.__IMG&&window.__IMG[n])||(String(n).startsWith('data:')?n:'assets-v4/'+n+'.jpg');
 const DEF={
-logo:'RITMA',logoImg:'',heroTit:'A dança é <em>para todos.</em>',cta1:'Inscrever-me',cta2:'Ver aulas',
+logo:'RITMA',adminPass:'admin123',logoImg:'',heroTit:'A dança é <em>para todos.</em>',cta1:'Inscrever-me',cta2:'Ver aulas',
 hero:['hero-1','hero-2','hero-3'],
 histEyebrow:'Legado em movimento',histTxt:'Do primeiro palco aos alunos de hoje: a RITMA partilha a cultura e a alegria da dança através de espetáculos, formação, aulas e programas para a comunidade.',histImg:'manif',histBtn:'A nossa história',
 palcoEyebrow:'Palco',palcoImg:'palco-1',palcoBtn:'Próximos espetáculos',
@@ -542,13 +542,13 @@ function setP(path,v){const p=path.split('.');let o=D;for(let i=0;i<p.length-1;i
 function imgP(path,input){fileTo(input,url=>{const p=path.split('.');let o=D;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p.at(-1)]=url;save();render();renderAdmin()})}
 function delItem(path,i){D[path].splice(i,1);save();render();renderAdmin()}
 function addItem(path,obj){D[path].push(obj);save();render();renderAdmin()}
-function entrarAdminR(){if(document.getElementById('admSenha').value!=='admin123'){document.getElementById('admErro').style.display='block';return}
+function entrarAdminR(){if(document.getElementById('admSenha').value!==(D.adminPass||'admin123')){document.getElementById('admErro').style.display='block';return}
 sessionStorage.setItem('ritmaAdm','1');renderAdmin()}
 function renderAdmin(){
 if(sessionStorage.getItem('ritmaAdm')!=='1'){
 document.getElementById('admin').innerHTML=`<button class="add" onclick="location.hash=''">← Voltar ao site</button>
 <h2 style="margin-top:18px">Administração ${esc(D.logo)}</h2>
-<div class="cardA" style="margin-top:18px;max-width:420px"><p style="color:#e8e8e8;margin-bottom:12px">Senha de prévia: admin123</p>
+<div class="cardA" style="margin-top:18px;max-width:420px"><p style="color:#e8e8e8;margin-bottom:12px">Senha inicial: admin123 (editável em Marca e hero)</p>
 <label>Senha</label><input type="password" id="admSenha" placeholder="Senha" onkeydown="if(event.key=='Enter')entrarAdminR()">
 <p id="admErro" style="display:none;color:#ff8a80;margin-top:10px">Senha errada. Tenta outra vez.</p>
 <button class="save" style="margin-top:16px" onclick="entrarAdminR()">Entrar</button></div>`;return}
@@ -556,7 +556,7 @@ document.getElementById('admin').innerHTML=`<button class="add" onclick="locatio
 <button class="add" style="margin-left:8px" onclick="sessionStorage.removeItem('ritmaAdm');renderAdmin()">Sair</button>
 <h2 style="margin-top:18px">Administração ${esc(D.logo)}</h2>
 <p style="color:#e8e8e8;margin-top:8px">Edita tudo e guarda automaticamente. Imagens sempre por ficheiro.</p>
-<h3>Marca e hero</h3><div class="cardA"><div class="grid2">${F('Nome / logo (texto)',D.logo,'logo')}${F('Botão principal',D.cta1,'cta1')}${F('Botão secundário',D.cta2,'cta2')}</div>
+<h3>Marca e hero</h3><div class="cardA"><div class="grid2">${F('Nome / logo (texto)',D.logo,'logo')}${F('Botão principal',D.cta1,'cta1')}${F('Botão secundário',D.cta2,'cta2')}${F('Senha do admin',D.adminPass||'admin123','adminPass')}</div>
 ${TA('Título do hero (usa <em>…</em> para vermelho)',D.heroTit,'heroTit')}
 <div><label>Logo por ficheiro</label>${D.logoImg?`<img class="thumb" src="${D.logoImg}">`:''}<input type="file" accept="image/*" onchange="imgP('logoImg',this)"></div>
 <div class="grid2">${D.hero.map((h,i)=>IMGF('Foto do hero '+(i+1),h,'hero.'+i)).join('')}</div></div>
