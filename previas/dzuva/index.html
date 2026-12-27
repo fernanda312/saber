@@ -1,340 +1,380 @@
 <!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DZUVA — Energia solar para casa</title><meta name="description" content="Kits solares, lanternas e inversores. Luz para casa, paga aos poucos, em Moçambique.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>DZUVA — Energia solar</title><meta name="description" content="Soluções solares fiáveis e acessíveis para casa. Kits, inversores e lanternas, paga aos poucos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--sol:#ffc400;--sol2:#ffdf6b;--tinta:#073b4c;--ceu:#e9f5fb;--creme:#fff9ea;--coral:#ef476f;--verde:#06a77d}
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:#fff;color:var(--tinta);overflow-x:hidden}
-h1,h2,h3,.big{font-family:Archivo,Inter,sans-serif;line-height:.98;letter-spacing:-.02em}
-img{display:block;width:100%;height:100%;object-fit:cover}button{font:inherit;cursor:pointer;border:0}input,select,textarea{font:inherit}
-.top{position:sticky;top:0;z-index:40;background:#fff;border-bottom:3px solid var(--tinta)}
-.top-in{display:flex;align-items:center;gap:10px;padding:8px 16px}
-.logo{display:flex;align-items:center;gap:8px;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:26px;color:var(--tinta);text-decoration:none}
-.sunmark{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fff3b0 0 28%,var(--sol) 30% 62%,#ff9e00 100%);box-shadow:0 0 0 3px var(--tinta) inset;animation:spin 14s linear infinite;flex:none}
-@keyframes spin{to{transform:rotate(360deg)}}
-.top .tag{display:none;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:var(--ceu);padding:5px 8px;border-radius:99px}
-.burger{white-space:nowrap;margin-left:auto;background:var(--tinta);color:#fff;font-weight:800;padding:10px 16px;border-radius:12px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 9px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chips a{flex:none;text-decoration:none;color:var(--tinta);font-weight:700;font-size:14px;border:2px solid var(--tinta);border-radius:99px;padding:7px 14px;background:#fff}
-.chips a.on{background:var(--sol)}
-.drawer{position:fixed;inset:0;z-index:60;background:rgba(7,59,76,.45);opacity:0;pointer-events:none;transition:.25s}
-.drawer.open{opacity:1;pointer-events:auto}
-.drawer-in{width:min(84vw,340px);height:100%;background:var(--sol);padding:22px;transform:translateX(-105%);transition:transform .32s cubic-bezier(.2,.9,.25,1.15);overflow:auto}
-.drawer.open .drawer-in{transform:none}
-.drawer a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--tinta);font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:27px;padding:13px 0;border-bottom:2px solid rgba(7,59,76,.25)}
-.drawer a small{font-size:13px;font-family:Inter}
-.x{background:var(--tinta);color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;font-weight:800}
-.hero{min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--creme) 0 58%,#fff 58%);position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--sol2);top:-150px;right:-110px;opacity:.75}
-.hero-txt{position:relative;padding:18px 20px 8px;z-index:2}
-.kicker{display:inline-block;background:var(--tinta);color:#fff;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:8px;transform:rotate(-1.5deg)}
-.hero h1{font-size:clamp(40px,11.5vw,64px);font-weight:800;margin:13px 0 9px}
-.hero h1 mark{background:linear-gradient(transparent 55%,var(--sol) 55%);color:inherit;padding:0 4px}
-.hero p{font-size:17px;line-height:1.45;max-width:32ch;font-weight:600}
-.cta{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.btn{background:var(--tinta);color:#fff;font-weight:800;padding:14px 17px;border-radius:14px;text-decoration:none;box-shadow:4px 4px 0 var(--sol);transition:.15s;display:inline-block}
-.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--sol)}
-.btn.alt{background:#fff;color:var(--tinta);border:2px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta)}
-.hero-foto{position:relative;flex:1;min-height:280px;margin-top:6px;clip-path:polygon(0 6%,100% 0,100% 100%,0 100%)}
-.hero-foto img{animation:zoom 9s ease-in-out infinite alternate}
-@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.07)}}
-.badge{position:absolute;z-index:3;right:16px;top:52%;width:104px;height:104px;border-radius:50%;background:var(--sol);border:3px solid var(--tinta);display:grid;place-items:center;text-align:center;font-weight:800;font-size:13px;line-height:1.15;transform:rotate(8deg);animation:bob 2.6s ease-in-out infinite}
-.badge b{font-size:19px;display:block}
-@keyframes bob{50%{transform:rotate(-4deg) translateY(-7px)}}
-.ticker{background:var(--tinta);color:#fff;overflow:hidden;padding:11px 0;font-weight:800;white-space:nowrap}
-.ticker div{display:inline-block;animation:tick 16s linear infinite}
-@keyframes tick{to{transform:translateX(-50%)}}
-.stats{background:var(--sol);display:grid;grid-template-columns:repeat(3,1fr);border-bottom:3px solid var(--tinta)}
-.stats div{padding:18px 10px;text-align:center;border-right:2px dashed rgba(7,59,76,.35)}
-.stats div:last-child{border:0}.stats b{font-family:Archivo,Inter,sans-serif;font-size:30px;display:block}.stats span{font-size:12px;font-weight:700}
-section{padding:52px 20px}
-.eyebrow{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--verde)}
-h2{font-size:clamp(34px,10vw,52px);font-weight:800;margin:8px 0 12px}
-.lead{font-size:16.5px;line-height:1.55;font-weight:600;max-width:38ch}
-.sobre-foto{border-radius:22px;overflow:hidden;height:280px;margin-top:22px;border:3px solid var(--tinta);box-shadow:7px 7px 0 var(--sol)}
-.missao{display:flex;gap:12px;margin-top:20px}
-.missao div{flex:1;background:var(--ceu);border-radius:16px;padding:14px;font-weight:700;font-size:14px;line-height:1.4}
-.missao b{display:block;font-size:22px;margin-bottom:4px}
-.diferenca{background:var(--ceu)}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 20px 10px;margin:0 -20px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
-.pilar{flex:0 0 78%;scroll-snap-align:start;background:#fff;border:3px solid var(--tinta);border-radius:24px;overflow:hidden;box-shadow:6px 6px 0 rgba(7,59,76,.9)}
-.pilar .ph{height:190px;position:relative}.pilar .num{position:absolute;left:12px;top:12px;background:var(--sol);border:2px solid var(--tinta);font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:22px;padding:4px 12px;border-radius:99px}
-.pilar .pb{padding:18px}.pilar h3{font-size:25px;margin-bottom:7px}.pilar p{line-height:1.5;font-weight:600;font-size:15px}
-.loja{background:var(--creme)}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 0;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;font-weight:800;padding:11px 16px;border-radius:12px;border:2px solid var(--tinta);background:#fff;color:var(--tinta)}
-.tabs button.on{background:var(--tinta);color:var(--sol)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:#fff;border:2.5px solid var(--tinta);border-radius:20px;overflow:hidden;text-align:left;padding:0;transition:.18s;color:var(--tinta)}
-.card:active{transform:scale(.97) rotate(-.6deg)}
-.card .ph{height:140px;position:relative;background:var(--ceu)}
-.watt{position:absolute;left:8px;top:8px;background:#fff;border:2px solid var(--tinta);border-radius:99px;font-size:11px;font-weight:800;padding:3px 9px}
-.card .cb{padding:13px}
-.card h3{font-size:19px;margin-bottom:5px}.card p{font-size:13px;line-height:1.4;font-weight:600;color:#33565f;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.preco{margin-top:10px;font-weight:800}.preco b{font-family:Archivo,Inter,sans-serif;font-size:21px}
-.mes{color:var(--verde);font-size:13px;font-weight:800}
-.noite{background:var(--tinta);color:#fff}.noite .eyebrow{color:var(--sol)}
-.dn{position:relative;border-radius:22px;overflow:hidden;height:330px;margin-top:22px;border:3px solid #fff}
-.dn img{position:absolute;inset:0}
-.dn .glow{position:absolute;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(255,220,90,.95),transparent 70%);left:50%;top:42%;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
-.dn label{position:absolute;left:14px;top:14px;background:#fff;color:var(--tinta);font-weight:800;padding:7px 12px;border-radius:99px;font-size:13px;z-index:2}
-.dn input{position:absolute;left:16px;bottom:18px;width:calc(100% - 32px);accent-color:var(--sol);height:34px;z-index:2}
-.paygo{background:var(--sol)}
-.calc{background:#fff;border:3px solid var(--tinta);border-radius:24px;padding:20px;margin-top:20px;box-shadow:7px 7px 0 var(--tinta)}
-.calc .kits{display:flex;gap:8px;flex-wrap:wrap}
-.calc .kits button{border:2px solid var(--tinta);background:#fff;border-radius:99px;padding:9px 14px;font-weight:800}
-.calc .kits button.on{background:var(--tinta);color:var(--sol)}
-.calc input[type=range]{width:100%;accent-color:var(--tinta);height:36px}
-.calc-out{display:flex;justify-content:space-between;align-items:end;background:var(--ceu);border-radius:16px;padding:16px;margin-top:8px}
-.calc-out b{font-family:Archivo,Inter,sans-serif;font-size:38px}
-.story{flex:0 0 72%;scroll-snap-align:start}
-.story .ph{height:300px;border-radius:22px;overflow:hidden;border:3px solid var(--tinta)}
-.story figcaption{font-weight:800;padding:12px 4px;font-size:16px;line-height:1.35}
-.story figcaption span{display:block;font-weight:600;font-size:13.5px;color:#33565f;margin-top:3px}
-.impacto{background:var(--ceu)}
-.faq{margin-top:18px;display:grid;gap:10px}
-.faq details{background:#fff;border:2.5px solid var(--tinta);border-radius:16px;padding:16px}
-.faq summary{font-weight:800;font-size:17px;cursor:pointer;list-style:none}
-.faq summary:after{content:"+";float:right;font-size:22px;color:var(--verde)}
-.faq p{margin-top:9px;line-height:1.55;font-weight:600}
-.contacto{background:var(--creme)}
-.chatbox{background:#fff;border:3px solid var(--tinta);border-radius:22px;padding:18px;margin-top:18px}
-.msgs{display:grid;gap:8px;max-height:240px;overflow:auto;margin-bottom:12px}
-.msg{background:var(--ceu);border-radius:14px 14px 14px 3px;padding:10px 13px;font-weight:600;max-width:88%}
-.msg.eu{background:var(--sol);margin-left:auto;border-radius:14px 14px 3px 14px}
-.row{display:flex;gap:8px}.row input{flex:1;border:2px solid var(--tinta);border-radius:12px;padding:12px;min-width:0}
-.send{background:var(--tinta);color:#fff;font-weight:800;border-radius:12px;padding:0 18px}
-footer{background:var(--tinta);color:#fff;padding:40px 20px 30px}
-footer .logo{color:#fff}footer p{line-height:1.6;font-weight:600;margin:12px 0}
-footer a{color:var(--sol);font-weight:800}
-.adminbtn{background:transparent;border:2px solid #fff;color:#fff;font-weight:800;padding:10px 16px;border-radius:12px;margin-top:14px}
-.modal{position:fixed;inset:0;z-index:70;background:rgba(7,59,76,.55);display:none;align-items:flex-end}
-.modal.open{display:flex}
-.sheet{background:#fff;width:100%;max-height:92svh;overflow:auto;border-radius:26px 26px 0 0;padding:0 20px 26px;animation:up .3s cubic-bezier(.2,.9,.3,1.1)}
-@keyframes up{from{transform:translateY(60px);opacity:0}}
-.sheet .ph{height:250px;margin:0 -20px;position:relative}
-.sheet .x{position:absolute;right:14px;top:14px;z-index:2}
-.sheet h3{font-size:30px;margin:18px 0 8px}.sheet p{line-height:1.55;font-weight:600}
-.inclui{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.inclui span{background:var(--ceu);font-weight:700;font-size:13px;padding:7px 11px;border-radius:99px}
-.field{width:100%;border:2px solid var(--tinta);border-radius:12px;padding:13px;margin-top:10px;background:#fff}
-.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;background:var(--creme);border:2px dashed var(--tinta);border-radius:14px;padding:14px;margin:14px 0}
-.wide{width:100%;text-align:center}
-.toast{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;background:var(--tinta);color:#fff;font-weight:800;padding:16px;border-radius:16px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.admin{position:fixed;inset:0;z-index:80;background:#f4f7f8;overflow:auto;display:none;padding:20px}
-.admin.open{display:block}
-.admin h2{font-size:32px}.admin h3{margin:24px 0 8px;font-size:21px}
-.admin label{font-size:13px;font-weight:800;display:block;margin-top:12px}
-.admin .field{margin-top:5px}
-.abtn{background:var(--tinta);color:#fff;font-weight:800;padding:12px 16px;border-radius:12px;margin:8px 6px 0 0}
-.abtn.sol{background:var(--sol);color:var(--tinta)}.abtn.red{background:var(--coral);color:#fff}
-.aitem{background:#fff;border:2px solid #d7e3e8;border-radius:16px;padding:14px;margin-top:10px}
-.rv{opacity:0;transform:translateY(26px);transition:.55s cubic-bezier(.2,.8,.3,1)}
-.rv.in{opacity:1;transform:none}
-@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}section{padding:70px 6vw}.hero-txt{padding-left:6vw}.pilar{flex-basis:32%}.story{flex-basis:30%}}
+:root{--laranja:#ff4612;--tinta:#101828;--cinza:#707c8b;--fundo:#f9f9f9;--linha:#eaeaea}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}
+body{font-family:'Source Sans 3',system-ui,sans-serif;background:#fff;color:var(--tinta);overflow-x:hidden;font-size:17px;line-height:1.45}
+img{display:block;width:100%;height:100%;object-fit:cover}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;width:100%;padding:12px;border:1px solid #d1d5dc;border-radius:10px;background:#fff}
+.eyebrow{color:var(--laranja);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+h2{font-size:34px;font-weight:300;line-height:1.12;margin:8px 0 12px}h2 b{font-weight:700}
+.sec{padding:52px 22px}.sec p.lead{color:var(--cinza);font-size:18px}
+.btn{display:inline-block;background:var(--laranja);color:#fff;font-weight:700;padding:14px 26px;border-radius:99px;text-decoration:none;transition:transform .25s}
+.btn:active{transform:scale(.97)}.btn.claro{background:#fff;color:var(--tinta)}
+.top{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;gap:12px;padding:14px 20px;transition:background .3s,box-shadow .3s}
+.top.solido{background:#fff;box-shadow:0 1px 0 var(--linha)}
+.logo{font-size:28px;font-weight:700;letter-spacing:-.03em;color:#fff;text-decoration:none;transition:color .3s}
+.logo i{font-style:normal;color:var(--laranja)}.top.solido .logo{color:var(--tinta)}
+.top .acoes{margin-left:auto;display:flex;gap:8px}
+.icone{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);font-size:19px;position:relative}
+.icone .n{position:absolute;top:-4px;right:-4px;background:var(--laranja);color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
+.menu{position:fixed;inset:0;z-index:80;background:#fff;transform:translateY(-102%);transition:transform .55s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;padding:84px 26px 0}
+.menu.aberto{transform:none}
+.menu a{font-size:34px;font-weight:300;color:var(--tinta);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--linha);display:flex;gap:14px;align-items:baseline;opacity:0;transform:translateY(14px)}
+.menu.aberto a{animation:sobe .5s forwards}.menu a small{color:var(--laranja);font-size:13px;font-weight:700}
+.menu .faixa{margin:auto -26px 0;height:150px;display:grid;grid-template-columns:1fr 1fr 1fr}
+@keyframes sobe{to{opacity:1;transform:none}}
+.fechar{position:absolute;top:14px;right:20px;width:44px;height:44px;border-radius:50%;background:var(--fundo);font-size:20px;z-index:3}
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--tinta)}
+.hero .foto{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}.hero .foto.ativa{opacity:1}
+.hero .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,24,40,.42),transparent 34%,transparent 52%,rgba(16,24,40,.78))}
+.hero .txt{position:absolute;left:22px;right:22px;bottom:96px;color:#fff;z-index:2}
+.hero h1{font-size:40px;font-weight:300;line-height:1.05}.hero h1 b{font-weight:700}
+.hero .txt p{margin:10px 0 20px;font-size:18px}
+.hero .pontos{position:absolute;left:22px;bottom:44px;display:flex;gap:8px;z-index:2}
+.hero .pontos span{width:34px;height:4px;border-radius:99px;background:rgba(255,255,255,.4);overflow:hidden;position:relative}
+.hero .pontos span.ativo::after{content:'';position:absolute;inset:0;background:var(--laranja);transform-origin:left;animation:enche 4.5s linear forwards}
+@keyframes enche{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero .desce{position:absolute;right:22px;bottom:34px;color:#fff;font-size:12px;letter-spacing:.18em;text-transform:uppercase;writing-mode:vertical-rl;z-index:2;animation:flutua 2s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(8px)}}
+.quem .foto{height:300px;border-radius:18px;overflow:hidden;margin-top:24px}
+.quem .selo{display:flex;gap:12px;align-items:center;margin-top:20px;background:var(--fundo);border-radius:14px;padding:16px}
+.quem .selo b{font-size:30px;color:var(--laranja)}
+.dif{background:var(--fundo)}
+.pilar{background:#fff;border-radius:18px;overflow:hidden;margin-top:20px;box-shadow:0 8px 30px rgba(16,24,40,.06)}
+.pilar .foto{height:210px}.pilar .corpo{padding:20px}
+.pilar h3{font-size:22px;margin-bottom:6px}.pilar p{color:var(--cinza)}
+.pilar .num{color:var(--laranja);font-weight:700;font-size:13px;letter-spacing:.14em}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 16px;border-radius:99px;border:1px solid #d1d5dc;font-weight:600;color:var(--cinza)}
+.chip.ativo{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.grelha{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--fundo);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .foto{height:150px;position:relative}
+.card .cat{position:absolute;left:10px;top:10px;background:#fff;color:var(--laranja);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:99px}
+.card .corpo{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:18px;line-height:1.2}.card p{color:var(--cinza);font-size:14px;flex:1}
+.card .preco{font-size:20px;font-weight:700}.card .mes{color:var(--laranja);font-weight:700;font-size:14px}
+.card .add{margin-top:10px;background:var(--laranja);color:#fff;font-weight:700;padding:11px;border-radius:99px}
+.card .ver{margin-top:6px;color:var(--cinza);font-weight:600;padding:6px}
+.paygo{background:var(--tinta);color:#fff}.paygo p.lead{color:#b5bbc2}
+.calc{background:#fff;color:var(--tinta);border-radius:18px;padding:20px;margin-top:22px}
+.calc label{font-weight:700;font-size:14px;display:block;margin:14px 0 6px}
+.calc .resultado{margin-top:18px;background:var(--fundo);border-radius:14px;padding:16px;text-align:center}
+.calc .resultado b{font-size:34px;color:var(--laranja)}
+input[type=range]{accent-color:var(--laranja);padding:0;border:0}
+.numeros{display:grid;grid-template-columns:1fr 1fr;gap:22px 14px;margin-top:26px}
+.numeros .n b{font-size:38px;font-weight:300}.numeros .n b i{font-style:normal;color:var(--laranja)}
+.numeros .n span{display:block;color:var(--cinza);font-size:15px}
+.impacto .mapa{height:220px;border-radius:18px;overflow:hidden;margin-top:26px}
+.carbono{background:var(--fundo)}
+.faq{background:#fff;border-radius:14px;margin-top:12px;overflow:hidden}
+.faq button{width:100%;text-align:left;padding:18px;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:12px}
+.faq .resp{max-height:0;overflow:hidden;transition:max-height .45s ease;color:var(--cinza)}
+.faq .resp div{padding:0 18px 18px}.faq.aberta .resp{max-height:220px}
+.faq .sinal{color:var(--laranja);font-size:24px;line-height:1;transition:transform .3s}.faq.aberta .sinal{transform:rotate(45deg)}
+.contacto .foto{height:260px;border-radius:18px;overflow:hidden;margin-bottom:22px}
+.chat{background:var(--fundo);border-radius:18px;padding:16px;margin-top:20px}
+.chat .msgs{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow-y:auto;margin-bottom:12px}
+.balao{max-width:82%;padding:10px 14px;border-radius:16px;background:#fff}
+.balao.eu{align-self:flex-end;background:var(--laranja);color:#fff}
+.chat .linha{display:flex;gap:8px}.chat .linha button{background:var(--tinta);color:#fff;font-weight:700;padding:0 20px;border-radius:10px}
+footer{background:var(--tinta);color:#b5bbc2;padding:44px 22px 90px}
+footer .logo{color:#fff}footer a{color:#fff;text-decoration:none;display:block;padding:6px 0}
+footer .admin-link{margin-top:22px;color:#707c8b;font-size:14px}
+.veu2{position:fixed;inset:0;background:rgba(16,24,40,.55);z-index:90;opacity:0;pointer-events:none;transition:opacity .3s}
+.veu2.aberto{opacity:1;pointer-events:auto}
+.gaveta{position:fixed;top:0;right:0;bottom:0;width:min(92vw,400px);background:#fff;z-index:95;transform:translateX(103%);transition:transform .45s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;padding:22px}
+.gaveta.aberta{transform:none}.gaveta h3{font-size:26px}
+.gaveta .itens{flex:1;overflow-y:auto;margin:16px 0;display:flex;flex-direction:column;gap:12px}
+.item{display:flex;gap:12px;background:var(--fundo);border-radius:14px;padding:10px}
+.item .foto{width:64px;height:64px;border-radius:10px;overflow:hidden;flex:none}
+.item .qtd{display:flex;gap:10px;align-items:center;margin-top:6px}.item .qtd button{width:28px;height:28px;border-radius:50%;background:#fff;font-weight:700}
+.modal{position:fixed;inset:auto 0 0;z-index:96;background:#fff;border-radius:22px 22px 0 0;max-height:92svh;overflow-y:auto;transform:translateY(104%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.modal.aberto{transform:none}.modal .foto{height:280px;position:relative}
+.modal .corpo{padding:22px;position:relative}.modal h3{font-size:28px}
+.totais{display:flex;justify-content:space-between;padding:8px 0;color:var(--cinza)}.totais b{color:var(--tinta)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--tinta);color:#fff;padding:13px 20px;border-radius:99px;z-index:120;transition:transform .4s;font-weight:600;max-width:92vw;text-align:center}
+.toast.mostra{transform:translate(-50%,0)}
+.admin{position:fixed;inset:0;z-index:110;background:#fff;overflow-y:auto;padding:22px;display:none}
+.admin.aberto{display:block}.admin h3{font-size:26px;margin:22px 0 10px}
+.admin .linha2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin .reg{background:var(--fundo);border-radius:12px;padding:12px;margin-top:8px;font-size:15px}
+.rev{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rev.visivel{opacity:1;transform:none}
+@media(min-width:700px){.sec{padding:70px 8vw}.grelha{grid-template-columns:repeat(4,1fr)}.pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.hero .txt{left:8vw;right:auto;max-width:560px}}
 </style></head><body>
-<header class="top"><div class="top-in">
-<a class="logo" href="#inicio"><span class="sunmark"></span><span id="logoTxt">DZUVA</span></a>
-<span class="tag">Solar para casa</span>
-<button class="burger" onclick="drawer(true)">☰ Menu</button></div>
-<nav class="chips" id="chips"></nav></header>
-<div class="drawer" id="drawer"><div class="drawer-in">
-<div style="display:flex;justify-content:space-between;align-items:center"><b class="big" style="font-size:26px">DZUVA ☀</b><button class="x" onclick="drawer(false)">×</button></div>
-<div id="drawerLinks" style="margin-top:16px"></div>
-<p style="font-weight:700;margin-top:20px;line-height:1.5" id="drawerContact"></p>
-</div></div>
-<main id="app"></main>
-<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
-<div class="admin" id="admin"></div>
+<header class="top" id="topo">
+<a class="logo" href="#" id="logoTopo">dzuva<i>.</i></a>
+<div class="acoes">
+<button class="icone" onclick="abrirCesto()" aria-label="Cesto">🧺<span class="n" id="cestoN" style="display:none">0</span></button>
+<button class="icone" onclick="document.getElementById('menu').classList.add('aberto')" aria-label="Menu">☰</button>
+</div></header>
+<nav class="menu" id="menu">
+<button class="fechar" onclick="fecharMenu()">✕</button>
+<a href="#quem" onclick="fecharMenu()" style="animation-delay:.05s"><small>01</small>Quem somos</a>
+<a href="#diferenca" onclick="fecharMenu()" style="animation-delay:.12s"><small>02</small>A diferença</a>
+<a href="#produtos" onclick="fecharMenu()" style="animation-delay:.19s"><small>03</small>Produtos</a>
+<a href="#pagar" onclick="fecharMenu()" style="animation-delay:.26s"><small>04</small>Pagar aos poucos</a>
+<a href="#impacto" onclick="fecharMenu()" style="animation-delay:.33s"><small>05</small>Impacto</a>
+<a href="#contacto" onclick="fecharMenu()" style="animation-delay:.4s"><small>06</small>Contacto</a>
+<div class="faixa"><div><img data-img="pilar-inovacao" alt=""></div><div><img data-img="prod-lanterna" alt=""></div><div><img data-img="hero-noite" alt=""></div></div>
+</nav>
+<section class="hero" id="hero">
+<div class="foto ativa"><img data-img="hero-telhado" alt="Mulher no telhado com painel solar"></div>
+<div class="foto"><img data-img="hero-casa" alt="Casa com painéis solares"></div>
+<div class="foto"><img data-img="hero-noite" alt="Casa iluminada à noite"></div>
+<div class="veu"></div>
+<div class="txt"><p class="eyebrow" style="color:#ffb59d;white-space:nowrap;font-size:12px">Energia solar para casa</p>
+<h1 id="heroTitulo">Luz fiável,<br><b>para todas as noites.</b></h1>
+<p id="heroSub">Kits solares completos, paga aos poucos.</p>
+<a class="btn" href="#produtos">Ver produtos</a></div>
+<div class="pontos" id="pontos"><span class="ativo"></span><span></span><span></span></div>
+<div class="desce">Desliza ↓</div>
+</section>
+<section class="sec quem" id="quem">
+<p class="eyebrow rev">Quem somos</p>
+<h2 class="rev">Soluções solares <b>fiáveis e acessíveis</b></h2>
+<p class="lead rev">Energia limpa que ajuda a estudar, melhora a saúde e cria oportunidades. O nosso objetivo: mudar a vida de cada família, uma casa de cada vez.</p>
+<div class="foto rev"><img data-img="quem-somos" alt="Família com kit solar em casa"></div>
+<div class="selo rev"><b>1</b><span>kit completo chega a tua casa: painel, bateria, luzes e instalação simples.</span></div>
+</section>
+<section class="sec dif" id="diferenca">
+<p class="eyebrow rev">A diferença DZUVA</p>
+<h2 class="rev">Feito para <b>a tua realidade</b></h2>
+<div class="pilares">
+<article class="pilar rev"><div class="foto"><img data-img="pilar-inovacao" alt=""></div><div class="corpo"><span class="num">01</span><h3>Inovação de produto</h3><p>Tecnologia solar premiada: acessível, durável e pensada nas pessoas.</p></div></article>
+<article class="pilar rev"><div class="foto"><img data-img="pilar-entrega" alt=""></div><div class="corpo"><span class="num">02</span><h3>Entrega até à última milha</h3><p>Chegamos a comunidades remotas, onde a rede elétrica não chega.</p></div></article>
+<article class="pilar rev"><div class="foto"><img data-img="pilar-paygo" alt=""></div><div class="corpo"><span class="num">03</span><h3>Pagar aos poucos</h3><p>Financiamento flexível: leva hoje, paga em prestações pequenas.</p></div></article>
+</div></section>
+<section class="sec" id="produtos">
+<p class="eyebrow rev">Os nossos produtos</p>
+<h2 class="rev">Escolhe a <b>tua luz</b></h2>
+<div class="chips" id="chips"></div>
+<div class="grelha" id="grelha"></div>
+</section>
+<section class="sec paygo" id="pagar">
+<p class="eyebrow rev">Pagar aos poucos</p>
+<h2 class="rev">Simula a <b>tua mensalidade</b></h2>
+<p class="lead rev">Sem banco, sem papelada. Escolhe o kit e o prazo.</p>
+<div class="calc rev">
+<label>Produto</label><select id="calcProd"></select>
+<label>Prazo: <span id="calcMesesTxt">12</span> meses</label>
+<input type="range" id="calcMeses" min="3" max="24" value="12">
+<div class="resultado"><span>Por mês</span><br><b id="calcValor">—</b><br><small id="calcTotal"></small></div>
+<button class="btn" style="width:100%;margin-top:16px" onclick="pedirCalc()">Quero este plano</button>
+</div></section>
+<section class="sec impacto" id="impacto">
+<p class="eyebrow rev">Parceiros e impacto</p>
+<h2 class="rev">A criar <b>impacto real</b></h2>
+<div class="numeros">
+<div class="n rev"><b><span data-conta="12400">0</span><i>+</i></b><span>Casas com luz</span></div>
+<div class="n rev"><b><span data-conta="850">0</span></b><span>Agentes locais</span></div>
+<div class="n rev"><b><span data-conta="320">0</span></b><span>Pontos de venda</span></div>
+<div class="n rev"><b><span data-conta="98">0</span><i>%</i></b><span>Clientes que recomendam</span></div>
+</div>
+<div class="mapa rev"><img data-img="hero-casa" alt="Casa com energia solar"></div>
+</section>
+<section class="sec carbono" id="carbono">
+<p class="eyebrow rev">Projetos de carbono</p>
+<h2 class="rev">O parceiro certo <b>para o clima</b></h2>
+<div id="faqs"></div>
+</section>
+<section class="sec contacto" id="contacto">
+<div class="foto rev"><img data-img="prod-lanterna" alt="Criança a estudar com lanterna solar"></div>
+<p class="eyebrow rev">Fala connosco</p>
+<h2 class="rev">Explora soluções <b>sustentáveis</b></h2>
+<p class="lead rev">Pergunta o que quiseres. Respondemos aqui mesmo.</p>
+<div class="chat rev">
+<div class="msgs" id="msgs"></div>
+<div class="linha"><input id="chatInput" placeholder="Escreve a tua mensagem…" onkeydown="if(event.key==='Enter')enviarChat()"><button onclick="enviarChat()">Enviar</button></div>
+</div>
+<p style="margin-top:18px"><a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a></p>
+</section>
+<footer>
+<a class="logo" href="#">dzuva<i>.</i></a>
+<div style="margin-top:18px">
+<a href="#quem">Quem somos</a><a href="#produtos">Produtos</a><a href="#pagar">Pagar aos poucos</a><a href="#contacto">Contacto</a>
+</div>
+<p style="margin-top:18px">Energia solar para casa, em Moçambique.</p>
+<button class="admin-link" onclick="abrirAdmin()">Administração</button>
+</footer>
+<div class="veu2" id="veu2" onclick="fecharTudo()"></div>
+<aside class="gaveta" id="gaveta">
+<button class="fechar" onclick="fecharTudo()">✕</button>
+<h3>O teu cesto</h3>
+<div class="itens" id="cestoItens"></div>
+<div class="totais"><span>Subtotal</span><b id="cestoSub">0 MT</b></div>
+<div class="totais"><span>Entrega</span><b id="cestoTaxa">0 MT</b></div>
+<div class="totais" style="font-size:19px"><span>Total</span><b id="cestoTotal">0 MT</b></div>
+<button class="btn" style="width:100%;margin-top:14px" onclick="abrirCheckout()">Encomendar</button>
+</aside>
+<div class="modal" id="modal"><div id="modalCorpo"></div></div>
 <div class="toast" id="toast"></div>
+<div class="admin" id="admin">
+<button class="fechar" onclick="document.getElementById('admin').classList.remove('aberto')">✕</button>
+<h2 style="font-weight:700">Administração</h2>
+<div id="adminLogin">
+<p style="color:var(--cinza)">Senha de prévia: admin123</p>
+<input type="password" id="adminSenha" placeholder="Senha" style="margin:12px 0">
+<button class="btn" onclick="entrarAdmin()">Entrar</button>
+</div>
+<div id="adminPainel" style="display:none">
+<h3>Marca e hero</h3>
+<label>Nome da marca</label><input id="aMarca">
+<label>Título do hero</label><input id="aHeroTitulo">
+<label>Frase do hero</label><input id="aHeroSub">
+<label>WhatsApp (só números, com 258)</label><input id="aWhats">
+<label>Taxa de entrega (MT)</label><input id="aTaxa" type="number">
+<button class="btn" style="margin-top:14px" onclick="guardarMarca()">Guardar</button>
+<h3>Produtos</h3><div id="aProdutos"></div>
+<button class="btn claro" style="border:1px solid #d1d5dc;margin-top:10px" onclick="novoProduto()">+ Novo produto</button>
+<h3>Encomendas</h3><div id="aEncomendas"></div>
+<h3>Clientes</h3><div id="aClientes"></div>
+<h3>Chat</h3><div id="aChat"></div>
+</div></div>
 <script src="a1.js"></script><script src="a2.js"></script><script>
-const A=n=>window.__A&&window.__A[n]?window.__A[n]:'assets/'+n+'.jpg';
-const DEF={
-brand:'DZUVA',logoImg:'',phone:'+258 84 000 0000',email:'ola@dzuva.co.mz',fee:350,
-heroKicker:'Energia solar · Moçambique',heroTitle:'A casa acende. <mark>Paga aos poucos.</mark>',heroText:'Painel, bateria e luz para toda a casa — sem depender da rede.',heroImg:'hero',badge:'desde<b>450 MT</b>por mês',
-ticker:'☀ LUZ TODAS AS NOITES ✦ PAGUE AOS POUCOS ✦ INSTALAÇÃO EM CASA ✦ GARANTIA INCLUÍDA ✦ ',
-stats:[['12 mil','casas com luz'],['450 MT','desde, por mês'],['2 anos','de garantia']],
-aboutEyebrow:'Quem somos',aboutTitle:'Energia limpa, preço justo.',aboutText:'Levamos kits solares a famílias que vivem longe da rede: luz para estudar, carregar o telemóvel e trabalhar depois do pôr do sol.',aboutImg:'familia',
-missao:[['☀','Educação','Crianças estudam à noite.'],['♥','Saúde','Menos fumo de petróleo.'],['↗','Rendimento','Negócios abertos até tarde.']],
-difTitle:'A diferença DZUVA',
-pilares:[
- {n:'01',t:'Produto feito para durar',p:'Painéis e baterias resistentes ao calor e à poeira, pensados para a casa real.',img:'kit-amarelo'},
- {n:'02',t:'Chegamos onde a rede não chega',p:'Entrega e instalação em casa, também nas zonas mais afastadas.',img:'criancas'},
- {n:'03',t:'Pague aos poucos',p:'Entrada pequena e prestações mensais no telemóvel. Sem banco, sem papelada.',img:'familia'}],
-lojaTitle:'Os nossos produtos',lojaText:'Quatro famílias, como as grandes marcas solares: sistemas para casa, inversores, aparelhos e lanternas.',
+const IMG=window.__A||{};
+const CATS=['Todos','Sistemas para casa','Inversores','Aparelhos','Lanternas'];
+const PADRAO={marca:'dzuva',heroTitulo:'Luz fiável,<br><b>para todas as noites.</b>',heroSub:'Kits solares completos, paga aos poucos.',
+whats:'258840000000',taxa:350,
 produtos:[
- {id:1,cat:'casa',nome:'Kit Casa Luz 3',preco:4850,mes:450,w:'30W',desc:'Painel, bateria, 3 lâmpadas LED e carregamento de telemóvel. Para começar.',img:'kit-vermelho',inclui:['Painel 30W','Bateria','3 lâmpadas','Cabo USB']},
- {id:2,cat:'casa',nome:'Kit Família 6',preco:12900,mes:950,w:'80W',desc:'6 lâmpadas, rádio e luz para a casa inteira, todas as noites.',img:'kit-amarelo',inclui:['Painel 80W','Bateria grande','6 lâmpadas','Rádio']},
- {id:3,cat:'casa',nome:'Kit Casa Total',preco:18900,mes:1350,w:'150W',desc:'Luz, TV e ventoinha. A experiência da rede, fora da rede.',img:'kit-cinza',inclui:['Painel 150W','Inversor','8 lâmpadas','Saída TV']},
- {id:4,cat:'inversores',nome:'Inversor 1000W',preco:24500,mes:1750,w:'1000W',desc:'Reserva silenciosa e limpa quando a rede falha. Adeus, gerador.',img:'instalacao',inclui:['Inversor 1000W','Bateria','Instalação']},
- {id:5,cat:'inversores',nome:'Inversor Casa 2000W',preco:39800,mes:2700,w:'2000W',desc:'Frigorífico, TV e luzes ao mesmo tempo, sem ruído nem combustível.',img:'trabalhadora',inclui:['Inversor 2000W','2 baterias','Instalação']},
- {id:6,cat:'aparelhos',nome:'Ventoinha Solar',preco:3900,mes:350,w:'15W',desc:'Ventoinha eficiente feita para kits solares. Frescura a noite toda.',img:'casa-familia',inclui:['Ventoinha','Cabo','Garantia']},
- {id:7,cat:'aparelhos',nome:'Rádio + Luz',preco:2600,mes:250,w:'10W',desc:'Rádio, lanterna e carregador num só aparelho pequeno e forte.',img:'lampada-familia',inclui:['Rádio','Lanterna','USB']},
- {id:8,cat:'lanternas',nome:'Lanterna Sol',preco:1450,mes:150,w:'5W',desc:'Luz portátil para estudar, cozinhar e andar à noite. Carrega de dia.',img:'lanterna-prod',inclui:['Lanterna','Painel pequeno','Cabo']}],
-noiteTitle:'Arraste e veja a noite acender',noiteText:'De dia o painel carrega. À noite, a casa continua viva.',noiteImg:'casa-noite',
-payTitle:'Pague aos poucos',payText:'Escolha o kit e o prazo. Sem surpresas: é isto que paga por mês.',
-histTitle:'Famílias com luz',
-historias:[
- {img:'estudo',t:'Estudar depois do jantar',p:'Luz limpa na mesa dos trabalhos de casa.'},
- {img:'criancas-noite',t:'Ler sem petróleo',p:'Sem fumo, sem chama, sem medo.'},
- {img:'lampada-familia',t:'A família reunida',p:'A noite deixou de acabar cedo.'},
- {img:'casa-familia',t:'A casa inteira acesa',p:'Do quintal ao quarto, luz em todo o lado.'}],
-faqTitle:'Impacto e perguntas',
+{id:1,nome:'Kit Casa Luz 3',cat:'Sistemas para casa',desc:'Painel, bateria e 3 luzes para toda a casa.',preco:4850,mes:450,img:'prod-sistema'},
+{id:2,nome:'Kit Família 6',cat:'Sistemas para casa',desc:'6 luzes, carrega telemóveis e liga a TV.',preco:12900,mes:1150,img:'quem-somos'},
+{id:3,nome:'Kit Casa Total',cat:'Sistemas para casa',desc:'Energia para a casa inteira, dia e noite.',preco:18900,mes:1650,img:'hero-casa'},
+{id:4,nome:'Inversor 1000W',cat:'Inversores',desc:'Alternativa limpa e silenciosa ao gerador.',preco:24500,mes:2100,img:'prod-inversor'},
+{id:5,nome:'Inversor Casa 2000W',cat:'Inversores',desc:'Frigorífico, TV e luzes sem cortes.',preco:39800,mes:3350,img:'hero-telhado'},
+{id:6,nome:'Ventoinha Solar',cat:'Aparelhos',desc:'Fresco o dia todo, sem gastar rede.',preco:3900,mes:380,img:'pilar-inovacao'},
+{id:7,nome:'Rádio + Luz',cat:'Aparelhos',desc:'Rádio, lanterna e carregador num só.',preco:2600,mes:260,img:'pilar-paygo'},
+{id:8,nome:'Lanterna Sol',cat:'Lanternas',desc:'Luz portátil para estudar e trabalhar.',preco:1450,mes:150,img:'prod-lanterna'}],
 faqs:[
- ['Como funciona pagar aos poucos?','Paga uma entrada pequena, instalamos em casa e depois paga prestações mensais pelo telemóvel até o kit ser seu.'],
- ['E se o kit avariar?','Todos os kits têm garantia e assistência. Se algo falhar, tratamos da reparação ou troca.'],
- ['O solar ajuda o ambiente?','Sim. Cada kit evita petróleo e velas: menos fumo em casa e menos carbono no ar.'],
- ['Quanto tempo demora a instalação?','Na maioria das casas, menos de duas horas — e nessa noite já há luz.']],
-contactTitle:'Fale connosco',contactText:'Pergunte, peça orçamento ou encomende. Respondemos no chat ou no WhatsApp.',
-orders:[],clients:[],chat:[{de:'loja',txt:'Olá! Quer ajuda a escolher o kit certo para a sua casa? ☀'}]
-};
-let S;try{S=JSON.parse(localStorage.getItem('dzuva-v2'))||structuredClone(DEF)}catch(e){S=structuredClone(DEF)}
-const save=()=>localStorage.setItem('dzuva-v2',JSON.stringify(S));
-const mt=n=>Number(n).toLocaleString('pt-PT').replace(/,/g,' ')+' MT';
+{q:'O que são projetos de carbono?',r:'Cada kit solar evita querosene e lenha. Essa redução de emissões gera créditos de carbono que financiam mais casas com luz.'},
+{q:'Créditos de alta qualidade',r:'Medimos o uso real dos kits e verificamos os resultados com parceiros independentes.'},
+{q:'Um parceiro de confiança',r:'Trabalhamos com agentes locais em cada comunidade, do primeiro dia ao pós-venda.'}],
+encomendas:[],clientes:[],chat:[{de:'loja',txt:'Olá! Queres ajuda a escolher o kit certo para a tua casa?'}]};
+let S;try{S=JSON.parse(localStorage.getItem('dzuva-v3'))||structuredClone(PADRAO)}catch(e){S=structuredClone(PADRAO)}
+let cesto=[],catAtiva='Todos';
+const $=id=>document.getElementById(id),mt=v=>Number(v).toLocaleString('pt-MZ')+' MT';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const imgSrc=v=>v&&v.startsWith('data:')?v:A(v);
-let cat='todos',calcId=2,calcMeses=14;
-const CATS=[['todos','Tudo'],['casa','Sistemas para casa'],['inversores','Inversores'],['aparelhos','Aparelhos'],['lanternas','Lanternas']];
-const NAV=[['inicio','Início'],['sobre','Quem somos'],['diferenca','A diferença'],['loja','Produtos'],['pagar','Pagar aos poucos'],['historias','Famílias'],['contacto','Contacto']];
-function render(){
- document.getElementById('logoTxt').textContent=S.brand;
- document.getElementById('chips').innerHTML=NAV.map((n,i)=>`<a href="#${n[0]}" class="${i==0?'on':''}">${n[1]}</a>`).join('');
- document.getElementById('drawerLinks').innerHTML=NAV.map((n,i)=>`<a href="#${n[0]}" onclick="drawer(false)"><small>0${i+1}</small>${n[1]}</a>`).join('');
- document.getElementById('drawerContact').innerHTML=`${esc(S.phone)}<br>${esc(S.email)}`;
- const prods=S.produtos.filter(p=>cat=='todos'||p.cat==cat);
- const calc=S.produtos.find(p=>p.id==calcId)||S.produtos[0];
- document.getElementById('app').innerHTML=`
- <section class="hero" id="inicio" style="padding:0">
-  <div class="hero-txt"><span class="kicker">${esc(S.heroKicker)}</span>
-  <h1>${S.heroTitle}</h1><p>${esc(S.heroText)}</p>
-  <div class="cta"><a class="btn" href="#loja">Ver kits e preços ↓</a><a class="btn alt" href="#pagar">Simular mensalidade</a></div></div>
-  <div class="badge">${S.badge}</div>
-  <div class="hero-foto"><img src="${imgSrc(S.heroImg)}" alt="Família com luz solar em casa"></div>
-  <div class="ticker"><div>${esc(S.ticker.repeat(3))}</div></div>
- </section>
- <div class="stats">${S.stats.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>
- <section class="sobre rv" id="sobre"><span class="eyebrow">${esc(S.aboutEyebrow)}</span>
-  <h2>${esc(S.aboutTitle)}</h2><p class="lead">${esc(S.aboutText)}</p>
-  <div class="sobre-foto"><img src="${imgSrc(S.aboutImg)}" alt="Família reunida à luz solar"></div>
-  <div class="missao">${S.missao.map(m=>`<div><b>${m[0]}</b>${esc(m[1])}<br><span style="font-weight:600">${esc(m[2])}</span></div>`).join('')}</div>
- </section>
- <section class="diferenca rv" id="diferenca"><span class="eyebrow">Porquê a ${esc(S.brand)}</span>
-  <h2>${esc(S.difTitle)}</h2><p class="lead">Deslize para o lado →</p>
-  <div class="rail">${S.pilares.map(p=>`<article class="pilar"><div class="ph"><img src="${imgSrc(p.img)}" alt=""><span class="num">${esc(p.n)}</span></div><div class="pb"><h3>${esc(p.t)}</h3><p>${esc(p.p)}</p></div></article>`).join('')}</div>
- </section>
- <section class="loja rv" id="loja"><span class="eyebrow">Loja</span>
-  <h2>${esc(S.lojaTitle)}</h2><p class="lead">${esc(S.lojaText)}</p>
-  <div class="tabs">${CATS.map(c=>`<button class="${cat==c[0]?'on':''}" onclick="setCat('${c[0]}')">${c[1]}</button>`).join('')}</div>
-  <div class="grid">${prods.map(p=>`<button class="card" onclick="openProd(${p.id})">
-    <div class="ph"><img src="${imgSrc(p.img)}" alt="${esc(p.nome)}"><span class="watt">☀ ${esc(p.w)}</span></div>
-    <div class="cb"><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p>
-    <div class="preco"><b>${mt(p.preco)}</b><br><span class="mes">ou ${mt(p.mes)}/mês</span></div></div></button>`).join('')||'<p>Sem produtos nesta categoria.</p>'}</div>
- </section>
- <section class="noite rv"><span class="eyebrow">Dia → noite</span>
-  <h2>${esc(S.noiteTitle)}</h2><p class="lead">${esc(S.noiteText)}</p>
-  <div class="dn"><label id="dnLabel">☀ De dia: a carregar</label>
-   <img id="dnImg" src="${imgSrc(S.noiteImg)}" alt="Casa com painel solar">
-   <div class="glow" id="dnGlow"></div>
-   <input type="range" min="0" max="100" value="0" oninput="dn(this.value)" aria-label="Do dia para a noite"></div>
- </section>
- <section class="paygo rv" id="pagar"><span class="eyebrow" style="color:var(--tinta)">PayGo · pagar aos poucos</span>
-  <h2>${esc(S.payTitle)}</h2><p class="lead">${esc(S.payText)}</p>
-  <div class="calc"><b>1 · Escolha o kit</b>
-   <div class="kits" style="margin:12px 0 18px">${S.produtos.slice(0,4).map(p=>`<button class="${calc.id==p.id?'on':''}" onclick="calcId=${p.id};render()">${esc(p.nome)}</button>`).join('')}</div>
-   <b>2 · Em quantos meses? <span id="mesesTxt">${calcMeses} meses</span></b>
-   <input type="range" min="6" max="24" value="${calcMeses}" oninput="calcMeses=+this.value;calcOut()">
-   <div class="calc-out"><span style="font-weight:800">Paga por mês</span><b id="calcVal"></b></div>
-   <button class="btn wide" style="margin-top:16px" onclick="openProd(${calc.id})">Quero este kit →</button>
-  </div></section>
- <section class="historias rv" id="historias"><span class="eyebrow">Impacto real</span>
-  <h2>${esc(S.histTitle)}</h2><p class="lead">Deslize para o lado →</p>
-  <div class="rail">${S.historias.map(h=>`<figure class="story"><div class="ph"><img src="${imgSrc(h.img)}" alt="${esc(h.t)}"></div><figcaption>${esc(h.t)}<span>${esc(h.p)}</span></figcaption></figure>`).join('')}</div>
- </section>
- <section class="impacto rv"><span class="eyebrow">Carbono e confiança</span>
-  <h2>${esc(S.faqTitle)}</h2>
-  <div class="faq">${S.faqs.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>
- </section>
- <section class="contacto rv" id="contacto"><span class="eyebrow">Contacto</span>
-  <h2>${esc(S.contactTitle)}</h2><p class="lead">${esc(S.contactText)}</p>
-  <div class="chatbox"><div class="msgs" id="msgs">${S.chat.map(m=>`<div class="msg ${m.de=='eu'?'eu':''}">${esc(m.txt)}</div>`).join('')}</div>
-   <div class="row"><input id="chatIn" placeholder="Escreva a sua mensagem…" onkeydown="if(event.key=='Enter')sendChat()"><button class="send" onclick="sendChat()">Enviar</button></div></div>
-  <div class="cta"><a class="btn" target="_blank" href="https://wa.me/${S.phone.replace(/\D/g,'')}?text=${encodeURIComponent('Olá '+S.brand+'! Quero saber mais sobre os kits solares.')}">WhatsApp ${esc(S.phone)}</a>
-  <a class="btn alt" href="mailto:${esc(S.email)}">${esc(S.email)}</a></div>
- </section>
- <footer><a class="logo" href="#inicio"><span class="sunmark"></span>${esc(S.brand)}</a>
-  <p>Luz solar para casa, paga aos poucos.<br>${esc(S.phone)} · ${esc(S.email)}</p>
-  <p>${NAV.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join(' &nbsp;·&nbsp; ')}</p>
-  <button class="adminbtn" onclick="adminGate()">Admin</button></footer>`;
- calcOut();observe();
-}
-function calcOut(){const p=S.produtos.find(x=>x.id==calcId)||S.produtos[0];const v=Math.ceil(p.preco/calcMeses/10)*10;
- const el=document.getElementById('calcVal');if(el)el.textContent=mt(v);
- const m=document.getElementById('mesesTxt');if(m)m.textContent=calcMeses+' meses';}
-function setCat(c){cat=c;render();document.getElementById('loja').scrollIntoView()}
-function drawer(o){document.getElementById('drawer').classList.toggle('open',o)}
-function dn(v){const img=document.getElementById('dnImg'),g=document.getElementById('dnGlow'),l=document.getElementById('dnLabel');
- img.style.filter=`brightness(${1-v/130}) saturate(${1-v/220})`;g.style.opacity=v/100;
- l.textContent=v<35?'☀ De dia: a carregar':v<75?'◐ Entardecer: bateria cheia':'☾ À noite: casa acesa';}
-function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',4200)}
-function openProd(id){const p=S.produtos.find(x=>x.id==id);if(!p)return;
- document.getElementById('sheet').innerHTML=`
- <div class="ph"><img src="${imgSrc(p.img)}" alt="${esc(p.nome)}"><button class="x" onclick="closeModal()">×</button></div>
- <h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p>
- <div class="inclui">${(p.inclui||[]).map(i=>`<span>✓ ${esc(i)}</span>`).join('')}</div>
- <div class="preco"><b>${mt(p.preco)}</b> &nbsp;<span class="mes">ou ${mt(p.mes)}/mês aos poucos</span></div>
- <input class="field" id="oNome" placeholder="O seu nome">
- <input class="field" id="oTel" placeholder="Telemóvel (WhatsApp)">
- <input class="field" id="oLocal" placeholder="Bairro / zona de entrega">
- <select class="field" id="oPay"><option>Pagar aos poucos (mensal)</option><option>Pagar de uma vez</option></select>
- <div class="total"><span>Total com entrega (${mt(S.fee)})</span><span>${mt(+p.preco+ +S.fee)}</span></div>
- <button class="btn wide" onclick="order(${p.id})">Encomendar agora</button>
- <a class="btn alt wide" style="margin-top:10px" target="_blank" href="https://wa.me/${S.phone.replace(/\D/g,'')}?text=${encodeURIComponent('Olá! Quero o '+p.nome+' ('+mt(p.preco)+').')}">Pedir pelo WhatsApp</a>`;
- document.getElementById('modal').classList.add('open');}
-function closeModal(){document.getElementById('modal').classList.remove('open')}
-document.getElementById('modal').onclick=e=>{if(e.target.id=='modal')closeModal()};
-function order(id){const p=S.produtos.find(x=>x.id==id);
- const nome=document.getElementById('oNome').value.trim(),tel=document.getElementById('oTel').value.trim();
- if(!nome||!tel){toast('Escreva o nome e o telemóvel para encomendar.');return}
- const o={id:Date.now(),produto:p.nome,total:+p.preco+ +S.fee,nome,tel,local:document.getElementById('oLocal').value,pay:document.getElementById('oPay').value,estado:'Nova',data:new Date().toLocaleString('pt-PT')};
- S.orders.unshift(o);
- if(!S.clients.find(c=>c.tel==tel))S.clients.unshift({nome,tel,local:o.local});
- save();closeModal();toast(`✓ Encomenda registada, ${nome}! ${p.nome} — ${mt(o.total)}. Ligamos para ${tel}.`);}
-function sendChat(){const i=document.getElementById('chatIn');if(!i.value.trim())return;
- S.chat.push({de:'eu',txt:i.value.trim()});save();render();
- setTimeout(()=>{S.chat.push({de:'loja',txt:'Obrigado! Recebemos a sua mensagem e respondemos já. Para encomendar depressa, toque num kit na loja ☀'});save();render();
-  document.getElementById('contacto').scrollIntoView()},700);
- document.getElementById('contacto').scrollIntoView();}
-function adminGate(){const p=prompt('Senha do admin (prévia: admin123)');if(p=='admin123')admin();else if(p)toast('Senha errada.')}
-const F=(label,path,val,area)=>`<label>${label}</label>${area?`<textarea class="field" rows="3" onchange="setPath('${path}',this.value)">${esc(val)}</textarea>`:`<input class="field" value="${esc(val)}" onchange="setPath('${path}',this.value)">`}`;
-const FI=(label,path)=>`<label>${label} (imagem por ficheiro)</label><input class="field" type="file" accept="image/*" onchange="setImg('${path}',this)">`;
-function setPath(path,v){const ks=path.split('.');let o=S;ks.slice(0,-1).forEach(k=>o=o[k]);o[ks.at(-1)]=isNaN(v)||v==''?v:+v;save();render();toast('Guardado ✓')}
-function setImg(path,input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{setPath(path,r.result);admin()};r.readAsDataURL(f)}
-function admin(){const a=document.getElementById('admin');a.classList.add('open');
- a.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h2>Admin ${esc(S.brand)}</h2><button class="x" onclick="document.getElementById('admin').classList.remove('open')">×</button></div>
- <p style="font-weight:600">Tudo o que mudar guarda logo no site. Imagens sempre por ficheiro.</p>
- <h3>Marca e contactos</h3>${F('Nome da marca','brand',S.brand)}${FI('Logo (imagem)','logoImg')}${F('Telefone / WhatsApp','phone',S.phone)}${F('Email','email',S.email)}${F('Taxa de entrega (MT)','fee',S.fee)}
- <h3>Hero</h3>${F('Frase pequena','heroKicker',S.heroKicker)}${F('Título (use <mark>…</mark> para amarelo)','heroTitle',S.heroTitle,1)}${F('Texto','heroText',S.heroText,1)}${FI('Fotografia do hero','heroImg')}${F('Selo redondo','badge',S.badge)}
- <h3>Secções</h3>${F('Título quem somos','aboutTitle',S.aboutTitle)}${F('Texto quem somos','aboutText',S.aboutText,1)}${FI('Foto quem somos','aboutImg')}
- ${F('Título diferença','difTitle',S.difTitle)}${F('Título loja','lojaTitle',S.lojaTitle)}${F('Texto loja','lojaText',S.lojaText,1)}
- ${F('Título dia/noite','noiteTitle',S.noiteTitle)}${FI('Foto dia/noite','noiteImg')}
- ${F('Título pagar aos poucos','payTitle',S.payTitle)}${F('Título famílias','histTitle',S.histTitle)}${F('Título contacto','contactTitle',S.contactTitle)}
- <h3>Produtos / kits</h3>
- ${S.produtos.map((p,i)=>`<div class="aitem"><b>${esc(p.nome)}</b> — ${mt(p.preco)}
-   ${F('Nome','produtos.'+i+'.nome',p.nome)}${F('Categoria (casa/inversores/aparelhos/lanternas)','produtos.'+i+'.cat',p.cat)}
-   ${F('Preço MT','produtos.'+i+'.preco',p.preco)}${F('Mensalidade MT','produtos.'+i+'.mes',p.mes)}${F('Potência','produtos.'+i+'.w',p.w)}
-   ${F('Descrição','produtos.'+i+'.desc',p.desc,1)}${FI('Fotografia','produtos.'+i+'.img')}
-   <button class="abtn red" onclick="S.produtos.splice(${i},1);save();render();admin()">Apagar produto</button></div>`).join('')}
- <button class="abtn sol" onclick="S.produtos.push({id:Date.now(),cat:'casa',nome:'Novo kit',preco:5000,mes:500,w:'50W',desc:'Descreva o kit.',img:'kit-amarelo',inclui:['Painel','Bateria']});save();render();admin()">+ Novo produto</button>
- <h3>Encomendas (${S.orders.length})</h3>
- ${S.orders.map((o,i)=>`<div class="aitem"><b>${esc(o.produto)}</b> — ${mt(o.total)}<br>${esc(o.nome)} · ${esc(o.tel)} · ${esc(o.local||'')} · ${esc(o.pay)}<br><small>${esc(o.data)}</small>
-  <select class="field" onchange="S.orders[${i}].estado=this.value;save()">${['Nova','Confirmada','Entregue','Cancelada'].map(e=>`<option ${o.estado==e?'selected':''}>${e}</option>`).join('')}</select></div>`).join('')||'<p>Sem encomendas ainda.</p>'}
- <h3>Clientes (${S.clients.length})</h3>
- ${S.clients.map(c=>`<div class="aitem"><b>${esc(c.nome)}</b> · ${esc(c.tel)} · ${esc(c.local||'')}</div>`).join('')||'<p>Sem clientes ainda.</p>'}
- <h3>Chat da loja</h3>
- ${S.chat.map(m=>`<div class="aitem">${m.de=='eu'?'Cliente':'Loja'}: ${esc(m.txt)}</div>`).join('')}
- <div class="row" style="margin-top:10px"><input id="admChat" placeholder="Responder ao cliente…"><button class="send" onclick="S.chat.push({de:'loja',txt:document.getElementById('admChat').value});save();render();admin()">Responder</button></div>
- <h3>Repor</h3><button class="abtn red" onclick="if(confirm('Repor o site como estava?')){localStorage.removeItem('dzuva-v2');location.reload()}">Repor site original</button>
- <div style="height:40px"></div>`;a.scrollTop=0;}
-function observe(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
- document.querySelectorAll('.rv').forEach(el=>io.observe(el));}
-render();
+const foto=p=>p.foto||IMG[p.img]||IMG['prod-sistema'];
+function guardar(){localStorage.setItem('dzuva-v3',JSON.stringify(S))}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('mostra');setTimeout(()=>el.classList.remove('mostra'),2600)}
+function fecharMenu(){$('menu').classList.remove('aberto')}
+document.querySelectorAll('img[data-img]').forEach(im=>im.src=IMG[im.dataset.img]);
+addEventListener('scroll',()=>{$('topo').classList.toggle('solido',scrollY>innerHeight-90)},{passive:true});
+let hi=0;const fotos=document.querySelectorAll('.hero .foto'),pontos=document.querySelectorAll('#pontos span');
+setInterval(()=>{fotos[hi].classList.remove('ativa');pontos[hi].classList.remove('ativo');hi=(hi+1)%fotos.length;
+fotos[hi].classList.add('ativa');void pontos[hi].offsetWidth;pontos[hi].classList.add('ativo')},4500);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visivel');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+const ioN=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;ioN.unobserve(e.target);
+const fim=+e.target.dataset.conta,t0=performance.now();
+const passo=t=>{const k=Math.min(1,(t-t0)/1400);e.target.textContent=Math.round(fim*k).toLocaleString('pt-MZ');if(k<1)requestAnimationFrame(passo)};
+requestAnimationFrame(passo)}),{threshold:.4});
+document.querySelectorAll('[data-conta]').forEach(el=>ioN.observe(el));
+function renderChips(){$('chips').innerHTML=CATS.map(c=>`<button class="chip ${c===catAtiva?'ativo':''}" onclick="catAtiva='${c}';renderChips();renderProdutos()">${c}</button>`).join('')}
+function renderProdutos(){
+const lista=S.produtos.filter(p=>catAtiva==='Todos'||p.cat===catAtiva);
+$('grelha').innerHTML=lista.map(p=>`<article class="card">
+<div class="foto"><img src="${foto(p)}" alt="${esc(p.nome)}"><span class="cat">${esc(p.cat)}</span></div>
+<div class="corpo"><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p>
+<div class="preco">${mt(p.preco)}</div><div class="mes">ou ${mt(p.mes)}/mês</div>
+<button class="add" onclick="adicionar(${p.id})">Adicionar ao cesto</button>
+<button class="ver" onclick="verProduto(${p.id})">Ver detalhes</button></div></article>`).join('')||'<p style="color:var(--cinza)">Sem produtos nesta categoria.</p>';
+$('calcProd').innerHTML=S.produtos.map(p=>`<option value="${p.id}">${esc(p.nome)} — ${mt(p.preco)}</option>`).join('');calc();}
+function verProduto(id){const p=S.produtos.find(x=>x.id===id);if(!p)return;
+$('modalCorpo').innerHTML=`<div class="foto"><img src="${foto(p)}" alt="${esc(p.nome)}"><button class="fechar" onclick="fecharTudo()">✕</button></div>
+<div class="corpo"><p class="eyebrow">${esc(p.cat)}</p><h3>${esc(p.nome)}</h3>
+<p style="color:var(--cinza);margin:8px 0">${esc(p.desc)}</p>
+<div class="totais"><span>Preço</span><b>${mt(p.preco)}</b></div>
+<div class="totais"><span>Pagar aos poucos</span><b>${mt(p.mes)}/mês</b></div>
+<div class="totais"><span>Entrega</span><b>${mt(S.taxa)}</b></div>
+<button class="btn" style="width:100%;margin-top:14px" onclick="adicionar(${p.id});fecharTudo();abrirCesto()">Adicionar ao cesto</button></div>`;
+$('modal').classList.add('aberto');$('veu2').classList.add('aberto');}
+function adicionar(id){const it=cesto.find(x=>x.id===id);it?it.qtd++:cesto.push({id,qtd:1});renderCesto();toast('Adicionado ao cesto ✓')}
+function renderCesto(){
+const n=cesto.reduce((a,x)=>a+x.qtd,0);$('cestoN').textContent=n;$('cestoN').style.display=n?'grid':'none';
+$('cestoItens').innerHTML=cesto.map(x=>{const p=S.produtos.find(y=>y.id===x.id);if(!p)return'';
+return`<div class="item"><div class="foto"><img src="${foto(p)}" alt=""></div>
+<div style="flex:1"><b>${esc(p.nome)}</b><br><span style="color:var(--laranja);font-weight:700">${mt(p.preco*x.qtd)}</span>
+<div class="qtd"><button onclick="mudarQtd(${p.id},-1)">−</button><span>${x.qtd}</span><button onclick="mudarQtd(${p.id},1)">+</button></div></div></div>`}).join('')
+||'<p style="color:var(--cinza)">O cesto está vazio. Escolhe um kit na loja.</p>';
+const sub=cesto.reduce((a,x)=>{const p=S.produtos.find(y=>y.id===x.id);return a+(p?p.preco*x.qtd:0)},0);
+$('cestoSub').textContent=mt(sub);$('cestoTaxa').textContent=mt(cesto.length?S.taxa:0);
+$('cestoTotal').textContent=mt(sub+(cesto.length?+S.taxa:0));}
+function mudarQtd(id,d){const it=cesto.find(x=>x.id===id);if(!it)return;it.qtd+=d;if(it.qtd<1)cesto=cesto.filter(x=>x.id!==id);renderCesto()}
+function abrirCesto(){renderCesto();$('gaveta').classList.add('aberta');$('veu2').classList.add('aberto')}
+function fecharTudo(){$('gaveta').classList.remove('aberta');$('modal').classList.remove('aberto');$('veu2').classList.remove('aberto')}
+function abrirCheckout(){if(!cesto.length){toast('O cesto está vazio');return}
+const sub=cesto.reduce((a,x)=>a+S.produtos.find(y=>y.id===x.id).preco*x.qtd,0);
+$('modalCorpo').innerHTML=`<div class="corpo"><button class="fechar" onclick="fecharTudo()">✕</button>
+<p class="eyebrow">Encomenda</p><h3>Os teus dados</h3>
+<label style="font-weight:700;display:block;margin:14px 0 6px">Nome</label><input id="oNome" placeholder="O teu nome">
+<label style="font-weight:700;display:block;margin:14px 0 6px">Telemóvel</label><input id="oTel" placeholder="84 000 0000">
+<label style="font-weight:700;display:block;margin:14px 0 6px">Como queres pagar?</label>
+<select id="oPag"><option>Pagar aos poucos (mensal)</option><option>Pagar de uma vez</option></select>
+<div class="totais" style="margin-top:14px"><span>Total com entrega</span><b>${mt(sub+ +S.taxa)}</b></div>
+<button class="btn" style="width:100%;margin-top:12px" onclick="confirmarEncomenda()">Confirmar encomenda</button></div>`;
+$('gaveta').classList.remove('aberta');$('modal').classList.add('aberto');}
+function confirmarEncomenda(){const nome=$('oNome').value.trim(),tel=$('oTel').value.trim();
+if(!nome||!tel){toast('Escreve o nome e o telemóvel');return}
+const itens=cesto.map(x=>{const p=S.produtos.find(y=>y.id===x.id);return`${x.qtd}× ${p.nome}`}).join(', ');
+const sub=cesto.reduce((a,x)=>a+S.produtos.find(y=>y.id===x.id).preco*x.qtd,0);
+const enc={nome,tel,itens,pag:$('oPag').value,total:sub+ +S.taxa,data:new Date().toLocaleDateString('pt-MZ'),estado:'Nova'};
+S.encomendas.unshift(enc);
+if(!S.clientes.find(c=>c.tel===tel))S.clientes.unshift({nome,tel});
+guardar();cesto=[];renderCesto();
+const msg=encodeURIComponent(`Olá! Sou ${nome}. Quero encomendar: ${itens}. Total ${mt(enc.total)} (${enc.pag}).`);
+$('modalCorpo').innerHTML=`<div class="corpo" style="text-align:center;padding:44px 22px">
+<div style="font-size:52px">☀️</div><h3>Encomenda registada!</h3>
+<p style="color:var(--cinza);margin:10px 0 20px">Obrigado, ${esc(nome)}. Falamos contigo em breve.</p>
+<a class="btn" href="https://wa.me/${S.whats}?text=${msg}" target="_blank" rel="noopener">Confirmar no WhatsApp</a>
+<button style="display:block;margin:14px auto 0;color:var(--cinza);font-weight:600" onclick="fecharTudo()">Fechar</button></div>`;}
+function calc(){const p=S.produtos.find(x=>x.id==$('calcProd').value);if(!p)return;
+const meses=+$('calcMeses').value;$('calcMesesTxt').textContent=meses;
+const mensal=Math.ceil(p.preco*1.12/meses/10)*10;
+$('calcValor').textContent=mt(mensal);$('calcTotal').textContent=`${p.nome} · ${meses} meses · total ${mt(mensal*meses)}`;}
+$('calcProd').addEventListener('change',calc);$('calcMeses').addEventListener('input',calc);
+function pedirCalc(){adicionar(+$('calcProd').value);abrirCesto()}
+function renderFaqs(){$('faqs').innerHTML=S.faqs.map(f=>`<div class="faq">
+<button onclick="this.parentElement.classList.toggle('aberta')">${esc(f.q)}<span class="sinal">+</span></button>
+<div class="resp"><div>${esc(f.r)}</div></div></div>`).join('')}
+function renderChat(){$('msgs').innerHTML=S.chat.map(m=>`<div class="balao ${m.de==='eu'?'eu':''}">${esc(m.txt)}</div>`).join('');$('msgs').scrollTop=1e6}
+function enviarChat(){const v=$('chatInput').value.trim();if(!v)return;
+S.chat.push({de:'eu',txt:v});$('chatInput').value='';guardar();renderChat();
+setTimeout(()=>{S.chat.push({de:'loja',txt:'Obrigado pela mensagem! Um agente responde já a seguir. Se for urgente, toca no botão WhatsApp.'});
+guardar();renderChat()},900)}
+function aplicarMarca(){$('logoTopo').innerHTML=esc(S.marca)+'<i>.</i>';
+$('heroTitulo').innerHTML=S.heroTitulo;$('heroSub').textContent=S.heroSub;
+$('waBtn').href=`https://wa.me/${S.whats}?text=${encodeURIComponent('Olá! Quero saber mais sobre os kits solares.')}`}
+function abrirAdmin(){$('admin').classList.add('aberto')}
+function entrarAdmin(){if($('adminSenha').value!=='admin123'){toast('Senha errada');return}
+$('adminLogin').style.display='none';$('adminPainel').style.display='block';renderAdmin()}
+function renderAdmin(){
+$('aMarca').value=S.marca;$('aHeroTitulo').value=S.heroTitulo;$('aHeroSub').value=S.heroSub;
+$('aWhats').value=S.whats;$('aTaxa').value=S.taxa;
+$('aProdutos').innerHTML=S.produtos.map(p=>`<div class="reg"><b>${esc(p.nome)}</b> · ${esc(p.cat)}<br>
+<div class="linha2"><span>Preço MT<input type="number" value="${p.preco}" onchange="editarProd(${p.id},'preco',this.value)"></span>
+<span>Mensalidade MT<input type="number" value="${p.mes}" onchange="editarProd(${p.id},'mes',this.value)"></span></div>
+<label style="font-weight:700;display:block;margin-top:8px">Foto por ficheiro</label>
+<input type="file" accept="image/*" onchange="fotoProd(${p.id},this)">
+<button style="color:var(--laranja);font-weight:700;margin-top:8px" onclick="apagarProd(${p.id})">Apagar produto</button></div>`).join('');
+$('aEncomendas').innerHTML=S.encomendas.map(e=>`<div class="reg"><b>${esc(e.nome)}</b> · ${esc(e.tel)}<br>${esc(e.itens)}<br>${mt(e.total)} · ${esc(e.pag)} · ${esc(e.data)} · ${esc(e.estado)}</div>`).join('')||'<p style="color:var(--cinza)">Sem encomendas.</p>';
+$('aClientes').innerHTML=S.clientes.map(c=>`<div class="reg"><b>${esc(c.nome)}</b> · ${esc(c.tel)}</div>`).join('')||'<p style="color:var(--cinza)">Sem clientes.</p>';
+$('aChat').innerHTML=S.chat.map(m=>`<div class="reg">${m.de==='eu'?'Cliente':'Loja'}: ${esc(m.txt)}</div>`).join('')
++`<div style="display:flex;gap:8px;margin-top:10px"><input id="aChatInput" placeholder="Responder ao cliente…">
+<button class="btn" onclick="responderChat()">Enviar</button></div>`;}
+function guardarMarca(){S.marca=$('aMarca').value;S.heroTitulo=$('aHeroTitulo').value;S.heroSub=$('aHeroSub').value;
+S.whats=$('aWhats').value.replace(/\D/g,'');S.taxa=+$('aTaxa').value||0;guardar();aplicarMarca();renderCesto();toast('Guardado ✓')}
+function editarProd(id,campo,v){const p=S.produtos.find(x=>x.id===id);p[campo]=+v||0;guardar();renderProdutos();toast('Guardado ✓')}
+function fotoProd(id,input){const f=input.files[0];if(!f)return;const r=new FileReader();
+r.onload=()=>{S.produtos.find(x=>x.id===id).foto=r.result;guardar();renderProdutos();toast('Foto guardada ✓')};r.readAsDataURL(f)}
+function apagarProd(id){S.produtos=S.produtos.filter(x=>x.id!==id);guardar();renderProdutos();renderAdmin()}
+function novoProduto(){const id=Math.max(0,...S.produtos.map(p=>p.id))+1;
+S.produtos.unshift({id,nome:'Novo produto',cat:'Sistemas para casa',desc:'Descrição do produto.',preco:5000,mes:500,img:'prod-sistema'});
+guardar();renderProdutos();renderAdmin()}
+function responderChat(){const v=$('aChatInput').value.trim();if(!v)return;
+S.chat.push({de:'loja',txt:v});guardar();renderChat();renderAdmin()}
+aplicarMarca();renderChips();renderProdutos();renderFaqs();renderChat();renderCesto();
 </script></body></html>
