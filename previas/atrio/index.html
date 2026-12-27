@@ -8,9 +8,9 @@
 <style>
 :root{--b:#fff;--p:#000}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--b);color:var(--p);overflow-x:hidden;font-weight:300}
-img{display:block;width:100%;height:100%;object-fit:cover}
+html{scroll-behavior:smooth;overflow-x:clip;max-width:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--b);color:var(--p);overflow-x:clip;max-width:100%;position:relative;font-weight:300}
+img,video{display:block;width:100%;height:100%;object-fit:cover;max-width:100%}
 a{color:inherit;text-decoration:none}
 h1,h2,h3{font-family:Marcellus,serif;font-weight:400}
 .k{font-size:10px;letter-spacing:.34em;text-transform:uppercase}
@@ -44,7 +44,7 @@ header{position:fixed;inset:0 0 auto;z-index:70;mix-blend-mode:difference;color:
 .sec{padding:70px 0 10px}
 .sec .cab{padding:0 24px 34px}
 .sec h2{font-size:32px;margin-top:10px}
-.cap{position:relative;height:78svh;margin:0 0 14px;overflow:hidden;cursor:pointer;background:#000}
+.cap{position:relative;height:56svh;min-height:380px;max-height:520px;margin:0 0 14px;overflow:hidden;cursor:pointer;background:#000}
 .cap .veu{position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.88),transparent);color:#fff;display:flex;flex-direction:column;justify-content:end;padding:24px}
 .cap .num{font-size:10px;letter-spacing:.34em}
 .cap h3{font-size:34px;margin:8px 0 6px}
@@ -101,7 +101,7 @@ footer a{text-decoration:underline}
 .modal.aberto{display:flex}
 .folha{background:#fff;width:100%;max-height:92svh;overflow:auto;animation:sobe .45s cubic-bezier(.22,1,.36,1)}
 @keyframes sobe{from{transform:translateY(60px);opacity:0}}
-.folha .topo{position:relative;height:44svh;background:#000}
+.folha .topo{position:relative;height:38svh;background:#000}
 .folha .topo:after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(to top,#fff,transparent)}
 .folha .x{position:absolute;top:16px;right:16px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid #fff;background:rgba(0,0,0,.35);color:#fff;font-size:18px;cursor:pointer}
 .folha .corpo{padding:6px 24px 40px}
@@ -114,7 +114,7 @@ footer a{text-decoration:underline}
 .folha .btn{width:100%}
 .rev{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
 .rev.on{opacity:1;transform:none}
-@media(min-width:760px){.cap{height:88svh}.hero .frase{font-size:54px;max-width:560px}.sec,.prog,.chat{max-width:860px;margin:auto}.planos,.visita{padding-left:max(24px,calc(50% - 430px));padding-right:max(24px,calc(50% - 430px))}}
+@media(min-width:760px){.cap{height:62svh;max-height:640px}.hero .frase{font-size:54px;max-width:560px}.sec,.prog,.chat{max-width:860px;margin:auto}.planos,.visita{padding-left:max(24px,calc(50% - 430px));padding-right:max(24px,calc(50% - 430px))}}
 </style></head><body>
 <header><div class="barra"><a class="marca" id="marca" href="#topo">ÁTRIO</a>
 <button id="menuBtn" onclick="menu()">Menu <i></i></button></div></header>
@@ -131,7 +131,7 @@ footer a{text-decoration:underline}
 </main>
 <footer id="rodape"></footer>
 <div class="modal" id="modal" onclick="if(event.target===this)fechar()"><div class="folha" id="folha"></div></div>
-<script src="data.js"></script>
+<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="v1.js"></script><script src="v2.js"></script><script src="v3.js"></script><script src="v4.js"></script><script>window.__VID="data:video/mp4;base64,"+window.__VB;</script><script src="data.js"></script>
 <script>
 const D=atrioDados(), $=id=>document.getElementById(id);
 const mt=n=>Number(n||0).toLocaleString('pt-PT')+' MT';
@@ -142,15 +142,16 @@ const links=[['A casa','#intro'],['Espaços','#espacos'],['Membros','#planos'],[
 $('menu').innerHTML=links.map((l,i)=>'<a href="'+l[1]+'" onclick="menu(false)" style="transition-delay:'+(i*70)+'ms"><small>0'+(i+1)+'</small>'+l[0]+'</a>').join('')
  +'<div class="fim">'+esc(D.morada)+'<br>'+esc(D.telefone)+'</div>';
 function menu(abrir){$('menu').classList.toggle('aberto',abrir);document.body.style.overflow=$('menu').classList.contains('aberto')?'hidden':''}
-const heroFotos=[0,1,3];
+const heroFotos=[0,9,2];
+const media=e=>e.video?'<video src="'+D.videoAtelier+'" poster="'+D.posterAtelier+'" autoplay muted loop playsinline preload="metadata"></video>':'<img src="'+D.fotos[e.foto]+'" alt="'+esc(e.nome)+'">';
 $('hero').innerHTML=heroFotos.map((f,i)=>'<div class="foto'+(i?'':' on')+'"><img src="'+D.fotos[f]+'" alt=""></div>').join('')
  +'<div class="dentro"><h1>'+esc(D.marca)+'</h1><div class="frase">'+esc(D.heroTitulo2)+'</div><a class="btn" href="#visita">'+esc(D.heroBotao)+'</a></div>';
 let hi=0;setInterval(()=>{const fs=document.querySelectorAll('.hero .foto');fs[hi].classList.remove('on');hi=(hi+1)%fs.length;fs[hi].classList.add('on')},5200);
 $('intro').innerHTML='<div class="k">'+esc(D.manifestoKicker)+'</div><p>'+esc(D.manifesto)+'</p>';
 $('espacos').innerHTML='<div class="cab rev"><div class="k">'+esc(D.espacosKicker)+'</div><h2>'+esc(D.espacosTitulo)+'</h2></div>'
- +D.espacos.map((e,i)=>'<article class="cap rev" onclick="detalhe(\'espaco\','+i+')"><img src="'+D.fotos[e.foto]+'" alt="'+esc(e.nome)+'"><span class="mais">+</span><div class="veu"><span class="num">0'+(i+1)+' — Espaço</span><h3>'+esc(e.nome)+'</h3><span class="preco">desde '+mt(e.preco)+' '+esc(e.unidade)+'</span></div></article>').join('');
+ +D.espacos.map((e,i)=>'<article class="cap rev" onclick="detalhe(\'espaco\','+i+')">'+media(e)+'<span class="mais">+</span><div class="veu"><span class="num">0'+(i+1)+' — Espaço</span><h3>'+esc(e.nome)+'</h3><span class="preco">desde '+mt(e.preco)+' '+esc(e.unidade)+'</span></div></article>').join('');
 $('planos').innerHTML='<div class="k rev">'+esc(D.planosKicker)+'</div><h2 class="rev">'+esc(D.planosTitulo)+'</h2><p class="nota rev">'+esc(D.planosNota.replace('{inscricao}',Number(D.taxaInscricao).toLocaleString('pt-PT')))+'</p>'
- +D.planos.map((p,i)=>'<article class="plano rev" onclick="this.classList.toggle(\'aberto\')"><div class="linha"><h3>'+esc(p.nome)+(p.destaque?'<span class="selo">O mais escolhido</span>':'')+'</h3><span class="valor">'+mt(p.preco)+' <small>/ mês</small></span></div><div class="acesso">'+esc(p.acesso)+'</div><div class="det"><img src="'+D.fotos[p.foto]+'" alt="'+esc(p.nome)+'"><p>'+esc(p.texto)+'</p><ul>'+p.detalhes.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul><button class="btn" onclick="event.stopPropagation();pedir(\'Plano '+esc(p.nome)+'\')">Quero ser '+esc(p.nome.toLowerCase())+'</button></div></article>').join('');
+ +D.planos.map((p,i)=>'<article class="plano rev" onclick="this.classList.toggle(\'aberto\')"><div class="linha"><h3>'+esc(p.nome)+(p.destaque?'<span class="selo">O mais escolhido</span>':'')+'</h3><span class="valor">'+mt(p.preco)+' <small>/ mês</small></span></div><div class="acesso">'+esc(p.acesso)+'</div><div class="det">'+(p.video?'<video src="'+D.videoAtelier+'" poster="'+D.posterAtelier+'" autoplay muted loop playsinline style="height:190px;margin:20px 0"></video>':'<img src="'+D.fotos[p.foto]+'" alt="'+esc(p.nome)+'">')+'<p>'+esc(p.texto)+'</p><ul>'+p.detalhes.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul><button class="btn" onclick="event.stopPropagation();pedir(\'Plano '+esc(p.nome)+'\')">Quero ser '+esc(p.nome.toLowerCase())+'</button></div></article>').join('');
 $('programa').innerHTML='<div class="k rev">'+esc(D.programaKicker)+'</div><h2 class="rev">'+esc(D.programaTitulo)+'</h2>'
  +D.programa.map((e,i)=>'<article class="evento rev" onclick="detalhe(\'programa\','+i+')"><div class="dia"><b>'+esc(e.dia)+'</b><span>'+esc(e.hora)+'</span></div><div><h3>'+esc(e.nome)+'</h3><p>'+(e.preco?mt(e.preco)+' '+esc(e.unidade):'Membros')+'</p></div><span class="seta">→</span></article>').join('');
 let vi=0;function voz(){$('vozes').innerHTML='<blockquote>“'+esc(D.testemunhos[vi].texto)+'”</blockquote><cite>'+esc(D.testemunhos[vi].nome)+'</cite>';vi=(vi+1)%D.testemunhos.length}
@@ -163,7 +164,7 @@ $('visita').innerHTML='<div class="k rev">'+esc(D.visitaKicker)+'</div><h2 class
 $('chat').innerHTML='<div class="k rev">Chat</div><h2 class="rev">'+esc(D.chatTitulo)+'</h2><div id="chatLog">Olá. Pergunte por planos, espaços ou visitas.</div><div class="row"><input id="chatIn" placeholder="Escreva a sua pergunta" onkeydown="if(event.key===\'Enter\')falar()"><button class="btn preto" onclick="falar()">Enviar</button></div>';
 $('rodape').innerHTML='<div class="k">'+esc(D.marcaSub)+'</div><div class="grande">'+esc(D.marca)+'</div><p>'+esc(D.morada)+'<br>'+esc(D.horarios)+'<br>'+esc(D.telefone)+' · '+esc(D.email)+'<br>'+esc(D.rodape)+'<br><a href="admin.html">admin</a></p>';
 function detalhe(tipo,i){const e=(tipo==='espaco'?D.espacos:D.programa)[i];
- $('folha').innerHTML='<div class="topo"><img src="'+D.fotos[e.foto]+'" alt="'+esc(e.nome)+'"><button class="x" onclick="fechar()">×</button></div><div class="corpo"><div class="k">'+(tipo==='espaco'?'Espaço':'Programa')+'</div><h3>'+esc(e.nome)+'</h3><p>'+esc(e.texto)+'</p><div class="preco">'+(e.preco?mt(e.preco)+' <small>'+esc(e.unidade)+'</small>':'Membros')+'</div><ul>'+(e.detalhes||[]).map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul><button class="btn preto" onclick="pedir(\''+esc(e.nome)+'\')">Reservar</button></div>';
+ $('folha').innerHTML='<div class="topo">'+media(e)+'<button class="x" onclick="fechar()">×</button></div><div class="corpo"><div class="k">'+(tipo==='espaco'?'Espaço':'Programa')+'</div><h3>'+esc(e.nome)+'</h3><p>'+esc(e.texto)+'</p><div class="preco">'+(e.preco?mt(e.preco)+' <small>'+esc(e.unidade)+'</small>':'Membros')+'</div><ul>'+(e.detalhes||[]).map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul><button class="btn preto" onclick="pedir(\''+esc(e.nome)+'\')">Reservar</button></div>';
  $('modal').classList.add('aberto');document.body.style.overflow='hidden'}
 function fechar(){$('modal').classList.remove('aberto');document.body.style.overflow=''}
 function pedir(oque){fechar();const sel=$('vTipo');sel.value=[...sel.options].some(o=>o.value===oque)?oque:'Visita à casa';$('vMsg').value='Quero: '+oque;document.querySelector('#visita').scrollIntoView({behavior:'smooth'})}
@@ -185,4 +186,6 @@ function falar(){const q=$('chatIn').value.trim();if(!q)return;$('chatIn').value
  $('chatLog').innerHTML+='<br><br><b>Você:</b> '+esc(q)+'<br><b>'+esc(D.marca)+':</b> '+esc(r)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
 document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.25});
+document.querySelectorAll('video').forEach(v=>vio.observe(v));
 </script></body></html>
