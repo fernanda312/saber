@@ -1,6 +1,6 @@
 /* ÁTRIO v6 — dados editáveis no admin (localStorage até ligar Supabase) */
 const ATRIO_PADRAO = {
-  marca: "ÁTRIO", marcaSub: "clube de trabalho", logo: "",
+  marca: "ÁTRIO", adminPass: "admin123", marcaSub: "clube de trabalho", logo: "",
   heroKicker: "coworking premium — moçambique",
   heroTitulo1: "ÁTRIO", heroTitulo2: "A casa do novo trabalho.",
   heroTexto: "",

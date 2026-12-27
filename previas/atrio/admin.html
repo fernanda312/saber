@@ -200,48 +200,39 @@ function responder(){
 }
 mostrarReservas(); mostrarClientes(); mostrarChat();
 </script>
-<!-- login do admin: primeiro acesso cria a palavra-passe do dono -->
-<div id="loginGate" style="position:fixed;inset:0;z-index:99;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;padding:24px">
- <div style="width:100%;max-width:340px">
+
+<!-- login do admin: regra única dos 10 sites — senha inicial admin123, editável no admin -->
+<div id="loginGate" style="position:fixed;inset:0;z-index:99;background:#ffffff;color:#000000;display:flex;align-items:center;justify-content:center;padding:24px;font-family:inherit">
+ <form id="loginForm" style="width:100%;max-width:340px">
   <p style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.7">ÁTRIO — admin</p>
-  <h2 id="loginTitulo" style="border:0;padding:0;margin:10px 0 6px;font-size:26px">Entrar</h2>
-  <p id="loginNota" style="font-size:14px;line-height:1.6;opacity:.8"></p>
-  <label>Palavra-passe</label>
-  <input id="loginPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')loginEntrar()">
-  <div id="loginConfWrap" style="display:none"><label>Confirmar palavra-passe</label>
-  <input id="loginConf" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')loginEntrar()"></div>
+  <h2 style="border:0;padding:0;margin:10px 0 6px;font-size:26px">Entrar</h2>
+  <p style="font-size:14px;line-height:1.6;opacity:.8">Senha inicial: admin123. Pode mudá-la dentro do admin.</p>
+  <label>Senha</label>
+  <input id="loginPass" type="password" autocomplete="current-password" required style="width:100%;padding:14px;font-size:16px;margin-top:6px;background:transparent;color:#000000;border:1px solid #000000">
   <p id="loginErro" style="color:#c0392b;font-size:14px;min-height:20px;margin-top:10px"></p>
-  <button id="loginBtn" onclick="loginEntrar()" style="width:100%;background:#000;color:#fff;border:1px solid #000;padding:15px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;margin-top:6px">Entrar</button>
-  <p style="margin-top:18px"><a href="index.html" style="font-size:13px">← ver o site</a>
-  <a href="#" id="loginEsqueci" onclick="loginRepor(event)" style="font-size:13px;float:right">esqueci a palavra-passe</a></p>
- </div>
+  <button type="submit" style="width:100%;background:#000000;color:#fff;border:1px solid #000000;padding:15px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer">Entrar</button>
+  <p style="margin-top:18px"><a href="index.html" style="font-size:13px;color:#000000">← ver o site</a></p>
+ </form>
 </div>
 <script>
 (function(){
- const HK='atrio-admin-hash', SK='atrio-admin-ok';
- const gate=document.getElementById('loginGate');
- window.adminSair=function(){sessionStorage.removeItem('atrio-admin-ok');location.reload();};
+ const SK='atrio_admin',gate=document.getElementById('loginGate');
+ window.adminSair=function(){sessionStorage.removeItem(SK);location.reload();};
+ // campo editável da senha, no fim do admin
+ const card=document.createElement('div');
+ card.innerHTML='<h2 style="font-size:22px;margin:28px 0 8px">Acesso ao admin</h2><label>Senha do admin</label><input id="novaSenhaAdmin" type="password" autocomplete="new-password" style="width:100%;padding:14px;font-size:16px;margin:6px 0"><button type="button" id="guardarSenhaAdmin" style="padding:13px 22px;cursor:pointer">Guardar senha</button> <button type="button" onclick="adminSair()" style="padding:13px 22px;cursor:pointer">Sair</button><p id="senhaAdminOk" style="font-size:14px;margin-top:8px"></p>';
+ document.body.appendChild(card);
+ document.getElementById('guardarSenhaAdmin').onclick=function(){
+  const v=document.getElementById('novaSenhaAdmin').value.trim();
+  if(v.length<4){document.getElementById('senhaAdminOk').textContent='Senha demasiado curta (mínimo 4).';return}
+  D.adminPass=v; guardar();
+  document.getElementById('novaSenhaAdmin').value='';
+  document.getElementById('senhaAdminOk').textContent='Senha guardada. Use-a na próxima entrada.';};
  if(sessionStorage.getItem(SK)==='1'){gate.remove();return}
- const novo=!localStorage.getItem(HK);
- if(novo){document.getElementById('loginTitulo').textContent='Criar palavra-passe';
-  document.getElementById('loginNota').textContent='Primeiro acesso: crie a palavra-passe do admin. Guarde-a bem — é pedida sempre que entrar.';
-  document.getElementById('loginConfWrap').style.display='block';
-  document.getElementById('loginBtn').textContent='Criar e entrar';
-  document.getElementById('loginEsqueci').style.display='none';}
- else document.getElementById('loginNota').textContent='Escreva a palavra-passe do admin para entrar.';
- async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
-   return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){
-   let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return 'h'+h}}
- window.loginEntrar=async function(){
-  const p=document.getElementById('loginPass').value, erro=document.getElementById('loginErro');
-  if(p.length<4){erro.textContent='Use pelo menos 4 caracteres.';return}
-  if(novo){if(p!==document.getElementById('loginConf').value){erro.textContent='As duas palavras-passe não são iguais.';return}
-   localStorage.setItem(HK,await hash(p));}
-  else if(await hash(p)!==localStorage.getItem(HK)){erro.textContent='Palavra-passe errada. Tente outra vez.';return}
-  sessionStorage.setItem(SK,'1');gate.remove();};
- window.loginRepor=function(e){e.preventDefault();
-  if(!confirm('Repor o acesso apaga a palavra-passe E os dados guardados neste aparelho (edições, encomendas/reservas e chat). Continuar?'))return;
-  ['atrio-site-v4','atrio-reservas','atrio-clientes','atrio-chat'].forEach(k=>localStorage.removeItem(k)); localStorage.removeItem(HK);sessionStorage.removeItem(SK);location.reload();};
+ document.body.style.overflow='hidden';
+ document.getElementById('loginForm').onsubmit=function(e){e.preventDefault();
+  if(document.getElementById('loginPass').value===((typeof D!=='undefined'&&D.adminPass)||'admin123')){sessionStorage.setItem(SK,'1');gate.remove();document.body.style.overflow='';}
+  else{document.getElementById('loginErro').textContent='Senha errada. Tente outra vez.';document.getElementById('loginPass').select();}};
 })();
 </script>
 </body></html>
