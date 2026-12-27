@@ -2,7 +2,7 @@
 <title>kubo — Admin da loja</title>
 <style>
 @font-face{font-family:Fraunces;src:url(asset:0);font-weight:400 900}
-@font-face{font-family:Quicksand;src:url(asset:1);font-weight:400 700}
+@font-face{font-family:Quicksand;src:url(asset:3);font-weight:400 700}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#000;--forest:#000;--sage:#fdeef3;--sage2:#f3c3d4;--clay:#000;--cream:#ffffff;--mut:#5c5c5c;--line:#efefef;--grad:linear-gradient(120deg,#000 0%,#262626 100%)}
 body{font-family:Quicksand,system-ui,sans-serif;background:var(--cream);color:var(--ink)}
@@ -105,6 +105,7 @@ function render(){const m=$("main");let h="";
   ${F("Texto — dentro da caixa","insideText",D.insideText,{area:1})}
   ${IMG("Foto — dentro da caixa","insideImg",D.insideImg)}
   ${F("Texto — 90%","statText",D.statText,{area:1})}
+  ${F("Marcas a passar (uma por linha)","brands",lines(D.brands),{area:1,rows:4})}
   </div></div>
   <div class="card"><h2>Como funciona (3 passos)</h2><p class="hint">Título e texto de cada passo.</p><div class="grid">
   ${D.steps.map((s,i)=>`<div class="grid2">${F("Passo "+(i+1)+" — título","steps."+i+".t",s.t)}${F("Passo "+(i+1)+" — texto","steps."+i+".d",s.d)}</div>`).join("")}
@@ -170,7 +171,7 @@ function setPath(obj,path,val){const p=path.split(".");let o=obj;
  for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=val}
 function getPath(obj,path){return path.split(".").reduce((o,k)=>o[k],obj)}
 function collect(){document.querySelectorAll("[data-path]").forEach(el=>{const path=el.dataset.path;let v=el.value;
- if(path==="checks"||path.endsWith(".items"))v=v.split("\n").map(s=>s.trim()).filter(Boolean);
+ if(path==="checks"||path==="brands"||path.endsWith(".items"))v=v.split("\n").map(s=>s.trim()).filter(Boolean);
  else if(el.type==="number")v=Number(v);
  setPath(D,path,v)})}
 function fileToData(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();

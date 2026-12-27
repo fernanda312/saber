@@ -2,7 +2,9 @@
 <title>KUBO — Kits por idade</title><script src="data.js"></script>
 <style>
 @font-face{font-family:Fraunces;src:url(asset:0);font-weight:400 900}
-@font-face{font-family:Quicksand;src:url(asset:1);font-weight:400 700}
+@font-face{font-family:Petrona;src:url(asset:1);font-weight:600}
+@font-face{font-family:Petrona;src:url(asset:2);font-style:italic;font-weight:500}
+@font-face{font-family:Quicksand;src:url(asset:3);font-weight:400 700}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--pink:#e79ebb;--pinkd:#c97b9b;--baby:#fdeef3;--ink:#000;--mut:#5c5c5c;--line:#efefef;--grad:linear-gradient(120deg,#000 0%,#262626 100%)}
 html{scroll-behavior:smooth}body{font-family:Quicksand,system-ui,sans-serif;background:#fff;color:var(--ink);overflow-x:hidden}
@@ -215,6 +217,41 @@ header{background:rgba(255,255,255,.97);color:#000}
 #heroPanel{position:relative;background:linear-gradient(180deg,#fff,#fff);color:#000;padding:18px 24px 28px}
 #heroEyebrow{color:var(--pinkd)}
 #heroTitle{color:#000}
+
+/* ===== v8: fonte Petrona, escritas menores, marcas a passar ===== */
+#logo{font-size:25px}
+#heroEyebrow{font-size:10.5px;animation:heroTxt .9s cubic-bezier(.2,.8,.2,1) both .1s}
+#heroTitle{font-family:Petrona,serif;font-size:29px;line-height:1.12;font-weight:600;letter-spacing:0;margin:6px 0 14px}
+#heroTitle .hw{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(22px) rotate(1.5deg);animation:wordIn .85s cubic-bezier(.2,.8,.2,1) forwards}
+#heroTitle .hw:last-child{font-style:italic;color:var(--pinkd)}
+@keyframes wordIn{to{opacity:1;filter:none;transform:none}}
+@keyframes heroTxt{from{opacity:0;transform:translateY(14px);letter-spacing:.3em}to{opacity:1;transform:none}}
+#heroPanel .cta{animation:heroTxt .9s cubic-bezier(.2,.8,.2,1) both .95s;font-size:14.5px;padding:13px 23px}
+h2{font-family:Petrona,serif;font-size:23px;font-weight:600}
+.sub{font-size:14px}
+section{padding:44px 22px}
+#menu nav a{font-size:23px}
+.marquee{padding:16px 0 6px}
+.marquee .track{font-size:16px;align-items:center;gap:26px;animation-duration:26s}
+.marquee .brand{white-space:nowrap;color:#fff;opacity:.92}
+.marquee .b0{font-family:Petrona,serif;font-weight:600;letter-spacing:.22em;font-size:15px}
+.marquee .b1{font-family:Petrona,serif;font-style:italic;font-size:19px;color:var(--pink)}
+.marquee .b2{font-weight:700;letter-spacing:.3em;font-size:13px}
+.marquee .b3{font-family:Petrona,serif;font-style:italic;font-size:18px}
+.marquee .b4{font-weight:700;letter-spacing:.06em}
+.marquee .b5{font-family:Petrona,serif;font-size:17px;letter-spacing:.12em}
+.marquee .bdot{color:var(--pink);font-size:11px}
+.kit h3{font-family:Petrona,serif;font-size:19px;font-weight:600}
+.kit p{font-size:13.5px}
+.price{font-size:17px}
+#statNum{font-family:Petrona,serif;font-size:62px}
+#rulerAge{font-size:18px}
+.step h3{font-size:16.5px}.step p{font-size:13.5px}
+.voice p{font-size:14px}
+.faq button{font-size:15px}
+.sheet h3{font-family:Petrona,serif;font-size:21px;font-weight:600}
+footer .fl{font-size:26px}
+@media (prefers-reduced-motion:reduce){#heroTitle .hw,#heroEyebrow,#heroPanel .cta{animation:none;opacity:1;filter:none;transform:none}}
 </style></head><body>
 <div id="announce"></div>
 <header>
@@ -284,7 +321,8 @@ function saveCart(){$("basketCount").textContent=cart.reduce((a,c)=>a+c.qty,0);l
 $("announce").textContent=D.announce;
 const logoHtml=D.logoImg?`<img src="${esc(D.logoImg)}" alt="">`:esc(D.logoText)+"<b>.</b>";
 $("logo").innerHTML=logoHtml;$("menuLogo").innerHTML=logoHtml;$("footLogo").innerHTML=logoHtml;
-$("heroEyebrow").textContent=D.heroEyebrow;$("heroTitle").textContent=D.heroTitle;
+$("heroEyebrow").textContent=D.heroEyebrow;
+$("heroTitle").innerHTML=D.heroTitle.split("\n").map((ln,li)=>ln.split(" ").map((w,wi)=>`<span class="hw" style="animation-delay:${.25+li*.28+wi*.11}s">${esc(w)}</span>`).join(" ")).join("<br>");
 $("secAge").textContent=D.secAge;$("secKits").textContent=D.secKits;$("secInside").textContent=D.secInside;
 $("secHow").textContent=D.secHow;$("secGallery").textContent=D.secGallery;$("secVoices").textContent=D.secVoices;
 $("secFaq").textContent=D.secFaq;$("insideText").textContent=D.insideText;$("statText").textContent=D.statText;
@@ -386,7 +424,7 @@ $("chatForm").onsubmit=e=>{e.preventDefault();
  const msgs=kuboList("kubo_chat");msgs.unshift({id:Date.now(),date:new Date().toISOString(),
   name:$("chatName").value.trim(),phone:$("chatPhone").value.trim(),msg:$("chatMsg").value.trim(),reply:""});
  kuboSetList("kubo_chat",msgs);e.target.reset();$("chatOk").style.display="block";toast("Mensagem enviada ✓")};
-$("mqTrack").innerHTML=Array(2).fill(["Madeira natural","Sem ecrãs","Guia dos pais","0 aos 5 anos","Feito para durar"].map(w=>`<span>${w} <b>✿</b></span>`).join("")).join("");
+$("mqTrack").innerHTML=Array(2).fill((D.brands||[]).map((w,i)=>`<span class="brand b${i%6}">${esc(w)}</span><b class="bdot">•</b>`).join("")).join("");
 document.querySelectorAll("section.rv").forEach((el,i)=>el.classList.add(["rv-l","rv-r","rv-z"][i%3]));
 addEventListener("scroll",()=>{const y=scrollY;if(y<900)hv.style.transform=`translateY(${y*0.14}px)`},{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
