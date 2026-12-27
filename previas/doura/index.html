@@ -4,7 +4,7 @@
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 :root{--noir:#0c0a08;--carvao:#16120e;--carvao2:#1e1913;--creme:#f1e7d3;--creme2:#cbbfa5;--ouro:#c6a15b;--ouro2:#e3c98d;--vinho:#4a1e22;--linha:rgba(198,161,91,.35)}
-html{scroll-behavior:smooth}body{font-family:Jost,system-ui,sans-serif;background:var(--noir);color:var(--creme);overflow-x:hidden;font-weight:300}
+html{scroll-behavior:smooth;overflow-x:hidden}body{font-family:Jost,system-ui,sans-serif;background:var(--noir);color:var(--creme);overflow-x:hidden;font-weight:300}
 img{display:block;max-width:100%}button{font-family:inherit;cursor:pointer}a{color:inherit;text-decoration:none}
 .kicker{letter-spacing:.42em;text-transform:uppercase;font-size:11px;color:var(--ouro);font-weight:400}
 .regua{width:56px;height:1px;background:var(--ouro);margin:18px 0}
@@ -332,9 +332,10 @@ footer .marca{animation:brilho 4.5s ease-in-out infinite}
 </div>
 <div class="aviso" id="aviso"></div>
 <button class="som" id="somBtn" aria-label="Som ambiente: tocar" title="Som ambiente">♪</button>
-<script src="img1.js"></script><script src="img2.js"></script><script src="img3.js"></script><script src="img4.js"></script><script src="img5.js"></script><script src="img6.js"></script><script src="img7.js"></script><script src="img8.js"></script><script src="img9.js"></script><script src="img10.js"></script><script src="video1.js"></script><script src="video2.js"></script><script src="som1.js"></script><script src="data.js"></script>
+<script src="img1.js"></script><script src="img2.js"></script><script src="img3.js"></script><script src="img4.js"></script><script src="img5.js"></script><script src="img6.js"></script><script src="img7.js"></script><script src="img8.js"></script><script src="img9.js"></script><script src="img10.js"></script><script src="img11.js"></script><script src="img12.js"></script><script src="video1.js"></script><script src="video2.js"></script><script src="som1.js"></script><script src="data.js"></script>
 <script>
 const D=loadDoura();const $=id=>document.getElementById(id);
+if(D.dishes[0])$("modalImg").src=D.dishes[0].img;
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let mesa=JSON.parse(localStorage.getItem("doura_mesa")||"[]");
 function aviso(t){const a=$("aviso");a.textContent=t;a.classList.add("on");clearTimeout(a._t);a._t=setTimeout(()=>a.classList.remove("on"),2600)}
@@ -377,7 +378,7 @@ function desenhaLista(){
 }
 desenhaAbas();desenhaLista();
 $("abas").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;catAtiva=b.dataset.cat;desenhaAbas();desenhaLista()};
-const legendas=["A sala à noite","Mesas postas","A cozinha","O chef","O prato do chef","Escuro e dourado"];
+const legendas=D.galleryLegendas&&D.galleryLegendas.length?D.galleryLegendas:["A sala à noite","Mesas postas","A cozinha","O chef","O prato do chef","Escuro e dourado"];
 const galeria=$("galeria");
 galeria.innerHTML=[...D.gallery,...D.gallery].map((g,i)=>`<figure${i>=D.gallery.length?' aria-hidden="true"':""}><img src="${g}" alt="" loading="lazy"><figcaption>${legendas[i%D.gallery.length]||""}</figcaption></figure>`).join("");
 /* Sala, mesa posta, cozinha e chef a passar sozinhos, em loop contínuo.
@@ -425,8 +426,10 @@ $("abrirMesa").onclick=()=>{$("gaveta").classList.add("on");$("escuro").classLis
 $("fecharMesa").onclick=fechaTudo;
 $("pedirWhats").onclick=()=>{
  if(!mesa.length)return aviso("A mesa ainda está vazia.");
- const linhas=mesa.map(i=>{const d=D.dishes.find(x=>x.id===i.id);return "• "+i.qtd+"× "+d.name+" — "+mt(d.price*i.qtd)});
- const sub=mesa.reduce((s,i)=>s+D.dishes.find(x=>x.id===i.id).price*i.qtd,0);
+ const validos=mesa.filter(i=>D.dishes.some(x=>x.id===i.id));
+ if(!validos.length)return aviso("A mesa ainda está vazia.");
+ const linhas=validos.map(i=>{const d=D.dishes.find(x=>x.id===i.id);return "• "+i.qtd+"× "+d.name+" — "+mt(d.price*i.qtd)});
+ const sub=validos.reduce((s,i)=>s+D.dishes.find(x=>x.id===i.id).price*i.qtd,0);
  const texto="Olá "+D.brand+", quero pedir:\n"+linhas.join("\n")+"\nEntrega: "+mt(D.taxa)+"\nTotal: "+mt(sub+D.taxa);
  const pedidos=JSON.parse(localStorage.getItem("doura_pedidos")||"[]");
  pedidos.push({data:new Date().toISOString(),itens:linhas,total:sub+D.taxa});localStorage.setItem("doura_pedidos",JSON.stringify(pedidos));
@@ -436,7 +439,9 @@ $("abrirMenu").onclick=()=>$("capa").classList.add("aberta");
 $("fecharMenu").onclick=fechaTudo;
 $("capa").querySelectorAll("a").forEach(a=>a.onclick=fechaTudo);
 addEventListener("scroll",()=>$("topo").classList.toggle("rolou",scrollY>40),{passive:true});
+document.querySelector('#formReserva [name="data"]').min=new Date().toISOString().slice(0,10);
 $("formReserva").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+ if(f.get("data")<new Date().toISOString().slice(0,10))return aviso("Escolha uma data de hoje em diante.");
  const r={nome:f.get("nome"),data:f.get("data"),hora:f.get("hora"),pessoas:f.get("pessoas"),telefone:f.get("telefone"),nota:f.get("nota"),estado:"Nova",criada:new Date().toISOString()};
  const rs=JSON.parse(localStorage.getItem("doura_reservas")||"[]");rs.push(r);localStorage.setItem("doura_reservas",JSON.stringify(rs));
  const clientes=JSON.parse(localStorage.getItem("doura_clientes")||"[]");
