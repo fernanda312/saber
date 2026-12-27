@@ -258,7 +258,7 @@ h1,h2,h3,.dept h2,.cardsSec h2,.pack h2,.insc h2,.hero h1,.sheet h3{text-transfo
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="light" id="light" onclick="this.classList.remove('open')"><img id="lightImg" alt="Dança em movimento" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
 <div class="admin" id="admin"></div>
-<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script>
+<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script>
 <script>
 const IMG=n=>(window.__IMG&&window.__IMG[n])||(String(n).startsWith('data:')?n:'assets-v4/'+n+'.jpg');
 const DEF={
@@ -268,20 +268,20 @@ histEyebrow:'Legado em movimento',histTxt:'Do primeiro palco aos alunos de hoje:
 palcoEyebrow:'Palco',palcoImg:'palco-1',palcoBtn:'Próximos espetáculos',
 formaEyebrow:'Formação',formaTit:'Escola Ritma',formaTxt:'A escola oficial da RITMA oferece formação de alto nível num ambiente acolhedor, para alunos dos 3 aos 25 anos.',formaImg:'forma-1',formaBtn:'Saber mais',
 comEyebrow:'Comunidade',comTit:'Dança para a comunidade',comTxt:'Através da escola e dos programas comunitários, inspiramos pessoas de todas as idades a descobrir a sua criatividade e a alegria de dançar.',comImg:'com-1',comBtn:'Ver programas',
-aulasEyebrow:'Aulas',aulasTit:'Aulas abertas',aulasTxt:'Aulas abertas para todas as idades, origens e níveis de experiência, com professores que dançam e ensinam com o coração.',aulasImg:'aula-contemp',aulasBtn:'Ver todas as aulas',
+aulasEyebrow:'Aulas',aulasTit:'Aulas abertas',aulasTxt:'Aulas abertas para todas as idades, origens e níveis de experiência, com professores que dançam e ensinam com o coração.',aulasImg:'aulas-dept',aulasBtn:'Ver todas as aulas',
 repEyebrow:'Repertório atual',repBtn:'Ver em palco',
 repTabs:[{nome:'Companhia Ritma',img:'palco-2',titulos:['Terra em Movimento','Raízes','Noite Vermelha']},
-{nome:'Alunos Ritma',img:'gal-6',titulos:['Noite dos Alunos','Primeiros Passos','Festa da Escola']}],
-apoioEyebrow:'Apoia a Ritma',apoioTxt:'Cada inscrição e cada bilhete fazem crescer a escola e levam a dança de volta às pessoas.',apoioBtn:'Fazer inscrição',apoioImg:'gal-8',
+{nome:'Alunos Ritma',img:'rep-alunos',titulos:['Noite dos Alunos','Primeiros Passos','Festa da Escola']}],
+apoioEyebrow:'Apoia a Ritma',apoioTxt:'Cada inscrição e cada bilhete fazem crescer a escola e levam a dança de volta às pessoas.',apoioBtn:'Fazer inscrição',apoioImg:'apoio-1',
 espetaculos:[
-{nome:'Terra em Movimento',data:'14 JUN',hora:'19h30',local:'Palco principal',cidade:'Palco Ritma',tag:'Companhia Ritma',preco:600,img:'palco-1',desc:'A companhia da escola apresenta uma noite de dança contemporânea sobre raízes, ritmo e futuro.'},
-{nome:'Noite dos Alunos',data:'28 JUN',hora:'18h00',local:'Palco principal',cidade:'Palco Ritma',tag:'Alunos Ritma',preco:400,img:'palco-2',desc:'Todos os alunos sobem ao palco: dos mais novos aos avançados. Uma festa para famílias e amigos.'},
-{nome:'Raízes',data:'12 JUL',hora:'19h00',local:'Palco principal',cidade:'Palco Ritma',tag:'Companhia Ritma',preco:600,img:'gal-5',desc:'Danças africanas e contemporâneo na mesma noite, com percussão ao vivo.'}],
+{nome:'Terra em Movimento',data:'14 JUN',hora:'19h30',local:'Palco principal',cidade:'Palco Ritma',tag:'Companhia Ritma',preco:600,img:'espet-1',desc:'A companhia da escola apresenta uma noite de dança contemporânea sobre raízes, ritmo e futuro.'},
+{nome:'Noite dos Alunos',data:'28 JUN',hora:'18h00',local:'Palco principal',cidade:'Palco Ritma',tag:'Alunos Ritma',preco:400,img:'espet-2',desc:'Todos os alunos sobem ao palco: dos mais novos aos avançados. Uma festa para famílias e amigos.'},
+{nome:'Raízes',data:'12 JUL',hora:'19h00',local:'Palco principal',cidade:'Palco Ritma',tag:'Companhia Ritma',preco:600,img:'espet-3',desc:'Danças africanas e contemporâneo na mesma noite, com percussão ao vivo.'}],
 programas:[
-{nome:'Dança para alunos dos 3 aos 17 anos',tag:'Ritma Crianças',img:'forma-1',desc:'Turmas por idade, com jogo, música e técnica.'},
-{nome:'Programa de verão para jovens dos 11 aos 14',tag:'Ritma Verão',img:'gal-4',desc:'Semanas intensivas de dança nas férias escolares.'},
-{nome:'Dança para adultos na comunidade',tag:'Ritma Comunidade',img:'forma-2',desc:'Aulas abertas em centros comunitários e na escola.'},
-{nome:'Aulas online para aprender em casa',tag:'Ritma Online',img:'gal-7',desc:'Treino guiado por vídeo, ao teu ritmo.'}],
+{nome:'Dança para alunos dos 3 aos 17 anos',tag:'Ritma Crianças',img:'prog-1',desc:'Turmas por idade, com jogo, música e técnica.'},
+{nome:'Programa de verão para jovens dos 11 aos 14',tag:'Ritma Verão',img:'prog-2',desc:'Semanas intensivas de dança nas férias escolares.'},
+{nome:'Dança para adultos na comunidade',tag:'Ritma Comunidade',img:'prog-3',desc:'Aulas abertas em centros comunitários e na escola.'},
+{nome:'Aulas online para aprender em casa',tag:'Ritma Online',img:'prog-4',desc:'Treino guiado por vídeo, ao teu ritmo.'}],
 aulas:[
 {nome:'Contemporâneo',horario:'Seg · Qua · Sex — 18h00',nivel:'Todos os níveis',preco:2500,img:'aula-contemp',desc:'O coração da escola: chão, salto, queda e voo. Técnica contemporânea com liberdade de expressão.'},
 {nome:'Ballet Clássico',horario:'Ter · Qui — 17h30',nivel:'Iniciante a avançado',preco:2500,img:'aula-ballet',desc:'Postura, barra e centro. A base que sustenta todos os outros estilos.'},
@@ -289,7 +289,7 @@ aulas:[
 {nome:'Hip Hop',horario:'Seg · Qua — 19h30',nivel:'Jovens e adultos',preco:2000,img:'aula-hiphop',desc:'Groove, freestyle e coreografia urbana com atitude.'},
 {nome:'Crianças em Movimento',horario:'Sábado — 09h00',nivel:'3 a 11 anos',preco:1500,img:'aula-criancas',desc:'Primeiros passos com jogo, música e muita alegria. Turmas por idade.'},
 {nome:'Alongamento e Corpo',horario:'Ter · Qui — 07h00',nivel:'Adultos',preco:1800,img:'aula-corpo',desc:'Força, flexibilidade e respiração para começar o dia leve.'}],
-galeria:['gal-1','gal-2','gal-3','gal-4','gal-5','gal-6','gal-7','gal-8'],
+galeria:['gal-1','gal-2','gal-3','gal-4','gal-9','gal-6','gal-7','gal-8'],videos:['mv1','mv2','mv3','mv4','mv5'],
 pacotes:[
 {nome:'Aula Avulsa',desc:'Experimenta uma aula, sem compromisso.',preco:400},
 {nome:'Mensal',desc:'Uma modalidade, todas as aulas do mês.',preco:2500},
@@ -297,6 +297,11 @@ pacotes:[
 taxa:500,packImg:'extra-1',inscImg:'extra-2',whats:'258840000000',telefone:'+258 84 000 0000',email:'ola@ritma.exemplo',morada:'Avenida Exemplo, nº 00',
 inscricoes:[],newsletter:[],chat:[{de:'escola',txt:'Olá! Bem-vindo à RITMA. Pergunta o que quiseres sobre aulas e horários.'}]};
 let D;try{D=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem('ritma4')||'{}'))}catch(e){D=structuredClone(DEF)} if(D.comImg==='forma-2')D.comImg='com-1';
+const MIG={'palco-1':'espet-1','palco-2':'espet-2','gal-5':'espet-3'};D.espetaculos.forEach(x=>{if(MIG[x.img])x.img=MIG[x.img]});
+const MIGP={'forma-1':'prog-1','gal-4':'prog-2','forma-2':'prog-3','gal-7':'prog-4'};D.programas.forEach(x=>{if(MIGP[x.img])x.img=MIGP[x.img]});
+if(D.repTabs&&D.repTabs[1]&&D.repTabs[1].img==='gal-6')D.repTabs[1].img='rep-alunos';
+if(D.apoioImg==='gal-8')D.apoioImg='apoio-1';if(D.aulasImg==='aula-contemp')D.aulasImg='aulas-dept';
+D.galeria=(D.galeria||DEF.galeria).map(g=>g==='gal-5'?'gal-9':g);if(!D.videos||!D.videos.length)D.videos=DEF.videos;
 const save=()=>localStorage.setItem('ritma4',JSON.stringify(D));
 const mt=v=>String(Number(v||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' MT';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -409,6 +414,8 @@ ${dept('aulas-dept',false,D.aulasEyebrow,D.aulasTit,D.aulasTxt,D.aulasImg,D.aula
 </section>
 <section class="cardsSec" id="galeria">
  <div class="head"><p class="eyebrow rv">Momentos</p><h2 class="rv">Em movimento</h2></div>
+ <div class="rail auto" id="vidRail">${D.videos.map(v=>`
+  <article class="card" style="flex-basis:68%"><figure style="height:380px"><video class="mvVid" data-v="${esc(v)}" muted loop playsinline preload="none" style="width:100%;height:100%;object-fit:cover;display:block"></video></figure></article>`).join('')}</div>
  <div class="rail auto">${D.galeria.map(g=>`
   <article class="card" style="flex-basis:68%"><figure style="height:380px" onclick="light('${g}')"><img src="${IMG(g)}" alt="Dança em movimento" loading="lazy"></figure></article>`).join('')}</div>
 </section>
@@ -458,8 +465,12 @@ document.getElementById('menu').innerHTML=`<button class="close" onclick="closeM
 <div class="small"><a href="#espetaculos" onclick="closeMenu()">Espetáculos</a><a href="#programas" onclick="closeMenu()">Programas</a><a href="#galeria" onclick="closeMenu()">Galeria</a><a href="#pacotes" onclick="closeMenu()">Pacotes</a><a href="#admin" onclick="closeMenu()">Administração</a></div>
 <p class="contact">${esc(D.morada)}<br>${esc(D.telefone)}<br>${esc(D.email)}</p></nav>`;
 document.getElementById('lightImg').src=IMG(D.hero[0]);
-startSlides();observe();startAuto();
+startSlides();observe();startAuto();loadVids();
 }
+function loadVids(){const sec=document.getElementById('galeria');if(!sec)return;
+ const fill=()=>{document.querySelectorAll('.mvVid').forEach(v=>{if(v.dataset.done)return;const src=(window.__VID&&window.__VID[v.dataset.v])||(String(v.dataset.v).startsWith('data:')?v.dataset.v:'');if(src){v.src=src;v.dataset.done=1;v.play().catch(()=>{})}})};
+ if(window.__VID){fill();return}
+ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();let n=0;['a7.js','a8.js'].forEach(f=>{const sc=document.createElement('script');sc.src=f;sc.onload=()=>{if(++n==2)fill()};document.head.appendChild(sc)})}},{rootMargin:'600px 0px'});io.observe(sec)}
 function startSlides(){clearInterval(slideTimer);
 slideTimer=setInterval(()=>moveSlide(1,true),4600)}
 function moveSlide(d,auto){const s=document.querySelectorAll('.slide');if(!s.length)return;
@@ -557,6 +568,9 @@ ${D.pacotes.map((p,i)=>`<div class="cardA"><div class="grid2">${F('Nome',p.nome,
 ${TA('Descrição',p.desc,'pacotes.'+i+'.desc')}<button class="del" onclick="delItem('pacotes',${i})">Apagar pacote</button></div>`).join('')}
 <button class="add" onclick="addItem('pacotes',{nome:'Novo pacote',desc:'',preco:3000})">+ Novo pacote</button>
 <div class="cardA" style="margin-top:14px">${F('Taxa de inscrição (MT)',D.taxa,'taxa','number')}</div>
+<h3>Vídeos — Em movimento</h3><div class="cardA"><div class="grid2">
+${D.videos.map((v,i)=>`<div><p style="margin:4px 0">Vídeo ${i+1}</p><input type="file" accept="video/*" onchange="imgP('videos.${i}',this)"><button class="del" onclick="delItem('videos',${i})">Apagar</button></div>`).join('')}
+</div><label>Adicionar vídeo (ficheiro)</label><input type="file" accept="video/*" onchange="fileTo(this,u=>{D.videos.push(u);save();render();renderAdmin()})"></div>
 <h3>Galeria</h3><div class="cardA"><div class="grid2">
 ${D.galeria.map((g,i)=>`<div><img class="thumb" src="${IMG(g)}"><input type="file" accept="image/*" onchange="imgP('galeria.${i}',this)"><button class="del" onclick="delItem('galeria',${i})">Apagar</button></div>`).join('')}
 </div><label>Adicionar foto (ficheiro)</label><input type="file" accept="image/*" onchange="fileTo(this,u=>{D.galeria.push(u);save();render();renderAdmin()})"></div>
@@ -572,7 +586,7 @@ ${D.chat.map(m=>`<p style="margin:8px 0"><b>${m.de=='eu'?'Visitante':'Escola'}:<
 <div style="display:flex;gap:10px;margin-top:14px"><input id="admChat" placeholder="Responder como escola…" style="margin:0">
 <button class="add" onclick="admReply()">Responder</button></div></div>
 <button class="save" onclick="save();alert('Guardado! O site já está atualizado.')">Guardar tudo</button>
-<button class="del" style="margin-left:10px" onclick="if(confirm('Repor o site original?')){localStorage.removeItem('ritma3');location.reload()}">Repor original</button>`;
+<button class="del" style="margin-left:10px" onclick="if(confirm('Repor o site original?')){localStorage.removeItem('ritma4');location.reload()}">Repor original</button>`;
 }
 function admReply(){const v=document.getElementById('admChat').value.trim();if(!v)return;D.chat.push({de:'escola',txt:v});save();render();renderAdmin()}
 function route(){const adm=location.hash=='#admin';
