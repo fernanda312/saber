@@ -1,18 +1,19 @@
 <!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KUBO — Kits por idade</title><script src="data.js"></script>
 <style>
-@font-face{font-family:Fraunces;src:url(asset:0);font-weight:400 900}
-@font-face{font-family:Petrona;src:url(asset:1);font-weight:600}
-@font-face{font-family:Petrona;src:url(asset:2);font-style:italic;font-weight:500}
-@font-face{font-family:Quicksand;src:url(asset:3);font-weight:400 700}
+@font-face{font-family:Jakarta;src:url(asset:0);font-weight:400}
+@font-face{font-family:Jakarta;src:url(asset:1);font-weight:500}
+@font-face{font-family:Jakarta;src:url(asset:2);font-weight:600}
+@font-face{font-family:Jakarta;src:url(asset:3);font-weight:700}
+@font-face{font-family:Jakarta;src:url(asset:4);font-weight:800}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--pink:#e79ebb;--pinkd:#c97b9b;--baby:#fdeef3;--ink:#000;--mut:#5c5c5c;--line:#efefef;--grad:linear-gradient(120deg,#000 0%,#262626 100%)}
-html{scroll-behavior:smooth}body{font-family:Quicksand,system-ui,sans-serif;background:#fff;color:var(--ink);overflow-x:hidden}
+html{scroll-behavior:smooth}body{font-family:Jakarta,system-ui,sans-serif;background:#fff;color:var(--ink);overflow-x:hidden}
 img{display:block;width:100%;height:100%;object-fit:cover}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 #announce{background:var(--baby);color:#000;text-align:center;font-size:12px;font-weight:800;letter-spacing:.06em;padding:8px 12px}
 header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:10px 14px}
-#logo{text-align:center;font-family:Fraunces,serif;font-size:28px;font-weight:700;letter-spacing:-.02em}#logo b{color:var(--pink)}
+#logo{text-align:center;font-family:Jakarta,system-ui,sans-serif;font-size:28px;font-weight:700;letter-spacing:-.02em}#logo b{color:var(--pink)}
 #logo img{height:34px;width:auto;margin:auto;object-fit:contain}
 .iconbtn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:20px;position:relative}
 .iconbtn:active{background:#f4eef0}
@@ -21,7 +22,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdro
 #menu.open{transform:none}
 #menu .top{display:flex;justify-content:space-between;align-items:center}
 #menu nav{margin-top:26px;display:grid;gap:4px}
-#menu nav a{color:#000;text-decoration:none;font-family:Fraunces,serif;font-size:27px;font-weight:620;letter-spacing:-.03em;padding:9px 0;border-bottom:0;display:flex;justify-content:space-between;align-items:center}
+#menu nav a{color:#000;text-decoration:none;font-family:Jakarta,system-ui,sans-serif;font-size:27px;font-weight:620;letter-spacing:-.03em;padding:9px 0;border-bottom:0;display:flex;justify-content:space-between;align-items:center}
 #menu nav a span{color:var(--pinkd);font-size:18px}
 #menu .ages{display:flex;gap:12px;margin-top:26px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
 #menu .ages::-webkit-scrollbar{display:none}
@@ -36,14 +37,14 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdro
 #heroPanel{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,#fff 34%);padding:64px 24px 26px;animation:rise .8s cubic-bezier(.2,.8,.2,1) both .15s}
 @keyframes rise{from{transform:translateY(46px);opacity:0}to{transform:none;opacity:1}}
 #heroEyebrow{color:#000;font-weight:700;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
-#heroTitle{font-family:Fraunces,serif;font-size:34px;line-height:1.08;font-weight:620;letter-spacing:-.01em;margin:7px 0 16px;white-space:pre-line}
+#heroTitle{font-family:Jakarta,system-ui,sans-serif;font-size:34px;line-height:1.08;font-weight:620;letter-spacing:-.01em;margin:7px 0 16px;white-space:pre-line}
 .cta{display:inline-flex;align-items:center;gap:9px;background:var(--grad);color:#fff;font-weight:700;font-size:15.5px;padding:15px 26px;border-radius:99px;box-shadow:0 12px 26px rgba(0,0,0,.28);transition:transform .2s;text-decoration:none}
 .cta:active{transform:scale(.96)}
 #heroDots{position:absolute;top:16px;right:18px;display:flex;gap:6px;z-index:3}
 #heroDots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.65);transition:all .4s}
 #heroDots i.on{width:24px;background:#fff}
 section{padding:52px 22px}
-h2{font-family:Fraunces,serif;font-size:27px;font-weight:620;letter-spacing:-.01em;line-height:1.14}
+h2{font-family:Jakarta,system-ui,sans-serif;font-size:27px;font-weight:620;letter-spacing:-.01em;line-height:1.14}
 .sub{color:var(--mut);margin-top:8px;line-height:1.55;font-size:15px}
 .rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -65,21 +66,21 @@ input[type=range]{width:100%;accent-color:#000;height:34px}
 .kit .ph{height:300px;border-radius:0 0 50% 50%/0 0 34px 34px;overflow:hidden;position:relative}
 .kit .age{position:absolute;top:14px;left:14px;background:var(--baby);color:#000;font-weight:900;font-size:12px;padding:7px 12px;border-radius:99px}
 .kit .bd{padding:18px 20px 20px;text-align:center}
-.kit h3{font-family:Fraunces,serif;font-size:21px;font-weight:620;letter-spacing:-.02em}
+.kit h3{font-family:Jakarta,system-ui,sans-serif;font-size:21px;font-weight:620;letter-spacing:-.02em}
 .kit p{color:var(--mut);font-size:14px;line-height:1.5;margin:6px 0 14px;min-height:42px}
 .kit .row{display:flex;align-items:center;justify-content:space-between}
 .price{font-size:19px;font-weight:700;color:#000}
 .add{background:var(--grad);color:#fff;width:46px;height:46px;border-radius:50%;font-size:24px;font-weight:900;display:grid;place-items:center;box-shadow:0 10px 22px rgba(0,0,0,.30);transition:transform .2s}
 .add:active{transform:scale(.9)}
 #stat{text-align:center;background:linear-gradient(180deg,#fff 0%,#6f6f6f 38%,#000 72%);color:#fff;padding:110px 24px 64px}
-#statNum{font-family:Fraunces,serif;font-size:92px;font-weight:620;letter-spacing:-.03em;color:#fff;line-height:1}
+#statNum{font-family:Jakarta,system-ui,sans-serif;font-size:92px;font-weight:620;letter-spacing:-.03em;color:#fff;line-height:1}
 #statText{max-width:300px;margin:10px auto 0;color:rgba(255,255,255,.85);line-height:1.6}
 #caixa .ph{height:340px;border-radius:30px;overflow:hidden;margin-bottom:24px}
 .check{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:0;font-weight:800;font-size:15px;line-height:1.45}
 .check i{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--baby);color:#000;display:grid;place-items:center;font-style:normal;font-weight:900}
 .step{display:flex;gap:16px;padding:18px 0;border-bottom:0;align-items:flex-start}
 .step b.n{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-size:18px}
-.step h3{font-family:Fraunces,serif;font-size:18px;font-weight:620}.step p{color:var(--mut);line-height:1.55;margin-top:3px;font-size:14px}
+.step h3{font-family:Jakarta,system-ui,sans-serif;font-size:18px;font-weight:620}.step p{color:var(--mut);line-height:1.55;margin-top:3px;font-size:14px}
 #galeria{overflow:hidden}
 .galGrid{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-top:24px}
 .galGrid figure{border-radius:26px;overflow:hidden;height:300px}
@@ -98,7 +99,7 @@ input[type=range]{width:100%;accent-color:#000;height:34px}
 .field{width:100%;border:0;background:#f6f6f6;border-radius:16px;padding:15px 16px;font:inherit;margin-top:12px;background:#fff;color:var(--ink)}
 .field:focus{outline:2px solid var(--pink);border-color:transparent}
 footer{padding:120px 22px 48px;background:linear-gradient(180deg,#fff 0%,#555 34%,#000 62%);color:#fff;text-align:center}
-footer .fl{font-family:Fraunces,serif;font-size:30px;font-weight:700;letter-spacing:-.02em}footer .fl b{color:var(--pink)}
+footer .fl{font-family:Jakarta,system-ui,sans-serif;font-size:30px;font-weight:700;letter-spacing:-.02em}footer .fl b{color:var(--pink)}
 footer p{color:rgba(255,255,255,.78);font-size:14px;line-height:1.7;margin-top:8px}
 footer a{color:var(--pink);font-weight:900;text-decoration:none}
 .sheetWrap{position:fixed;inset:0;z-index:70;background:rgba(36,26,30,.45);opacity:0;pointer-events:none;transition:opacity .3s}
@@ -107,7 +108,7 @@ footer a{color:var(--pink);font-weight:900;text-decoration:none}
 .sheetWrap.open .sheet{transform:none}
 .grab{width:46px;height:5px;border-radius:99px;background:#ddd3d7;margin:2px auto 16px}
 .sheet .ph{height:270px;border-radius:24px;overflow:hidden}
-.sheet h3{font-family:Fraunces,serif;font-size:24px;font-weight:620;margin-top:16px}
+.sheet h3{font-family:Jakarta,system-ui,sans-serif;font-size:24px;font-weight:620;margin-top:16px}
 .sheet .desc{color:var(--mut);line-height:1.6;margin:7px 0 12px}
 .sheet ul{list-style:none;margin-bottom:18px}
 .sheet li{padding:9px 0;border-bottom:0;font-weight:800;font-size:15px}
@@ -137,7 +138,7 @@ header{background:rgba(0,0,0,.92);color:#fff}
 #menu.open nav a:nth-child(2){transition-delay:.06s}#menu.open nav a:nth-child(3){transition-delay:.12s}
 #menu.open nav a:nth-child(4){transition-delay:.18s}#menu.open nav a:nth-child(5){transition-delay:.24s}
 #menu.open nav a:nth-child(6){transition-delay:.3s}
-.ageDot{color:#fff}.ageDot i{display:grid;place-items:center;background:#161616;border:0;box-shadow:0 0 0 2px var(--pink);font-family:Fraunces,serif;font-size:19px;font-style:normal;color:var(--pink)}
+.ageDot{color:#fff}.ageDot i{display:grid;place-items:center;background:#161616;border:0;box-shadow:0 0 0 2px var(--pink);font-family:Jakarta,system-ui,sans-serif;font-size:19px;font-style:normal;color:var(--pink)}
 #hero{background:#000;height:calc(100svh - 94px)}
 #heroVideo{object-position:50% 30%}
 #heroPanel{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 42%,#000 88%);color:#fff;padding:90px 24px 30px}
@@ -146,7 +147,7 @@ header{background:rgba(0,0,0,.92);color:#fff}
 .cta:after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
 @keyframes shine{0%,55%{left:-70%}90%,100%{left:130%}}
 .marquee{overflow:hidden;background:#000;padding:14px 0 4px}
-.marquee .track{display:flex;gap:34px;width:max-content;animation:mq 22s linear infinite;font-family:Fraunces,serif;font-size:19px;color:#fff;white-space:nowrap}
+.marquee .track{display:flex;gap:34px;width:max-content;animation:mq 22s linear infinite;font-family:Jakarta,system-ui,sans-serif;font-size:19px;color:#fff;white-space:nowrap}
 .marquee .track b{color:var(--pink);font-weight:620}
 @keyframes mq{to{transform:translateX(-50%)}}
 h2{position:relative;display:inline-block}
@@ -156,7 +157,7 @@ h2:after{content:"";position:absolute;left:0;bottom:-7px;height:4px;width:0;bord
 .rv-l{transform:translateX(-42px)}.rv-r{transform:translateX(42px)}.rv-z{transform:scale(.92) translateY(24px)}
 .rv.in{transform:none}
 .agePick{color:#fff}
-.agePick i{display:grid;place-items:center;background:#161616;border:0;box-shadow:0 8px 22px rgba(0,0,0,.6),inset 0 0 0 2px #2a2a2a;font-family:Fraunces,serif;font-size:23px;font-style:normal;color:var(--pink);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,background .3s}
+.agePick i{display:grid;place-items:center;background:#161616;border:0;box-shadow:0 8px 22px rgba(0,0,0,.6),inset 0 0 0 2px #2a2a2a;font-family:Jakarta,system-ui,sans-serif;font-size:23px;font-style:normal;color:var(--pink);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,background .3s}
 .agePick.on{color:var(--pink)}
 .agePick.on i{background:var(--grad);color:#000;box-shadow:0 0 0 3px #000,0 0 0 5px var(--pink),0 14px 30px rgba(255,93,143,.4);transform:translateY(-6px) scale(1.06)}
 #ruler{background:#141414;box-shadow:0 18px 40px rgba(0,0,0,.65)}
@@ -164,7 +165,7 @@ input[type=range]{accent-color:var(--pinkd)}
 #rec b{color:var(--pink)}#rulerAge b{color:var(--pink)}#recOpen{color:#fff!important}
 #kitsRail{scroll-snap-type:none;overflow-x:auto;padding:34px 22px 26px;cursor:grab}
 .kit{flex:0 0 74%;background:#141414;color:#fff;box-shadow:0 22px 46px rgba(0,0,0,.7);position:relative;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.kit .ghost{position:absolute;right:12px;bottom:64px;font-family:Fraunces,serif;font-size:86px;line-height:1;color:rgba(255,143,171,.16);pointer-events:none}
+.kit .ghost{position:absolute;right:12px;bottom:64px;font-family:Jakarta,system-ui,sans-serif;font-size:86px;line-height:1;color:rgba(255,143,171,.16);pointer-events:none}
 .kit .age{background:var(--grad);color:#000;box-shadow:0 8px 20px rgba(255,93,143,.45)}
 .kit .price{color:var(--pink)}
 .add{background:var(--grad);color:#000;box-shadow:0 10px 24px rgba(255,93,143,.45)}
@@ -190,7 +191,7 @@ input[type=range]{accent-color:var(--pinkd)}
 .galGrid figure{border-radius:30px 90px 30px 30px;box-shadow:0 20px 44px rgba(0,0,0,.7)}
 .galGrid .col figure{height:300px;border-radius:90px 30px 30px 30px}
 .voice{background:#141414;box-shadow:0 16px 36px rgba(0,0,0,.65);border-radius:30px 60px 30px 30px}
-.voice .ph{display:grid;place-items:center;background:var(--grad);color:#000;font-family:Fraunces,serif;font-size:30px;font-weight:700}
+.voice .ph{display:grid;place-items:center;background:var(--grad);color:#000;font-family:Jakarta,system-ui,sans-serif;font-size:30px;font-weight:700}
 .voice b{color:var(--pink)}
 .faq button{color:#fff}.faq button span{color:var(--pink)}
 .field{background:#1a1a1a;color:#fff}
@@ -221,35 +222,35 @@ header{background:rgba(255,255,255,.97);color:#000}
 /* ===== v8: fonte Petrona, escritas menores, marcas a passar ===== */
 #logo{font-size:25px}
 #heroEyebrow{font-size:10.5px;animation:heroTxt .9s cubic-bezier(.2,.8,.2,1) both .1s}
-#heroTitle{font-family:Petrona,serif;font-size:29px;line-height:1.12;font-weight:600;letter-spacing:0;margin:6px 0 14px}
+#heroTitle{font-family:Jakarta,system-ui,sans-serif;font-size:29px;line-height:1.12;font-weight:600;letter-spacing:0;margin:6px 0 14px}
 #heroTitle .hw{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(22px) rotate(1.5deg);animation:wordIn .85s cubic-bezier(.2,.8,.2,1) forwards}
 #heroTitle .hw:last-child{font-style:italic;color:var(--pinkd)}
 @keyframes wordIn{to{opacity:1;filter:none;transform:none}}
 @keyframes heroTxt{from{opacity:0;transform:translateY(14px);letter-spacing:.3em}to{opacity:1;transform:none}}
 #heroPanel .cta{animation:heroTxt .9s cubic-bezier(.2,.8,.2,1) both .95s;font-size:14.5px;padding:13px 23px}
-h2{font-family:Petrona,serif;font-size:23px;font-weight:600}
+h2{font-family:Jakarta,system-ui,sans-serif;font-size:23px;font-weight:600}
 .sub{font-size:14px}
 section{padding:44px 22px}
 #menu nav a{font-size:23px}
 .marquee{padding:16px 0 6px}
 .marquee .track{font-size:16px;align-items:center;gap:26px;animation-duration:26s}
 .marquee .brand{white-space:nowrap;color:#fff;opacity:.92}
-.marquee .b0{font-family:Petrona,serif;font-weight:600;letter-spacing:.22em;font-size:15px}
-.marquee .b1{font-family:Petrona,serif;font-style:italic;font-size:19px;color:var(--pink)}
+.marquee .b0{font-family:Jakarta,system-ui,sans-serif;font-weight:600;letter-spacing:.22em;font-size:15px}
+.marquee .b1{font-family:Jakarta,system-ui,sans-serif;font-style:italic;font-size:19px;color:var(--pink)}
 .marquee .b2{font-weight:700;letter-spacing:.3em;font-size:13px}
-.marquee .b3{font-family:Petrona,serif;font-style:italic;font-size:18px}
+.marquee .b3{font-family:Jakarta,system-ui,sans-serif;font-style:italic;font-size:18px}
 .marquee .b4{font-weight:700;letter-spacing:.06em}
-.marquee .b5{font-family:Petrona,serif;font-size:17px;letter-spacing:.12em}
+.marquee .b5{font-family:Jakarta,system-ui,sans-serif;font-size:17px;letter-spacing:.12em}
 .marquee .bdot{color:var(--pink);font-size:11px}
-.kit h3{font-family:Petrona,serif;font-size:19px;font-weight:600}
+.kit h3{font-family:Jakarta,system-ui,sans-serif;font-size:19px;font-weight:600}
 .kit p{font-size:13.5px}
 .price{font-size:17px}
-#statNum{font-family:Petrona,serif;font-size:62px}
+#statNum{font-family:Jakarta,system-ui,sans-serif;font-size:62px}
 #rulerAge{font-size:18px}
 .step h3{font-size:16.5px}.step p{font-size:13.5px}
 .voice p{font-size:14px}
 .faq button{font-size:15px}
-.sheet h3{font-family:Petrona,serif;font-size:21px;font-weight:600}
+.sheet h3{font-family:Jakarta,system-ui,sans-serif;font-size:21px;font-weight:600}
 footer .fl{font-size:26px}
 @media (prefers-reduced-motion:reduce){#heroTitle .hw,#heroEyebrow,#heroPanel .cta{animation:none;opacity:1;filter:none;transform:none}}
 
@@ -267,7 +268,7 @@ header{position:fixed;left:0;right:0;top:0;grid-template-columns:48px 1fr;backgr
 @keyframes heroZoomOut{from{transform:scale(1.08);filter:brightness(.55)}to{transform:scale(1);filter:brightness(1)}}
 #heroShade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.18) 26%,rgba(26,5,16,.34) 52%,rgba(0,0,0,.72) 82%,#000 100%)}
 #heroName{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;padding:0 20px}
-#heroName .nm{font-family:Petrona,serif;font-weight:600;font-size:64px;letter-spacing:.02em;color:#fff;text-shadow:0 6px 34px rgba(0,0,0,.75),0 2px 10px rgba(0,0,0,.8);line-height:1}
+#heroName .nm{font-family:Jakarta,system-ui,sans-serif;font-weight:600;font-size:64px;letter-spacing:.02em;color:#fff;text-shadow:0 6px 34px rgba(0,0,0,.75),0 2px 10px rgba(0,0,0,.8);line-height:1}
 #heroName .nm .hl{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(46px) scale(.82) rotate(-4deg);animation:nameIn 1s cubic-bezier(.16,1.2,.3,1) forwards}
 #heroName .nm .hl.dot{color:var(--pink)}
 @keyframes nameIn{60%{opacity:1;filter:blur(0)}to{opacity:1;filter:none;transform:none}}
@@ -313,6 +314,36 @@ footer{padding:52px 22px 40px}footer .fl{font-size:22px}footer p{font-size:12.5p
 .qty button{border:1.5px solid #3a3a3a;box-shadow:0 3px 0 #000}
 #toast{background:var(--grad);color:#fff;border:1.5px solid rgba(255,255,255,.6);box-shadow:0 5px 0 #2a0f1c,0 14px 30px rgba(0,0,0,.55)}
 @media (prefers-reduced-motion:reduce){#heroImg,#heroName .nm .hl,#heroName .rule,#heroScroll{animation:none;opacity:1;filter:none;transform:none}#heroName .rule{width:92px}}
+
+/* ===== v10: fonte profissional, hero inteiro sem zoom, sem cesto no topo, brinquedos em scroll ===== */
+body{font-family:Jakarta,system-ui,sans-serif}
+h2,#heroName .nm,.kit h3,.toy h3,#menu nav a{font-weight:800;letter-spacing:-.02em}
+#basketBtn{display:none!important}
+header{grid-template-columns:48px 1fr}
+#hero{background:#000;height:min(100svh,150vw);min-height:0}
+#heroMedia{background:#000}
+#heroMedia{inset:0}
+#heroImg{object-fit:contain;object-position:50% 50%;background:transparent;animation:heroFade 1.2s ease both}
+@keyframes heroFade{from{opacity:0}to{opacity:1}}
+#heroShade{background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 62%,rgba(0,0,0,.55) 88%,#000 100%)}
+#heroName .nm{font-size:58px}
+#menuCart{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;font-size:20px;font-weight:800;letter-spacing:-.03em;padding:9px 0;color:#000}
+#menuCart b{background:var(--grad);color:#fff;font-size:12px;min-width:24px;height:24px;border-radius:99px;display:grid;place-items:center;padding:0 7px}
+#brinquedos{padding:30px 0 8px}
+#brinquedos h2,#brinquedos .sub{padding:0 20px}
+#toysRail{display:flex;gap:14px;overflow-x:auto;padding:20px 20px 22px;scrollbar-width:none;cursor:grab}
+#toysRail::-webkit-scrollbar{display:none}
+.toy{flex:0 0 64%;background:linear-gradient(165deg,#241019,#12060c 70%);border:1.5px solid rgba(217,138,169,.35);border-radius:28px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.toy:nth-child(3n+2){transform:translateY(10px)}
+.toy .ph{height:248px;background:linear-gradient(180deg,#f6ece2,#e9d9c8);position:relative}
+.toy .ph img{object-fit:contain}
+.toy .age{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:700;padding:6px 11px;border-radius:99px;backdrop-filter:blur(4px)}
+.toy .bd{padding:15px 16px 17px;color:#fff}
+.toy h3{font-size:17px}
+.toy p{font-size:12.5px;color:#d8c3cc;line-height:1.5;min-height:37px;margin:5px 0 11px}
+.toy .row{display:flex;align-items:center;gap:9px}
+.toy .price{font-size:15px;font-weight:800;margin-right:auto;color:#fff}
+@media (prefers-reduced-motion:reduce){#heroImg{animation:none}}
 </style></head><body>
 <div id="announce"></div>
 <header>
@@ -321,15 +352,17 @@ footer{padding:52px 22px 40px}footer .fl{font-size:22px}footer p{font-size:12.5p
  <button class="iconbtn" id="basketBtn" aria-label="Cesto">🧺<span id="basketCount">0</span></button>
 </header>
 <div id="menu">
- <div class="top"><div id="menuLogo" style="font-family:Fraunces,serif;font-size:28px;font-weight:700;letter-spacing:-.02em"></div>
+ <div class="top"><div id="menuLogo" style="font-family:Jakarta,system-ui,sans-serif;font-size:28px;font-weight:700;letter-spacing:-.02em"></div>
  <button class="iconbtn" id="menuClose" aria-label="Fechar">✕</button></div>
  <nav>
+  <a href="#brinquedos">Brinquedos <span>→</span></a>
   <a href="#idade">Por idade <span>→</span></a>
   <a href="#kits">Kits <span>→</span></a>
   <a href="#caixa">A caixa <span>→</span></a>
   <a href="#como">Como funciona <span>→</span></a>
   <a href="#maes">Mães <span>→</span></a>
   <a href="#falar">Falar connosco <span>→</span></a>
+ <button id="menuCart" type="button">Cesto <b id="menuCartCount">0</b></button>
  </nav>
  <div class="ages" id="menuAges"></div>
 </div>
@@ -339,6 +372,9 @@ footer{padding:52px 22px 40px}footer .fl{font-size:22px}footer p{font-size:12.5p
  <div id="heroName"><div><div class="nm" id="heroNameTxt"></div><div class="rule"></div></div></div>
  <div id="heroScroll" aria-hidden="true"></div>
 </div>
+<section id="brinquedos"><h2 id="secToys" class="rv"></h2><p class="sub rv">A passar sozinho — toque num brinquedo para ver.</p>
+ <div id="toysRail"></div>
+</section>
 <div class="marquee" aria-hidden="true"><div class="track" id="mqTrack"></div></div>
 <section id="idade" class="rv"><h2 id="secAge"></h2>
  <div id="ageRail"></div>
@@ -377,12 +413,12 @@ const D=kuboLoad(), $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let cart=[];try{cart=JSON.parse(localStorage.getItem("kubo_cart")||"[]")}catch(e){}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2400)}
-function saveCart(){$("basketCount").textContent=cart.reduce((a,c)=>a+c.qty,0);localStorage.setItem("kubo_cart",JSON.stringify(cart))}
+function saveCart(){const n=cart.reduce((a,c)=>a+c.qty,0);$("basketCount").textContent=n;const mc=$("menuCartCount");if(mc)mc.textContent=n;localStorage.setItem("kubo_cart",JSON.stringify(cart))}
 $("announce").textContent=D.announce;
 const logoHtml=D.logoImg?`<img src="${esc(D.logoImg)}" alt="">`:esc(D.logoText)+"<b>.</b>";
 $("logo").innerHTML=logoHtml;$("menuLogo").innerHTML=logoHtml;$("footLogo").innerHTML=logoHtml;
 $("heroNameTxt").innerHTML=(D.logoText+".").split("").map((c,i)=>`<span class="hl${c==="."?" dot":""}" style="animation-delay:${.35+i*.13}s">${esc(c)}</span>`).join("");
-$("secAge").textContent=D.secAge;$("secKits").textContent=D.secKits;$("secInside").textContent=D.secInside;
+$("secToys").textContent=D.secToys||"Brinquedos de madeira";$("secAge").textContent=D.secAge;$("secKits").textContent=D.secKits;$("secInside").textContent=D.secInside;
 $("secHow").textContent=D.secHow;$("secGallery").textContent=D.secGallery;$("secVoices").textContent=D.secVoices;
 $("secFaq").textContent=D.secFaq;$("insideText").textContent=D.insideText;$("statText").textContent=D.statText;
 $("insideImg").src=D.insideImg;
@@ -418,6 +454,21 @@ $("kitsRail").innerHTML=D.kits.map(kitCard).join("")+D.kits.map(kitCard).join(""
  addEventListener("pointerup",()=>down=false);
  (function tick(){if(!down&&half>0){rail.scrollLeft+=0.65;if(rail.scrollLeft>=half)rail.scrollLeft-=half}
   requestAnimationFrame(tick)})();})();
+
+const toyCard=(t)=>`<article class="toy">
+ <div class="ph"><img src="${esc(t.img)}" alt=""><span class="age">${esc(t.age)}</span></div>
+ <div class="bd"><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p>
+ <div class="row"><span class="price">${mt(t.price)}</span>
+ <button class="ghostbtn" style="width:auto;padding:10px" data-open="${t.id}">Ver</button>
+ <button class="add" data-add="${t.id}" aria-label="Adicionar">+</button></div></div></article>`;
+$("toysRail").innerHTML=(D.toys||[]).map(toyCard).join("")+(D.toys||[]).map(toyCard).join("");
+(function(){const rail=$("toysRail");let half=0,down=false,sx=0,sl=0;
+ const measure=()=>{half=rail.scrollWidth/2};measure();addEventListener("resize",measure);setTimeout(measure,600);
+ rail.addEventListener("pointerdown",e=>{down=true;sx=e.clientX;sl=rail.scrollLeft});
+ addEventListener("pointermove",e=>{if(down)rail.scrollLeft=sl-(e.clientX-sx)});
+ addEventListener("pointerup",()=>down=false);
+ (function tick(){if(!down&&half>0){rail.scrollLeft+=0.7;if(rail.scrollLeft>=half)rail.scrollLeft-=half}
+  requestAnimationFrame(tick)})();})();
 $("checks").innerHTML=D.checks.map(c=>`<div class="check"><i>✓</i>${esc(c)}</div>`).join("");
 $("steps").innerHTML=D.steps.map((s,i)=>`<div class="step"><b class="n">${i+1}</b><div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></div>`).join("");
 $("galGrid").innerHTML=`<figure><video id="galVideo" autoplay muted loop playsinline poster="${esc(D.gallery[0]||"")}"></video></figure>
@@ -430,7 +481,7 @@ document.querySelectorAll(".faq button").forEach(b=>b.onclick=()=>b.parentElemen
 function openSheet(id){$(id).classList.add("open")}
 function closeSheets(){document.querySelectorAll(".sheetWrap").forEach(w=>w.classList.remove("open"))}
 document.querySelectorAll(".sheetWrap").forEach(w=>w.addEventListener("click",e=>{if(e.target===w)closeSheets()}));
-function openDetail(id){const k=D.kits.find(x=>x.id===id);if(!k)return;
+function openDetail(id){const k=[...D.kits,...(D.toys||[])].find(x=>x.id===id);if(!k)return;
  $("detailBody").innerHTML=`<div class="ph"><img src="${esc(k.img)}" alt=""></div>
  <h3>${esc(k.name)} <span style="color:#000;background:var(--baby);padding:3px 10px;border-radius:99px;font-size:13px">${esc(k.age)}</span></h3>
  <p class="desc">${esc(k.desc)}</p><ul>${k.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
@@ -449,8 +500,8 @@ document.querySelectorAll("#menuAges .ageDot").forEach(b=>b.onclick=()=>{$("menu
 function renderCart(){const body=$("cartBody");
  if(!cart.length){body.innerHTML=`<h3>O cesto está vazio</h3><p class="desc">Escolha um kit pela idade do seu filho.</p>
   <button class="bigbtn" onclick="closeSheets();document.getElementById('kits').scrollIntoView({behavior:'smooth'})">Ver kits</button>`;return}
- const sub=cart.reduce((a,c)=>a+D.kits.find(k=>k.id===c.id).price*c.qty,0);
- body.innerHTML=`<h3>O seu cesto</h3>`+cart.map(c=>{const k=D.kits.find(x=>x.id===c.id);return `<div class="cartLine">
+ const ALL=[...D.kits,...(D.toys||[])];const sub=cart.reduce((a,c)=>a+ALL.find(k=>k.id===c.id).price*c.qty,0);
+ body.innerHTML=`<h3>O seu cesto</h3>`+cart.map(c=>{const k=[...D.kits,...(D.toys||[])].find(x=>x.id===c.id);return `<div class="cartLine">
   <div class="ph"><img src="${esc(k.img)}" alt=""></div>
   <div><h4>${esc(k.name)}</h4><small>${esc(k.age)} · ${mt(k.price)}</small></div>
   <div class="qty"><button data-dec="${k.id}">−</button>${c.qty}<button data-inc="${k.id}">+</button></div></div>`}).join("")
@@ -468,7 +519,7 @@ function renderCart(){const body=$("cartBody");
  $("orderForm").onsubmit=e=>{e.preventDefault();
   const order={id:Date.now(),date:new Date().toISOString(),name:$("oName").value.trim(),
    phone:$("oPhone").value.trim(),addr:$("oAddr").value.trim(),status:"Nova",
-   items:cart.map(c=>({id:c.id,name:D.kits.find(k=>k.id===c.id).name,qty:c.qty,price:D.kits.find(k=>k.id===c.id).price})),
+   items:cart.map(c=>{const k=[...D.kits,...(D.toys||[])].find(x=>x.id===c.id);return{id:c.id,name:k.name,qty:c.qty,price:k.price}}),
    total:sub+D.delivery};
   const orders=kuboList("kubo_orders");orders.unshift(order);kuboSetList("kubo_orders",orders);
   const clients=kuboList("kubo_clients");
@@ -478,6 +529,7 @@ function renderCart(){const body=$("cartBody");
    <p>Obrigado, ${esc(order.name.split(" ")[0])}. Vamos confirmar pelo WhatsApp ${esc(order.phone)}.<br>Total: <b>${mt(order.total)}</b></p>
    <button class="bigbtn" style="margin-top:20px" onclick="closeSheets()">Continuar</button></div>`}}
 $("basketBtn").onclick=()=>{renderCart();openSheet("cartWrap")};
+$("menuCart").onclick=()=>{$("menu").classList.remove("open");renderCart();openSheet("cartWrap")};
 saveCart();
 $("chatForm").onsubmit=e=>{e.preventDefault();
  const msgs=kuboList("kubo_chat");msgs.unshift({id:Date.now(),date:new Date().toISOString(),
@@ -485,13 +537,12 @@ $("chatForm").onsubmit=e=>{e.preventDefault();
  kuboSetList("kubo_chat",msgs);e.target.reset();$("chatOk").style.display="block";toast("Mensagem enviada ✓")};
 $("mqTrack").innerHTML=Array(2).fill((D.brands||[]).map((w,i)=>`<span class="brand b${i%6}">${esc(w)}</span><b class="bdot">•</b>`).join("")).join("");
 document.querySelectorAll("section.rv").forEach((el,i)=>el.classList.add(["rv-l","rv-r","rv-z"][i%3]));
-addEventListener("scroll",()=>{const y=scrollY;if(y<900)hv.style.transform=`translateY(${y*0.08}px)`},{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io2.disconnect();
  let n=0;const t=setInterval(()=>{n+=3;if(n>=90){n=90;clearInterval(t)}$("statNum").textContent=n+"%"},28)}),{threshold:.4});
 io2.observe($("stat"));
-</script><script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script><script src="a10.js"></script>
+</script><script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script><script src="a10.js"></script><script src="a11.js"></script><script src="a12.js"></script><script src="a13.js"></script><script src="a14.js"></script><script src="a15.js"></script><script src="a16.js"></script><script src="a17.js"></script>
 <script>(function(){var A=window.__A||{};
 function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return A[k]||m})}
 function fixEl(el){if(!el||el.nodeType!==1)return;

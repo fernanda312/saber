@@ -1,14 +1,17 @@
 <!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>kubo — Admin da loja</title>
 <style>
-@font-face{font-family:Fraunces;src:url(asset:0);font-weight:400 900}
-@font-face{font-family:Quicksand;src:url(asset:3);font-weight:400 700}
+@font-face{font-family:Jakarta;src:url(asset:0);font-weight:400}
+@font-face{font-family:Jakarta;src:url(asset:1);font-weight:500}
+@font-face{font-family:Jakarta;src:url(asset:2);font-weight:600}
+@font-face{font-family:Jakarta;src:url(asset:3);font-weight:700}
+@font-face{font-family:Jakarta;src:url(asset:4);font-weight:800}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#000;--forest:#000;--sage:#fdeef3;--sage2:#f3c3d4;--clay:#000;--cream:#ffffff;--mut:#5c5c5c;--line:#efefef;--grad:linear-gradient(120deg,#000 0%,#262626 100%)}
-body{font-family:Quicksand,system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+body{font-family:Jakarta,system-ui,sans-serif;background:var(--cream);color:var(--ink)}
 .top{background:var(--grad);color:#fff;padding:20px}
 .top-in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{font-family:Fraunces,serif;font-size:30px;font-weight:700;letter-spacing:-.03em}.logo i{font-style:normal;color:#e79ebb}
+.logo{font-family:Jakarta,system-ui,sans-serif;font-size:30px;font-weight:700;letter-spacing:-.03em}.logo i{font-style:normal;color:#e79ebb}
 .top p{opacity:.85;font-weight:700;font-size:14px}
 .top a{margin-left:auto;background:#fff;color:var(--forest);font-weight:900;padding:10px 18px;border-radius:999px;text-decoration:none}
 .tabs{position:sticky;top:0;z-index:5;background:rgba(251,247,240,.95);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--line)}
@@ -19,7 +22,7 @@ body{font-family:Quicksand,system-ui,sans-serif;background:var(--cream);color:va
 .tab b{background:var(--clay);color:#fff;border-radius:99px;padding:1px 8px;font-size:12px;margin-left:6px}
 main{max-width:980px;margin:0 auto;padding:26px 16px 90px}
 .card{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:22px;margin-bottom:18px}
-.card h2{font-family:Fraunces,serif;font-size:22px;font-weight:620;color:var(--forest);margin-bottom:6px}
+.card h2{font-family:Jakarta,system-ui,sans-serif;font-size:22px;font-weight:620;color:var(--forest);margin-bottom:6px}
 .card .hint{color:var(--mut);font-weight:600;font-size:14px;margin-bottom:16px;line-height:1.5}
 .grid{display:grid;gap:14px}.grid2{display:grid;gap:14px}
 @media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
@@ -72,7 +75,7 @@ let D=kuboLoad();const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),2600)}
 $("logoTop").innerHTML=esc(D.logoText)+"<i>.</i>";
-const TABS=[["loja","Loja"],["hero","Início"],["seccoes","Secções"],["kits","Kits"],["encomendas","Encomendas"],["clientes","Clientes"],["chat","Mensagens"]];
+const TABS=[["loja","Loja"],["hero","Início"],["seccoes","Secções"],["kits","Kits"],["brinquedos","Brinquedos"],["encomendas","Encomendas"],["clientes","Clientes"],["chat","Mensagens"]];
 let cur="loja";
 function renderTabs(){const n=kuboList("kubo_orders").filter(o=>o.status==="Nova").length;
  $("tabs").innerHTML=TABS.map(([id,label])=>`<button class="tab ${cur===id?"on":""}" onclick="go('${id}')">${label}${id==="encomendas"&&n?`<b>${n}</b>`:""}</button>`).join("")}
@@ -98,7 +101,7 @@ function render(){const m=$("main");let h="";
   ${D.heroImgs.map((im,i)=>IMG("Foto do início "+(i+1),"heroImgs."+i,im)).join("")}
   </div></div>`}
  if(cur==="seccoes"){h=`<div class="card"><h2>Títulos e textos das secções</h2><p class="hint">Tudo o que se lê no site, secção a secção.</p><div class="grid">
-  <div class="grid2">${F("Título — idade","secAge",D.secAge)}${F("Título — kits","secKits",D.secKits)}</div>
+  <div class="grid2">${F("Título — idade","secAge",D.secAge)}${F("Título — kits","secKits",D.secKits)}${F("Título — brinquedos","secToys",D.secToys||"Brinquedos de madeira")}</div>
   <div class="grid2">${F("Título — caixa","secInside",D.secInside)}${F("Título — como funciona","secHow",D.secHow)}</div>
   <div class="grid2">${F("Título — galeria","secGallery",D.secGallery)}${F("Título — mães","secVoices",D.secVoices)}</div>
   ${F("Título — perguntas","secFaq",D.secFaq)}
@@ -134,6 +137,16 @@ function render(){const m=$("main");let h="";
    ${IMG("Foto do kit","kits."+i+".img",k.img)}
    </div></div>`).join("")+
   `<button class="btn green" onclick="addKit()">+ Adicionar kit</button>`}
+ if(cur==="brinquedos"){h=(D.toys||[]).map((t,i)=>`<div class="card"><div class="kit-head"><img src="${esc(t.img)}" alt="">
+   <div style="flex:1"><h3>${esc(t.name)}</h3><span>${esc(t.age)} · ${mt(t.price)}</span></div>
+   <button class="btn danger small" onclick="delToy(${i})">Apagar</button></div><div class="grid">
+   <div class="grid2">${F("Nome","toys."+i+".name",t.name)}${F("Idade (texto)","toys."+i+".age",t.age)}</div>
+   ${F("Preço (MT)","toys."+i+".price",t.price,{type:"number"})}
+   ${F("Descrição curta","toys."+i+".desc",t.desc,{area:1})}
+   ${F("Detalhes (um por linha)","toys."+i+".items",lines(t.items),{area:1,rows:3})}
+   ${IMG("Foto do brinquedo","toys."+i+".img",t.img)}
+   </div></div>`).join("")+
+  `<button class="btn green" onclick="addToy()">+ Adicionar brinquedo</button>`}
  if(cur==="encomendas"){const orders=kuboList("kubo_orders");
   h=`<div class="card"><h2>Encomendas</h2><p class="hint">Pedidos feitos no site. Mude o estado à medida que entrega.</p>`+
   (orders.length?orders.map((o,i)=>`<div class="order"><div class="order-top">
@@ -185,6 +198,10 @@ function bindImgs(){document.querySelectorAll("[data-img]").forEach(inp=>inp.onc
 window.addKit=()=>{collect();const id=Math.max(0,...D.kits.map(k=>k.id))+1;
  D.kits.push({id,name:"Kit Novo",age:"0–3 meses",min:0,max:3,price:2500,img:D.heroImgs[0],color:"#dce9d6",desc:"Descreva este kit.",items:["Brinquedo de madeira","Livro","Guia dos pais"]});
  render();toast("Kit adicionado — preencha e guarde")};
+window.addToy=()=>{collect();D.toys=D.toys||[];const id=Math.max(100,...D.toys.map(t=>t.id))+1;
+ D.toys.push({id,name:"Brinquedo Novo",age:"12 meses +",price:1200,img:D.heroImgs[0],desc:"Descreva este brinquedo.",items:["Madeira natural"]});
+ render();toast("Brinquedo adicionado — preencha e guarde")};
+window.delToy=i=>{collect();if(confirm("Apagar este brinquedo?")){D.toys.splice(i,1);render()}};
 window.delKit=i=>{collect();if(confirm("Apagar este kit?")){D.kits.splice(i,1);render()}};
 window.delGallery=i=>{collect();D.gallery.splice(i,1);render()};
 window.setStatus=(i,s)=>{const o=kuboList("kubo_orders");o[i].status=s;kuboSetList("kubo_orders",o);renderTabs();render();toast("Estado atualizado ✓")};
@@ -195,7 +212,7 @@ window.saveReply=i=>{const c=kuboList("kubo_chat");c[i].reply=$("reply-"+i).valu
 $("saveBtn").onclick=()=>{collect();kuboSave(D);$("logoTop").innerHTML=esc(D.logoText)+"<i>.</i>";
  toast("Guardado ✓ O site já mostra as alterações.");renderTabs();render()};
 renderTabs();render();
-</script><script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script><script src="a10.js"></script>
+</script><script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script><script src="a10.js"></script><script src="a11.js"></script><script src="a12.js"></script><script src="a13.js"></script><script src="a14.js"></script><script src="a15.js"></script><script src="a16.js"></script><script src="a17.js"></script>
 <script>(function(){var A=window.__A||{};
 function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return A[k]||m})}
 function fixEl(el){if(!el||el.nodeType!==1)return;
