@@ -258,7 +258,7 @@ h1,h2,h3,.dept h2,.cardsSec h2,.pack h2,.insc h2,.hero h1,.sheet h3{text-transfo
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="light" id="light" onclick="this.classList.remove('open')"><img id="lightImg" alt="Dança em movimento" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
 <div class="admin" id="admin"></div>
-<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script>
+<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script>
 <script>
 const IMG=n=>(window.__IMG&&window.__IMG[n])||(String(n).startsWith('data:')?n:'assets-v4/'+n+'.jpg');
 const DEF={
@@ -267,7 +267,7 @@ hero:['hero-1','hero-2','hero-3'],
 histEyebrow:'Legado em movimento',histTxt:'Do primeiro palco aos alunos de hoje: a RITMA partilha a cultura e a alegria da dança através de espetáculos, formação, aulas e programas para a comunidade.',histImg:'manif',histBtn:'A nossa história',
 palcoEyebrow:'Palco',palcoImg:'palco-1',palcoBtn:'Próximos espetáculos',
 formaEyebrow:'Formação',formaTit:'Escola Ritma',formaTxt:'A escola oficial da RITMA oferece formação de alto nível num ambiente acolhedor, para alunos dos 3 aos 25 anos.',formaImg:'forma-1',formaBtn:'Saber mais',
-comEyebrow:'Comunidade',comTit:'Dança para a comunidade',comTxt:'Através da escola e dos programas comunitários, inspiramos pessoas de todas as idades a descobrir a sua criatividade e a alegria de dançar.',comImg:'forma-2',comBtn:'Ver programas',
+comEyebrow:'Comunidade',comTit:'Dança para a comunidade',comTxt:'Através da escola e dos programas comunitários, inspiramos pessoas de todas as idades a descobrir a sua criatividade e a alegria de dançar.',comImg:'com-1',comBtn:'Ver programas',
 aulasEyebrow:'Aulas',aulasTit:'Aulas abertas',aulasTxt:'Aulas abertas para todas as idades, origens e níveis de experiência, com professores que dançam e ensinam com o coração.',aulasImg:'aula-contemp',aulasBtn:'Ver todas as aulas',
 repEyebrow:'Repertório atual',repBtn:'Ver em palco',
 repTabs:[{nome:'Companhia Ritma',img:'palco-2',titulos:['Terra em Movimento','Raízes','Noite Vermelha']},
@@ -296,7 +296,7 @@ pacotes:[
 {nome:'Livre',desc:'Todas as modalidades, horário livre. O preferido dos alunos.',preco:4500}],
 taxa:500,packImg:'extra-1',inscImg:'extra-2',whats:'258840000000',telefone:'+258 84 000 0000',email:'ola@ritma.exemplo',morada:'Avenida Exemplo, nº 00',
 inscricoes:[],newsletter:[],chat:[{de:'escola',txt:'Olá! Bem-vindo à RITMA. Pergunta o que quiseres sobre aulas e horários.'}]};
-let D;try{D=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem('ritma4')||'{}'))}catch(e){D=structuredClone(DEF)}
+let D;try{D=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem('ritma4')||'{}'))}catch(e){D=structuredClone(DEF)} if(D.comImg==='forma-2')D.comImg='com-1';
 const save=()=>localStorage.setItem('ritma4',JSON.stringify(D));
 const mt=v=>String(Number(v||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' MT';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
