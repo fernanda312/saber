@@ -46,7 +46,11 @@ a{color:#e3c98d}
  <label>A casa — texto pequeno</label><input id="introKicker">
  <label>A casa — título</label><textarea id="introTitle" rows="2"></textarea>
  <label>A casa — texto</label><textarea id="introText" rows="3"></textarea>
- <label>A casa — imagem (ficheiro)</label><input type="file" accept="image/*" data-file="introImg"><img class="prev" id="prev-introImg">
+ <label>A casa — imagem / capa do vídeo (ficheiro)</label><input type="file" accept="image/*" data-file="introImg"><img class="prev" id="prev-introImg">
+ <label>A casa — vídeo depois do hero (ficheiro, opcional)</label><input type="file" accept="video/*" data-file="introVideo">
+ <button class="fantasma" id="tirarIntroVideo">Tirar vídeo e voltar à imagem</button>
+ <label>Som ambiente (ficheiro de áudio, opcional)</label><input type="file" accept="audio/*" data-file="somAmbiente">
+ <button class="fantasma" id="tirarSom">Tirar som ambiente</button>
  <label>Assinatura — texto pequeno</label><input id="assinaturaKicker">
  <label>Assinatura — título</label><textarea id="assinaturaTitle" rows="2"></textarea>
  <label>A carta — texto pequeno</label><input id="cartaKicker">
@@ -92,7 +96,7 @@ a{color:#e3c98d}
 <button id="chatEnviar">Enviar resposta</button></div>
 
 <div class="aviso" id="aviso"></div>
-<script src="img1.js"></script><script src="img2.js"></script><script src="img3.js"></script><script src="img4.js"></script><script src="img5.js"></script><script src="img6.js"></script><script src="img7.js"></script><script src="video1.js"></script><script src="video2.js"></script><script src="video3.js"></script><script src="data.js"></script>
+<script src="img1.js"></script><script src="img2.js"></script><script src="img3.js"></script><script src="img4.js"></script><script src="img5.js"></script><script src="img6.js"></script><script src="img7.js"></script><script src="video1.js"></script><script src="video2.js"></script><script src="som1.js"></script><script src="data.js"></script>
 <script>
 let D=loadDoura();const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -105,6 +109,8 @@ document.querySelectorAll("[data-file]").forEach(inp=>inp.onchange=()=>{
  r.onload=()=>{D[inp.dataset.file]=r.result;const p=$("prev-"+inp.dataset.file);if(p){p.src=r.result;p.style.display=""}aviso("Ficheiro pronto. Carregue em Guardar tudo.")};
  r.readAsDataURL(f)});
 $("tirarVideo").onclick=()=>{D.heroVideo="";aviso("Vídeo retirado. Carregue em Guardar tudo.")};
+$("tirarIntroVideo").onclick=()=>{D.introVideo="";aviso("Vídeo retirado, fica a imagem. Carregue em Guardar tudo.")};
+$("tirarSom").onclick=()=>{D.somAmbiente="";aviso("Som retirado. Carregue em Guardar tudo.")};
 function desenhaGaleria(){$("galeriaLista").innerHTML=D.gallery.map((g,i)=>`<div class="linha"><img class="prev" src="${g}" style="width:90px;height:64px"> <button class="perigo" data-del-gal="${i}">Apagar</button></div>`).join("")}
 desenhaGaleria();
 $("galeriaNova").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{D.gallery.push(r.result);desenhaGaleria();aviso("Imagem na galeria. Carregue em Guardar tudo.")};r.readAsDataURL(f)};
