@@ -65,7 +65,9 @@ a{color:#e3c98d}
  <label>Bar — imagem (ficheiro)</label><input type="file" accept="image/*" data-file="barImg"><img class="prev" id="prev-barImg">
  <label>Final do site — texto pequeno</label><input id="finalKicker">
  <label>Final do site — título</label><textarea id="finalTitle" rows="2"></textarea>
- <label>Final do site — vídeo (ficheiro, opcional)</label><input type="file" accept="video/*" data-file="finalVideo">
+ <label>Final do site — imagens de pessoas a passar (ficheiro)</label><input type="file" accept="image/*" id="finalNova">
+ <div id="finalLista"></div>
+ <label>Final do site — vídeo (ficheiro, opcional, só se não houver imagens)</label><input type="file" accept="video/*" data-file="finalVideo">
  <button class="fantasma" id="tirarFinalVideo">Tirar vídeo do final</button>
  <label>Reserva — título</label><input id="reservaTitle">
  <label>Reserva — imagem (ficheiro)</label><input type="file" accept="image/*" data-file="eventoImg"><img class="prev" id="prev-eventoImg">
@@ -100,7 +102,7 @@ a{color:#e3c98d}
 <button id="chatEnviar">Enviar resposta</button></div>
 
 <div class="aviso" id="aviso"></div>
-<script src="img1.js"></script><script src="img2.js"></script><script src="img3.js"></script><script src="img4.js"></script><script src="img5.js"></script><script src="img6.js"></script><script src="img7.js"></script><script src="video1.js"></script><script src="video2.js"></script><script src="som1.js"></script><script src="fim1.js"></script><script src="fim2.js"></script><script src="fim3.js"></script><script src="data.js"></script>
+<script src="img1.js"></script><script src="img2.js"></script><script src="img3.js"></script><script src="img4.js"></script><script src="img5.js"></script><script src="img6.js"></script><script src="img7.js"></script><script src="img8.js"></script><script src="img9.js"></script><script src="img10.js"></script><script src="video1.js"></script><script src="video2.js"></script><script src="som1.js"></script><script src="data.js"></script>
 <script>
 let D=loadDoura();const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -116,6 +118,10 @@ $("tirarVideo").onclick=()=>{D.heroVideo="";aviso("Vídeo retirado. Carregue em 
 $("tirarIntroVideo").onclick=()=>{D.introVideo="";aviso("Vídeo retirado, fica a imagem. Carregue em Guardar tudo.")};
 $("tirarFinalVideo").onclick=()=>{D.finalVideo="";aviso("Vídeo do final retirado. Carregue em Guardar tudo.")};
 $("tirarSom").onclick=()=>{D.somAmbiente="";aviso("Som retirado. Carregue em Guardar tudo.")};
+function desenhaFinal(){D.finalImgs=D.finalImgs||[];$("finalLista").innerHTML=D.finalImgs.map((g,i)=>`<div class="linha"><img class="prev" src="${g}" style="width:90px;height:64px"> <button class="perigo" data-del-final="${i}">Apagar</button></div>`).join("")}
+desenhaFinal();
+$("finalNova").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{D.finalImgs.push(r.result);desenhaFinal();aviso("Imagem no final. Carregue em Guardar tudo.")};r.readAsDataURL(f)};
+$("finalLista").onclick=e=>{const b=e.target.closest("[data-del-final]");if(b){D.finalImgs.splice(+b.dataset.delFinal,1);desenhaFinal()}};
 function desenhaGaleria(){$("galeriaLista").innerHTML=D.gallery.map((g,i)=>`<div class="linha"><img class="prev" src="${g}" style="width:90px;height:64px"> <button class="perigo" data-del-gal="${i}">Apagar</button></div>`).join("")}
 desenhaGaleria();
 $("galeriaNova").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{D.gallery.push(r.result);desenhaGaleria();aviso("Imagem na galeria. Carregue em Guardar tudo.")};r.readAsDataURL(f)};
