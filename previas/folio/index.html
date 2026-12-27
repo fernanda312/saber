@@ -388,6 +388,44 @@ body{background:linear-gradient(180deg,#000,#120604 42%,#000 74%,#170905)}
 .hero .poster{z-index:1;-webkit-mask-image:none;mask-image:none;box-shadow:0 30px 80px rgba(0,0,0,.65)}
 .hero .veil{z-index:2}
 .card .cover,.card.v0 .cover,.card.v1 .cover,.card.v2 .cover,.card.v3 .cover{border-radius:0}
+
+/* v9 — preto absoluto dominante; terracota só acento pequeno */
+:root{--terra:#c96f4a;--terraL:#d98a63}
+html,body{background:#000!important}
+body{background:#000!important}
+.grad,.grad2,section,footer,.marquee{background:#000!important}
+.hero{background:#000!important}
+.hero .poster-bg{display:none!important}
+.hero .poster{filter:saturate(.52) brightness(.9) contrast(1.04)}
+.hero .veil{background:linear-gradient(180deg,rgba(0,0,0,.68),rgba(0,0,0,.16) 34%,rgba(0,0,0,.34) 66%,#000)!important}
+.hero-word span:nth-child(2){color:var(--terraL);text-shadow:0 2px 16px rgba(0,0,0,.85)}
+.hero-line{background:linear-gradient(90deg,transparent,rgba(255,255,255,.85) 42%,var(--terra) 50%,rgba(255,255,255,.85) 58%,transparent)!important}
+.hero-scroll:before{background:#fff!important}
+.kicker{color:rgba(255,255,255,.62)!important}
+.kicker:after{background:linear-gradient(90deg,var(--terra),transparent)!important}
+section:before{-webkit-text-stroke:1px rgba(255,255,255,.11)!important}
+.pill,.chatbtn,.menu-cart,.wa,.bigbtn,.chip.on,.add{background:#000!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:none!important}
+.add b{background:transparent!important;border:1px solid rgba(255,255,255,.45)!important}
+.menu{background:#000!important}
+.menu-cart b{background:#fff!important;color:#000!important}
+.marquee-head i{background:linear-gradient(90deg,var(--terra),transparent)!important}
+.mbook{background:transparent!important;box-shadow:none!important}
+.mbook .p,.member,.cat span small,.event-num{color:var(--terraL)!important}
+.badge{background:#000!important;color:#fff!important;border:1px solid rgba(201,111,74,.75)}
+.folio-num{background:rgba(0,0,0,.72)!important;color:#fff!important}
+.cat span{background:rgba(0,0,0,.9)!important}
+.chip{background:transparent!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff!important}
+.search,.field{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important}
+.space-video{box-shadow:none!important}
+.event{background:transparent!important}
+.event .when{background:#000!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)}
+.contact-card{background:transparent!important}
+.sheet .box{background:#000!important}
+.sheet .x,.qty button{background:#000!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)!important}
+.rowline{border-bottom:1px dotted rgba(255,255,255,.28)!important}
+.msg{background:rgba(255,255,255,.1)!important;color:#fff!important}
+.msg.eu{background:#fff!important;color:#000!important}
+.toast{background:#fff!important;color:#000!important;border:0!important}
 </style></head>
 <body>
 <header class="hero" id="inicio">
