@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kubo — Admin da loja</title>
+<style>
+@font-face{font-family:Nunito;src:url(asset:18);font-weight:400 1000}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#20312a;--forest:#1e4634;--sage:#eaf2e6;--sage2:#dce9d6;--clay:#c75b39;--cream:#fbf7f0;--mut:#5c6b62;--line:#e4e9e1}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+.top{background:var(--forest);color:#fff;padding:20px}
+.top-in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-size:30px;font-weight:1000;letter-spacing:-.03em}.logo i{font-style:normal;color:#f2b880}
+.top p{opacity:.85;font-weight:700;font-size:14px}
+.top a{margin-left:auto;background:#fff;color:var(--forest);font-weight:900;padding:10px 18px;border-radius:999px;text-decoration:none}
+.tabs{position:sticky;top:0;z-index:5;background:rgba(251,247,240,.95);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--line)}
+.tabs-in{max-width:980px;margin:0 auto;padding:12px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tabs-in::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:10px 18px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:900;color:var(--forest);cursor:pointer;font:inherit}
+.tab.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.tab b{background:var(--clay);color:#fff;border-radius:99px;padding:1px 8px;font-size:12px;margin-left:6px}
+main{max-width:980px;margin:0 auto;padding:26px 16px 90px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:22px;margin-bottom:18px}
+.card h2{font-size:22px;font-weight:1000;color:var(--forest);margin-bottom:6px}
+.card .hint{color:var(--mut);font-weight:600;font-size:14px;margin-bottom:16px;line-height:1.5}
+.grid{display:grid;gap:14px}.grid2{display:grid;gap:14px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.field label{display:block;font-weight:900;font-size:13.5px;color:var(--forest);margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-weight:600;background:#fff;color:var(--ink)}
+.field textarea{min-height:84px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--clay);color:#fff;font-weight:900;border-radius:999px;padding:13px 24px;border:0;cursor:pointer;font:inherit;font-size:15px}
+.btn.green{background:var(--forest)}.btn.ghost{background:#fff;color:var(--forest);border:2px solid var(--sage2)}
+.btn.small{padding:9px 16px;font-size:14px}.btn.danger{background:#fff;color:#b3372a;border:2px solid #f0d5d0}
+.savebar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1.5px solid var(--line);padding:14px 16px;z-index:6}
+.savebar-in{max-width:980px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.savebar span{font-weight:800;color:var(--mut);font-size:14px;flex:1}
+.thumb{width:88px;height:88px;object-fit:cover;border-radius:16px;border:1.5px solid var(--line)}
+.imgrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.imgrow .field{flex:1;min-width:200px}
+.kit-head{display:flex;gap:16px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.kit-head img{width:76px;height:76px;object-fit:cover;border-radius:16px}
+.kit-head h3{font-size:20px;font-weight:1000;color:var(--forest)}
+.kit-head span{color:var(--mut);font-weight:800;font-size:14px}
+.order{border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;background:#fff}
+.order-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.order b{color:var(--forest)}.order p{color:var(--mut);font-weight:600;line-height:1.6;font-size:14.5px;margin-top:6px}
+.badge{background:var(--sage);color:var(--forest);font-weight:1000;font-size:12.5px;padding:5px 12px;border-radius:999px}
+.order select{border:1.5px solid var(--line);border-radius:999px;padding:8px 12px;font:inherit;font-weight:800;background:#fff}
+.empty{text-align:center;color:var(--mut);font-weight:700;padding:30px 0}
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,90px);background:var(--forest);color:#fff;font-weight:900;padding:14px 24px;border-radius:999px;z-index:20;transition:transform .35s;white-space:nowrap}
+.toast.on{transform:translate(-50%,0)}
+.panel{display:none}.panel.on{display:block}
+</style></head><body>
+<div class="top"><div class="top-in"><div><div class="logo" id="logoTop">kubo<i>.</i></div>
+<p>Admin da loja — edite tudo e carregue em Guardar.</p></div>
+<a href="index.html">Ver o site →</a></div></div>
+<div class="tabs"><div class="tabs-in" id="tabs"></div></div>
+<main id="main"></main>
+<div class="savebar"><div class="savebar-in"><span id="saveHint">As alterações só entram no site depois de guardar.</span>
+<button class="btn green" id="saveBtn">Guardar alterações ✓</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KUBO_DEFAULT={
+ logoText:"kubo", logoImg:"",
+ whatsapp:"+258 84 000 0000", email:"ola@kubo.exemplo", zone:"Entregas em todo o país",
+ delivery:250,
+ announce:"Kits por idade · entrega em todo o país",
+ heroEyebrow:"Kits por idade · 0 aos 5 anos",
+ heroTitle:"O brincar certo,\npara cada fase.",
+ heroSub:"Brinquedos de madeira e livros escolhidos para o que o cérebro do seu filho está a aprender agora.",
+ heroImgs:["asset:14","asset:6","asset:16"],
+ checks:["Madeira natural, sem ecrãs","Guia simples para os pais","Feito para durar e passar de irmão em irmão"],
+ secAge:"Qual é a idade do seu filho?",
+ secKits:"Kits por fase",
+ secInside:"Dentro de cada caixa",
+ secHow:"Como funciona",
+ secGallery:"A brincar, a aprender",
+ secVoices:"Mães que já brincam connosco",
+ secFaq:"Perguntas frequentes",
+ insideText:"Cada caixa traz brinquedos de madeira, um livro e um guia curto com ideias de brincadeira semana a semana. Sem ruído, sem ecrãs — só mãos curiosas.",
+ insideImg:"asset:12",
+ statText:"do crescimento do cérebro acontece até aos 5 anos. É agora que brincar conta mais.",
+ steps:[
+  {t:"Diga-nos a idade",d:"Escolha a fase do seu filho, dos 0 meses aos 5 anos."},
+  {t:"Receba a caixa",d:"O kit chega a casa com brinquedos, livro e guia dos pais."},
+  {t:"Brinquem juntos",d:"Ideias simples, semana a semana, ao ritmo da criança."}
+ ],
+ kits:[
+  {id:1,name:"Kit Olhar",age:"0–3 meses",min:0,max:3,price:2450,img:"asset:15",color:"#dce9d6",desc:"Contrastes, sons suaves e primeiros focos.",items:["Cartões de contraste","Roca de madeira","Livro de pano","Guia dos pais"]},
+  {id:2,name:"Kit Agarrar",age:"4–6 meses",min:4,max:6,price:2850,img:"asset:1",color:"#f6e3c5",desc:"Mãos que agarram, boca que explora.",items:["Argolas de empilhar","Bola sensorial","Mordedor de madeira","Livro ilustrado","Guia dos pais"]},
+  {id:3,name:"Kit Explorar",age:"7–12 meses",min:7,max:12,price:3400,img:"asset:3",color:"#f3d9cf",desc:"Causa e efeito, esconder e encontrar.",items:["Caixa de formas","Copo de encaixe","Carrinho de madeira","Livro ilustrado","Guia dos pais"]},
+  {id:4,name:"Kit Empilhar",age:"13–24 meses",min:13,max:24,price:3950,img:"asset:4",color:"#d7e6ef",desc:"Torres, encaixes e primeiras palavras.",items:["Blocos de empilhar","Puzzle de encaixe","Ábaco pequeno","Livro de palavras","Guia dos pais"]},
+  {id:5,name:"Kit Imaginar",age:"2–3 anos",min:25,max:36,price:4500,img:"asset:8",color:"#e6ddf0",desc:"Histórias, faz-de-conta e autonomia.",items:["Blocos de construir","Jogo de memória","Livro de histórias","Guia dos pais"]},
+  {id:6,name:"Kit Criar",age:"4–5 anos",min:37,max:60,price:4950,img:"asset:9",color:"#f6e3c5",desc:"Lógica, letras e grandes invenções.",items:["Kit de construção","Jogo de letras","Livro de desafios","Guia dos pais"]}
+ ],
+ gallery:["asset:0","asset:5","asset:17","asset:7","asset:13","asset:10","asset:11","asset:2"],
+ testimonials:[
+  {name:"Ana, mãe do Tomás (14 meses)",text:"Ele passa meia hora a empilhar e a derrubar. Eu só observo — e aprendo com o guia.",img:"asset:16"},
+  {name:"Luísa, mãe da Nélia (8 meses)",text:"A caixa chegou e foi logo a primeira coisa que ela agarrou. Madeira bonita, sem barulho.",img:"asset:17"},
+  {name:"Carla, mãe do Enzo (3 anos)",text:"O livro da caixa virou o livro de todas as noites. Vale cada metical.",img:"asset:9"}
+ ],
+ faqs:[
+  {q:"Como escolho o kit certo?",a:"Use a régua de idade nesta página ou fale connosco no WhatsApp. Se a criança estiver entre duas fases, recomendamos a seguinte."},
+  {q:"Posso comprar só um kit, sem subscrição?",a:"Sim. Cada kit compra-se uma vez, sem compromisso. Quando a criança crescer, encomenda a fase seguinte."},
+  {q:"Como pago e recebo?",a:"Confirme a encomenda nesta página ou pelo WhatsApp e combinamos o pagamento e a entrega. Entregamos em todo o país."},
+  {q:"Os materiais são seguros?",a:"Madeira natural com acabamento suave e peças grandes para as idades mais novas, pensadas para mãos e bocas curiosas."}
+ ]
+};
+function kuboLoad(){try{const s=localStorage.getItem("kubo_v2");if(s)return Object.assign({},JSON.parse(JSON.stringify(KUBO_DEFAULT)),JSON.parse(s))}catch(e){}return JSON.parse(JSON.stringify(KUBO_DEFAULT))}
+function kuboSave(d){localStorage.setItem("kubo_v2",JSON.stringify(d))}
+function kuboList(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}}
+function kuboSetList(k,v){localStorage.setItem(k,JSON.stringify(v))}
+const mt=n=>String(Math.round(Number(n||0))).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" MT";
+
+</script>
+<script>
+let D=kuboLoad();const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),2600)}
+$("logoTop").innerHTML=esc(D.logoText)+"<i>.</i>";
+const TABS=[["loja","Loja"],["hero","Início"],["seccoes","Secções"],["kits","Kits"],["encomendas","Encomendas"],["clientes","Clientes"],["chat","Mensagens"]];
+let cur="loja";
+function renderTabs(){const n=kuboList("kubo_orders").filter(o=>o.status==="Nova").length;
+ $("tabs").innerHTML=TABS.map(([id,label])=>`<button class="tab ${cur===id?"on":""}" onclick="go('${id}')">${label}${id==="encomendas"&&n?`<b>${n}</b>`:""}</button>`).join("")}
+window.go=id=>{collect();cur=id;renderTabs();render()};
+function F(label,path,val,opts={}){const t=opts.area?`<textarea data-path="${path}" ${opts.rows?`rows="${opts.rows}"`:""}>${esc(val)}</textarea>`
+ :`<input data-path="${path}" type="${opts.type||"text"}" value="${esc(val)}">`;
+ return `<div class="field"><label>${label}</label>${t}</div>`}
+function IMG(label,path,val){return `<div class="imgrow"><img class="thumb" src="${esc(val)}" alt="">
+ <div class="field"><label>${label} (ficheiro)</label><input type="file" accept="image/*" data-img="${path}"></div></div>`}
+function lines(arr){return (arr||[]).join("\n")}
+function render(){const m=$("main");let h="";
+ if(cur==="loja"){h=`<div class="card"><h2>Loja e contactos</h2><p class="hint">Nome, contactos e taxa de entrega que aparecem no site.</p><div class="grid">
+  <div class="grid2">${F("Nome da loja","logoText",D.logoText)}${F("Taxa de entrega (MT)","delivery",D.delivery,{type:"number"})}</div>
+  ${IMG("Logótipo (opcional — sem ficheiro usa o nome)", "logoImg", D.logoImg||D.heroImgs[0])}
+  <div class="grid2">${F("WhatsApp","whatsapp",D.whatsapp)}${F("Email","email",D.email)}</div>
+  ${F("Zona de entrega","zone",D.zone)}${F("Barra do topo","announce",D.announce)}</div></div>`}
+ if(cur==="hero"){h=`<div class="card"><h2>Ecrã inicial</h2><p class="hint">Foto grande, título curto e os três sinais de confiança.</p><div class="grid">
+  ${F("Linha pequena (eyebrow)","heroEyebrow",D.heroEyebrow)}
+  ${F("Título","heroTitle",D.heroTitle,{area:1,rows:2})}
+  ${F("Texto de apoio","heroSub",D.heroSub,{area:1})}
+  ${F("Sinais de confiança (um por linha)","checks",lines(D.checks),{area:1,rows:3})}
+  ${D.heroImgs.map((im,i)=>IMG("Foto do início "+(i+1),"heroImgs."+i,im)).join("")}
+  </div></div>`}
+ if(cur==="seccoes"){h=`<div class="card"><h2>Títulos e textos das secções</h2><p class="hint">Tudo o que se lê no site, secção a secção.</p><div class="grid">
+  <div class="grid2">${F("Título — idade","secAge",D.secAge)}${F("Título — kits","secKits",D.secKits)}</div>
+  <div class="grid2">${F("Título — caixa","secInside",D.secInside)}${F("Título — como funciona","secHow",D.secHow)}</div>
+  <div class="grid2">${F("Título — galeria","secGallery",D.secGallery)}${F("Título — mães","secVoices",D.secVoices)}</div>
+  ${F("Título — perguntas","secFaq",D.secFaq)}
+  ${F("Texto — dentro da caixa","insideText",D.insideText,{area:1})}
+  ${IMG("Foto — dentro da caixa","insideImg",D.insideImg)}
+  ${F("Texto — 90%","statText",D.statText,{area:1})}
+  </div></div>
+  <div class="card"><h2>Como funciona (3 passos)</h2><p class="hint">Título e texto de cada passo.</p><div class="grid">
+  ${D.steps.map((s,i)=>`<div class="grid2">${F("Passo "+(i+1)+" — título","steps."+i+".t",s.t)}${F("Passo "+(i+1)+" — texto","steps."+i+".d",s.d)}</div>`).join("")}
+  </div></div>
+  <div class="card"><h2>Galeria</h2><p class="hint">Troque cada foto por ficheiro, ou adicione mais.</p><div class="grid">
+  ${D.gallery.map((g,i)=>`<div class="imgrow"><img class="thumb" src="${esc(g)}" alt="">
+    <div class="field"><label>Foto ${i+1}</label><input type="file" accept="image/*" data-img="gallery.${i}"></div>
+    <button class="btn danger small" onclick="delGallery(${i})">Retirar</button></div>`).join("")}
+  <div class="field"><label>Adicionar foto à galeria</label><input type="file" accept="image/*" id="addGallery"></div>
+  </div></div>
+  <div class="card"><h2>Mães (testemunhos)</h2><p class="hint">Nome, frase e foto de cada mãe.</p><div class="grid">
+  ${D.testimonials.map((t,i)=>`<div class="grid">${F("Nome "+(i+1),"testimonials."+i+".name",t.name)}
+    ${F("Frase "+(i+1),"testimonials."+i+".text",t.text,{area:1})}${IMG("Foto "+(i+1),"testimonials."+i+".img",t.img)}</div>`).join("")}
+  </div></div>
+  <div class="card"><h2>Perguntas frequentes</h2><p class="hint">Pergunta e resposta, uma a uma.</p><div class="grid">
+  ${D.faqs.map((f,i)=>`<div class="grid">${F("Pergunta "+(i+1),"faqs."+i+".q",f.q)}${F("Resposta "+(i+1),"faqs."+i+".a",f.a,{area:1})}</div>`).join("")}
+  </div></div>`}
+ if(cur==="kits"){h=D.kits.map((k,i)=>`<div class="card"><div class="kit-head"><img src="${esc(k.img)}" alt="">
+   <div style="flex:1"><h3>${esc(k.name)}</h3><span>${esc(k.age)} · ${mt(k.price)}</span></div>
+   <button class="btn danger small" onclick="delKit(${i})">Apagar kit</button></div><div class="grid">
+   <div class="grid2">${F("Nome","kits."+i+".name",k.name)}${F("Idade (texto)","kits."+i+".age",k.age)}</div>
+   <div class="grid2">${F("Preço (MT)","kits."+i+".price",k.price,{type:"number"})}${F("Cor do selo de idade","kits."+i+".color",k.color,{type:"color"})}</div>
+   <div class="grid2">${F("Idade mínima (meses)","kits."+i+".min",k.min,{type:"number"})}${F("Idade máxima (meses)","kits."+i+".max",k.max,{type:"number"})}</div>
+   ${F("Descrição curta","kits."+i+".desc",k.desc,{area:1})}
+   ${F("O que traz dentro (um item por linha)","kits."+i+".items",lines(k.items),{area:1,rows:4})}
+   ${IMG("Foto do kit","kits."+i+".img",k.img)}
+   </div></div>`).join("")+
+  `<button class="btn green" onclick="addKit()">+ Adicionar kit</button>`}
+ if(cur==="encomendas"){const orders=kuboList("kubo_orders");
+  h=`<div class="card"><h2>Encomendas</h2><p class="hint">Pedidos feitos no site. Mude o estado à medida que entrega.</p>`+
+  (orders.length?orders.map((o,i)=>`<div class="order"><div class="order-top">
+    <b>${esc(o.name)} · ${esc(o.phone)}</b><span class="badge">${esc(o.status)}</span></div>
+    <p>${o.items.map(it=>it.qty+"× "+esc(it.name)+" ("+esc(it.age)+")").join("<br>")}
+    <br>Entrega: ${esc(o.addr)} · Taxa ${mt(o.delivery)} · <b>Total ${mt(o.total)}</b>
+    <br>${new Date(o.date).toLocaleString("pt-PT")}</p>
+    <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center">
+    <select onchange="setStatus(${i},this.value)">${["Nova","Confirmada","Entregue","Cancelada"].map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select>
+    <a class="btn ghost small" target="_blank" rel="noopener" href="https://wa.me/${o.phone.replace(/\D/g,"")}">WhatsApp do cliente</a>
+    <button class="btn danger small" onclick="delOrder(${i})">Apagar</button></div></div>`).join("")
+   :`<p class="empty">Ainda não há encomendas.</p>`)+`</div>`}
+ if(cur==="clientes"){const clients=kuboList("kubo_clients");
+  h=`<div class="card"><h2>Clientes</h2><p class="hint">Quem já encomendou no site.</p>`+
+  (clients.length?clients.map((c,i)=>`<div class="order"><div class="order-top"><b>${esc(c.name)}</b>
+    <button class="btn danger small" onclick="delClient(${i})">Apagar</button></div>
+    <p>${esc(c.phone)}<br>${esc(c.addr||"")}</p></div>`).join("")
+   :`<p class="empty">Ainda não há clientes.</p>`)+`</div>`}
+ if(cur==="chat"){const msgs=kuboList("kubo_chat");
+  h=`<div class="card"><h2>Mensagens</h2><p class="hint">Mensagens do formulário do site. Escreva a resposta e guarde.</p>`+
+  (msgs.length?msgs.map((mm,i)=>`<div class="order"><div class="order-top"><b>${esc(mm.name)} · ${esc(mm.phone)}</b>
+    <span class="badge">${new Date(mm.date).toLocaleDateString("pt-PT")}</span></div>
+    <p>${esc(mm.msg)}</p>
+    <div class="field" style="margin-top:12px"><label>A sua resposta</label>
+    <textarea id="reply-${i}" placeholder="Escreva a resposta...">${esc(mm.reply||"")}</textarea></div>
+    <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+    <button class="btn green small" onclick="saveReply(${i})">Guardar resposta</button>
+    <a class="btn ghost small" target="_blank" rel="noopener" href="https://wa.me/${mm.phone.replace(/\D/g,"")}">Responder no WhatsApp</a>
+    <button class="btn danger small" onclick="delMsg(${i})">Apagar</button></div></div>`).join("")
+   :`<p class="empty">Ainda não há mensagens.</p>`)+`</div>`}
+ m.innerHTML=h;bindImgs();
+ const ag=$("addGallery");if(ag)ag.onchange=()=>{if(ag.files[0])fileToData(ag.files[0],src=>{collect();D.gallery.push(src);render();toast("Foto adicionada — guarde para publicar")})};
+}
+function setPath(obj,path,val){const p=path.split(".");let o=obj;
+ for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=val}
+function getPath(obj,path){return path.split(".").reduce((o,k)=>o[k],obj)}
+function collect(){document.querySelectorAll("[data-path]").forEach(el=>{const path=el.dataset.path;let v=el.value;
+ if(path==="checks"||path.endsWith(".items"))v=v.split("\n").map(s=>s.trim()).filter(Boolean);
+ else if(el.type==="number")v=Number(v);
+ setPath(D,path,v)})}
+function fileToData(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();
+ im.onload=()=>{const max=900,sc=Math.min(1,max/Math.max(im.width,im.height));
+  const c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+  c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.82))};
+ im.src=r.result};r.readAsDataURL(file)}
+function bindImgs(){document.querySelectorAll("[data-img]").forEach(inp=>inp.onchange=()=>{
+ if(!inp.files[0])return;const path=inp.dataset.img;
+ fileToData(inp.files[0],src=>{collect();setPath(D,path,src);render();toast("Foto trocada — guarde para publicar")})})}
+window.addKit=()=>{collect();const id=Math.max(0,...D.kits.map(k=>k.id))+1;
+ D.kits.push({id,name:"Kit Novo",age:"0–3 meses",min:0,max:3,price:2500,img:D.heroImgs[0],color:"#dce9d6",desc:"Descreva este kit.",items:["Brinquedo de madeira","Livro","Guia dos pais"]});
+ render();toast("Kit adicionado — preencha e guarde")};
+window.delKit=i=>{collect();if(confirm("Apagar este kit?")){D.kits.splice(i,1);render()}};
+window.delGallery=i=>{collect();D.gallery.splice(i,1);render()};
+window.setStatus=(i,s)=>{const o=kuboList("kubo_orders");o[i].status=s;kuboSetList("kubo_orders",o);renderTabs();render();toast("Estado atualizado ✓")};
+window.delOrder=i=>{const o=kuboList("kubo_orders");o.splice(i,1);kuboSetList("kubo_orders",o);renderTabs();render()};
+window.delClient=i=>{const c=kuboList("kubo_clients");c.splice(i,1);kuboSetList("kubo_clients",c);render()};
+window.delMsg=i=>{const c=kuboList("kubo_chat");c.splice(i,1);kuboSetList("kubo_chat",c);render()};
+window.saveReply=i=>{const c=kuboList("kubo_chat");c[i].reply=$("reply-"+i).value;kuboSetList("kubo_chat",c);toast("Resposta guardada ✓")};
+$("saveBtn").onclick=()=>{collect();kuboSave(D);$("logoTop").innerHTML=esc(D.logoText)+"<i>.</i>";
+ toast("Guardado ✓ O site já mostra as alterações.");renderTabs();render()};
+renderTabs();render();
+</script><script src="a1.js"></script>
+<script src="a2.js"></script>
+<script src="a3.js"></script>
+<script src="a4.js"></script>
+<script src="a5.js"></script>
+<script>
+(function(){var A=window.__A||{};
+function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return A[k]||m})}
+function fixEl(el){if(!el||el.nodeType!==1)return;
+ ['src','poster','href'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('asset:')>-1)el.setAttribute(a,rep(v))});
+ var st=el.getAttribute&&el.getAttribute('style');if(st&&st.indexOf('asset:')>-1)el.setAttribute('style',rep(st));
+ if(el.tagName==='STYLE'&&el.textContent.indexOf('asset:')>-1)el.textContent=rep(el.textContent);
+ if(el.querySelectorAll)el.querySelectorAll('img,source,video,[style],style').forEach(fixEl);}
+function fix(){fixEl(document.documentElement)}
+fix();
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(fixEl)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','poster']});
+setInterval(fix,800);setTimeout(function(){},0);
+})();
+
+</script></body></html>
