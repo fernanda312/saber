@@ -34,7 +34,8 @@ h2{font-family:Italiana,serif;font-weight:400;font-size:clamp(38px,9vw,64px);lin
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden}
 .hero .fundo{position:absolute;inset:0}
 .hero .fundo img,.hero .fundo video{width:100%;height:100%;object-fit:cover;object-position:center 32%}
-.hero .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,8,.52),rgba(12,10,8,.08) 38%,rgba(12,10,8,.28) 62%,rgba(12,10,8,.96))}
+.hero .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,8,.66),rgba(12,10,8,.10) 34%,rgba(12,10,8,.42) 58%,rgba(12,10,8,.97))}
+.hero h1,.hero .frase,.hero .kicker{text-shadow:0 2px 26px rgba(0,0,0,.85),0 1px 6px rgba(0,0,0,.9)}
 .hero .conteudo{position:absolute;inset:auto 0 0;padding:0 24px 58px;text-align:center}
 .hero .kicker{animation:sobe 1.1s .15s both}
 .hero h1{font-family:Italiana,serif;font-weight:400;font-size:clamp(52px,14.5vw,118px);line-height:1.04;white-space:pre-line;margin:16px 0 6px;animation:sobe 1.1s .3s both}
@@ -95,10 +96,10 @@ h2{font-family:Italiana,serif;font-weight:400;font-size:clamp(38px,9vw,64px);lin
 .sala .foto{position:relative}
 .sala .foto img{width:100%;height:560px;object-fit:cover}
 .sala .foto figcaption{position:absolute;left:18px;bottom:18px;background:rgba(12,10,8,.72);backdrop-filter:blur(8px);border:1px solid var(--linha);padding:14px 20px;font-size:12px;letter-spacing:.22em;text-transform:uppercase}
-.galeria{display:flex;gap:16px;overflow-x:auto;padding:8px 22px 26px;scrollbar-width:none;max-width:1180px;margin:auto;-webkit-overflow-scrolling:touch}
+.galeria{display:flex;gap:12px;overflow-x:auto;padding:8px 22px 26px;scrollbar-width:none;max-width:1180px;margin:auto;-webkit-overflow-scrolling:touch}
 .galeria::-webkit-scrollbar{display:none}
-.galeria figure{flex:0 0 76%;position:relative}
-.galeria img{width:100%;height:440px;object-fit:cover}
+.galeria figure{flex:0 0 60%;position:relative}
+.galeria img{width:100%;height:330px;object-fit:cover}
 .galeria figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;background:linear-gradient(transparent,rgba(12,10,8,.9));font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px}
 .bar{position:relative;max-width:none;padding:0;height:92svh;min-height:560px;overflow:hidden}
 .bar img.fundo,.bar video.fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -176,6 +177,10 @@ footer p{color:var(--creme2);line-height:2;font-size:14px}
 .linha{transition:background .35s,padding-left .35s}.linha:hover{background:rgba(198,161,91,.06);padding-left:12px}
 .cartao .moldura{transition:transform .65s cubic-bezier(.16,1,.3,1),border-color .5s}
 .bar .conteudo,.final .conteudo{animation:sobe 1.2s both}
+.final .passa img{opacity:0;animation:passaFinal 20s ease-in-out infinite}
+.final .passa img:nth-child(2){animation-delay:5s}.final .passa img:nth-child(3){animation-delay:10s}.final .passa img:nth-child(4){animation-delay:15s}.final .passa img:nth-child(5){animation-delay:20s}
+@keyframes passaFinal{0%{opacity:0}4%{opacity:1}25%{opacity:1}30%{opacity:0}100%{opacity:0}}
+.final h2,.final .kicker{text-shadow:0 2px 26px rgba(0,0,0,.85)}
 footer .marca{animation:brilho 4.5s ease-in-out infinite}
 .bar img.fundo,.bar video.fundo{top:-24px;height:calc(100% + 48px);will-change:transform}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -185,7 +190,7 @@ footer .marca{animation:brilho 4.5s ease-in-out infinite}
  .intro,.sala,.reserva{grid-template-columns:1fr 1fr;align-items:center;gap:70px}
  .cartoes{grid-template-columns:repeat(3,1fr);gap:34px}
  .cartao:nth-child(2){transform:translateY(44px)}
- .galeria figure{flex-basis:38%}
+ .galeria figure{flex-basis:30%}
  .modal{inset:50% auto auto 50%;transform:translate(-50%,-42%);opacity:0;pointer-events:none;width:min(620px,92vw);border:1px solid var(--ouro)}
  .modal.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
 }
@@ -327,7 +332,7 @@ footer .marca{animation:brilho 4.5s ease-in-out infinite}
 </div>
 <div class="aviso" id="aviso"></div>
 <button class="som" id="somBtn" aria-label="Som ambiente: tocar" title="Som ambiente">♪</button>
-<script src="img1.js"></script><script src="img2.js"></script><script src="img3.js"></script><script src="img4.js"></script><script src="img5.js"></script><script src="img6.js"></script><script src="img7.js"></script><script src="video1.js"></script><script src="video2.js"></script><script src="som1.js"></script><script src="fim1.js"></script><script src="fim2.js"></script><script src="fim3.js"></script><script src="data.js"></script>
+<script src="img1.js"></script><script src="img2.js"></script><script src="img3.js"></script><script src="img4.js"></script><script src="img5.js"></script><script src="img6.js"></script><script src="img7.js"></script><script src="img8.js"></script><script src="img9.js"></script><script src="img10.js"></script><script src="video1.js"></script><script src="video2.js"></script><script src="som1.js"></script><script src="data.js"></script>
 <script>
 const D=loadDoura();const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -348,7 +353,7 @@ $("salaKicker").textContent=D.salaKicker;$("salaTitulo").textContent=D.salaTitle
 $("salaImg").src=D.salaImg;$("salaLegenda").textContent=D.hours;
 $("barImg").src=D.barImg;$("barKicker").textContent=D.barKicker;$("barTitulo").textContent=D.barTitle;$("barTexto").textContent=D.barText;
 $("eventoImg").src=D.eventoImg;$("reservaTitulo").textContent=D.reservaTitle;
-$("finalFundo").innerHTML=D.finalVideo?`<video class="fundo" src="${D.finalVideo}" poster="${D.finalImg||D.heroImg}" autoplay muted loop playsinline></video>`:`<img class="fundo" src="${D.finalImg||D.heroImg}" alt="">`;
+$("finalFundo").innerHTML=(D.finalImgs&&D.finalImgs.length)?`<div class="passa">${D.finalImgs.map(g=>`<img class="fundo" src="${g}" alt="">`).join("")}</div>`:(D.finalVideo?`<video class="fundo" src="${D.finalVideo}" poster="${D.finalImg||D.heroImg}" autoplay muted loop playsinline></video>`:`<img class="fundo" src="${D.finalImg||D.heroImg}" alt="">`);
 $("finalKicker").textContent=D.finalKicker||"A noite";$("finalTitulo").textContent=D.finalTitle||D.tagline;
 $("contactosPe").innerHTML=`${esc(D.address)} · ${esc(D.zone)}<br>${esc(D.hours)} · WhatsApp ${esc(D.whatsappLabel)}`;
 const romanos=["I","II","III","IV","V"];
@@ -383,7 +388,7 @@ new IntersectionObserver(es=>es.forEach(e=>galeriaVisivel=e.isIntersecting),{thr
 (function passaGaleria(){
  if(galeriaVisivel&&Date.now()-galeriaTocada>1200&&D.gallery.length>1){
   const figuras=galeria.children,ciclo=figuras[D.gallery.length].offsetLeft-figuras[0].offsetLeft;
-  galeria.scrollLeft+=0.7;
+  galeria.scrollLeft+=1.05;
   if(galeria.scrollLeft>=ciclo)galeria.scrollLeft-=ciclo;
  }
  requestAnimationFrame(passaGaleria);
