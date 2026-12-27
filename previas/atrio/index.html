@@ -63,7 +63,7 @@ header{position:fixed;inset:0 0 auto;z-index:70;mix-blend-mode:difference;color:
 .plano .valor small{font:300 11px Inter;opacity:.7}
 .plano .acesso{font-size:9px;letter-spacing:.26em;text-transform:uppercase;opacity:.65;margin-top:5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .plano .det{max-height:0;overflow:hidden;transition:max-height .55s ease}
-.plano.aberto .det{max-height:460px}
+.plano.aberto .det{max-height:780px}
 .plano .det img{height:210px;margin:16px 0;object-fit:contain;background:#111}
 .plano .det p{font-size:14px;line-height:1.65;opacity:.85}
 .plano ul{list-style:none;margin:14px 0 20px}
@@ -146,15 +146,16 @@ $('menu').innerHTML=links.map((l,i)=>'<a href="'+l[1]+'" onclick="menu(false)" s
  +'<div class="fim">'+esc(D.morada)+'<br>'+esc(D.telefone)+'</div>';
 function menu(abrir){$('menu').classList.toggle('aberto',abrir);document.body.style.overflow=$('menu').classList.contains('aberto')?'hidden':''}
 const heroFotos=[0];
-const media=e=>'<img src="'+D.fotos[e.foto]+'" alt="'+esc(e.nome)+'">';
-$('hero').innerHTML=heroFotos.map((f,i)=>'<div class="foto'+(i?'':' on')+'"><img src="'+D.fotos[f]+'" alt=""></div>').join('')
+const fotoDe=e=>D.fotos[Math.min(Math.max(e.foto||0,0),D.fotos.length-1)]||D.fotos[0];
+const media=e=>'<img src="'+fotoDe(e)+'" alt="'+esc(e.nome)+'">';
+$('hero').innerHTML=heroFotos.map((f,i)=>'<div class="foto'+(i?'':' on')+'"><img src="'+D.fotos[f]+'" alt="'+esc(D.marca)+'"></div>').join('')
  +'<div class="dentro"><h1>'+esc(D.marca)+'</h1><div class="frase">'+esc(D.heroTitulo2)+'</div><a class="btn" href="#visita">'+esc(D.heroBotao)+'</a></div>';
 let hi=0;setInterval(()=>{const fs=document.querySelectorAll('.hero .foto');fs[hi].classList.remove('on');hi=(hi+1)%fs.length;fs[hi].classList.add('on')},5200);
 $('intro').innerHTML='<div class="k">'+esc(D.manifestoKicker)+'</div><p>'+esc(D.manifesto)+'</p>';
 $('espacos').innerHTML='<div class="cab rev"><div class="k">'+esc(D.espacosKicker)+'</div><h2>'+esc(D.espacosTitulo)+'</h2></div>'
  +D.espacos.map((e,i)=>'<article class="cap rev" onclick="detalhe(\'espaco\','+i+')">'+media(e)+'<span class="mais">+</span><div class="veu"><span class="num">0'+(i+1)+' — Espaço</span><h3>'+esc(e.nome)+'</h3><span class="preco">desde '+mt(e.preco)+' '+esc(e.unidade)+'</span></div></article>').join('');
 $('planos').innerHTML='<div class="k rev">'+esc(D.planosKicker)+'</div><h2 class="rev">'+esc(D.planosTitulo)+'</h2><p class="nota rev">'+esc(D.planosNota.replace('{inscricao}',Number(D.taxaInscricao).toLocaleString('pt-PT')))+'</p>'
- +D.planos.map((p,i)=>'<article class="plano rev" onclick="this.classList.toggle(\'aberto\')"><div class="linha"><h3>'+esc(p.nome)+(p.destaque?'<span class="selo">O mais escolhido</span>':'')+'</h3><span class="valor">'+mt(p.preco)+' <small>/ mês</small></span></div><div class="acesso">'+esc(p.acesso)+'</div><div class="det">'+('<img src="'+D.fotos[p.foto]+'" alt="'+esc(p.nome)+'">')+'<p>'+esc(p.texto)+'</p><ul>'+p.detalhes.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul><button class="btn" onclick="event.stopPropagation();pedir(\'Plano '+esc(p.nome)+'\')">Quero ser '+esc(p.nome.toLowerCase())+'</button></div></article>').join('');
+ +D.planos.map((p,i)=>'<article class="plano rev" onclick="this.classList.toggle(\'aberto\')"><div class="linha"><h3>'+esc(p.nome)+(p.destaque?'<span class="selo">O mais escolhido</span>':'')+'</h3><span class="valor">'+mt(p.preco)+' <small>/ mês</small></span></div><div class="acesso">'+esc(p.acesso)+'</div><div class="det">'+('<img src="'+fotoDe(p)+'" alt="'+esc(p.nome)+'">')+'<p>'+esc(p.texto)+'</p><ul>'+p.detalhes.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul><button class="btn" onclick="event.stopPropagation();pedir(\'Plano '+esc(p.nome)+'\')">Quero ser '+esc(p.nome.toLowerCase())+'</button></div></article>').join('');
 $('programa').innerHTML='<div class="k rev">'+esc(D.programaKicker)+'</div><h2 class="rev">'+esc(D.programaTitulo)+'</h2>'
  +D.programa.map((e,i)=>'<article class="evento rev" onclick="detalhe(\'programa\','+i+')"><div class="dia"><b>'+esc(e.dia)+'</b><span>'+esc(e.hora)+'</span></div><div><h3>'+esc(e.nome)+'</h3><p>'+(e.preco?mt(e.preco)+' '+esc(e.unidade):'Membros')+'</p></div><span class="seta">→</span></article>').join('');
 let vi=0;function voz(){$('vozes').innerHTML='<blockquote>“'+esc(D.testemunhos[vi].texto)+'”</blockquote><cite>'+esc(D.testemunhos[vi].nome)+'</cite>';vi=(vi+1)%D.testemunhos.length}
@@ -180,13 +181,15 @@ function enviarVisita(){const nome=$('vNome').value.trim(),tel=$('vTel').value.t
  const txt=encodeURIComponent('Olá '+D.marca+', sou '+nome+'. Quero: '+r.tipo+(r.dia?' no dia '+r.dia:'')+'. '+r.mensagem);
  setTimeout(()=>location.href='https://wa.me/'+D.whatsapp+'?text='+txt,700)}
 function falar(){const q=$('chatIn').value.trim();if(!q)return;$('chatIn').value='';
- guardar('atrio-chat',{pergunta:q,data:new Date().toISOString()});
+ guardar('atrio-chat',{de:'eu',texto:q,pergunta:q,data:new Date().toISOString()});
  const s=q.toLowerCase();let r='A casa responde já no WhatsApp '+D.telefone+'. Planos desde '+mt(D.planos[0].preco)+'/mês e a primeira visita é gratuita, com marcação.';
  if(/preç|plano|membro|quanto/.test(s))r=D.planos.map(p=>p.nome+' '+mt(p.preco)+'/mês').join(' · ')+'. Inscrição única '+mt(D.taxaInscricao)+'.';
  else if(/visita|conhecer|marcar/.test(s))r='A primeira visita é gratuita. Preencha o formulário de visita aqui em cima e a casa confirma pelo WhatsApp.';
  else if(/onde|morada|local/.test(s))r='Estamos na '+D.morada+'. '+D.horarios+'.';
  else if(/podcast|evento|programa|talk/.test(s))r=D.programa.map(e=>e.dia+' '+e.hora+' '+e.nome).join(' · ')+'.';
  $('chatLog').innerHTML+='<br><br><b>Você:</b> '+esc(q)+'<br><b>'+esc(D.marca)+':</b> '+esc(r)}
+try{JSON.parse(localStorage.getItem('atrio-chat')||'[]').filter(m=>m.de==='casa').forEach(m=>{$('chatLog').innerHTML+='<br><br><b>'+esc(D.marca)+':</b> '+esc(m.texto)})}catch(e){}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){fechar();menu(false)}});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
 document.querySelectorAll('.rev').forEach(el=>io.observe(el));
 const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.25});

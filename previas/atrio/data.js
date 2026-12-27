@@ -33,7 +33,7 @@ const ATRIO_PADRAO = {
     {nome:"ESTÚDIO", acesso:"escritório privado", preco:65000, texto:"Escritório privado para a sua equipa, com tudo da casa incluído.", foto:3, detalhes:["equipas de 2 a 10 pessoas","logo na porta do estúdio","salas e programa incluídos","concierge da casa"], destaque:false}
   ],
   programa: [
-    {dia:"QUA", hora:"18:30", nome:"Talk de membros", texto:"Uma história, uma lição, um copo no fim.", preco:0, unidade:"membros", foto:9, detalhes:["auditório da casa","entrada livre para membros"]},
+    {dia:"QUA", hora:"18:30", nome:"Talk de membros", texto:"Uma história, uma lição, um copo no fim.", preco:0, unidade:"membros", foto:2, detalhes:["auditório da casa","entrada livre para membros"]},
     {dia:"QUI", hora:"17:00", nome:"Estúdio de podcast", texto:"Grave como profissional, com vídeo incluído.", preco:3500, unidade:"/ hora", foto:1, detalhes:["microfones de estúdio","vídeo e som tratados"]},
     {dia:"SEX", hora:"19:00", nome:"Café & bar da casa", texto:"O fim de tarde onde os negócios nascem.", preco:0, unidade:"membros", foto:8, detalhes:["café de especialidade","carta curta de bar"]},
     {dia:"SÁB", hora:"10:00", nome:"Auditório & lançamentos", texto:"Apresente ao mundo, com som e ecrã gigante.", preco:45000, unidade:"/ evento", foto:11, detalhes:["até 120 pessoas","som, luz e ecrã gigante"]}
@@ -53,6 +53,7 @@ function atrioDados(){
   let g = {};
   try { g = JSON.parse(localStorage.getItem("atrio-site-v4") || "{}"); } catch(e){}
   const D = Object.assign({}, ATRIO_PADRAO, g);
-  if (!g.fotos || g.fotos.some(f => /^https?:/.test(f))) D.fotos = ATRIO_PADRAO.fotos;
+  if (!g.fotos || g.fotos.some(f => f && /^https?:/.test(f))) D.fotos = ATRIO_PADRAO.fotos;
+  else D.fotos = g.fotos.map((f,i) => f || ATRIO_PADRAO.fotos[i]);
   return D;
 }

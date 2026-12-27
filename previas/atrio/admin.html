@@ -14,7 +14,7 @@ button{background:var(--tinta);color:var(--papel);border:1px solid var(--tinta);
 button:hover{background:var(--barro)}
 button.claro{background:transparent;color:var(--tinta)}
 button.pequeno{padding:9px 16px;margin:8px 6px 0 0}
-img.prev{width:150px;height:105px;object-fit:cover;border:1px solid var(--tinta);background:#ddd}
+img.prev{width:150px;height:105px;object-fit:contain;background:#000;border:1px solid var(--tinta);background:#ddd}
 img.logoPrev{width:auto;height:56px;object-fit:contain;background:var(--tinta);padding:8px}
 .nota{border:1px solid var(--tinta);background:#ffffff;padding:14px 16px;line-height:1.55}
 .cartao{background:#ffffff;border:1px solid var(--tinta);padding:14px 16px;margin:10px 0;line-height:1.6}
@@ -48,12 +48,11 @@ Em baixo: reservas/visitas, clientes/membros e chat. Carregue em <b>guardar tudo
 <textarea id="programa" rows="5"></textarea>
 <h2>Testemunhos</h2><p class="ajuda">Um por linha: texto | nome</p>
 <textarea id="testemunhos" rows="4"></textarea>
-<h2>Legendas do hero</h2><p class="ajuda">Uma por linha (hero só com a foto nº 1).</p>
-<textarea id="legendas" rows="3"></textarea>
 
 <button onclick="guardar()">guardar tudo</button>
 <button class="claro" onclick="repor()">repor original</button>
 <a href="index.html"><button class="claro" type="button">ver o site</button></a>
+<button class="claro" type="button" onclick="adminSair()">sair do admin</button>
 <p id="ok"></p>
 
 <h2>Reservas e visitas</h2><div id="reservas"></div>
@@ -70,17 +69,16 @@ Em baixo: reservas/visitas, clientes/membros e chat. Carregue em <b>guardar tudo
 <script>
 const TEXTOS = [
  ["marca","nome da marca"],["marcaSub","subtítulo da marca"],
- ["heroKicker","hero — linha pequena"],["heroTitulo1","hero — título linha 1"],["heroTitulo2","hero — título linha 2"],
- ["heroTexto","hero — texto"],["heroBotao","hero — botão"],
- ["faixa","faixa a correr"],
- ["manifestoKicker","a casa — linha pequena"],["manifesto","a casa — manifesto"],
+ ["heroTitulo2","hero — título linha 2"],
+ ["heroBotao","hero — botão"],
+  ["manifestoKicker","a casa — linha pequena"],["manifesto","a casa — manifesto"],
  ["espacosKicker","espaços — linha pequena"],["espacosTitulo","espaços — título"],
  ["planosKicker","membros — linha pequena"],["planosTitulo","membros — título"],["planosNota","membros — nota ({inscricao} = taxa)"],
  ["programaKicker","programa — linha pequena"],["programaTitulo","programa — título"],
- ["galeriaKicker","arquivo — linha pequena"],["galeriaTitulo","arquivo — título"],
+ 
  ["visitaKicker","visita — linha pequena"],["visitaTitulo","visita — título"],["visitaBotao","visita — botão"],
  ["chatTitulo","chat — título"],
- ["taxaInscricao","taxa de inscrição de membro (MT)"],["taxaVisita","taxa de visita (MT, 0 = gratuita)"],
+ ["taxaInscricao","taxa de inscrição de membro (MT)"],
  ["whatsapp","WhatsApp (258 + número, só dígitos)"],["telefone","telefone"],["email","email"],
  ["morada","morada (só zona/bairro)"],["horarios","horários"],["rodape","linha do rodapé"]
 ];
@@ -124,25 +122,23 @@ $("espacos").value = D.espacos.map(linhaEspaco).join("\n");
 $("planos").value = D.planos.map(linhaPlano).join("\n");
 $("programa").value = D.programa.map(linhaPrograma).join("\n");
 $("testemunhos").value = D.testemunhos.map(t => t.texto + " | " + t.nome).join("\n");
-$("legendas").value = (D.legendas||[]).join("\n");
 
 const partes = l => l.split("|").map(s => s.trim());
 const dets = s => (s||"").split(";").map(x=>x.trim()).filter(Boolean);
 function guardar(){
   TEXTOS.forEach(([k]) => { D[k] = $("f_"+k).value; });
   D.taxaInscricao = Number(D.taxaInscricao)||0;
-  D.taxaVisita = Number(D.taxaVisita)||0;
   D.espacos = $("espacos").value.split("\n").filter(l=>l.trim()).map(l => { const p=partes(l);
-    return {nome:p[0], texto:p[1]||"", preco:Number(p[2])||0, unidade:p[3]||"/ mês", foto:(Number(p[4])||1)-1,  detalhes:dets(p[5])}; });
+    return {nome:p[0], texto:p[1]||"", preco:Number(p[2])||0, unidade:p[3]||"/ mês", foto:Math.min(Math.max((Number(p[4])||1)-1,0),D.fotos.length-1),  detalhes:dets(p[5])}; });
   D.planos = $("planos").value.split("\n").filter(l=>l.trim()).map(l => { const p=partes(l);
-    return {nome:p[0], acesso:p[1]||"", preco:Number(p[2])||0, texto:p[3]||"", foto:(Number(p[4])||1)-1,  detalhes:dets(p[5]), destaque:/sim/i.test(p[6]||"")}; });
+    return {nome:p[0], acesso:p[1]||"", preco:Number(p[2])||0, texto:p[3]||"", foto:Math.min(Math.max((Number(p[4])||1)-1,0),D.fotos.length-1),  detalhes:dets(p[5]), destaque:/sim/i.test(p[6]||"")}; });
   D.programa = $("programa").value.split("\n").filter(l=>l.trim()).map(l => { const p=partes(l);
-    return {dia:p[0], hora:p[1]||"", nome:p[2]||"", texto:p[3]||"", preco:Number(p[4])||0, unidade:p[5]||"", foto:(Number(p[6])||1)-1, detalhes:dets(p[7])}; });
+    return {dia:p[0], hora:p[1]||"", nome:p[2]||"", texto:p[3]||"", preco:Number(p[4])||0, unidade:p[5]||"", foto:Math.min(Math.max((Number(p[6])||1)-1,0),D.fotos.length-1), detalhes:dets(p[7])}; });
   D.testemunhos = $("testemunhos").value.split("\n").filter(l=>l.trim()).map(l => { const p=partes(l);
     return {texto:p[0], nome:p[1]||""}; });
-  D.legendas = $("legendas").value.split("\n").map(s=>s.trim()).filter(Boolean);
   try {
-    localStorage.setItem("atrio-site-v4", JSON.stringify(D));
+    const guardarD = Object.assign({}, D, {fotos: D.fotos.map((f,i) => f === ATRIO_PADRAO.fotos[i] ? null : f)});
+    localStorage.setItem("atrio-site-v4", JSON.stringify(guardarD));
     $("ok").textContent = "Guardado ✓ Abra o site para ver.";
   } catch(e){ $("ok").textContent = "Não coube no aparelho — use fotos mais leves."; }
 }
@@ -155,8 +151,8 @@ function repor(){
 function mostrarReservas(){
   const lista = JSON.parse(localStorage.getItem("atrio-reservas") || "[]");
   $("reservas").innerHTML = lista.length ? lista.map((r,i) => `
-    <div class="cartao"><b>${esc(r.nome)}</b> · ${esc(r.contacto)}<br>
-    ${esc(r.interesse)}${r.data ? " · " + esc(r.data) : ""} · estado: <b>${esc(r.estado)}</b>
+    <div class="cartao"><b>${esc(r.nome)}</b> · ${esc(r.telefone||r.contacto||"")}<br>
+    ${esc(r.tipo||r.interesse||"")}${(r.dia||r.data) ? " · " + esc(r.dia||r.data) : ""} · estado: <b>${esc(r.estado||"novo")}</b>
     ${r.mensagem ? "<br>" + esc(r.mensagem) : ""}
     <br><button class="pequeno" onclick="estadoReserva(${i},'confirmada')">confirmar</button>
     <button class="claro pequeno" onclick="estadoReserva(${i},'cancelada')">cancelar</button></div>`).join("")
@@ -171,7 +167,7 @@ function estadoReserva(i, estado){
 function mostrarClientes(){
   const lista = JSON.parse(localStorage.getItem("atrio-clientes") || "[]");
   $("clientes").innerHTML = lista.length ? lista.map((c,i) => `
-    <div class="cartao"><b>${esc(c.nome)}</b> · ${esc(c.contacto)} · ${esc(c.plano)}
+    <div class="cartao"><b>${esc(c.nome)}</b> · ${esc(c.telefone||c.contacto||"")}${c.plano ? " · " + esc(c.plano) : ""}
     <br><button class="claro pequeno" onclick="apagarCliente(${i})">remover</button></div>`).join("")
     : "<p class='ajuda'>Ainda sem clientes. Entram sozinhos das reservas e do chat.</p>";
 }
@@ -192,7 +188,7 @@ function apagarCliente(i){
 function mostrarChat(){
   const msgs = JSON.parse(localStorage.getItem("atrio-chat") || "[]");
   $("chat").innerHTML = msgs.length ? msgs.map(m =>
-    `<div class="cartao"><b>${m.de==="eu"?"Visitante":"Casa"}:</b> ${esc(m.texto)}</div>`).join("")
+    `<div class="cartao"><b>${m.de==="casa"?"Casa":"Visitante"}:</b> ${esc(m.texto||m.pergunta||"")}</div>`).join("")
     : "<p class='ajuda'>Ainda sem mensagens.</p>";
 }
 function responder(){
@@ -203,4 +199,49 @@ function responder(){
   $("resposta").value = ""; mostrarChat();
 }
 mostrarReservas(); mostrarClientes(); mostrarChat();
-</script></body></html>
+</script>
+<!-- login do admin: primeiro acesso cria a palavra-passe do dono -->
+<div id="loginGate" style="position:fixed;inset:0;z-index:99;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;padding:24px">
+ <div style="width:100%;max-width:340px">
+  <p style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.7">ÁTRIO — admin</p>
+  <h2 id="loginTitulo" style="border:0;padding:0;margin:10px 0 6px;font-size:26px">Entrar</h2>
+  <p id="loginNota" style="font-size:14px;line-height:1.6;opacity:.8"></p>
+  <label>Palavra-passe</label>
+  <input id="loginPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')loginEntrar()">
+  <div id="loginConfWrap" style="display:none"><label>Confirmar palavra-passe</label>
+  <input id="loginConf" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')loginEntrar()"></div>
+  <p id="loginErro" style="color:#c0392b;font-size:14px;min-height:20px;margin-top:10px"></p>
+  <button id="loginBtn" onclick="loginEntrar()" style="width:100%;background:#000;color:#fff;border:1px solid #000;padding:15px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;margin-top:6px">Entrar</button>
+  <p style="margin-top:18px"><a href="index.html" style="font-size:13px">← ver o site</a>
+  <a href="#" id="loginEsqueci" onclick="loginRepor(event)" style="font-size:13px;float:right">esqueci a palavra-passe</a></p>
+ </div>
+</div>
+<script>
+(function(){
+ const HK='atrio-admin-hash', SK='atrio-admin-ok';
+ const gate=document.getElementById('loginGate');
+ window.adminSair=function(){sessionStorage.removeItem('atrio-admin-ok');location.reload();};
+ if(sessionStorage.getItem(SK)==='1'){gate.remove();return}
+ const novo=!localStorage.getItem(HK);
+ if(novo){document.getElementById('loginTitulo').textContent='Criar palavra-passe';
+  document.getElementById('loginNota').textContent='Primeiro acesso: crie a palavra-passe do admin. Guarde-a bem — é pedida sempre que entrar.';
+  document.getElementById('loginConfWrap').style.display='block';
+  document.getElementById('loginBtn').textContent='Criar e entrar';
+  document.getElementById('loginEsqueci').style.display='none';}
+ else document.getElementById('loginNota').textContent='Escreva a palavra-passe do admin para entrar.';
+ async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+   return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){
+   let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return 'h'+h}}
+ window.loginEntrar=async function(){
+  const p=document.getElementById('loginPass').value, erro=document.getElementById('loginErro');
+  if(p.length<4){erro.textContent='Use pelo menos 4 caracteres.';return}
+  if(novo){if(p!==document.getElementById('loginConf').value){erro.textContent='As duas palavras-passe não são iguais.';return}
+   localStorage.setItem(HK,await hash(p));}
+  else if(await hash(p)!==localStorage.getItem(HK)){erro.textContent='Palavra-passe errada. Tente outra vez.';return}
+  sessionStorage.setItem(SK,'1');gate.remove();};
+ window.loginRepor=function(e){e.preventDefault();
+  if(!confirm('Repor o acesso apaga a palavra-passe E os dados guardados neste aparelho (edições, encomendas/reservas e chat). Continuar?'))return;
+  ['atrio-site-v4','atrio-reservas','atrio-clientes','atrio-chat'].forEach(k=>localStorage.removeItem(k)); localStorage.removeItem(HK);sessionStorage.removeItem(SK);location.reload();};
+})();
+</script>
+</body></html>
