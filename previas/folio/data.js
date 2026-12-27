@@ -1,6 +1,6 @@
 const A=window.A||{};
 /* FÓLIO — dados editáveis no admin (admin.html). Guardados no navegador. */
-const FOLIO_KEY='folioDataV6';
+const FOLIO_KEY='folioDataV7';
 const FOLIO_DEFAULT={
 brand:{name:'FÓLIO',tag:'Livraria',logo:''},
 hero:{video:'',poster:A.hero,images:[A.hero]},

@@ -313,10 +313,85 @@ section:before{-webkit-text-stroke:1px rgba(143,216,255,.22)}
 .msg{background:rgba(143,216,255,.18);color:#fff}.msg.eu{background:linear-gradient(135deg,var(--sky2),#000)}
 .toast{background:linear-gradient(135deg,var(--sky2),#000);color:#fff;border:0}
 .chatbtn{border-radius:999px 999px 999px 10px}
+
+/* v8 — preto absoluto + terracota escura, sem cards */
+:root{--terra:#c96f4a;--terra2:#8a3d20;--terraD:#2a1008;--terraL:#e8a37c}
+body{background:linear-gradient(180deg,#000,#1c0a05 38%,#000 72%,#240e06)}
+.grad,.grad2,section,footer{background:linear-gradient(168deg,rgba(138,61,32,.32),#000 46%,#000 78%,rgba(42,16,8,.85))}
+section:before{-webkit-text-stroke:1px rgba(232,163,124,.2)}
+.kicker{color:var(--terraL)}.kicker:after{background:linear-gradient(90deg,var(--terra),transparent)}
+.hero{background:linear-gradient(180deg,#000,#2a1008 16%,#000 55%,#000)}
+.hero .poster{object-fit:contain;object-position:center;animation:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent)}
+.hero .veil{background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(42,16,8,.12) 34%,rgba(0,0,0,.28) 66%,#000)}
+.hero-word span:nth-child(2){color:var(--terraL);text-shadow:0 2px 22px rgba(201,111,74,.85),0 18px 50px rgba(0,0,0,.8)}
+.hero-line{background:linear-gradient(90deg,transparent,var(--terra),#fff,var(--terra),transparent)}
+.hero-scroll:before{background:var(--terra)}
+.pill,.chatbtn,.menu-cart,.wa,.bigbtn,.chip.on{background:linear-gradient(135deg,var(--terra),var(--terra2) 52%,#000);color:#fff;border:0;box-shadow:0 12px 28px rgba(138,61,32,.4)}
+.menu{background:linear-gradient(160deg,#3a170b,#000 58%)}
+.menu-cart b{background:#000;color:var(--terraL)}
+.menu img{border-radius:0;filter:none}
+/* recém chegados: livros sobre preto, sem cards */
+.marquee{background:#000;border:0;transform:none;padding:30px 0 14px;box-shadow:none}
+.marquee-head{display:flex;align-items:center;gap:14px;padding:0 20px 18px}
+.marquee-head span{font-family:Italiana,serif;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.marquee-head i{flex:1;height:1px;background:linear-gradient(90deg,var(--terra),transparent)}
+.marquee .track{gap:22px;animation-duration:38s}
+.mbook{width:132px;background:transparent;color:#fff;border-radius:0;box-shadow:none;transform:none}
+.mbook:nth-child(even){transform:none}
+.mbook:before{display:none}
+.mbook img{width:132px;height:132px;object-fit:contain;background:transparent;padding:0}
+.mbook .t{font-size:15px;padding:10px 2px 1px;text-align:left}
+.mbook .p{color:var(--terraL);text-align:left;padding:0 2px 4px;font-weight:600}
+/* livros sem cards, capas quadradas sobre preto */
+.rail{gap:22px}.rail .card{flex:0 0 172px}
+.grid{gap:34px 18px}.grid .card:nth-child(even){margin-top:26px}
+.card,.card.v0,.card.v1,.card.v2,.card.v3{background:transparent;color:#fff;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.card .cover{margin:0;background:transparent;border-radius:0;clip-path:none;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+.card .cover img,.grid .card .cover img,.card.v1 .cover img{width:100%;height:100%;object-fit:contain;padding:0}
+.card:active .cover img{transform:none}
+.card .body{background:transparent;padding:12px 2px 0;text-align:left}
+.card h3{font-size:18px}.author{color:rgba(255,255,255,.62)}
+.prices{justify-content:flex-start}.member{color:var(--terraL)}
+.badge{background:linear-gradient(90deg,var(--terra),#000);top:8px;right:0}
+.folio-num{background:rgba(0,0,0,.65);color:var(--terraL);left:0}
+.add{margin-top:11px;background:linear-gradient(135deg,var(--terra),var(--terra2) 55%,#000);color:#fff;border:0;border-radius:999px;padding:11px 16px;justify-content:center;gap:10px;box-shadow:0 10px 24px rgba(138,61,32,.38)}
+.add b{border:0;background:rgba(255,255,255,.22)}
+/* estantes quadradas */
+.cats{gap:16px}
+.cat,.cat:nth-child(1),.cat:nth-child(2),.cat:nth-child(3),.cat:nth-child(4),.cat:nth-child(5),.cat:nth-child(6){height:auto;aspect-ratio:1/1;border:0;border-radius:0;box-shadow:none;transform:none}
+.cat img{object-fit:cover}
+.cat span{background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(90,36,19,.88));color:#fff;border:0;box-shadow:none;border-radius:0;left:0;bottom:0;transform:none;width:100%;padding:10px 12px;align-items:flex-start}
+.cat span small{color:var(--terraL)}
+.chip{border:0;background:rgba(201,111,74,.16);color:#fff}
+.search{background:linear-gradient(135deg,rgba(201,111,74,.28),rgba(0,0,0,.6));color:#fff;border:0}
+.space-video{border:0;border-radius:0;box-shadow:0 26px 54px rgba(138,61,32,.3)}
+/* encontros/contacto sem cards */
+.event,.event:nth-child(even){background:transparent;border:0;border-radius:0;box-shadow:none;margin-left:0;margin-right:0}
+.event-img img{height:240px;object-fit:cover}
+.event .when{background:linear-gradient(90deg,var(--terra),#000);color:#fff;border-radius:0;left:0}
+.event .body{padding:16px 2px 4px}
+.event p{color:rgba(255,255,255,.8)}.event-num{color:var(--terraL)}
+.contact-card{background:transparent;color:#fff;border:0;border-radius:0;box-shadow:none;padding:6px 2px}
+.contact-card p{color:rgba(255,255,255,.88)}
+.sheet .box{background:linear-gradient(170deg,#2a1008,#000 72%);color:#fff;border-radius:0}
+.sheet img.heroimg{object-fit:contain;background:transparent;border-radius:0}
+.sheet .x,.qty button{background:linear-gradient(135deg,var(--terra),#000);color:#fff;border:0}
+.field{background:rgba(201,111,74,.14);color:#fff;border:0}
+.rowline{border-bottom:1px dotted rgba(232,163,124,.4)}
+.msg{background:rgba(201,111,74,.18);color:#fff}.msg.eu{background:linear-gradient(135deg,var(--terra),#000)}
+.toast{background:linear-gradient(135deg,var(--terra),#000);color:#fff;border:0}
+
+/* v8b — hero cheio sem zoom, preto dominante */
+body{background:linear-gradient(180deg,#000,#120604 42%,#000 74%,#170905)}
+.grad,.grad2,section,footer{background:linear-gradient(168deg,rgba(90,36,19,.24),#000 42%,#000 80%,rgba(42,16,8,.7))}
+.hero .poster-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.58) saturate(1.2);transform:scale(1.12)}
+.hero .poster{z-index:1;-webkit-mask-image:none;mask-image:none;box-shadow:0 30px 80px rgba(0,0,0,.65)}
+.hero .veil{z-index:2}
+.card .cover,.card.v0 .cover,.card.v1 .cover,.card.v2 .cover,.card.v3 .cover{border-radius:0}
 </style></head>
 <body>
 <header class="hero" id="inicio">
- <img class="poster" id="heroPoster" alt="">
+ <img class="poster-bg" id="heroPosterBg" alt=""><img class="poster" id="heroPoster" alt="">
  <video id="heroVideo" autoplay muted loop playsinline></video>
  <div class="veil"></div>
  <div class="hero-center"><div class="hero-word" id="heroWord" aria-label="FÓLIO"><span>F</span><span>Ó</span><span>L</span><span>I</span><span>O</span></div><div class="hero-line"></div><div class="hero-tag" id="heroTag">Livraria</div></div>
@@ -340,7 +415,7 @@ section:before{-webkit-text-stroke:1px rgba(143,216,255,.22)}
  <button class="menu-cart" onclick="toggleMenu(false);openCart()"><span>Cesto</span><b id="cartCount">0</b><small>Ver e encomendar →</small></button>
  <img id="menuImg" alt="">
 </nav>
-<div class="marquee" aria-label="Livros em destaque"><div class="track" id="marquee"></div></div>
+<div class="marquee" aria-label="Livros recém chegados"><div class="marquee-head"><span>Recém chegados</span><i></i></div><div class="track" id="marquee"></div></div>
 <section id="vendidos" data-num="01" class="grad reveal"><div class="kicker">Capítulo 01</div><h2 id="bestTitle"></h2><p class="note" id="bestNote"></p><div class="rail" id="bestRail"></div></section>
 <section id="estantes" data-num="02" class="reveal"><div class="kicker">Capítulo 02</div><h2 id="catTitle"></h2><div class="cats" id="cats"></div></section>
 <section id="catalogo" data-num="03" class="grad2 reveal"><div class="kicker">Capítulo 03</div><h2 id="shopTitle"></h2>
@@ -361,7 +436,7 @@ section:before{-webkit-text-stroke:1px rgba(143,216,255,.22)}
  <input class="field" id="chatInput" placeholder="Escreve a tua mensagem…" onkeydown="if(event.key==='Enter')sendChat()">
  <button class="bigbtn" onclick="sendChat()">Enviar</button>
 </div></div>
-<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="data.js"></script>
+<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script><script src="data.js"></script>
 <script>
 let D=folioLoad(),cart={},filter='todos',detailQty=1;
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -376,10 +451,10 @@ function render(){
  document.title=D.brand.name+' — '+D.brand.tag;
  $('heroWord').innerHTML=[...D.brand.name].map(c=>`<span>${esc(c)}</span>`).join('');$('heroTag').textContent=D.brand.tag||'';$('menuImg').src=D.menuImg||'';
  $('footBrand').textContent=D.brand.name;$('footHours').textContent=D.contact.hours||'';
- $('heroPoster').src=D.hero.poster||(D.hero.images||[])[0]||'';
+ $('heroPoster').src=D.hero.poster||(D.hero.images||[])[0]||'';$('heroPosterBg').src=$('heroPoster').src;
  const v=$('heroVideo');if(D.hero.video){v.src=D.hero.video;v.poster=D.hero.poster||'';v.play().catch(()=>{})}else v.remove();
  const books=D.books.filter(b=>b.stock>0);
- const m=books.map(b=>`<button class="mbook" onclick="openDetail(${b.id})"><img src="${esc(b.img)}" alt="${esc(b.title)}"><div class="t">${esc(b.title)}</div><div class="p">${mt(b.price)}</div></button>`).join('');
+ const novos=[...books].sort((a,b)=>((b.badge==='Novo')-(a.badge==='Novo'))||b.id-a.id);const m=novos.map(b=>`<button class="mbook" onclick="openDetail(${b.id})"><img src="${esc(b.img)}" alt="${esc(b.title)}"><div class="t">${esc(b.title)}</div><div class="p">${mt(b.price)}</div></button>`).join('');
  $('marquee').innerHTML=m+m;
  $('bestTitle').textContent=D.sections.bestTitle;$('bestNote').textContent=D.sections.bestNote;
  $('bestRail').innerHTML=[...books].sort((a,b)=>(b.badge?1:0)-(a.badge?1:0)).slice(0,8).map((b,i)=>bookCard(b,i)).join('');
