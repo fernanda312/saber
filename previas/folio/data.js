@@ -1,10 +1,10 @@
 const A=window.A||{};
 /* FÓLIO — dados editáveis no admin (admin.html). Guardados no navegador. */
-const FOLIO_KEY='folioDataV2';
+const FOLIO_KEY='folioDataV3';
 const FOLIO_DEFAULT={
 brand:{name:'FÓLIO',tag:'Livraria',logo:''},
-hero:{title:'Ler é chegar.',cta:'Abrir o catálogo',video:A.hero_mp4,poster:A.hero,
- images:[A.hero,A.leitora,A.corredor,A.pilha]},
+hero:{video:'',poster:A.hero,images:[A.hero]},
+menuImg:A.menu,
 sections:{
  bestTitle:'Mais vendidos',bestNote:'Preço de sócio em todos os títulos.',
  catTitle:'Estantes',shopTitle:'Catálogo',
@@ -15,11 +15,11 @@ delivery:{fee:150,freeAbove:2500,note:'Entrega em 24–48h. Levantamento na loja
 memberDiscount:10,
 categories:[
  {id:'ficcao',name:'Ficção',img:A.biblioteca},
- {id:'infantil',name:'Infantil',img:A.crianca},
- {id:'negocios',name:'Negócios',img:A.antigos},
- {id:'poesia',name:'Poesia',img:A.aberto},
+ {id:'infantil',name:'Infantil',img:A.cat_infantil},
+ {id:'negocios',name:'Negócios',img:A.cat_negocios},
+ {id:'poesia',name:'Poesia',img:A.cat_poesia},
  {id:'bd',name:'BD & Manga',img:A.manga},
- {id:'papelaria',name:'Papelaria',img:A.caderno}],
+ {id:'papelaria',name:'Papelaria',img:A.cat_papelaria}],
 books:[
  {id:1,title:'A Casa das Páginas',author:'Lúcia Tembe',cat:'ficcao',price:1450,img:A.loja,desc:'Um romance de família, segredos e uma biblioteca que guarda tudo.',stock:14,badge:'Nº 1',spine:'#8f0f14'},
  {id:2,title:'Noite Aberta',author:'Mário Cossa',cat:'poesia',price:890,img:A.aberto,desc:'Poemas curtos para ler devagar, um por noite.',stock:22,badge:'',spine:'#111111'},
@@ -34,13 +34,15 @@ books:[
  {id:11,title:'Folhas de Outono',author:'Ana Sitoe',cat:'infantil',price:720,img:A.escolha,desc:'Um álbum ilustrado sobre estações e recomeços.',stock:28,badge:'',spine:'#5c0a0a'},
  {id:12,title:'Papel & Tinta',author:'Equipa Fólio',cat:'papelaria',price:540,img:A.caderno,desc:'Caderno de capa dura, papel pautado e fita marcadora.',stock:50,badge:'',spine:'#111111'}],
 events:[
- {title:'Clube de leitura',when:'Quintas · 18:00',img:A.leitora,text:'Um livro por mês, conversa sem pressa.'},
- {title:'Lançamentos & autógrafos',when:'Sábados · 11:00',img:A.cantinho,text:'Autores da casa, primeiras edições.'},
- {title:'Hora do conto',when:'Domingos · 10:00',img:A.crianca,text:'Histórias lidas em voz alta para crianças.'}],
-spaceImages:[A.corredor,A.loja,A.biblioteca,A.escada,A.manga2,A.pilha],
+ {title:'Clube de leitura',when:'Quintas · 18:00',img:A.clube,text:'Um livro por mês, conversa sem pressa.'},
+ {title:'Lançamentos & autógrafos',when:'Sábados · 11:00',img:A.lancamentos,text:'Autores da casa, primeiras edições.'},
+ {title:'Hora do conto',when:'Domingos · 10:00',img:A.conto,text:'Histórias lidas em voz alta para crianças.'}],
+spaceVideo:'',spacePoster:A.casa_poster,
 orders:[],clients:[],
 chat:[{from:'loja',text:'Olá! Bem-vindo à FÓLIO. Procuras algum título?',at:''}]
 };
 function folioLoad(){try{const r=localStorage.getItem(FOLIO_KEY);if(r){const d=JSON.parse(r);const base=JSON.parse(JSON.stringify(FOLIO_DEFAULT));return Object.assign(base,d);}}catch(e){}return JSON.parse(JSON.stringify(FOLIO_DEFAULT));}
 function folioSave(d){try{localStorage.setItem(FOLIO_KEY,JSON.stringify(d));return true;}catch(e){return false;}}
 function mt(v){return Number(v||0).toLocaleString('pt-MZ')+' MT';}
+
+window.CASA_CHUNKS=13;

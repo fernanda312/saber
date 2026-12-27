@@ -28,10 +28,9 @@ a{color:#ff8f94}
 <div class="card"><h2>Marca e hero</h2>
  <label>Nome</label><input id="bName">
  <label>Subtítulo</label><input id="bTag">
- <label>Título do hero</label><input id="hTitle">
- <label>Botão do hero</label><input id="hCta">
  <label>Vídeo do hero (ficheiro)</label><input type="file" accept="video/*" onchange="fileTo(this,v=>D.hero.video=v)">
  <label>Imagem do hero (ficheiro)</label><input type="file" accept="image/*" onchange="fileTo(this,v=>{D.hero.poster=v;D.hero.images=[v]})">
+ <label>Imagem do menu (ficheiro)</label><input type="file" accept="image/*" onchange="fileTo(this,v=>D.menuImg=v)">
 </div>
 
 <div class="card"><h2>Secções</h2>
@@ -43,7 +42,8 @@ a{color:#ff8f94}
  <label>Texto da casa</label><textarea id="sSpaceText"></textarea>
  <label>Encontros</label><input id="sEvents">
  <label>Contacto</label><input id="sContact">
- <label>Imagens da casa (ficheiros)</label><input type="file" accept="image/*" multiple onchange="filesTo(this,v=>D.spaceImages=v)">
+ <label>Vídeo da casa (ficheiro)</label><input type="file" accept="video/*" onchange="fileTo(this,v=>D.spaceVideo=v)">
+ <label>Capa do vídeo da casa (ficheiro)</label><input type="file" accept="image/*" onchange="fileTo(this,v=>D.spacePoster=v)">
 </div>
 
 <div class="card"><h2>Livros</h2><div id="books"></div>
@@ -80,7 +80,7 @@ a{color:#ff8f94}
 <button class="btn" style="width:100%;padding:18px" onclick="saveAll()">Guardar tudo</button>
 <div class="toast" id="toast"></div>
 
-<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script><script src="a10.js"></script><script src="a11.js"></script><script src="a12.js"></script><script src="a13.js"></script><script src="data.js"></script>
+<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script><script src="a10.js"></script><script src="a11.js"></script><script src="a12.js"></script><script src="a13.js"></script><script src="a14.js"></script><script src="a15.js"></script><script src="a16.js"></script><script src="a17.js"></script><script src="a18.js"></script><script src="data.js"></script>
 <script>
 let D=folioLoad();const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -90,7 +90,6 @@ function filesTo(input,cb){const fs=[...input.files];if(!fs.length)return;let ou
 function render(){
  $('brand').textContent=D.brand.name;
  $('bName').value=D.brand.name;$('bTag').value=D.brand.tag;
- $('hTitle').value=D.hero.title;$('hCta').value=D.hero.cta;
  $('sBest').value=D.sections.bestTitle;$('sBestNote').value=D.sections.bestNote;
  $('sCat').value=D.sections.catTitle;$('sShop').value=D.sections.shopTitle;
  $('sSpace').value=D.sections.spaceTitle;$('sSpaceText').value=D.sections.spaceText;
@@ -131,7 +130,6 @@ function addEvent(){D.events.push({title:'Novo encontro',when:'',img:D.hero.post
 function replyChat(){const t=$('chatReply').value.trim();if(!t)return;D.chat.push({from:'loja',text:t,at:new Date().toLocaleString('pt-MZ')});folioSave(D);$('chatReply').value='';render();toast('Resposta enviada')}
 function saveAll(){
  D.brand.name=$('bName').value;D.brand.tag=$('bTag').value;
- D.hero.title=$('hTitle').value;D.hero.cta=$('hCta').value;
  D.sections.bestTitle=$('sBest').value;D.sections.bestNote=$('sBestNote').value;
  D.sections.catTitle=$('sCat').value;D.sections.shopTitle=$('sShop').value;
  D.sections.spaceTitle=$('sSpace').value;D.sections.spaceText=$('sSpaceText').value;
