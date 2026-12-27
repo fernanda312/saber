@@ -291,39 +291,7 @@ footer p{color:var(--creme2);line-height:2;font-size:14px}
  </div>
 </div>
 <div class="aviso" id="aviso"></div>
-<script src="img1.js"></script><script src="img2.js"></script><script src="img3.js"></script><script src="img4.js"></script><script>
-window.DOURA_DEFAULT={
-brand:"DOURA",tagline:"Uma mesa. Uma noite.",logo:"",
-heroImg:__IMG["assets/hero.jpg"],heroVideo:"",heroKicker:"Restaurante · Bar",heroTitle:"Uma mesa.\nUma noite.",heroBtn:"Reservar mesa",heroFrase:"Cozinha de autor, mar e brasa.",
-whatsapp:"840000000",whatsappLabel:"84 000 0000",taxa:150,
-hours:"Ter–Dom · 12h–23h",zone:"Zona da Polana",address:"Avenida principal, nº 00",
-introKicker:"A casa",introTitle:"Cozinha de autor,\nluz baixa.",introText:"Pratos de assinatura, mar e brasa, servidos sem pressa numa sala de tons escuros e dourados.",introImg:__IMG["assets/casal.jpg"],
-assinaturaKicker:"Assinatura do chef",assinaturaTitle:"Três pratos,\nnenhum acaso.",
-cartaKicker:"A carta",cartaTitle:"Para pedir\nsem pressa.",
-salaKicker:"A sala",salaTitle:"Escuro, dourado\ne silêncio bom.",salaText:"Mesas postas à luz das velas, bar de garrafas altas e serviço discreto. Para jantares a dois, família e noites privadas.",salaImg:__IMG["assets/sala.jpg"],
-barKicker:"Bar & bolhas",barTitle:"A noite começa\nna taça.",barText:"Espumante bem frio e cocktails de assinatura, antes ou depois do jantar.",barImg:__IMG["assets/bar.jpg"],
-chefImg:__IMG["assets/cozinha.jpg"],eventoImg:__IMG["assets/mesa.jpg"],reservaTitle:"Reserve a sua mesa",
-gallery:[__IMG["assets/sala-noite.jpg"],__IMG["assets/mesa.jpg"],__IMG["assets/cocktail.jpg"],__IMG["assets/chef.jpg"],__IMG["assets/espumante.jpg"],__IMG["assets/camarao.jpg"]],
-dishes:[
-{id:1,cat:"Entradas",name:"Vieiras Douradas",desc:"Purê de ervilha, flores comestíveis, manteiga noisette.",price:780,img:__IMG["assets/entrada.jpg"],assinatura:true},
-{id:2,cat:"Entradas",name:"Polvo da Brasa",desc:"Tentáculo grelhado, legumes da estação, azeite fumado.",price:820,img:__IMG["assets/polvo.jpg"]},
-{id:3,cat:"Entradas",name:"Camarão Tigre",desc:"Manteiga de alho negro, lima e ervas frescas.",price:950,img:__IMG["assets/camarao.jpg"]},
-{id:4,cat:"Do mar",name:"Peixe do Dia",desc:"Pele crocante, creme cítrico, legumes glaceados.",price:1350,img:__IMG["assets/peixe.jpg"]},
-{id:5,cat:"Do mar",name:"Salmão da Casa",desc:"Selado, ervas, molho de champanhe.",price:1550,img:__IMG["assets/salmao.jpg"]},
-{id:6,cat:"Da brasa",name:"Carne Maturada",desc:"Corte premium fatiado, jus de pimenta, cogumelos.",price:1950,img:__IMG["assets/carne.jpg"],assinatura:true},
-{id:7,cat:"Da brasa",name:"Frango Crocante DOURA",desc:"Dois molhos da casa, limão queimado, ervas.",price:890,img:__IMG["assets/frango.jpg"]},
-{id:8,cat:"Da brasa",name:"Massa Fresca da Noite",desc:"Massa feita na casa, tomate confitado, manjericão.",price:720,img:__IMG["assets/massa.jpg"]},
-{id:9,cat:"Assinatura",name:"O Prato do Chef",desc:"A criação da estação, servida em pedra negra.",price:2200,img:__IMG["assets/prato-assinatura.jpg"],assinatura:true},
-{id:10,cat:"Bar",name:"Espumante Gelado",desc:"Taça bem fria, bolhas finas.",price:550,img:__IMG["assets/espumante.jpg"]},
-{id:11,cat:"Bar",name:"Cocktail da Casa",desc:"Âmbar, cítrico, gelo claro.",price:480,img:__IMG["assets/cocktail.jpg"]},
-{id:12,cat:"Bar",name:"Vinho da Adega",desc:"Seleção do sommelier, por taça.",price:620,img:__IMG["assets/vinho.jpg"]},
-{id:13,cat:"Sobremesa",name:"Chocolate & Framboesa",desc:"Esfera de chocolate negro, gelado da casa.",price:420,img:__IMG["assets/sobremesa.jpg"]}
-]};
-window.loadDoura=function(){try{var s=JSON.parse(localStorage.getItem("doura_data_v2"));if(s&&s.dishes)return Object.assign({},window.DOURA_DEFAULT,s)}catch(e){}return JSON.parse(JSON.stringify(window.DOURA_DEFAULT))};
-window.saveDoura=function(d){localStorage.setItem("doura_data_v2",JSON.stringify(d))};
-window.mt=function(v){return Number(v||0).toLocaleString("pt-MZ")+" MT"};
-
-</script>
+<script src="img1.js"></script><script src="img2.js"></script><script src="img3.js"></script><script src="img4.js"></script><script src="img5.js"></script><script src="img6.js"></script><script src="img7.js"></script><script src="video1.js"></script><script src="video2.js"></script><script src="video3.js"></script><script src="data.js"></script>
 <script>
 const D=loadDoura();const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -365,7 +333,7 @@ function desenhaLista(){
 }
 desenhaAbas();desenhaLista();
 $("abas").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;catAtiva=b.dataset.cat;desenhaAbas();desenhaLista()};
-const legendas=["A sala à noite","Mesas postas","O bar","A cozinha","Bolhas geladas","Do mar, à brasa"];
+const legendas=["A sala à noite","Mesas postas","A cozinha","O chef","O prato do chef","Escuro e dourado"];
 $("galeria").innerHTML=D.gallery.map((g,i)=>`<figure><img src="${g}" alt="" loading="lazy"><figcaption>${legendas[i]||""}</figcaption></figure>`).join("");
 function guardaMesa(){localStorage.setItem("doura_mesa",JSON.stringify(mesa));desenhaMesa()}
 function desenhaMesa(){
