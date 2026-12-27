@@ -27,7 +27,7 @@ a{color:#0b0b0b}
 <div class="tabs" id="tabs"></div>
 <div id="panels"></div>
 </div><div class="saved" id="saved">Guardado ✓</div>
-<script src="vid-heroVideo-1.js"></script><script src="vid-video2-1.js"></script><script src="vid-video3-1.js"></script><script src="vid-video3-2.js"></script><script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="data.js"></script>
+<script src="vid-heroVideo-1.js"></script><script src="vid-heroVideo-2.js"></script><script src="vid-heroVideo-3.js"></script><script src="vid-heroVideo-4.js"></script><script src="vid-heroVideo-5.js"></script><script src="vid-video2-1.js"></script><script src="vid-video2-2.js"></script><script src="vid-video3-1.js"></script><script src="vid-video3-2.js"></script><script src="vid-video3-3.js"></script><script src="vid-stripVideo1-1.js"></script><script src="vid-stripVideo1-2.js"></script><script src="vid-stripVideo2-1.js"></script><script src="vid-stripVideo2-2.js"></script><script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="imagens-5.js"></script><script src="imagens-6.js"></script><script src="imagens-7.js"></script><script src="imagens-8.js"></script><script src="imagens-9.js"></script><script src="data.js"></script>
 <script>
 let D=tracoLoad();const $=id=>document.getElementById(id);
 $('brandName').textContent=D.brand;document.title='Admin — '+D.brand;
@@ -42,6 +42,9 @@ const TABS=[
    +imgField('Logo',D.logo,'logo')
    +field('Texto pequeno do hero','heroKicker')+field('Frase do hero','heroSub')+field('Palavra em itálico','heroWord')+field('Botão do hero','heroCta')
    +field('Faixa a correr','marquee')
+   +vidField('Vídeo 1 da faixa',D.stripVideo1,'stripVideo1')+imgField('Capa do vídeo 1 da faixa',D.stripVideo1Poster,'stripVideo1Poster')
+   +vidField('Vídeo 2 da faixa',D.stripVideo2,'stripVideo2')+imgField('Capa do vídeo 2 da faixa',D.stripVideo2Poster,'stripVideo2Poster')
+   +D.stripImages.map((g,i)=>imgField('Foto '+(i+1)+' da faixa',g,'strip:'+i)).join('')
    +vidField('Vídeo do hero',D.heroVideo,'heroVideo')+imgField('Foto de capa do hero',D.heroPoster,'heroPoster')],
  ['seccoes','Secções e textos',()=>field('Título estilos','stylesTitle')+field('Subtítulo estilos','stylesSub')
    +field('Título artistas','artistsTitle')+field('Subtítulo artistas','artistsSub')
@@ -101,6 +104,7 @@ function bind(active){
    else if(t.startsWith('artist:'))D.artists[+t.slice(7)].img=url;
    else if(t==='gal:new')D.gallery.push(url);
    else if(t.startsWith('gal:'))D.gallery[+t.slice(4)]=url;
+   else if(t.startsWith('strip:'))D.stripImages[+t.slice(6)]=url;
    else D[t]=url;
    save();render(active);})});
  document.querySelectorAll('[data-vid]').forEach(inp=>inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{D[inp.dataset.vid]=r.result;save();render(active)};r.readAsDataURL(f)});
