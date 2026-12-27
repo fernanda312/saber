@@ -210,7 +210,7 @@ td select{padding:8px;font-size:14px;width:auto}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="imagens-5.js"></script><script src="imagens-6.js"></script><script src="imagens-7.js"></script><script src="data.js"></script>
+<script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="imagens-5.js"></script><script src="imagens-6.js"></script><script src="imagens-7.js"></script><script src="imagens-8.js"></script><script src="imagens-9.js"></script><script src="data.js"></script>
 <script>
 var D = window.MARE_LOAD();
 var $ = function(id){ return document.getElementById(id); };
@@ -332,8 +332,8 @@ function renderSuites(){
 $("addSuite").onclick=function(){
   var n=D.suites.length+1;
   D.suites.push({id:"s"+Date.now(),cap:("0"+n).slice(-2),name:"Nova villa",price:10000,guests:2,size:"60 m²",
-    desc:"Descrição curta da villa.",img:__I[5],
-    gallery:[__I[5],__I[16]],amenities:["Vista mar","Pequeno-almoço incluído","Wi-Fi"]});
+    desc:"Descrição curta da villa.",img:__I[4],
+    gallery:[__I[15]],amenities:["Vista mar","Pequeno-almoço incluído","Wi-Fi"]});
   renderSuites(); toast("Quarto adicionado. Edite e carregue em Guardar.");
 };
 
@@ -360,7 +360,7 @@ function renderExp(){
   });
 }
 $("addExp").onclick=function(){
-  D.experiencias.push({id:"e"+Date.now(),name:"Nova experiência",price:1500,unit:"por pessoa",img:__I[1],desc:"Descrição curta."});
+  D.experiencias.push({id:"e"+Date.now(),name:"Nova experiência",price:1500,unit:"por pessoa",img:__I[2],desc:"Descrição curta."});
   renderExp(); toast("Experiência adicionada. Edite e carregue em Guardar.");
 };
 
@@ -382,7 +382,7 @@ function renderGal(){
   });
 }
 $("addGal").onclick=function(){
-  D.galeria.push({img:__I[16],legenda:"Nova foto"});
+  D.galeria.push({img:__I[10],legenda:"Nova foto"});
   renderGal(); toast("Foto adicionada. Troque o ficheiro e carregue em Guardar.");
 };
 
