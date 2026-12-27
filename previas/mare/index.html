@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MARÉ — Lodge boutique</title>
+<meta name="description" content="Lodge boutique na costa de Moçambique. Só o que importa: mar, areia e tempo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#06302b;--sea:#0d5c52;--foam:#edf3ec;--paper:#fbfaf5;--coral:#e07856;--gold:#c9a35c;--ink:#12312c;--mut:#5c726c}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.serif{font-family:'Marcellus',serif;font-weight:400}
+.kicker{letter-spacing:.34em;text-transform:uppercase;font-size:11px;font-weight:600;color:var(--coral)}
+.wrap{padding:0 22px;max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;padding:15px 30px;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:.06em;transition:transform .25s,background .25s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+.btn.sea{background:var(--sea)}
+/* ---------- barra topo ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;color:#fff;transition:background .35s,color .35s,padding .35s}
+.top.solid{background:rgba(251,250,245,.94);backdrop-filter:blur(10px);color:var(--deep);padding:11px 20px;box-shadow:0 6px 24px rgba(6,48,43,.10)}
+.logo{font-family:'Marcellus',serif;font-size:25px;letter-spacing:.42em}
+.logo img{height:38px;width:auto;object-fit:contain}
+.top .acts{display:flex;align-items:center;gap:10px}
+.top .reserve{border:1.5px solid currentColor;border-radius:999px;padding:9px 18px;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.menu-btn{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding:9px 4px}
+.menu-btn .lines{display:flex;flex-direction:column;gap:5px}
+.menu-btn .lines i{display:block;height:2px;background:currentColor;border-radius:2px;transition:width .3s}
+.menu-btn .lines i:nth-child(1){width:26px}.menu-btn .lines i:nth-child(2){width:17px}.menu-btn .lines i:nth-child(3){width:22px}
+/* ---------- menu capítulo (ecrã inteiro, único) ---------- */
+.menu{position:fixed;inset:0;z-index:80;background:var(--deep);color:#eaf2ec;clip-path:circle(0% at calc(100% - 52px) 36px);transition:clip-path .65s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.menu.open{clip-path:circle(150% at calc(100% - 52px) 36px);visibility:visible}
+.menu .wave-edge{position:absolute;left:0;right:0;bottom:-2px;height:64px;overflow:hidden;opacity:.5}
+.menu .wave-edge svg{width:200%;height:100%;animation:waveSlide 7s linear infinite}
+@keyframes waveSlide{to{transform:translateX(-50%)}}
+.menu-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+.menu-close{font-size:30px;line-height:1;padding:6px 10px}
+.menu-body{display:grid;grid-template-columns:1fr;gap:8px;padding:4vh 26px 90px}
+.menu-link{display:flex;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid rgba(234,242,236,.16);text-align:left;width:100%}
+.menu-link .n{font-size:12px;letter-spacing:.3em;color:var(--gold)}
+.menu-link .t{font-family:'Marcellus',serif;font-size:clamp(34px,9vw,54px);line-height:1;transition:transform .3s,color .3s}
+.menu-link:active .t,.menu-link:hover .t{transform:translateX(10px);color:var(--coral)}
+.menu-thumb{display:none}
+.menu-foot{padding:0 26px;font-size:14px;color:#b9cec2;display:flex;gap:18px;flex-wrap:wrap}
+@media(min-width:820px){.menu-body{grid-template-columns:1.2fr .8fr;align-items:center}.menu-thumb{display:block;height:58vh;border-radius:220px 220px 18px 18px;overflow:hidden}.menu-thumb img{transition:opacity .35s}}
+/* ---------- HERO tábua de marés (único) ---------- */
+.hero{position:relative;height:100svh;min-height:560px;color:#fff;overflow:hidden;background:var(--deep)}
+.hero .bg{position:absolute;inset:0;overflow:hidden}
+.hero .bg img{transform:scale(1.12);animation:kenburns 18s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.12) translateY(0)}to{transform:scale(1.02) translateY(-2.5%)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,48,43,.42),rgba(6,48,43,0) 34%,rgba(6,48,43,0) 52%,rgba(6,48,43,.72))}
+.hero-in{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px calc(18px + env(safe-area-inset-bottom))}
+.hero .kicker{color:#ffd9c9;animation:rise .8s .15s both}
+.hero h1{font-family:'Marcellus',serif;font-size:clamp(84px,26vw,190px);line-height:.95;letter-spacing:.06em;display:flex;overflow:hidden}
+.hero h1 span{display:inline-block;animation:tideUp 1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span:nth-child(2){animation-delay:.12s}.hero h1 span:nth-child(3){animation-delay:.24s}.hero h1 span:nth-child(4){animation-delay:.36s}.hero h1 span:nth-child(5){animation-delay:.48s}.hero h1 span:nth-child(6){animation-delay:.6s}
+@keyframes tideUp{from{transform:translateY(110%) rotate(4deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.hero .sub{font-size:19px;font-weight:300;max-width:300px;animation:rise .8s .55s both}
+.tide-gauge{position:absolute;z-index:3;right:18px;top:22%;height:38%;width:26px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff}
+.tide-gauge .rail{flex:1;width:3px;border-radius:3px;background:rgba(255,255,255,.35);position:relative;overflow:hidden}
+.tide-gauge .fill{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,var(--gold),var(--coral));animation:tideFill 5s ease-in-out infinite alternate}
+@keyframes tideFill{from{height:38%}to{height:78%}}
+.tide-gauge .lbl{writing-mode:vertical-rl;font-size:10px;letter-spacing:.3em;text-transform:uppercase;opacity:.9}
+.tide-bar{margin-top:22px;background:rgba(251,250,245,.96);color:var(--ink);border-radius:20px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;animation:rise .8s .7s both;box-shadow:0 18px 40px rgba(6,48,43,.35)}
+.tide-bar label{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);font-weight:600;display:block;margin-bottom:4px}
+.tide-bar input,.tide-bar select{width:100%;border:0;background:var(--foam);border-radius:12px;padding:12px;font-family:inherit;font-size:15px;color:var(--ink)}
+.tide-bar .go{grid-column:1/-1;justify-content:center;width:100%}
+.scroll-cue{position:absolute;z-index:3;left:22px;top:96px;display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.34em;text-transform:uppercase;opacity:.92}
+.scroll-cue .dot{width:7px;height:7px;border-radius:50%;background:var(--coral);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.5}}
+@media(min-width:820px){.tide-bar{grid-template-columns:1fr 1fr 1fr auto;align-items:end}.tide-bar .go{grid-column:auto}.hero .sub{font-size:23px;max-width:420px}}
+/* ---------- marquee ---------- */
+.marquee{background:var(--deep);color:#dcebe0;overflow:hidden;padding:14px 0;white-space:nowrap}
+.marquee .track{display:inline-block;animation:mq 26s linear infinite;font-family:'Marcellus',serif;font-size:19px;letter-spacing:.28em;text-transform:uppercase}
+.marquee b{color:var(--coral);font-weight:400;padding:0 14px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* ---------- secções / revelações ---------- */
+section{padding:74px 0}
+.sec-head{margin-bottom:34px}
+.sec-head h2{font-family:'Marcellus',serif;font-size:clamp(36px,9.5vw,58px);line-height:1.05;margin-top:10px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv-arch{clip-path:inset(12% 8% 12% 8% round 200px);opacity:0;transition:clip-path .9s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.rv-arch.in{clip-path:inset(0 0 0 0 round 200px 200px 18px 18px);opacity:1}
+.intro{background:var(--paper)}
+.intro-grid{display:grid;gap:26px}
+.intro p.lead{font-size:21px;font-weight:300;line-height:1.5;max-width:520px}
+.intro-imgs{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:end}
+.intro-imgs .a{height:380px;border-radius:190px 190px 18px 18px;overflow:hidden}
+.intro-imgs .b{height:260px;border-radius:18px;overflow:hidden;margin-bottom:34px}
+.stats{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+.stats div b{font-family:'Marcellus',serif;font-size:32px;display:block;color:var(--sea)}
+.stats div span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+@media(min-width:820px){.intro-grid{grid-template-columns:1fr 1fr;align-items:center}.intro-imgs .a{height:520px}.intro-imgs .b{height:360px}}
+/* ---------- cards capítulo em arco desfasados (único) ---------- */
+.suites{background:var(--foam);position:relative}
+.suite-list{display:grid;gap:44px}
+.suite{position:relative}
+.suite:nth-child(even){margin-left:9%}
+.suite:nth-child(odd){margin-right:9%}
+.suite .cap-num{position:absolute;z-index:2;top:-26px;left:-4px;font-family:'Marcellus',serif;font-size:74px;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--sea);opacity:.55;pointer-events:none}
+.suite:nth-child(even) .cap-num{left:auto;right:-4px}
+.suite .ph{height:430px;border-radius:210px 210px 20px 20px;overflow:hidden;position:relative}
+.suite .ph img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.suite:active .ph img,.suite:hover .ph img{transform:scale(1.07)}
+.suite .price-pill{position:absolute;z-index:2;right:14px;bottom:16px;background:var(--coral);color:#fff;font-weight:600;padding:9px 16px;border-radius:999px;transform:rotate(-3deg);box-shadow:0 10px 22px rgba(6,48,43,.3);font-size:15px}
+.suite .price-pill small{font-weight:400;opacity:.85}
+.suite .meta{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;padding:18px 6px 0}
+.suite h3{font-family:'Marcellus',serif;font-size:31px;line-height:1.05}
+.suite .cap-lbl{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.suite p{color:var(--mut);font-weight:300;margin-top:6px;max-width:340px}
+.suite .ver{flex:none;border:1.5px solid var(--sea);color:var(--sea);border-radius:999px;padding:12px 22px;font-weight:600}
+@media(min-width:820px){.suite-list{grid-template-columns:1fr 1fr;gap:60px 44px}.suite:nth-child(even){margin:70px 0 0}.suite:nth-child(odd){margin:0}.suite .ph{height:500px}}
+/* ---------- experiências: corrente de círculos (único) ---------- */
+.exp{background:var(--deep);color:#eaf2ec;overflow:hidden}
+.exp .sec-head h2{color:#fff}
+.current{display:flex;gap:20px;overflow-x:auto;padding:26px 22px 34px;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative}
+.current::-webkit-scrollbar{display:none}
+.current::before{content:"";position:absolute;left:0;right:0;top:118px;border-top:2px dashed rgba(201,163,92,.45)}
+.exp-card{flex:0 0 218px;scroll-snap-align:start;text-align:center;position:relative}
+.exp-card:nth-child(even){margin-top:52px}
+.exp-card .circ{width:196px;height:196px;margin:0 auto;border-radius:50%;overflow:hidden;border:3px solid rgba(234,242,236,.25);transition:transform .5s,border-color .5s}
+.exp-card:active .circ,.exp-card:hover .circ{transform:scale(1.05) rotate(-2deg);border-color:var(--gold)}
+.exp-card h3{font-family:'Marcellus',serif;font-size:23px;margin-top:16px}
+.exp-card .pr{color:var(--gold);font-weight:600;margin-top:4px}
+.exp-card .pr small{color:#a9c2b4;font-weight:400}
+.hint{padding:0 22px;color:#a9c2b4;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+/* ---------- restaurante ---------- */
+.rest-grid{display:grid;gap:16px}
+.rest-main{height:440px;border-radius:20px;overflow:hidden;position:relative}
+.rest-main .tag{position:absolute;left:16px;bottom:16px;background:rgba(6,48,43,.82);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px}
+.rest-side{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rest-side .ph{height:210px;border-radius:20px;overflow:hidden}
+@media(min-width:820px){.rest-grid{grid-template-columns:1.4fr 1fr}.rest-main{height:560px}.rest-side{grid-template-columns:1fr}.rest-side .ph{height:272px}}
+/* ---------- galeria desfasada ---------- */
+.gal{background:var(--foam)}
+.gal-grid{columns:2;column-gap:14px}
+.gal-grid figure{break-inside:avoid;margin-bottom:14px;border-radius:16px;overflow:hidden;position:relative}
+.gal-grid figure:nth-child(odd){transform:translateY(18px)}
+.gal-grid img{height:auto;transition:transform .7s}
+.gal-grid figure:active img{transform:scale(1.06)}
+.gal-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(6,48,43,.75))}
+@media(min-width:820px){.gal-grid{columns:3}}
+/* ---------- testemunhos ---------- */
+.quotes{display:grid;gap:16px}
+.quote{background:#fff;border:1px solid #e3eadf;border-radius:22px;padding:24px;display:flex;gap:16px;align-items:center}
+.quote .av{flex:none;width:72px;height:72px;border-radius:50%;overflow:hidden}
+.quote p{font-size:18px;font-weight:300;line-height:1.45}
+.quote b{display:block;margin-top:8px;color:var(--sea);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+@media(min-width:820px){.quotes{grid-template-columns:1fr 1fr}}
+/* ---------- reserva ---------- */
+.book{background:var(--sea);color:#eaf2ec;position:relative;overflow:hidden}
+.book h2{color:#fff}
+.book-grid{display:grid;gap:28px}
+.form{background:var(--paper);color:var(--ink);border-radius:24px;padding:22px;display:grid;gap:14px}
+.form label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--mut);display:block;margin-bottom:5px}
+.form input,.form select,.form textarea{width:100%;border:1.5px solid #d9e2d6;background:#fff;border-radius:13px;padding:13px;font-family:inherit;font-size:16px;color:var(--ink)}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.total{background:var(--foam);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.7}
+.total b{float:right}
+.total .grand{border-top:1px dashed #b9cec2;margin-top:6px;padding-top:6px;font-size:18px}
+.book .side p{font-weight:300;font-size:19px;line-height:1.55;max-width:420px}
+.book .side .btn{margin-top:18px;margin-right:10px}
+@media(min-width:820px){.book-grid{grid-template-columns:1fr 1.1fr;align-items:start}}
+/* ---------- rodapé ---------- */
+footer{background:var(--deep);color:#cfe0d4;padding:64px 0 34px;text-align:center}
+footer .logo{color:#fff;font-size:40px}
+footer .tag{font-weight:300;margin-top:8px}
+footer nav{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin:28px 0;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+footer .small{font-size:13px;color:#8fae9d;line-height:1.9}
+footer a.admin-link{color:#8fae9d;text-decoration:underline}
+/* ---------- modal / lightbox / chat / toast ---------- */
+.overlay{position:fixed;inset:0;z-index:90;background:rgba(6,48,43,.66);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--paper);width:100%;max-width:640px;max-height:92svh;overflow-y:auto;border-radius:28px 28px 0 0;animation:sheetUp .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheetUp{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.sheet .hero-ph{height:330px;position:relative}
+.sheet .x{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;background:rgba(251,250,245,.94);font-size:20px;color:var(--deep)}
+.sheet .body{padding:24px 22px 30px}
+.sheet h3{font-family:'Marcellus',serif;font-size:34px;line-height:1.05}
+.sheet .desc{color:var(--mut);font-weight:300;font-size:17px;margin-top:8px;line-height:1.55}
+.thumbs{display:flex;gap:10px;margin-top:16px}
+.thumbs button{width:78px;height:60px;border-radius:12px;overflow:hidden;opacity:.65;transition:opacity .25s,transform .25s;padding:0}
+.thumbs button.on{opacity:1;transform:scale(1.05);outline:2px solid var(--coral)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{background:var(--foam);border-radius:999px;padding:8px 14px;font-size:13.5px}
+.sheet .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:22px}
+.sheet .foot .pr{font-size:22px;font-weight:600;color:var(--sea)}
+.sheet .foot .pr small{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.lightbox{position:fixed;inset:0;z-index:95;background:rgba(4,26,23,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-height:78svh;width:auto;max-width:100%;border-radius:16px;object-fit:contain}
+.lightbox p{color:#dcebe0;margin-top:14px;font-family:'Marcellus',serif;font-size:20px}
+.lightbox .x{position:absolute;top:16px;right:16px;color:#fff;font-size:32px;padding:8px}
+.chat-panel{position:fixed;z-index:92;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:var(--paper);border-radius:26px 26px 0 0;box-shadow:0 -14px 50px rgba(6,48,43,.35);display:none;flex-direction:column;height:min(78svh,620px);animation:sheetUp .4s cubic-bezier(.2,.8,.2,1)}
+.chat-panel.open{display:flex}
+.chat-head{background:var(--deep);color:#fff;padding:16px 20px;border-radius:26px 26px 0 0;display:flex;justify-content:space-between;align-items:center}
+.chat-head b{font-family:'Marcellus',serif;letter-spacing:.3em}
+.chat-msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:82%;padding:11px 15px;border-radius:18px;font-size:15.5px;line-height:1.45}
+.msg.them{background:var(--foam);align-self:flex-start;border-bottom-left-radius:5px}
+.msg.me{background:var(--sea);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.chat-in{display:flex;gap:10px;padding:14px;border-top:1px solid #e3eadf}
+.chat-in input{flex:1;border:1.5px solid #d9e2d6;border-radius:999px;padding:13px 18px;font-family:inherit;font-size:16px}
+.chat-in button{background:var(--coral);color:#fff;border-radius:999px;padding:0 22px;font-weight:600}
+.toast{position:fixed;z-index:99;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--deep);color:#fff;padding:14px 24px;border-radius:999px;font-size:15px;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .4s;opacity:0;pointer-events:none;max-width:92vw;text-align:center;box-shadow:0 14px 34px rgba(6,48,43,.4)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.wave-div{display:block;width:100%;height:44px;margin-bottom:-1px}
+</style>
+</head>
+<body>
+
+<header class="top" id="topbar">
+  <a class="logo" href="#inicio" id="logoBox">MARÉ</a>
+  <div class="acts">
+    <a class="reserve" href="#reservar">Reservar</a>
+    <button class="menu-btn" id="menuOpen" aria-label="Abrir menu">Menu
+      <span class="lines"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<!-- Menu capítulo -->
+<nav class="menu" id="menu" aria-hidden="true">
+  <div class="menu-head">
+    <span class="logo" id="menuLogo">MARÉ</span>
+    <button class="menu-close" id="menuClose" aria-label="Fechar menu">×</button>
+  </div>
+  <div class="menu-body">
+    <div id="menuLinks"></div>
+    <div class="menu-thumb"><img id="menuThumb" src="asset:0" alt=""></div>
+  </div>
+  <div class="menu-foot">
+    <span id="menuLocal"></span>
+    <a id="menuWhats" href="#" target="_blank" rel="noopener"></a>
+    <button id="menuChat" style="color:#ffd9c9;font-weight:600">Falar connosco</button>
+  </div>
+  <div class="wave-edge"><svg viewBox="0 0 1200 64" preserveAspectRatio="none"><path d="M0 34 Q 75 6 150 34 T 300 34 T 450 34 T 600 34 T 750 34 T 900 34 T 1050 34 T 1200 34 V64 H0 Z" fill="#0d5c52"/></svg></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio" style="padding:0">
+  <div class="bg"><img id="heroImg" src="asset:1" alt="Passadiço sobre o mar turquesa até às villas"></div>
+  <div class="shade"></div>
+  <div class="scroll-cue"><span class="dot"></span> Deslize</div>
+  <div class="tide-gauge" aria-hidden="true">
+    <span class="lbl" id="tideLbl">Maré alta · 17:42</span>
+    <div class="rail"><div class="fill"></div></div>
+  </div>
+  <div class="hero-in">
+    <p class="kicker" id="heroKicker"></p>
+    <h1 id="heroTitle" aria-label="MARÉ"></h1>
+    <p class="sub" id="heroSub"></p>
+    <form class="tide-bar" id="tideBar">
+      <div><label for="tbIn">Chegada</label><input type="date" id="tbIn" required></div>
+      <div><label for="tbOut">Saída</label><input type="date" id="tbOut" required></div>
+      <div><label for="tbGuests">Hóspedes</label>
+        <select id="tbGuests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+      <button class="btn go" type="submit" id="heroCta">Reservar</button>
+    </form>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="marqueeTrack"></div></div>
+
+<!-- INTRO -->
+<section class="intro" id="bemvindo">
+  <div class="wrap intro-grid">
+    <div class="rv">
+      <p class="kicker" id="introKicker"></p>
+      <div class="sec-head" style="margin-bottom:16px"><h2 id="introTitle"></h2></div>
+      <p class="lead" id="introText"></p>
+      <div class="stats">
+        <div><b>8</b><span>Villas e suites</span></div>
+        <div><b>300 m</b><span>De praia</span></div>
+        <div><b>1</b><span>Maré de cada vez</span></div>
+      </div>
+    </div>
+    <div class="intro-imgs">
+      <div class="a rv-arch"><img id="introImg" src="" alt="Anfitriã do lodge"></div>
+      <div class="b rv"><img id="introImg2" src="" alt="Praia ao amanhecer"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUITES -->
+<section class="suites" id="ficar">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker" id="suitesKicker"></p>
+      <h2 id="suitesTitle"></h2>
+    </div>
+    <div class="suite-list" id="suiteList"></div>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIAS -->
+<section class="exp" id="viver">
+  <div class="wrap sec-head rv" style="margin-bottom:6px">
+    <p class="kicker" id="expKicker"></p>
+    <h2 id="expTitle"></h2>
+  </div>
+  <div class="current" id="expRow"></div>
+  <p class="hint">← Arraste para seguir a corrente →</p>
+</section>
+
+<!-- RESTAURANTE -->
+<section id="comer">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker" id="restKicker"></p>
+      <h2 id="restTitle"></h2>
+      <p style="color:var(--mut);font-weight:300;font-size:18px;margin-top:10px;max-width:480px" id="restText"></p>
+    </div>
+    <div class="rest-grid">
+      <div class="rest-main rv"><img id="restImg" src="" alt="Jantar junto ao mar"><span class="tag">Jantar na areia · todas as noites</span></div>
+      <div class="rest-side">
+        <div class="ph rv"><img id="restImg2" src="" alt="Camarão grelhado"></div>
+        <div class="ph rv"><img id="restImg3" src="" alt="Sala do restaurante"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="gal" id="olhar">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker" id="galKicker"></p>
+      <h2 id="galTitle"></h2>
+    </div>
+    <div class="gal-grid" id="galGrid"></div>
+  </div>
+</section>
+
+<!-- TESTEMUNHOS -->
+<section id="vozes" style="padding-top:56px">
+  <div class="wrap">
+    <div class="quotes" id="quoteList"></div>
+  </div>
+</section>
+
+<!-- RESERVA -->
+<section class="book" id="reservar">
+  <div class="wrap book-grid">
+    <div class="side rv">
+      <p class="kicker" style="color:#ffd9c9" id="bookKicker"></p>
+      <div class="sec-head" style="margin-bottom:14px"><h2 id="bookTitle"></h2></div>
+      <p id="bookText"></p>
+      <div>
+        <a class="btn" id="bookWhats" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="btn ghost" id="openChat" style="color:#fff">Falar connosco</button>
+      </div>
+    </div>
+    <form class="form rv" id="bookForm">
+      <div><label for="bkSuite">Villa / Suite</label><select id="bkSuite"></select></div>
+      <div class="row">
+        <div><label for="bkIn">Chegada</label><input type="date" id="bkIn" required></div>
+        <div><label for="bkOut">Saída</label><input type="date" id="bkOut" required></div>
+      </div>
+      <div class="row">
+        <div><label for="bkName">Nome</label><input id="bkName" placeholder="O seu nome" required></div>
+        <div><label for="bkPhone">WhatsApp</label><input id="bkPhone" inputmode="tel" placeholder="84 000 0000" required></div>
+      </div>
+      <div><label for="bkGuests">Hóspedes</label>
+        <select id="bkGuests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+      <div class="total" id="bkTotal"></div>
+      <button class="btn" type="submit" style="justify-content:center">Pedir reserva</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo" id="footLogo">MARÉ</div>
+    <p class="tag" id="footTag"></p>
+    <nav>
+      <a href="#ficar">Ficar</a><a href="#viver">Viver</a><a href="#comer">Comer</a>
+      <a href="#olhar">Olhar</a><a href="#reservar">Reservar</a>
+    </nav>
+    <p class="small">
+      <span id="footLocal"></span> · <a id="footWhats" href="#" target="_blank" rel="noopener"></a><br>
+      <span id="footText"></span><br><span id="footNota"></span><br>
+      <a class="admin-link" href="admin.html">Área do dono</a>
+    </p>
+  </div>
+</footer>
+
+<!-- Modal detalhe -->
+<div class="overlay" id="overlay">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="hero-ph"><img id="mImg" src="" alt=""><button class="x" id="mClose" aria-label="Fechar">×</button></div>
+    <div class="body">
+      <p class="kicker" id="mKicker"></p>
+      <h3 id="mTitle"></h3>
+      <p class="desc" id="mDesc"></p>
+      <div class="thumbs" id="mThumbs"></div>
+      <div class="chips" id="mChips"></div>
+      <div class="foot">
+        <div class="pr" id="mPrice"></div>
+        <button class="btn" id="mAction">Reservar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="x" id="lbClose" aria-label="Fechar">×</button>
+  <img id="lbImg" src="" alt="">
+  <p id="lbCap"></p>
+</div>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head"><b id="chatBrand">MARÉ</b><button id="chatClose" style="font-size:26px;color:#fff" aria-label="Fechar conversa">×</button></div>
+  <div class="chat-msgs" id="chatMsgs"></div>
+  <form class="chat-in" id="chatForm">
+    <input id="chatInput" placeholder="Escreva a sua mensagem…" autocomplete="off">
+    <button type="submit">Enviar</button>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* MARÉ — dados do site. O admin.html guarda alterações no navegador (localStorage).
+   Para publicar de forma definitiva, exportar no admin e substituir este ficheiro. */
+window.MARE_DEFAULT = {
+  brand: {
+    name: "MARÉ",
+    logoText: "MARÉ",
+    logoImg: "",
+    tagline: "Só o que importa.",
+    local: "Costa de Moçambique",
+    whatsapp: "84 000 0000",
+    taxa: 5
+  },
+  hero: {
+    img: "asset:2",
+    kicker: "Lodge boutique · Costa de Moçambique",
+    title: "MARÉ",
+    sub: "Só o que importa: mar, areia e tempo.",
+    mareHora: "Maré alta · 17:42",
+    cta: "Reservar"
+  },
+  intro: {
+    kicker: "Bem-vindo",
+    title: "A natureza é a anfitriã.",
+    text: "Pés na areia, sal na pele. Aqui o tempo abranda com cada maré.",
+    img: "asset:3",
+    img2: "asset:4"
+  },
+  suitesTitulo: { kicker: "Ficar", title: "Capítulos da ilha" },
+  suites: [
+    { id:"s1", cap:"01", name:"Villa Maré Alta", price:18500, guests:4, size:"120 m²",
+      desc:"Villa de frente para o mar, piscina privada e deck para o pôr-do-sol.",
+      img:"asset:5",
+      gallery:["asset:6","asset:7","asset:8"],
+      amenities:["Piscina privada","Pequeno-almoço incluído","Ar condicionado","Deck frente mar","Wi-Fi"] },
+    { id:"s2", cap:"02", name:"Suite Coral", price:12900, guests:2, size:"64 m²",
+      desc:"Suite sobre o deck, cama virada para o nascer do sol.",
+      img:"asset:9",
+      gallery:["asset:10","asset:11","asset:12"],
+      amenities:["Vista mar","Pequeno-almoço incluído","Ar condicionado","Varanda","Wi-Fi"] },
+    { id:"s3", cap:"03", name:"Casa Areia", price:9800, guests:3, size:"78 m²",
+      desc:"Casa entre palmeiras, a dois passos da praia.",
+      img:"asset:13",
+      gallery:["asset:14","asset:15","asset:16"],
+      amenities:["Jardim privado","Pequeno-almoço incluído","Ar condicionado","Rede na varanda","Wi-Fi"] },
+    { id:"s4", cap:"04", name:"Villa Lua", price:15400, guests:2, size:"95 m²",
+      desc:"Escondida e silenciosa. Não ser visto é o luxo.",
+      img:"asset:17",
+      gallery:["asset:18","asset:19","asset:20"],
+      amenities:["Banheira vista mar","Pequeno-almoço incluído","Ar condicionado","Pátio privado","Wi-Fi"] }
+  ],
+  expTitulo: { kicker: "Viver", title: "Dias de maré" },
+  experiencias: [
+    { id:"e1", name:"Barco ao pôr-do-sol", price:3500, unit:"por pessoa", img:"asset:21",
+      desc:"Vela tradicional, mar calmo e o céu a mudar de cor." },
+    { id:"e2", name:"Mergulho no recife", price:5200, unit:"por pessoa", img:"asset:22",
+      desc:"Corais, peixes e tartarugas com guia local." },
+    { id:"e3", name:"Tartarugas", price:2800, unit:"por pessoa", img:"asset:23",
+      desc:"Nadar com tartarugas em água transparente." },
+    { id:"e4", name:"Spa da maré", price:2400, unit:"por sessão", img:"asset:24",
+      desc:"Massagem com óleos naturais, ao som do mar." },
+    { id:"e5", name:"Yoga ao amanhecer", price:900, unit:"por pessoa", img:"asset:25",
+      desc:"No deck, quando o sol nasce sobre o oceano." },
+    { id:"e6", name:"Bar da praia", price:650, unit:"desde", img:"asset:26",
+      desc:"Sumos, cocktails e coco gelado, pés na areia." }
+  ],
+  restaurante: {
+    kicker: "Comer",
+    title: "Do mar para a mesa.",
+    text: "Peixe do dia, camarão e fruta da época. Jantar na areia, sob as estrelas.",
+    img: "asset:27",
+    img2: "asset:28",
+    img3: "asset:29"
+  },
+  galeriaTitulo: { kicker: "Olhar", title: "A ilha em imagens" },
+  galeria: [
+    { img:"asset:30", legenda:"A piscina e o mar" },
+    { img:"asset:31", legenda:"A baía" },
+    { img:"asset:32", legenda:"Tempo para si" },
+    { img:"asset:33", legenda:"Noite na piscina" },
+    { img:"asset:34", legenda:"Ilha vizinha" },
+    { img:"asset:35", legenda:"Pôr-do-sol a dois" },
+    { img:"asset:36", legenda:"Entre palmeiras" },
+    { img:"asset:37", legenda:"O deck" }
+  ],
+  testemunhos: [
+    { nome:"Ana M.", texto:"Acordar com o mar à frente e não fazer nada. Voltamos.", img:"asset:38" },
+    { nome:"Família Tembe", texto:"As crianças viveram na água. Nós, no deck. Perfeito.", img:"asset:39" }
+  ],
+  reserva: {
+    kicker: "Reservar",
+    title: "A sua maré espera.",
+    text: "Escolha as datas. Confirmamos pelo WhatsApp."
+  },
+  footer: {
+    text: "Lodge boutique na costa de Moçambique.",
+    nota: "Check-in 14:00 · Check-out 11:00"
+  }
+};
+window.MARE_LOAD = function(){
+  try{
+    var raw = localStorage.getItem("mare_data_v1");
+    if(raw){ var d = JSON.parse(raw); if(d && d.brand) return d; }
+  }catch(e){}
+  return JSON.parse(JSON.stringify(window.MARE_DEFAULT));
+};
+window.MARE_FMT = function(v){ return Number(v||0).toLocaleString("pt-PT").replace(/,/g,".") + " MT"; };
+
+</script>
+<script>
+var D = window.MARE_LOAD();
+var $ = function(id){ return document.getElementById(id); };
+var fmt = window.MARE_FMT;
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function waLink(text){
+  var num = String(D.brand.whatsapp||"").replace(/\D/g,"");
+  if(num.length===9) num = "258"+num;
+  return "https://wa.me/"+num+(text?"?text="+encodeURIComponent(text):"");
+}
+var toastT;
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove("show");},3400); }
+
+/* ---------- render ---------- */
+document.title = D.brand.name + " — Lodge boutique";
+if(D.brand.logoImg){ $("logoBox").innerHTML = '<img src="'+esc(D.brand.logoImg)+'" alt="'+esc(D.brand.name)+'">'; }
+else $("logoBox").textContent = D.brand.logoText || D.brand.name;
+$("menuLogo").textContent = D.brand.logoText || D.brand.name;
+$("footLogo").textContent = D.brand.logoText || D.brand.name;
+$("chatBrand").textContent = D.brand.logoText || D.brand.name;
+$("menuLocal").textContent = D.brand.local;
+$("menuWhats").textContent = "WhatsApp " + D.brand.whatsapp;
+$("menuWhats").href = waLink("Olá! Quero saber mais sobre o "+D.brand.name+".");
+$("footLocal").textContent = D.brand.local;
+$("footWhats").textContent = "WhatsApp " + D.brand.whatsapp;
+$("footWhats").href = waLink("Olá! Quero saber mais sobre o "+D.brand.name+".");
+$("footTag").textContent = D.brand.tagline;
+$("footText").textContent = D.footer.text;
+$("footNota").textContent = D.footer.nota;
+$("bookWhats").href = waLink("Olá! Quero fazer uma reserva no "+D.brand.name+".");
+
+$("heroImg").src = D.hero.img;
+$("heroKicker").textContent = D.hero.kicker;
+$("heroTitle").innerHTML = String(D.hero.title).split("").map(function(c){return "<span>"+esc(c)+"</span>";}).join("");
+$("heroTitle").setAttribute("aria-label", D.hero.title);
+$("heroSub").textContent = D.hero.sub;
+$("tideLbl").textContent = D.hero.mareHora;
+$("heroCta").textContent = D.hero.cta || "Reservar";
+
+var mq = ["Mar","Areia","Tempo","Silêncio","Maré alta","Pés descalços"];
+var mqHtml = mq.map(function(w){return esc(w)+"<b>~</b>";}).join("");
+$("marqueeTrack").innerHTML = mqHtml + mqHtml;
+
+$("introKicker").textContent = D.intro.kicker;
+$("introTitle").textContent = D.intro.title;
+$("introText").textContent = D.intro.text;
+$("introImg").src = D.intro.img; $("introImg2").src = D.intro.img2;
+
+$("suitesKicker").textContent = D.suitesTitulo.kicker;
+$("suitesTitle").textContent = D.suitesTitulo.title;
+$("suiteList").innerHTML = D.suites.map(function(s){
+  return '<article class="suite rv" data-suite="'+esc(s.id)+'">'+
+    '<div class="cap-num">'+esc(s.cap)+'</div>'+
+    '<div class="ph"><img src="'+esc(s.img)+'" alt="'+esc(s.name)+'" loading="lazy">'+
+    '<span class="price-pill">'+fmt(s.price)+' <small>/ noite</small></span></div>'+
+    '<div class="meta"><div><p class="cap-lbl">Capítulo '+esc(s.cap)+' · '+esc(s.guests)+' hóspedes · '+esc(s.size)+'</p>'+
+    '<h3>'+esc(s.name)+'</h3><p>'+esc(s.desc)+'</p></div>'+
+    '<button class="ver" data-ver="'+esc(s.id)+'">Ver</button></div></article>';
+}).join("");
+
+$("expKicker").textContent = D.expTitulo.kicker;
+$("expTitle").textContent = D.expTitulo.title;
+$("expRow").innerHTML = D.experiencias.map(function(e){
+  return '<article class="exp-card rv" data-exp="'+esc(e.id)+'"><div class="circ"><img src="'+esc(e.img)+'" alt="'+esc(e.name)+'" loading="lazy"></div>'+
+    '<h3>'+esc(e.name)+'</h3><p class="pr">'+fmt(e.price)+' <small>'+esc(e.unit)+'</small></p></article>';
+}).join("");
+
+$("restKicker").textContent = D.restaurante.kicker;
+$("restTitle").textContent = D.restaurante.title;
+$("restText").textContent = D.restaurante.text;
+$("restImg").src = D.restaurante.img; $("restImg2").src = D.restaurante.img2; $("restImg3").src = D.restaurante.img3;
+
+$("galKicker").textContent = D.galeriaTitulo.kicker;
+$("galTitle").textContent = D.galeriaTitulo.title;
+$("galGrid").innerHTML = D.galeria.map(function(g,i){
+  return '<figure class="rv" data-gal="'+i+'"><img src="'+esc(g.img)+'" alt="'+esc(g.legenda)+'" loading="lazy"><figcaption>'+esc(g.legenda)+'</figcaption></figure>';
+}).join("");
+
+$("quoteList").innerHTML = D.testemunhos.map(function(t){
+  return '<div class="quote rv"><div class="av"><img src="'+esc(t.img)+'" alt=""></div><div><p>“'+esc(t.texto)+'”</p><b>'+esc(t.nome)+'</b></div></div>';
+}).join("");
+
+$("bookKicker").textContent = D.reserva.kicker;
+$("bookTitle").textContent = D.reserva.title;
+$("bookText").textContent = D.reserva.text;
+$("bkSuite").innerHTML = D.suites.map(function(s){
+  return '<option value="'+esc(s.id)+'">'+esc(s.name)+' — '+fmt(s.price)+'/noite</option>';
+}).join("");
+
+/* menu capítulo */
+var MENU = [
+  {n:"01",t:"Ficar",href:"#ficar",img:D.suites[0]&&D.suites[0].img},
+  {n:"02",t:"Viver",href:"#viver",img:D.experiencias[0]&&D.experiencias[0].img},
+  {n:"03",t:"Comer",href:"#comer",img:D.restaurante.img},
+  {n:"04",t:"Olhar",href:"#olhar",img:D.galeria[0]&&D.galeria[0].img},
+  {n:"05",t:"Reservar",href:"#reservar",img:D.hero.img}
+];
+$("menuLinks").innerHTML = MENU.map(function(m,i){
+  return '<button class="menu-link" data-menu="'+i+'"><span class="n">'+m.n+'</span><span class="t">'+m.t+'</span></button>';
+}).join("");
+function openMenu(){ $("menu").classList.add("open"); $("menu").setAttribute("aria-hidden","false"); document.body.style.overflow="hidden"; }
+function closeMenu(){ $("menu").classList.remove("open"); $("menu").setAttribute("aria-hidden","true"); document.body.style.overflow=""; }
+$("menuOpen").onclick = openMenu;
+$("menuClose").onclick = closeMenu;
+document.querySelectorAll("[data-menu]").forEach(function(b){
+  var m = MENU[Number(b.dataset.menu)];
+  b.addEventListener("mouseenter",function(){ if(m.img) $("menuThumb").src = m.img; });
+  b.onclick = function(){ closeMenu(); setTimeout(function(){ document.querySelector(m.href).scrollIntoView({behavior:"smooth"}); },60); };
+});
+
+/* barra topo sólida ao descer */
+window.addEventListener("scroll",function(){
+  $("topbar").classList.toggle("solid", window.scrollY > window.innerHeight*0.72);
+},{passive:true});
+
+/* revelações */
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+},{threshold:.14});
+document.querySelectorAll(".rv,.rv-arch").forEach(function(el){ io.observe(el); });
+
+/* ---------- modal detalhe ---------- */
+var modalAction = null;
+function openModal(o){
+  $("mImg").src = o.img; $("mImg").alt = o.title;
+  $("mKicker").textContent = o.kicker; $("mTitle").textContent = o.title;
+  $("mDesc").textContent = o.desc;
+  $("mChips").innerHTML = (o.chips||[]).map(function(c){return "<span>"+esc(c)+"</span>";}).join("");
+  $("mPrice").innerHTML = o.priceHtml;
+  $("mAction").textContent = o.action;
+  modalAction = o.onAction;
+  var gal = o.gallery && o.gallery.length ? o.gallery : [o.img];
+  $("mThumbs").innerHTML = gal.map(function(g,i){
+    return '<button class="'+(i===0?"on":"")+'" data-thumb="'+esc(g)+'"><img src="'+esc(g)+'" alt=""></button>';
+  }).join("");
+  document.querySelectorAll("[data-thumb]").forEach(function(b){
+    b.onclick = function(){
+      $("mImg").src = b.dataset.thumb;
+      document.querySelectorAll("[data-thumb]").forEach(function(x){x.classList.remove("on");});
+      b.classList.add("on");
+    };
+  });
+  $("overlay").classList.add("open"); document.body.style.overflow="hidden";
+}
+function closeModal(){ $("overlay").classList.remove("open"); document.body.style.overflow=""; }
+$("mClose").onclick = closeModal;
+$("overlay").addEventListener("click",function(e){ if(e.target===$("overlay")) closeModal(); });
+$("mAction").onclick = function(){ if(modalAction) modalAction(); };
+
+document.querySelectorAll("[data-ver]").forEach(function(b){
+  b.onclick = function(ev){ ev.stopPropagation(); openSuite(b.dataset.ver); };
+});
+document.querySelectorAll("[data-suite]").forEach(function(card){
+  card.querySelector(".ph").onclick = function(){ openSuite(card.dataset.suite); };
+});
+function openSuite(id){
+  var s = D.suites.filter(function(x){return x.id===id;})[0]; if(!s) return;
+  openModal({
+    img:s.img, gallery:s.gallery, kicker:"Capítulo "+s.cap+" · "+s.guests+" hóspedes · "+s.size,
+    title:s.name, desc:s.desc, chips:s.amenities,
+    priceHtml: fmt(s.price)+"<small>por noite · taxa "+D.brand.taxa+"% incluída no total</small>",
+    action:"Reservar esta",
+    onAction:function(){
+      closeModal(); $("bkSuite").value = s.id; calcTotal();
+      document.querySelector("#reservar").scrollIntoView({behavior:"smooth"});
+      toast(s.name+" escolhida. Escolha as datas.");
+    }
+  });
+}
+document.querySelectorAll("[data-exp]").forEach(function(card){
+  card.onclick = function(){
+    var e = D.experiencias.filter(function(x){return x.id===card.dataset.exp;})[0]; if(!e) return;
+    openModal({
+      img:e.img, gallery:[e.img], kicker:"Experiência", title:e.name, desc:e.desc, chips:["Reserva na receção","Sujeito à maré"],
+      priceHtml: fmt(e.price)+"<small>"+esc(e.unit)+"</small>", action:"Pedir pelo WhatsApp",
+      onAction:function(){ window.open(waLink("Olá! Quero reservar: "+e.name+" ("+fmt(e.price)+" "+e.unit+")."),"_blank"); }
+    });
+  };
+});
+
+/* galeria lightbox */
+document.querySelectorAll("[data-gal]").forEach(function(f){
+  f.onclick = function(){
+    var g = D.galeria[Number(f.dataset.gal)];
+    $("lbImg").src = g.img; $("lbCap").textContent = g.legenda;
+    $("lightbox").classList.add("open"); document.body.style.overflow="hidden";
+  };
+});
+function closeLb(){ $("lightbox").classList.remove("open"); document.body.style.overflow=""; }
+$("lbClose").onclick = closeLb;
+$("lightbox").addEventListener("click",function(e){ if(e.target===$("lightbox")) closeLb(); });
+
+/* ---------- datas e reserva ---------- */
+function iso(d){ return d.toISOString().slice(0,10); }
+var hoje = new Date(), amanha = new Date(Date.now()+864e5), depois = new Date(Date.now()+3*864e5);
+[["tbIn",amanha],["tbOut",depois],["bkIn",amanha],["bkOut",depois]].forEach(function(p){
+  $(p[0]).min = iso(hoje); $(p[0]).value = iso(p[1]);
+});
+$("tideBar").addEventListener("submit",function(e){
+  e.preventDefault();
+  $("bkIn").value = $("tbIn").value; $("bkOut").value = $("tbOut").value;
+  $("bkGuests").value = $("tbGuests").value; calcTotal();
+  document.querySelector("#reservar").scrollIntoView({behavior:"smooth"});
+});
+function nights(){
+  var a = new Date($("bkIn").value), b = new Date($("bkOut").value);
+  var n = Math.round((b-a)/864e5); return isNaN(n)?0:n;
+}
+function calcTotal(){
+  var s = D.suites.filter(function(x){return x.id===$("bkSuite").value;})[0] || D.suites[0];
+  var n = nights(), taxa = Number(D.brand.taxa||0);
+  if(!s) return;
+  if(n<=0){ $("bkTotal").innerHTML = "Escolha a saída depois da chegada."; return; }
+  var base = s.price*n, fee = Math.round(base*taxa/100);
+  $("bkTotal").innerHTML =
+    esc(s.name)+" · "+n+" noite"+(n>1?"s":"")+"<b>"+fmt(base)+"</b><br>"+
+    "Taxa de serviço ("+taxa+"%)<b>"+fmt(fee)+"</b>"+
+    '<div class="grand">Total<b>'+fmt(base+fee)+"</b></div>";
+}
+["bkSuite","bkIn","bkOut"].forEach(function(id){ $(id).addEventListener("change",calcTotal); });
+calcTotal();
+
+$("bookForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var s = D.suites.filter(function(x){return x.id===$("bkSuite").value;})[0];
+  var n = nights();
+  if(n<=0){ toast("A saída tem de ser depois da chegada."); return; }
+  var base = s.price*n, fee = Math.round(base*Number(D.brand.taxa||0)/100);
+  var reserva = {
+    id:"R"+Date.now(), suite:s.name, entrada:$("bkIn").value, saida:$("bkOut").value,
+    noites:n, hospedes:$("bkGuests").value, nome:$("bkName").value.trim(),
+    telefone:$("bkPhone").value.trim(), total:base+fee, estado:"Pendente",
+    criada:new Date().toISOString()
+  };
+  var list = [];
+  try{ list = JSON.parse(localStorage.getItem("mare_reservas")||"[]"); }catch(err){}
+  list.unshift(reserva);
+  localStorage.setItem("mare_reservas", JSON.stringify(list));
+  toast("Pedido guardado, "+reserva.nome.split(" ")[0]+"! Confirmamos pelo WhatsApp.");
+  var msg = "Olá! Sou "+reserva.nome+". Quero reservar "+s.name+", "+reserva.entrada+" a "+reserva.saida+
+            " ("+n+" noites, "+reserva.hospedes+" hóspedes). Total: "+fmt(reserva.total)+".";
+  setTimeout(function(){ window.open(waLink(msg),"_blank"); }, 600);
+});
+
+/* ---------- chat ---------- */
+function chatLoad(){ try{ return JSON.parse(localStorage.getItem("mare_chat")||"[]"); }catch(e){ return []; } }
+function chatSave(l){ localStorage.setItem("mare_chat", JSON.stringify(l)); }
+function chatRender(){
+  var l = chatLoad();
+  if(!l.length) l = [{de:"loja",texto:"Olá! Bem-vindo ao "+D.brand.name+". Pergunte por quartos, preços ou datas."}];
+  $("chatMsgs").innerHTML = l.map(function(m){
+    return '<div class="msg '+(m.de==="cliente"?"me":"them")+'">'+esc(m.texto)+"</div>";
+  }).join("");
+  $("chatMsgs").scrollTop = $("chatMsgs").scrollHeight;
+}
+function openChat(){ closeMenu(); $("chatPanel").classList.add("open"); chatRender(); setTimeout(function(){$("chatInput").focus();},250); }
+$("openChat").onclick = openChat;
+$("menuChat").onclick = openChat;
+$("chatClose").onclick = function(){ $("chatPanel").classList.remove("open"); };
+$("chatForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var txt = $("chatInput").value.trim(); if(!txt) return;
+  var l = chatLoad();
+  l.push({de:"cliente",texto:txt,quando:new Date().toISOString()});
+  chatSave(l); $("chatInput").value=""; chatRender();
+  setTimeout(function(){
+    var l2 = chatLoad();
+    var low = txt.toLowerCase(), resp;
+    if(/preç|preco|quanto|custa/.test(low))
+      resp = "As noites vão de "+fmt(Math.min.apply(null,D.suites.map(function(s){return s.price;})))+" a "+
+             fmt(Math.max.apply(null,D.suites.map(function(s){return s.price;})))+", com pequeno-almoço. Quer que veja datas?";
+    else if(/reserv|data|quarto|suite|villa/.test(low))
+      resp = "Pode pedir a reserva aqui no site, em Reservar, ou dizer-me as datas e eu trato disso.";
+    else if(/onde|local|fica|chegar/.test(low))
+      resp = "Estamos na "+D.brand.local.toLowerCase()+". Depois da reserva enviamos as indicações de chegada.";
+    else resp = "Obrigado! Já registei. Respondemos já já — para urgências, WhatsApp "+D.brand.whatsapp+".";
+    l2.push({de:"loja",texto:resp,quando:new Date().toISOString()});
+    chatSave(l2); chatRender();
+  }, 900);
+});
+
+/* provas: ?prova=modal|menu|chat abre o estado para captura */
+var prova = new URLSearchParams(location.search).get("prova");
+if(prova==="modal" && D.suites[0]) openSuite(D.suites[0].id);
+if(prova==="menu") openMenu();
+if(prova==="chat") openChat();
+if(prova && prova.indexOf("sec-")===0){
+  /* só para captura de prova: mostra apenas a secção pedida, no topo */
+  var alvo=document.getElementById(prova.slice(4));
+  document.querySelectorAll("section,footer,.marquee").forEach(function(el){
+    if(el!==alvo) el.style.display="none";
+  });
+  document.querySelectorAll(".rv,.rv-arch").forEach(function(el){ el.classList.add("in"); });
+  window.scrollTo(0,0);
+}
+</script>
+<script src="a1.js"></script>
+<script src="a2.js"></script>
+<script src="a3.js"></script>
+<script src="a4.js"></script>
+<script src="a5.js"></script>
+<script src="a6.js"></script>
+<script>
+(function(){var A=window.__A||{};
+function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return A[k]||m})}
+function fixEl(el){if(!el||el.nodeType!==1)return;
+ ['src','poster','href'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('asset:')>-1)el.setAttribute(a,rep(v))});
+ var st=el.getAttribute&&el.getAttribute('style');if(st&&st.indexOf('asset:')>-1)el.setAttribute('style',rep(st));
+ if(el.tagName==='STYLE'&&el.textContent.indexOf('asset:')>-1)el.textContent=rep(el.textContent);
+ if(el.querySelectorAll)el.querySelectorAll('img,source,video,[style],style').forEach(fixEl);}
+function fix(){fixEl(document.documentElement)}
+fix();
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(fixEl)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','poster']});
+setInterval(fix,800);setTimeout(function(){},0);
+})();
+</script></body>
+</html>
