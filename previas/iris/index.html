@@ -1,0 +1,410 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ÍRIS — Fotografia de Casamentos</title><meta name="description" content="Fotografia de casamentos. O vosso dia, para sempre.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Jost,system-ui,sans-serif;background:#171210;color:#f4ead9;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+:root{--gold:#e6c78d;--gold2:#c69a4e;--ink:#171210;--cream:#f7efe0;--wine:#5c2430}
+h1,h2,.brand b,.foot-brand{font-family:Marcellus,Georgia,serif;font-weight:400}
+.eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:.68rem;color:var(--gold2);margin-bottom:12px}
+.section{padding:72px 20px}.section h2{font-size:clamp(2rem,9vw,3.4rem);line-height:1.05;margin-bottom:28px;white-space:pre-line}
+.dark{background:radial-gradient(120% 60% at 50% 0,#2a1c17,var(--ink))}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 26px;border-radius:999px;border:1px solid transparent;font-weight:600;letter-spacing:.04em;transition:.25s}
+.btn.gold{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#241708}.btn.gold:active{transform:scale(.96)}
+.btn.ghost{border-color:rgba(247,239,224,.7);color:#fff;background:rgba(0,0,0,.18);backdrop-filter:blur(4px)}
+.btn.big{width:100%;padding:17px;font-size:1.05rem}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:90}
+#flash.go{animation:flash .38s ease-out}@keyframes flash{0%{opacity:0}18%{opacity:.92}100%{opacity:0}}
+/* topbar */
+#topbar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;transition:.3s;background:linear-gradient(rgba(10,6,4,.55),transparent)}
+#topbar.scrolled{background:rgba(23,18,16,.92);backdrop-filter:blur(10px);padding:10px 18px;border-bottom:1px solid rgba(230,199,141,.25)}
+.brand{display:flex;gap:10px;align-items:center}.brand b{font-size:1.55rem;letter-spacing:.28em;color:#fff}
+.brand small{display:block;font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+#logoBox img{width:42px;height:42px;object-fit:contain;border-radius:50%}
+#menuBtn{background:none;border:0;color:#fff;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+#menuBtn i{width:26px;height:2px;background:var(--gold);display:block;transition:.3s}#menuBtn i:nth-child(2){width:18px}
+#menuBtn span{font-size:.55rem;letter-spacing:.3em}
+/* MENU rolo de filme */
+#filmMenu{position:fixed;inset:0;z-index:80;background:#0d0a08;transform:translateY(-102%);transition:transform .55s cubic-bezier(.7,0,.2,1);overflow:hidden}
+#filmMenu.open{transform:none}
+#menuClose{position:absolute;top:14px;right:16px;z-index:2;background:var(--gold);border:0;width:42px;height:42px;border-radius:50%;font-size:1rem}
+.film-strip{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;padding:56px 0 30px;
+ background:repeating-linear-gradient(180deg,transparent 0 26px,rgba(247,239,224,.16) 26px 38px) left 10px top/14px 100% no-repeat,
+ repeating-linear-gradient(180deg,transparent 0 26px,rgba(247,239,224,.16) 26px 38px) right 10px top/14px 100% no-repeat,#14100d}
+.film-frame{display:block;margin:0 44px 18px;scroll-snap-align:center;border:1px solid rgba(230,199,141,.35);position:relative;overflow:hidden;opacity:0;transform:translateY(40px) rotate(-1deg)}
+#filmMenu.open .film-frame{animation:frameIn .5s forwards}
+@keyframes frameIn{to{opacity:1;transform:none}}
+.film-frame img{width:100%;height:118px;object-fit:cover;filter:saturate(.9)}
+.film-frame span{position:absolute;left:0;right:0;bottom:0;padding:22px 16px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:Marcellus,serif;font-size:1.5rem;letter-spacing:.14em;color:#fff}
+.film-frame small{position:absolute;top:8px;left:12px;color:var(--gold);letter-spacing:.3em;font-size:.6rem}
+/* HERO íris da lente */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}
+#heroImgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity .7s}
+#heroImgs img.on{opacity:1;animation:kenburns 3.6s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,4,.42),transparent 34%,transparent 52%,rgba(10,6,4,.88))}
+.aperture{position:absolute;top:15%;right:-70px;width:230px;height:230px;opacity:.8;animation:spin 26s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-copy{position:absolute;left:20px;right:76px;bottom:96px;z-index:3}
+.hero h1{font-size:clamp(2.9rem,13.5vw,5.2rem);line-height:1.02;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.hero h1 .line{display:block;overflow:hidden}.hero h1 .line>span{display:block;animation:lineUp .9s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .line:nth-child(2)>span{animation-delay:.16s;color:var(--gold)}
+@keyframes lineUp{from{transform:translateY(110%)}to{transform:none}}
+.hero-sub{margin:14px 0 22px;font-size:1.05rem;font-weight:300;color:#fff;max-width:300px}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
+.hero-rail{position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:8px;padding:10px 5px;background:rgba(10,6,4,.55);border-radius:8px;
+ background-image:radial-gradient(circle,rgba(247,239,224,.5) 2.2px,transparent 2.6px);background-size:10px 16px;background-position:center}
+.hero-rail button{border:2px solid transparent;padding:0;background:none;border-radius:4px;overflow:hidden;width:40px;height:52px;transition:.25s}
+.hero-rail button img{width:100%;height:100%;object-fit:cover}
+.hero-rail button.on{border-color:var(--gold);transform:scale(1.12)}
+.hero-meta{position:absolute;left:20px;right:20px;bottom:52px;z-index:3;display:flex;align-items:center;gap:12px;color:var(--gold);font-size:.72rem;letter-spacing:.22em}
+.hero-meta .bar{flex:1;height:2px;background:rgba(247,239,224,.3);overflow:hidden}.hero-meta .bar i{display:block;height:100%;width:0;background:var(--gold)}
+.scroll-hint{position:absolute;left:20px;bottom:18px;z-index:3;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.85);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+/* marquee tira de filme */
+.marquee{background:var(--wine);overflow:hidden;padding:13px 0;border-block:6px dotted rgba(247,239,224,.35)}
+#marqueeTrack{display:flex;gap:0;white-space:nowrap;animation:marq 18s linear infinite;font-family:Marcellus,serif;letter-spacing:.3em;font-size:.85rem;color:var(--cream)}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* GALERIA arcos */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:14px;scrollbar-width:none}
+.chips button{flex:0 0 auto;background:none;border:1px solid rgba(230,199,141,.5);color:var(--cream);border-radius:999px;padding:8px 16px}
+.chips button.on{background:var(--gold);color:#241708;font-weight:600}
+.arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.arch{position:relative;overflow:hidden;border-radius:999px 999px 16px 16px;border:1px solid rgba(230,199,141,.4);padding:0;background:#000;animation:archIn .55s both}
+.arch:nth-child(even){transform:translateY(26px)}.arch-grid{padding-bottom:26px}
+.arch img{width:100%;height:250px;object-fit:cover;transition:transform .6s}.arch:active img{transform:scale(1.08)}
+.arch span{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;font-family:Marcellus,serif;letter-spacing:.12em}
+@keyframes archIn{from{opacity:0;clip-path:circle(8% at 50% 40%)}to{opacity:1;clip-path:circle(120% at 50% 40%)}}
+/* sobre */
+.about{background:var(--cream);color:#2b1d12}
+.about-img{position:relative;border-radius:999px 999px 20px 20px;overflow:visible;margin-bottom:34px}
+.about-img img{width:100%;height:430px;object-fit:cover;border-radius:999px 999px 20px 20px}
+.about-stamp{position:absolute;right:-4px;bottom:26px;background:var(--wine);color:var(--cream);width:96px;height:96px;border-radius:50%;display:grid;place-content:center;text-align:center;transform:rotate(-10deg);font-size:.72rem;letter-spacing:.12em;border:2px dashed rgba(247,239,224,.6);animation:spinSlow 14s linear infinite}
+@keyframes spinSlow{to{transform:rotate(350deg)}}
+.about p{font-weight:300;font-size:1.05rem;line-height:1.65}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px;text-align:center}
+.stats b{font-family:Marcellus,serif;font-size:1.7rem;color:var(--wine);display:block}.stats span{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink)}
+.steps div{padding:30px 14px;border-right:1px solid rgba(230,199,141,.2);text-align:center}
+.steps b{color:var(--gold2);font-family:Marcellus,serif;font-size:1.4rem}.steps h3{font-size:.95rem;margin:8px 0 5px}.steps p{font-size:.8rem;font-weight:300;opacity:.85}
+/* PACOTES folha de contacto */
+.pack-grid{display:grid;gap:30px}
+.pack{position:relative;background:#fbf6ea;color:#2b1d12;border-radius:6px;padding:34px 20px 22px;transition:.35s;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.pack:before{content:"";position:absolute;top:9px;left:12px;right:12px;height:14px;background-image:radial-gradient(circle,#171210 4.5px,transparent 5px);background-size:26px 14px;background-repeat:repeat-x;opacity:.85}
+.pack:nth-child(1){transform:rotate(-1.4deg)}.pack:nth-child(3){transform:rotate(1.4deg)}
+.pack.selected{transform:rotate(0) scale(1.02);outline:3px solid var(--gold2)}
+.pack.selected:after{content:"";position:absolute;inset:8px;border:3px solid rgba(160,40,40,.75);border-radius:50%/12%;transform:rotate(-1deg);pointer-events:none}
+.pack img{width:100%;height:190px;object-fit:cover;border-radius:3px;margin-bottom:16px}
+.pack h3{font-family:Marcellus,serif;font-size:1.7rem;letter-spacing:.06em}
+.pack .hours{color:var(--wine);letter-spacing:.18em;text-transform:uppercase;font-size:.7rem;margin:4px 0 12px}
+.pack ul{list-style:none;padding:0;margin-bottom:18px}.pack li{padding:6px 0;border-bottom:1px dashed #d8c8a8;font-weight:300}
+.pack li:before{content:"✦ ";color:var(--gold2)}
+.pack .price{font-family:Marcellus,serif;font-size:2rem}.pack .price small{font-size:.8rem}
+.pack button{width:100%;margin-top:14px}
+.pack .badge{position:absolute;top:30px;right:-6px;background:var(--wine);color:#fff;padding:7px 14px;transform:rotate(4deg);letter-spacing:.16em;font-size:.65rem;text-transform:uppercase;z-index:2}
+.taxa-note{text-align:center;margin-top:24px;font-weight:300;opacity:.9}
+/* depoimentos */
+.testi{background:linear-gradient(rgba(23,18,16,.86),rgba(23,18,16,.86)),url(asset:0) center/cover;text-align:center}
+.quote-mark{font-family:Marcellus,serif;font-size:4rem;color:var(--gold);line-height:.6}
+#testiText{font-size:1.35rem;font-weight:300;line-height:1.55;min-height:130px;transition:opacity .4s}
+#testiName{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.75rem}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:20px}.dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(247,239,224,.35);padding:0}.dots button.on{background:var(--gold);transform:scale(1.35)}
+/* formulário */
+.booking{background:var(--cream);color:#2b1d12}
+form label{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;font-weight:500}
+input,select,textarea{width:100%;margin-top:7px;padding:15px;border:1px solid #cdbb96;border-radius:12px;background:#fff;font:inherit;font-size:1rem;color:#2b1d12}
+.row2{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:.95rem}
+.check input{width:22px;height:22px;margin:0;accent-color:var(--wine)}
+.total{display:flex;justify-content:space-between;align-items:center;background:#2b1d12;color:var(--cream);padding:16px 18px;border-radius:12px;margin-bottom:16px}
+.total b{font-family:Marcellus,serif;font-size:1.5rem;color:var(--gold)}
+.form-note{margin-top:14px;text-align:center;font-weight:500;color:var(--wine)}
+/* chat + faq */
+.chat-box{background:rgba(247,239,224,.06);border:1px solid rgba(230,199,141,.35);border-radius:18px;padding:16px;margin-bottom:34px}
+#chatMsgs{display:flex;flex-direction:column;gap:9px;max-height:330px;overflow-y:auto;margin-bottom:14px}
+.msg{max-width:84%;padding:11px 15px;border-radius:16px;font-weight:300;line-height:1.45;animation:msgIn .3s both}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}}
+.msg.me{align-self:flex-end;background:linear-gradient(120deg,var(--gold),var(--gold2));color:#241708;border-bottom-right-radius:4px}
+.msg.them{align-self:flex-start;background:rgba(247,239,224,.13);border-bottom-left-radius:4px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.quick button{background:none;border:1px solid rgba(230,199,141,.55);color:var(--cream);border-radius:999px;padding:8px 14px;font-size:.85rem}
+.chat-box input{background:rgba(0,0,0,.35);border-color:rgba(230,199,141,.4);color:#fff;margin:0 0 10px}
+.chat-row{display:flex;gap:8px}.chat-row input{flex:1;margin:0}
+.faqs details{border-bottom:1px solid rgba(230,199,141,.3);padding:16px 2px}
+.faqs summary{cursor:pointer;font-family:Marcellus,serif;font-size:1.08rem;list-style:none}
+.faqs summary:after{content:" +";color:var(--gold)}.faqs p{font-weight:300;margin-top:9px;line-height:1.6;opacity:.92}
+footer{background:#0d0a08;text-align:center;padding:56px 20px 34px}
+.foot-brand{font-size:2.6rem;letter-spacing:.34em;color:#fff}footer p{font-weight:300;opacity:.85;margin:8px 0 20px}
+.dark-ghost{margin-bottom:24px}.tiny{font-size:.78rem}.tiny a{color:var(--gold);text-decoration:underline}
+/* lightbox moldura de filme */
+#lightbox{position:fixed;inset:0;z-index:85;background:rgba(8,5,4,.97);display:none;flex-direction:column;align-items:center;justify-content:center;padding:64px 34px 30px;
+ background-image:radial-gradient(circle,rgba(247,239,224,.45) 3px,transparent 3.6px),radial-gradient(circle,rgba(247,239,224,.45) 3px,transparent 3.6px);background-size:18px 30px,18px 30px;background-repeat:repeat-y,repeat-y;background-position:left center,right center}
+#lightbox.open{display:flex}
+#lbClose{position:absolute;top:14px;right:16px;background:var(--gold);border:0;width:42px;height:42px;border-radius:50%}
+.lb-frame{width:100%;max-width:520px;animation:archIn .45s both}
+.lb-frame img{width:100%;max-height:66svh;object-fit:contain;background:#000;border:1px solid rgba(230,199,141,.5)}
+.lb-frame figcaption{display:flex;justify-content:space-between;padding:13px 4px;color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:.72rem}
+.lb-nav{display:flex;gap:12px}.lb-nav button{background:none;border:1px solid rgba(230,199,141,.6);color:#fff;border-radius:999px;padding:12px 22px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--gold);color:#241708;font-weight:600;padding:14px 22px;border-radius:999px;z-index:95;transition:.35s;max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.reveal-iris{clip-path:circle(12% at 50% 45%);opacity:.3;transition:clip-path 1s ease,opacity .8s}
+.reveal-iris.in{clip-path:circle(125% at 50% 45%);opacity:1}
+@media(min-width:760px){.section{padding:96px 7vw}.arch-grid{grid-template-columns:repeat(4,1fr)}.pack-grid{grid-template-columns:repeat(3,1fr)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.hero-copy{left:7vw;bottom:110px}.booking form,.chat-box,.faqs{max-width:680px;margin-inline:auto}}
+
+.hero-ctas .btn{padding:13px 20px;font-size:.95rem;white-space:nowrap}
+
+</style></head><body>
+<div id="flash"></div>
+<header id="topbar"><a class="brand" href="#inicio"><span id="logoBox"></span><span><b id="brandName">ÍRIS</b><small id="brandTag">Fotografia de Casamentos</small></span></a>
+<button id="menuBtn" aria-label="Abrir menu"><i></i><i></i><i></i><span>MENU</span></button></header>
+
+<!-- MENU: rolo de filme -->
+<nav id="filmMenu" aria-hidden="true"><button id="menuClose" aria-label="Fechar">✕</button>
+<div class="film-strip" id="filmStrip"></div></nav>
+
+<main>
+<section id="inicio" class="hero">
+ <div id="heroImgs"></div><div class="hero-shade"></div>
+ <div class="aperture" aria-hidden="true"><svg viewBox="0 0 100 100"><g id="blades"></g><circle cx="50" cy="50" r="47" fill="none" stroke="rgba(230,199,141,.55)"/><circle cx="50" cy="50" r="30" fill="none" stroke="rgba(230,199,141,.35)"/></svg></div>
+ <div class="hero-copy"><p class="eyebrow light" id="heroEyebrow"></p>
+ <h1><span class="line"><span id="heroT1"></span></span><span class="line gold"><span id="heroT2"></span></span></h1>
+ <p class="hero-sub" id="heroSub"></p>
+ <div class="hero-ctas"><a class="btn gold" href="#pacotes">Ver pacotes</a><a class="btn ghost" id="heroWa" target="_blank" rel="noopener">WhatsApp</a></div></div>
+ <div class="hero-rail" id="heroRail"></div>
+ <div class="hero-meta"><span id="fstop">f/1.8</span><span class="bar"><i id="heroBar"></i></span><span id="frameNo">01 / 04</span></div>
+ <a class="scroll-hint" href="#galeria">deslizar ↓</a>
+</section>
+
+<div class="marquee" aria-hidden="true"><div id="marqueeTrack"></div></div>
+
+<section id="galeria" class="section dark">
+ <p class="eyebrow" id="galEyebrow"></p><h2 id="galTitle"></h2>
+ <div class="chips" id="galChips"></div>
+ <div class="arch-grid" id="galGrid"></div>
+</section>
+
+<section id="sobre" class="section about">
+ <div class="about-img reveal-iris"><img id="aboutImg" alt="Casal a rir"><span class="about-stamp">desde<br><b id="statAnos"></b> anos</span></div>
+ <div class="about-copy"><p class="eyebrow">O fotógrafo</p><h2 id="aboutTitle"></h2><p id="aboutText"></p>
+ <div class="stats"><div><b id="statCas"></b><span>casamentos</span></div><div><b id="statEnt"></b><span>entrega</span></div><div><b>100%</b><span>emoção real</span></div></div></div>
+</section>
+
+<section class="steps"><div><b>01</b><h3>Conversamos</h3><p>Data, local e o vosso estilo.</p></div><div><b>02</b><h3>Vivem o dia</h3><p>Eu apanho tudo, sem interromper.</p></div><div><b>03</b><h3>Recebem a galeria</h3><p>Fotos editadas, prontas a partilhar.</p></div></section>
+
+<section id="pacotes" class="section dark">
+ <p class="eyebrow" id="packEyebrow"></p><h2 id="packTitle"></h2>
+ <div class="pack-grid" id="packGrid"></div>
+ <p class="taxa-note" id="taxaNote"></p>
+</section>
+
+<section id="depoimentos" class="section testi">
+ <p class="eyebrow">Quem já casou connosco</p><div class="testi-box"><div class="quote-mark">“</div>
+ <p id="testiText"></p><b id="testiName"></b><div class="dots" id="testiDots"></div></div>
+</section>
+
+<section id="marcar" class="section booking">
+ <p class="eyebrow">Reservar</p><h2 id="bookingTitle"></h2>
+ <form id="bookForm">
+  <label>Os vossos nomes<input required name="names" placeholder="Ex.: Ana & Jorge"></label>
+  <label>O vosso WhatsApp<input required name="phone" inputmode="tel" placeholder="84 000 0000"></label>
+  <div class="row2"><label>Data do casamento<input required type="date" name="date"></label>
+  <label>Convidados<input type="number" min="0" name="guests" placeholder="150"></label></div>
+  <label>Local (zona / bairro / salão)<input required name="place" placeholder="Ex.: Salão na Matola"></label>
+  <label>Pacote<select name="package" id="packSelect"></select></label>
+  <label class="check"><input type="checkbox" name="travel" id="travelCheck"> <span id="travelLabel"></span></label>
+  <label>Mensagem<textarea name="msg" rows="2" placeholder="Contem-nos do vosso dia…"></textarea></label>
+  <div class="total"><span>Total estimado</span><b id="bookTotal"></b></div>
+  <button class="btn gold big" type="submit">Pedir esta data</button>
+  <p class="form-note" id="bookNote"></p>
+ </form>
+</section>
+
+<section id="conversa" class="section dark chat-sec">
+ <p class="eyebrow">Dúvidas</p><h2 id="chatTitle"></h2>
+ <div class="chat-box"><div id="chatMsgs"></div>
+ <div class="quick"><button data-q="Quanto custa?">Quanto custa?</button><button data-q="A minha data está livre?">Data livre?</button><button data-q="Quando entregam as fotos?">Entrega?</button></div>
+ <form id="chatForm"><input id="chatName" placeholder="O vosso nome"><div class="chat-row"><input id="chatInput" placeholder="Escrevam aqui…" autocomplete="off"><button class="btn gold" type="submit">Enviar</button></div></form></div>
+ <div class="faqs" id="faqList"></div>
+</section>
+</main>
+<footer><div class="foot-brand" id="footBrand"></div><p id="footTag"></p>
+<a class="btn ghost dark-ghost" id="footWa" target="_blank" rel="noopener"></a>
+<p class="tiny">© <span id="year"></span> <span id="footName"></span> · <a href="admin.html">Admin</a></p></footer>
+
+<div id="lightbox" aria-hidden="true"><button id="lbClose" aria-label="Fechar">✕</button>
+<figure class="lb-frame"><img id="lbImg" alt=""><figcaption><span id="lbLabel"></span><span id="lbCount"></span></figcaption></figure>
+<div class="lb-nav"><button id="lbPrev">← Anterior</button><button id="lbNext">Seguinte →</button></div></div>
+<div id="toast"></div>
+<script>
+const IRIS_KEY='iris_data_v1';
+const GAL=[
+['asset:1','casal','O retrato'],['asset:2','cerimonia','O sim'],['asset:3','noiva','A noiva'],
+['asset:4','casal','Juntos'],['asset:5','festa','A festa'],['asset:6','noiva','O bouquet'],
+['asset:7','cerimonia','O beijo'],['asset:8','detalhes','As mãos'],['asset:9','festa','A celebração'],
+['asset:10','casal','O riso'],['asset:11','noiva','Flores'],['asset:12','cerimonia','O altar'],
+['asset:13','detalhes','O noivo'],['asset:14','festa','Os padrinhos'],['asset:15','casal','O olhar'],
+['asset:16','detalhes','As alianças'],['asset:17','festa','Cor e alegria'],['asset:18','casal','A noite'],
+['asset:19','detalhes','O detalhe'],['asset:20','festa','Todos juntos'],['asset:21','casal','Elegância'],
+['asset:22','festa','A dança'],['asset:23','detalhes','Pronto'],['asset:24','detalhes','O fato']];
+const DEFAULT_DATA={
+brand:{name:'ÍRIS',tagline:'Fotografia de Casamentos',logo:''},
+whatsapp:'84 000 0000',taxa:1500,taxaLabel:'Taxa de deslocação',
+hero:{eyebrow:'Fotografia de casamentos',title1:'O vosso dia,',title2:'para sempre.',sub:'Emoção verdadeira, luz bonita e nada forçado.',
+images:['asset:25','asset:26','asset:27','asset:28']},
+about:{title:'Calma no dia.\nEmoção nas fotos.',text:'Chego cedo, observo em silêncio e apanho o que acontece de verdade: o nervosismo, o riso, as lágrimas e a festa. Vocês vivem o dia. Eu guardo-o.',image:'asset:29',anos:'8',casamentos:'120+',entrega:'14 dias'},
+sections:{galleryEyebrow:'Portfólio',galleryTitle:'Histórias reais',packagesEyebrow:'Pacotes',packagesTitle:'Escolham o vosso',bookingTitle:'Marcar a data',chatTitle:'Perguntar agora'},
+gallery:GAL.map(g=>({src:g[0],cat:g[1],label:g[2]})),
+packages:[
+{id:'p1',name:'Essencial',price:18500,hours:'Até 6 horas',img:'asset:30',features:['Cerimónia e festa','250 fotos editadas','Galeria online privada','Entrega em 14 dias']},
+{id:'p2',name:'Completo',price:28500,hours:'Até 10 horas',img:'asset:31',features:['Preparação ao fim da festa','450 fotos editadas','Sessão do casal','Galeria online privada','Entrega em 10 dias'],featured:true},
+{id:'p3',name:'Premium',price:42000,hours:'Dia inteiro',img:'asset:32',features:['Dois fotógrafos','700 fotos editadas','Sessão antes do casamento','Álbum impresso','Entrega em 7 dias']}],
+testimonials:[
+{name:'Ana & Jorge',text:'Nem demos conta da câmara. As fotos têm tudo: choro, riso e dança. Chorámos outra vez a ver.'},
+{name:'Lúcia & Mário',text:'Calmo, pontual e muito profissional. A galeria chegou antes do prazo e está linda.'},
+{name:'Sónia & Délcio',text:'As fotos da preparação são as nossas favoritas. Guardou momentos que nem vimos acontecer.'}],
+faqs:[
+{q:'Com quanto tempo devemos marcar?',a:'O ideal é 2 a 6 meses antes. Datas de sábado enchem depressa — perguntem já a vossa.'},
+{q:'Como se reserva a data?',a:'Confirmamos no WhatsApp e a data fica guardada com um sinal. O resto paga-se no dia ou antes.'},
+{q:'Viaja para fora da cidade?',a:'Sim. A taxa de deslocação aparece no formulário e confirma-se conforme o local.'},
+{q:'Quando recebemos as fotos?',a:'Entre 7 e 14 dias, conforme o pacote, numa galeria online privada para partilhar com a família.'}],
+bookings:[],clients:[],chats:[]};
+function loadData(){try{const s=localStorage.getItem(IRIS_KEY);if(!s)return structuredClone(DEFAULT_DATA);const d=JSON.parse(s);return Object.assign(structuredClone(DEFAULT_DATA),d);}catch(e){return structuredClone(DEFAULT_DATA);}}
+function saveData(d){localStorage.setItem(IRIS_KEY,JSON.stringify(d));}
+const fmtMT=n=>Number(n||0).toLocaleString('pt-MZ')+' MT';
+const waNum=d=>'258'+String(d.whatsapp||'').replace(/\D/g,'').replace(/^258/,'');
+
+</script><script>
+let D=loadData();const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3400);}
+/* marca */
+$('#brandName').textContent=D.brand.name;$('#brandTag').textContent=D.brand.tagline;document.title=D.brand.name+' — '+D.brand.tagline;
+if(D.brand.logo)$('#logoBox').innerHTML=`<img src="${D.brand.logo}" alt="logo">`;
+$('#footBrand').textContent=D.brand.name;$('#footName').textContent=D.brand.name;$('#footTag').textContent=D.brand.tagline;
+$('#year').textContent=new Date().getFullYear();
+const waLink=txt=>`https://wa.me/${waNum(D)}?text=${encodeURIComponent(txt)}`;
+$('#heroWa').href=waLink('Olá! Queremos saber mais sobre fotografia do nosso casamento.');
+const fw=$('#footWa');fw.href=waLink('Olá! Queremos falar sobre o nosso casamento.');fw.textContent='WhatsApp '+D.whatsapp;
+/* lâminas da íris */
+$('#blades').innerHTML=Array.from({length:9},(_,i)=>`<path d="M50 50 L50 4 A46 46 0 0 1 ${50+46*Math.sin(.7)} ${50-46*Math.cos(.7)} Z" fill="rgba(230,199,141,.14)" stroke="rgba(230,199,141,.5)" transform="rotate(${i*40} 50 50)"/>`).join('');
+/* HERO slideshow com obturador */
+$('#heroEyebrow').textContent=D.hero.eyebrow;$('#heroT1').textContent=D.hero.title1;$('#heroT2').textContent=D.hero.title2;$('#heroSub').textContent=D.hero.sub;
+const himgs=D.hero.images.filter(Boolean);
+$('#heroImgs').innerHTML=himgs.map((s,i)=>`<img src="${esc(s)}" alt="Casamento" class="${i?'':'on'}">`).join('');
+$('#heroRail').innerHTML=himgs.map((s,i)=>`<button data-i="${i}" class="${i?'':'on'}" aria-label="Foto ${i+1}"><img src="${esc(s)}" alt=""></button>`).join('');
+const fstops=['f/1.8','f/2.0','f/1.4','f/2.8','f/1.8','f/2.2'];let hi=0,heroTimer;
+function showHero(i,flash=true){hi=(i+himgs.length)%himgs.length;
+ if(flash){const f=$('#flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');}
+ $$('#heroImgs img').forEach((im,k)=>im.classList.toggle('on',k===hi));
+ $$('#heroRail button').forEach((b,k)=>b.classList.toggle('on',k===hi));
+ $('#fstop').textContent=fstops[hi%fstops.length];$('#frameNo').textContent=String(hi+1).padStart(2,'0')+' / '+String(himgs.length).padStart(2,'0');
+ const bar=$('#heroBar');bar.style.transition='none';bar.style.width='0';requestAnimationFrame(()=>{bar.style.transition='width 3.2s linear';bar.style.width='100%';});}
+function heroAuto(){clearInterval(heroTimer);heroTimer=setInterval(()=>showHero(hi+1),3200);}
+showHero(0,false);heroAuto();
+$('#heroRail').onclick=e=>{const b=e.target.closest('button');if(b){showHero(+b.dataset.i);heroAuto();}};
+let tx=0;$('.hero').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+$('.hero').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>45){showHero(hi+(dx<0?1:-1));heroAuto();}},{passive:true});
+/* menu rolo de filme */
+const MENU=[['Galeria','#galeria','asset:33'],['O fotógrafo','#sobre','asset:34'],['Pacotes','#pacotes','asset:35'],['Depoimentos','#depoimentos','asset:36'],['Marcar a data','#marcar','asset:37'],['Perguntar','#conversa','asset:38']];
+$('#filmStrip').innerHTML=MENU.map((m,i)=>`<a class="film-frame" style="animation-delay:${i*0.07}s" href="${m[1]}"><img src="${m[2]}" alt=""><small>QUADRO ${String(i+1).padStart(2,'0')}</small><span>${m[0]}</span></a>`).join('');
+const fm=$('#filmMenu');
+$('#menuBtn').onclick=()=>{fm.classList.add('open');fm.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';};
+const closeMenu=()=>{fm.classList.remove('open');fm.setAttribute('aria-hidden','true');document.body.style.overflow='';};
+$('#menuClose').onclick=closeMenu;$$('.film-frame').forEach(a=>a.onclick=closeMenu);
+/* marquee */
+const words='CERIMÓNIA ✦ PREPARAÇÃO ✦ FESTA ✦ SESSÃO DO CASAL ✦ ÁLBUM ✦ ';
+$('#marqueeTrack').innerHTML=`<span>${words.repeat(3)}</span><span>${words.repeat(3)}</span>`;
+/* GALERIA arcos + filtros + lightbox */
+$('#galEyebrow').textContent=D.sections.galleryEyebrow;$('#galTitle').textContent=D.sections.galleryTitle;
+const CATS=[['tudo','Tudo'],['cerimonia','Cerimónia'],['noiva','Noiva'],['casal','Casal'],['festa','Festa'],['detalhes','Detalhes']];
+$('#galChips').innerHTML=CATS.map((c,i)=>`<button data-cat="${c[0]}" class="${i?'':'on'}">${c[1]}</button>`).join('');
+let visible=D.gallery,lbI=0;
+function renderGal(cat='tudo'){visible=cat==='tudo'?D.gallery:D.gallery.filter(g=>g.cat===cat);
+ $('#galGrid').innerHTML=visible.map((g,i)=>`<button class="arch" data-i="${i}" style="animation-delay:${Math.min(i,10)*0.06}s"><img loading="lazy" src="${esc(g.src)}" alt="${esc(g.label)}"><span>${esc(g.label)}</span></button>`).join('')||'<p>Sem fotos nesta categoria.</p>';}
+renderGal();
+$('#galChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#galChips button').forEach(x=>x.classList.toggle('on',x===b));renderGal(b.dataset.cat);};
+function openLb(i){lbI=(i+visible.length)%visible.length;const g=visible[lbI];$('#lbImg').src=g.src;$('#lbImg').alt=g.label;$('#lbLabel').textContent=g.label;$('#lbCount').textContent=(lbI+1)+' / '+visible.length;$('#lightbox').classList.add('open');document.body.style.overflow='hidden';}
+const closeLb=()=>{$('#lightbox').classList.remove('open');document.body.style.overflow='';};
+$('#galGrid').onclick=e=>{const b=e.target.closest('.arch');if(b)openLb(+b.dataset.i);};
+$('#lbClose').onclick=closeLb;$('#lbPrev').onclick=()=>openLb(lbI-1);$('#lbNext').onclick=()=>openLb(lbI+1);
+$('#lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox')closeLb();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();closeMenu();}if($('#lightbox').classList.contains('open')){if(e.key==='ArrowRight')openLb(lbI+1);if(e.key==='ArrowLeft')openLb(lbI-1);}});
+/* sobre */
+$('#aboutImg').src=D.about.image;$('#aboutTitle').textContent=D.about.title;$('#aboutText').textContent=D.about.text;
+$('#statAnos').textContent=D.about.anos;$('#statCas').textContent=D.about.casamentos;$('#statEnt').textContent=D.about.entrega;
+/* PACOTES folha de contacto */
+$('#packEyebrow').textContent=D.sections.packagesEyebrow;$('#packTitle').textContent=D.sections.packagesTitle;
+$('#taxaNote').textContent=D.taxaLabel+': '+fmtMT(D.taxa)+' (quando há deslocação). Sinal para guardar a data.';
+let selectedPack=D.packages.find(p=>p.featured)?.id||D.packages[0]?.id;
+function renderPacks(){$('#packGrid').innerHTML=D.packages.map(p=>`<article class="pack ${p.id===selectedPack?'selected':''}" data-id="${p.id}">
+ ${p.featured?'<span class="badge">Mais pedido</span>':''}<img src="${esc(p.img)}" alt="${esc(p.name)}"><h3>${esc(p.name)}</h3><p class="hours">${esc(p.hours)}</p>
+ <ul>${p.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="price">${fmtMT(p.price)}</div>
+ <button class="btn gold" data-pick="${p.id}">${p.id===selectedPack?'✓ Escolhido':'Escolher este'}</button></article>`).join('');
+ $('#packSelect').innerHTML=D.packages.map(p=>`<option value="${p.id}" ${p.id===selectedPack?'selected':''}>${esc(p.name)} — ${fmtMT(p.price)}</option>`).join('');updateTotal();}
+$('#packGrid').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;selectedPack=b.dataset.pick;renderPacks();
+ document.querySelector('#marcar').scrollIntoView({behavior:'smooth'});toast('Pacote escolhido. Agora marquem a data.');};
+/* depoimentos */
+let ti=0,tTimer;function showTesti(i){ti=(i+D.testimonials.length)%D.testimonials.length;const t=D.testimonials[ti];
+ const el=$('#testiText');el.style.opacity=0;setTimeout(()=>{el.textContent=t.text;$('#testiName').textContent=t.name;el.style.opacity=1;},220);
+ $('#testiDots').innerHTML=D.testimonials.map((_,k)=>`<button data-i="${k}" class="${k===ti?'on':''}" aria-label="Depoimento ${k+1}"></button>`).join('');}
+showTesti(0);tTimer=setInterval(()=>showTesti(ti+1),4200);
+$('#testiDots').onclick=e=>{const b=e.target.closest('button');if(b){showTesti(+b.dataset.i);clearInterval(tTimer);tTimer=setInterval(()=>showTesti(ti+1),4200);}};
+/* marcação */
+$('#bookingTitle').textContent=D.sections.bookingTitle;$('#chatTitle').textContent=D.sections.chatTitle;
+$('#travelLabel').textContent='Há deslocação ('+D.taxaLabel.toLowerCase()+' '+fmtMT(D.taxa)+')';
+function curPack(){return D.packages.find(p=>p.id===$('#packSelect').value)||D.packages[0];}
+function updateTotal(){const p=curPack();if(!p)return;const total=p.price+($('#travelCheck').checked?Number(D.taxa):0);$('#bookTotal').textContent=fmtMT(total);return total;}
+$('#packSelect').onchange=e=>{selectedPack=e.target.value;renderPacks();};
+$('#travelCheck').onchange=updateTotal;renderPacks();
+$('#bookForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const p=curPack();const total=updateTotal();
+ const bk={id:Date.now(),names:f.get('names'),phone:f.get('phone'),date:f.get('date'),guests:f.get('guests'),place:f.get('place'),package:p.name,price:p.price,travel:!!f.get('travel'),taxa:f.get('travel')?Number(D.taxa):0,total,msg:f.get('msg'),status:'Novo',created:new Date().toISOString()};
+ const clash=D.bookings.some(b=>b.date===bk.date&&b.status!=='Cancelado');
+ D.bookings.unshift(bk);
+ if(!D.clients.some(c=>c.phone===bk.phone))D.clients.unshift({id:Date.now()+1,name:bk.names,phone:bk.phone,note:'Casamento '+bk.date});
+ saveData(D);
+ $('#bookNote').textContent=clash?'Pedido guardado. Atenção: já há outro pedido para essa data — confirmamos no WhatsApp.':'Pedido guardado! Confirmamos a data no WhatsApp.';
+ toast('Data pedida: '+bk.date);
+ const txt=`Olá ${D.brand.name}! Somos ${bk.names}. Casamento a ${bk.date} em ${bk.place}. Pacote ${p.name} (${fmtMT(total)}). Está livre?`;
+ setTimeout(()=>window.open(waLink(txt),'_blank'),700);e.target.reset();$('#packSelect').value=selectedPack;updateTotal();};
+/* chat com respostas */
+function addMsg(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;$('#chatMsgs').appendChild(d);$('#chatMsgs').scrollTop=1e6;}
+addMsg('Olá! Perguntem o que quiserem: preços, datas ou entrega das fotos.','them');
+function autoReply(q){q=q.toLowerCase();
+ if(/pre|cust|valor|pacote/.test(q))return 'Os pacotes vão de '+fmtMT(Math.min(...D.packages.map(p=>p.price)))+' a '+fmtMT(Math.max(...D.packages.map(p=>p.price)))+'. Vejam em Pacotes ou digam a data que ajudamos a escolher.';
+ if(/data|livre|dispon|quando|marcar|reserv/.test(q))return 'Digam-nos a data do casamento aqui ou marquem no formulário acima. Confirmamos logo no WhatsApp '+D.whatsapp+'.';
+ if(/entreg|prazo|tempo|galeria/.test(q))return 'A galeria chega entre 7 e 14 dias, conforme o pacote. Online e privada, para partilhar com a família.';
+ if(/local|viaj|desloc|fora|cidade/.test(q))return 'Vamos onde for o casamento. A '+D.taxaLabel.toLowerCase()+' é '+fmtMT(D.taxa)+', confirmada conforme o local.';
+ if(/álbum|album|impress/.test(q))return 'O pacote Premium já traz álbum impresso. Nos outros pode acrescentar-se — perguntem no WhatsApp.';
+ return 'Obrigado! Respondemos já. Para falar connosco agora: WhatsApp '+D.whatsapp+'.';}
+function sendChat(text){const name=$('#chatName').value.trim()||'Visitante';addMsg(text,'me');
+ D.chats.unshift({id:Date.now(),name,text,reply:'',created:new Date().toISOString()});saveData(D);
+ setTimeout(()=>addMsg(autoReply(text),'them'),650);}
+$('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(!v)return;$('#chatInput').value='';sendChat(v);};
+$$('.quick button').forEach(b=>b.onclick=()=>sendChat(b.dataset.q));
+/* faq */
+$('#faqList').innerHTML=D.faqs.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+/* scroll */
+addEventListener('scroll',()=>$('#topbar').classList.toggle('scrolled',scrollY>innerHeight*.75),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.25});
+$$('.reveal-iris').forEach(el=>io.observe(el));
+
+</script><script src="a1.js"></script>
+<script src="a2.js"></script>
+<script src="a3.js"></script>
+<script src="a4.js"></script>
+<script src="a5.js"></script>
+<script>
+(function(){var A=window.__A||{};
+function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return A[k]||m})}
+function fixEl(el){if(!el||el.nodeType!==1)return;
+ ['src','poster','href'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('asset:')>-1)el.setAttribute(a,rep(v))});
+ var st=el.getAttribute&&el.getAttribute('style');if(st&&st.indexOf('asset:')>-1)el.setAttribute('style',rep(st));
+ if(el.tagName==='STYLE'&&el.textContent.indexOf('asset:')>-1)el.textContent=rep(el.textContent);
+ if(el.querySelectorAll)el.querySelectorAll('img,source,video,[style],style').forEach(fixEl);}
+function fix(){fixEl(document.documentElement)}
+fix();
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(fixEl)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','poster']});
+setInterval(fix,800);setTimeout(function(){},0);
+})();
+</script></body></html>

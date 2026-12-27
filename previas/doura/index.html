@@ -1,0 +1,271 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOURA — Frango crocante e bolhas</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Jost,system-ui,sans-serif;background:#08231c;color:#f5ecd7;overflow-x:hidden}
+:root{--gold:#c9a227;--gold2:#e8c766;--green:#08231c;--green2:#0e3a2e;--cream:#f5ecd7}
+h1,h2,h3,.serif{font-family:Marcellus,serif;font-weight:400}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+/* HERO ÚNICO: ecrã inteiro, bolhas douradas a subir, carimbo a girar, letras verticais */
+.hero{height:100svh;min-height:560px;position:relative;overflow:hidden}
+.hero .bg{position:absolute;inset:0;animation:heroZoom 14s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,35,28,.55),transparent 35%,transparent 45%,rgba(8,35,28,.92))}
+.hero video{width:100%;height:100%;object-fit:cover}
+.bubble{position:absolute;bottom:-40px;border:1.5px solid rgba(232,199,102,.85);border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.9),transparent 45%);animation:rise linear infinite;z-index:3;pointer-events:none}
+@keyframes rise{to{transform:translateY(-115svh) translateX(24px);opacity:0}}
+.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 20px}
+.logo{font-family:Marcellus,serif;font-size:24px;letter-spacing:.22em;color:var(--gold2)}
+.logo img{height:44px;width:auto;object-fit:contain}
+.top nav{display:flex;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.top nav a{opacity:.92}.trayBtn{background:var(--gold);color:#08231c;border:0;border-radius:999px;padding:8px 11px;font-size:13px;white-space:nowrap;font-weight:600}
+.vertical{position:absolute;right:10px;top:34%;z-index:4;writing-mode:vertical-rl;letter-spacing:.55em;font-size:12px;color:var(--gold2);text-transform:uppercase}
+.stamp{position:absolute;right:18px;top:96px;z-index:4;width:94px;height:94px;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stamp text{fill:var(--gold2);font-size:10.5px;letter-spacing:2.6px;font-family:Jost}
+.heroCopy{position:absolute;left:20px;right:20px;bottom:86px;z-index:4}
+.kicker{letter-spacing:.4em;text-transform:uppercase;font-size:12px;color:var(--gold2)}
+.hero h1{font-size:clamp(44px,13vw,86px);line-height:.98;margin:10px 0 18px;white-space:pre-line;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.hero h1 span{display:inline-block;animation:pop .7s both}
+@keyframes pop{from{opacity:0;transform:translateY(34px) rotate(2deg)}}
+.cta{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#08231c;font-weight:600;padding:15px 26px;border-radius:999px;border:0;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.cta.ghost{background:transparent;color:var(--cream);border:1px solid var(--gold);margin-left:8px}
+.marquee{position:absolute;left:0;right:0;bottom:0;z-index:5;background:var(--gold);color:#08231c;overflow:hidden;padding:9px 0;font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:13px}
+.marquee div{display:flex;gap:34px;white-space:nowrap;animation:mq 18s linear infinite;width:max-content}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:64px 20px;position:relative}
+.eyebrow{color:var(--gold2);letter-spacing:.38em;text-transform:uppercase;font-size:12px}
+h2{font-size:clamp(34px,9vw,56px);line-height:1.05;margin:10px 0 14px}
+.lead{font-size:18px;line-height:1.55;opacity:.92;max-width:560px}
+.reveal{opacity:0;transform:translateY(36px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+/* O BALDE: passos em trapézio como balde, deslizam na horizontal */
+.balde{background:radial-gradient(600px 300px at 80% 0,rgba(201,162,39,.25),transparent),var(--green2)}
+.steps{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 2px 10px;scrollbar-width:none}
+.step{scroll-snap-align:center;flex:0 0 74%;background:linear-gradient(180deg,#f5ecd7,#e7d6ae);color:#123528;padding:26px 22px 34px;clip-path:polygon(0 0,100% 0,92% 100%,8% 100%);text-align:center}
+.step b{font-family:Marcellus,serif;font-size:44px;color:var(--gold)}
+.step h3{font-size:24px;margin:6px 0}.step p{line-height:1.45}
+.baldeImg{height:340px;border-radius:180px 180px 22px 22px;overflow:hidden;border:2px solid var(--gold);margin-top:18px}
+/* MENU diferente: tampas de garrafa como separadores, cartões-bandeja em arco inclinados, preço em moeda */
+.menuSec{background:#061a14}
+.caps{display:flex;gap:12px;overflow-x:auto;padding:18px 2px;scrollbar-width:none}
+.cap{flex:0 0 auto;width:84px;height:84px;border-radius:50%;border:2px dashed var(--gold);background:radial-gradient(circle,#14503e 58%,#0e3a2e 60%);color:var(--cream);font-size:13px;letter-spacing:.06em;transition:.3s}
+.cap.on{background:radial-gradient(circle,var(--gold2) 58%,var(--gold) 60%);color:#08231c;font-weight:600;transform:rotate(-8deg) scale(1.08)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;margin-top:14px}
+.card{background:#0e3a2e;border:1px solid rgba(201,162,39,.45);border-radius:130px 130px 20px 20px;padding:10px 10px 18px;text-align:center;position:relative;transition:.35s}
+.card:nth-child(odd){transform:rotate(-1.4deg)}.card:nth-child(even){transform:rotate(1.4deg) translateY(14px)}
+.card:active{transform:scale(.97)}
+.card .ph{height:168px;border-radius:120px 120px 14px 14px;overflow:hidden}
+.card .ph img{transition:.6s}.card:hover .ph img{transform:scale(1.12) rotate(1deg)}
+.coin{position:absolute;top:132px;right:8px;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3dc8f,var(--gold));color:#08231c;display:grid;place-items:center;font-weight:700;font-size:14px;border:2px dashed #08231c;transform:rotate(10deg)}
+.card h3{font-size:20px;margin:14px 4px 5px;line-height:1.15}.card p{font-size:14px;opacity:.82;line-height:1.4;min-height:40px}
+.add{margin-top:12px;background:var(--gold);border:0;color:#08231c;font-weight:600;border-radius:999px;padding:11px 18px;width:100%}
+/* galeria horizontal */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 0;scrollbar-width:none}
+.gal figure{flex:0 0 72%;height:380px;scroll-snap-align:center;border-radius:22px;overflow:hidden;position:relative}
+.gal figure:nth-child(even){border-radius:180px 180px 22px 22px}
+.split{display:grid;gap:22px}.split .ph{height:420px;border-radius:24px;overflow:hidden}
+.stats{display:flex;gap:12px;margin-top:20px}.stat{flex:1;border:1px solid rgba(201,162,39,.5);border-radius:16px;padding:16px;text-align:center}
+.stat b{font-family:Marcellus,serif;font-size:28px;color:var(--gold2);display:block}
+form{display:grid;gap:12px;margin-top:20px}
+input,select,textarea{width:100%;padding:15px;border-radius:14px;border:1px solid rgba(201,162,39,.55);background:#0e3a2e;color:var(--cream);font:inherit}
+label{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+footer{background:#04120d;padding:52px 20px 34px;text-align:center}
+footer .logo{font-size:40px}.footLinks{display:flex;justify-content:center;gap:18px;margin:18px 0;flex-wrap:wrap}
+.chatBox{background:#0e3a2e;border:1px solid rgba(201,162,39,.45);border-radius:22px;padding:18px;margin-top:18px}
+.msgs{display:grid;gap:10px;max-height:260px;overflow:auto;margin-bottom:14px}
+.msg{padding:11px 14px;border-radius:16px;max-width:86%;line-height:1.4}.msg.me{background:var(--gold);color:#08231c;justify-self:end}.msg.them{background:#14503e;justify-self:start}
+/* gaveta-bandeja e modal-prato */
+.drawer,.modal{position:fixed;inset:0;z-index:50;display:none}
+.drawer.open,.modal.open{display:block}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.65)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88svh;overflow:auto;background:#0e3a2e;border-top:3px solid var(--gold);border-radius:28px 28px 0 0;padding:22px;animation:up .45s cubic-bezier(.2,.9,.2,1)}
+@keyframes up{from{transform:translateY(70px);opacity:0}}
+.sheet .ph{height:280px;border-radius:20px;overflow:hidden}
+.line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(245,236,215,.15)}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-size:18px}
+.close{background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:9px 16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--gold);color:#08231c;font-weight:600;padding:13px 20px;border-radius:999px;z-index:80;transition:.4s;opacity:0}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}.split{grid-template-columns:1fr 1fr;align-items:center}.step{flex-basis:31%}.gal figure{flex-basis:34%}section{padding:84px 6vw}.heroCopy{left:6vw}}
+</style></head><body>
+<header class="hero" id="inicio">
+ <div class="bg" id="heroBg"></div><div id="bubbles"></div>
+ <div class="top"><a class="logo" id="logo" href="#inicio">DOURA</a>
+ <nav><a href="#menu">Menu</a><a href="#sala">Sala</a><a href="#reserva">Reservar</a></nav>
+ <button class="trayBtn" id="trayBtn">Bandeja · 0</button></div>
+ <div class="vertical">Frango · Bolhas · Festa</div>
+ <svg class="stamp" viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">FRANGO CROCANTE • BOLHAS GELADAS • </textPath></text><text x="60" y="68" text-anchor="middle" style="font-size:26px">✦</text></svg>
+ <div class="heroCopy"><p class="kicker" id="heroKicker"></p><h1 id="heroTitle"></h1>
+ <a class="cta" href="#menu" id="heroBtn"></a><a class="cta ghost" href="#reserva">Reservar mesa</a></div>
+ <div class="marquee"><div id="mq"></div></div>
+</header>
+
+<section class="balde reveal"><p class="eyebrow">Para partilhar</p><h2 id="baldeTitle"></h2><p class="lead" id="baldeText"></p>
+<div class="steps">
+ <div class="step"><b>1</b><h3>Caldo quente</h3><p>Para abrir o apetite.</p></div>
+ <div class="step"><b>2</b><h3>Frango original</h3><p>Crocante, sem pressa.</p></div>
+ <div class="step"><b>3</b><h3>Frango com molho</h3><p>Piri-piri ou alho dourado.</p></div>
+ <div class="step"><b>4</b><h3>Doce no fim</h3><p>Brownie quente para fechar.</p></div>
+</div><div class="baldeImg"><img src="asset:0" alt="Festim para partilhar"></div></section>
+
+<section class="menuSec" id="menu"><p class="eyebrow">Toque numa tampa</p><h2>O menu</h2>
+<div class="caps" id="caps"></div><div class="grid" id="grid"></div></section>
+
+<section class="reveal"><p class="eyebrow">Da nossa sala</p><h2>Noite dourada</h2><div class="gal" id="gal"></div></section>
+
+<section class="split reveal"><div class="ph"><img id="bolhasImg" alt="Brinde com bolhas"></div>
+<div><p class="eyebrow">O par perfeito</p><h2 id="bolhasTitle"></h2><p class="lead" id="bolhasText"></p>
+<div class="stats"><div class="stat"><b>2</b>molhos</div><div class="stat"><b>12h</b>abre</div><div class="stat"><b>23h</b>fecha</div></div></div></section>
+
+<section class="split reveal" id="sala"><div><p class="eyebrow">Eventos e jantares</p><h2 id="salaTitle"></h2><p class="lead" id="salaText"></p>
+<p style="margin-top:16px"><a class="cta" href="#reserva">Pedir festa privada</a></p></div>
+<div class="ph"><img id="salaImg" alt="Sala do restaurante"></div></section>
+
+<section class="reveal" id="reserva"><p class="eyebrow">Reserva</p><h2 id="reservaTitle"></h2>
+<form id="resForm">
+<div class="row"><div><label>Nome</label><input required name="nome" placeholder="O seu nome"></div>
+<div><label>Telefone</label><input required name="tel" placeholder="84 000 0000"></div></div>
+<div class="row"><div><label>Data</label><input required type="date" name="data"></div>
+<div><label>Hora</label><select name="hora"><option>12:30</option><option>13:30</option><option>18:30</option><option>19:30</option><option>20:30</option><option>21:30</option></select></div></div>
+<div class="row"><div><label>Pessoas</label><select name="pessoas"><option>2</option><option>3</option><option>4</option><option>6</option><option>8+</option></select></div>
+<div><label>Tipo</label><select name="tipo"><option>Mesa normal</option><option>Aniversário</option><option>Festa privada</option></select></div></div>
+<button class="cta">Confirmar reserva</button></form>
+
+<div class="chatBox"><h3 class="serif" style="font-size:26px">Fale connosco</h3>
+<div class="msgs" id="msgs"></div>
+<form id="chatForm" style="grid-template-columns:1fr auto;display:grid"><input name="msg" required placeholder="Escreva a sua mensagem…"><button class="cta">Enviar</button></form></div>
+</section>
+
+<footer><div class="logo" id="footLogo">DOURA</div><p id="tagline"></p>
+<div class="footLinks"><a href="#menu">Menu</a><a href="#reserva">Reservar</a><a id="waLink" target="_blank" rel="noopener">WhatsApp</a><a href="admin.html">Admin</a></div>
+<p id="footInfo" style="opacity:.85;line-height:1.7"></p></footer>
+
+<div class="drawer" id="drawer"><div class="scrim" data-close></div><div class="sheet">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">A sua bandeja</h2><button class="close" data-close>Fechar</button></div>
+<div id="cartLines"></div><div id="cartTotals"></div>
+<form id="orderForm"><div class="row"><input required name="nome" placeholder="Nome"><input required name="tel" placeholder="Telefone"></div>
+<select name="entrega"><option value="mesa">Comer no restaurante</option><option value="levar">Para levar</option><option value="entrega">Entrega (+ taxa)</option></select>
+<button class="cta" style="width:100%">Enviar pedido no WhatsApp</button></form></div></div>
+
+<div class="modal" id="modal"><div class="scrim" data-close></div><div class="sheet" id="modalSheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+window.DOURA_DEFAULT={
+brand:"DOURA",tagline:"Frango crocante. Bolhas geladas.",logo:"",
+heroImg:"asset:1",heroVideo:"",heroKicker:"Restaurante premium",heroTitle:"Crocante por fora.\nFesta por dentro.",heroBtn:"Ver o menu",
+whatsapp:"840000000",whatsappLabel:"84 000 0000",taxa:150,
+hours:"Ter–Dom · 12h–23h",zone:"Zona da Polana",address:"Avenida principal, nº 00",
+baldeTitle:"O Balde DOURA",baldeText:"O nosso festim para partilhar: caldo quente, frango em dois molhos, acompanhamentos e doce no fim.",
+bolhasTitle:"Porquê bolhas?",bolhasText:"As bolhas cortam a gordura, limpam a boca e deixam cada pedaço crocante outra vez. Simples. Perfeito.",
+bolhasImg:"asset:2",salaImg:"asset:3",salaTitle:"A sala",salaText:"Verde escuro, latão dourado e luz baixa. Para jantares a dois, família e festas privadas.",
+eventoImg:"asset:4",reservaTitle:"Reserve a sua mesa",
+gallery:["asset:5","asset:6","asset:7","asset:8","asset:9","asset:10","asset:11","asset:12"],
+dishes:[
+{id:1,cat:"Frango",name:"Frango DOURA Original",desc:"Crocante, suculento, molho da casa.",price:850,img:"asset:13"},
+{id:2,cat:"Frango",name:"Frango Piri-Piri Dourado",desc:"Picante na medida, limão e ervas.",price:920,img:"asset:14"},
+{id:3,cat:"Frango",name:"O Balde para Dois",desc:"Dois molhos, acompanhamentos e doce.",price:2400,img:"asset:15"},
+{id:4,cat:"Entradas",name:"Salada da Casa",desc:"Folhas frescas, frango grelhado, molho leve.",price:450,img:"asset:16"},
+{id:5,cat:"Entradas",name:"Polvo Grelhado",desc:"Azeite, limão e pão tostado.",price:780,img:"asset:17"},
+{id:6,cat:"Mar",name:"Camarão Tigre Grelhado",desc:"Manteiga de alho e limão.",price:1650,img:"asset:18"},
+{id:7,cat:"Mar",name:"Peixe do Dia",desc:"Grelhado, legumes e molho cítrico.",price:1250,img:"asset:19"},
+{id:8,cat:"Mar",name:"Salmão da Casa",desc:"Pele crocante, creme de ervas.",price:1450,img:"asset:20"},
+{id:9,cat:"Carne",name:"Carne Maturada",desc:"Corte premium, molho de pimenta.",price:1850,img:"asset:21"},
+{id:10,cat:"Carne",name:"Massa da Casa",desc:"Massa fresca, tomate e manjericão.",price:690,img:"asset:22"},
+{id:11,cat:"Bebidas",name:"Espumante Gelado",desc:"Taça bem fria, bolhas finas.",price:550,img:"asset:23"},
+{id:12,cat:"Bebidas",name:"Cocktail Dourado",desc:"Cítrico, fresco, assinatura DOURA.",price:480,img:"asset:24"},
+{id:13,cat:"Bebidas",name:"Spritz da Tarde",desc:"Laranja, gelo e bolhas.",price:420,img:"asset:25"},
+{id:14,cat:"Sobremesa",name:"Brownie Quente",desc:"Chocolate e frutos vermelhos.",price:380,img:"asset:26"}
+]};
+window.loadDoura=function(){try{var s=JSON.parse(localStorage.getItem("doura_data"));if(s&&s.dishes)return Object.assign({},window.DOURA_DEFAULT,s)}catch(e){}return JSON.parse(JSON.stringify(window.DOURA_DEFAULT))};
+window.saveDoura=function(d){localStorage.setItem("doura_data",JSON.stringify(d))};
+window.mt=function(v){return Number(v||0).toLocaleString("pt-MZ")+" MT"};
+
+</script><script>
+var D=loadDoura(),cart=JSON.parse(localStorage.getItem("doura_cart")||"{}"),cat="Tudo";
+var $=function(id){return document.getElementById(id)};
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(function(){e.classList.remove("show")},2600)}
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+$("heroBg").innerHTML=D.heroVideo?'<video src="'+D.heroVideo+'" autoplay muted loop playsinline poster="'+D.heroImg+'"></video>':'<img src="'+D.heroImg+'" alt="Frango crocante">';
+if(D.logo)$("logo").innerHTML='<img src="'+D.logo+'" alt="'+esc(D.brand)+'">';else $("logo").textContent=D.brand;
+$("footLogo").textContent=D.brand;$("tagline").textContent=D.tagline;
+$("heroKicker").textContent=D.heroKicker;$("heroBtn").textContent=D.heroBtn;
+$("heroTitle").innerHTML=esc(D.heroTitle).split(" ").map(function(w,i){return '<span style="animation-delay:'+(i*.12)+'s">'+w+'</span>'}).join(" ");
+$("baldeTitle").textContent=D.baldeTitle;$("baldeText").textContent=D.baldeText;
+$("bolhasTitle").textContent=D.bolhasTitle;$("bolhasText").textContent=D.bolhasText;$("bolhasImg").src=D.bolhasImg;
+$("salaTitle").textContent=D.salaTitle;$("salaText").textContent=D.salaText;$("salaImg").src=D.salaImg;
+$("reservaTitle").textContent=D.reservaTitle;
+$("footInfo").innerHTML=esc(D.zone)+" · "+esc(D.address)+"<br>"+esc(D.hours)+"<br>WhatsApp "+esc(D.whatsappLabel);
+$("waLink").href="https://wa.me/258"+D.whatsapp.replace(/\D/g,"").replace(/^258/,"");
+var mq="Frango crocante ✦ Bolhas geladas ✦ "+D.brand+" ✦ Reserve a sua mesa ✦ ";
+$("mq").innerHTML="<span>"+mq.repeat(3)+"</span><span>"+mq.repeat(3)+"</span>";
+for(var i=0;i<26;i++){var b=document.createElement("i");b.className="bubble";var s=6+Math.random()*26;b.style.width=b.style.height=s+"px";b.style.left=(Math.random()*96)+"%";b.style.animationDuration=(5+Math.random()*7)+"s";b.style.animationDelay=(Math.random()*7)+"s";$("bubbles").appendChild(b)}
+$("gal").innerHTML=D.gallery.map(function(g){return '<figure><img src="'+g+'" alt="Restaurante"></figure>'}).join("");
+function cats(){return["Tudo"].concat([...new Set(D.dishes.map(function(d){return d.cat}))])}
+function renderCaps(){$("caps").innerHTML=cats().map(function(c){return '<button class="cap'+(c===cat?" on":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>'}).join("");
+document.querySelectorAll(".cap").forEach(function(b){b.onclick=function(){cat=b.dataset.cat;renderCaps();renderMenu()}})}
+function renderMenu(){var list=D.dishes.filter(function(d){return cat==="Tudo"||d.cat===cat});
+$("grid").innerHTML=list.map(function(d){return '<article class="card"><div class="ph" data-open="'+d.id+'"><img src="'+d.img+'" alt="'+esc(d.name)+'"></div><div class="coin">'+mt(d.price)+'</div><h3>'+esc(d.name)+'</h3><p>'+esc(d.desc)+'</p><button class="add" data-add="'+d.id+'">Pôr na bandeja</button></article>'}).join("");
+document.querySelectorAll("[data-add]").forEach(function(b){b.onclick=function(){add(+b.dataset.add)}});
+document.querySelectorAll("[data-open]").forEach(function(b){b.onclick=function(){openDish(+b.dataset.open)}})}
+function cartCount(){return Object.values(cart).reduce(function(a,b){return a+b},0)}
+function add(id){cart[id]=(cart[id]||0)+1;saveCart();toast("Na bandeja ✦")}
+function saveCart(){localStorage.setItem("doura_cart",JSON.stringify(cart));$("trayBtn").textContent="Bandeja · "+cartCount();renderCart()}
+function totals(entrega){var sub=0;Object.keys(cart).forEach(function(id){var d=D.dishes.find(function(x){return x.id==id});if(d)sub+=d.price*cart[id]});var taxa=entrega==="entrega"?+D.taxa:0;return{sub:sub,taxa:taxa,total:sub+taxa}}
+function renderCart(){var ids=Object.keys(cart).filter(function(id){return cart[id]>0});
+$("cartLines").innerHTML=ids.length?ids.map(function(id){var d=D.dishes.find(function(x){return x.id==id});if(!d)return"";
+return '<div class="line"><div><b>'+esc(d.name)+'</b><br>'+mt(d.price)+'</div><div class="qty"><button data-dec="'+id+'">−</button><b>'+cart[id]+'</b><button data-inc="'+id+'">+</button></div></div>'}).join(""):'<p style="padding:20px 0">A bandeja está vazia. Escolha um prato no menu.</p>';
+document.querySelectorAll("[data-inc]").forEach(function(b){b.onclick=function(){cart[b.dataset.inc]++;saveCart()}});
+document.querySelectorAll("[data-dec]").forEach(function(b){b.onclick=function(){cart[b.dataset.dec]--;if(cart[b.dataset.dec]<=0)delete cart[b.dataset.dec];saveCart()}});
+var ent=document.querySelector('[name=entrega]').value,t=totals(ent);
+$("cartTotals").innerHTML='<div class="line"><span>Subtotal</span><b>'+mt(t.sub)+'</b></div>'+(t.taxa?'<div class="line"><span>Taxa de entrega</span><b>'+mt(t.taxa)+'</b></div>':"")+'<div class="line" style="font-size:20px"><span>Total</span><b>'+mt(t.total)+'</b></div>'}
+document.querySelector('[name=entrega]').onchange=renderCart;
+$("trayBtn").onclick=function(){$("drawer").classList.add("open");renderCart()};
+document.querySelectorAll("[data-close]").forEach(function(e){e.onclick=function(){$("drawer").classList.remove("open");$("modal").classList.remove("open")}});
+function openDish(id){var d=D.dishes.find(function(x){return x.id===id});
+$("modalSheet").innerHTML='<div class="ph"><img src="'+d.img+'" alt="'+esc(d.name)+'"></div><h2>'+esc(d.name)+'</h2><p class="lead">'+esc(d.desc)+'</p><p style="font-size:24px;color:var(--gold2);margin:14px 0">'+mt(d.price)+'</p><button class="cta" id="mAdd">Pôr na bandeja</button> <button class="close" id="mClose">Fechar</button>';
+$("modal").classList.add("open");$("mAdd").onclick=function(){add(id);$("modal").classList.remove("open")};$("mClose").onclick=function(){$("modal").classList.remove("open")}}
+function pushStore(key,obj){var a=JSON.parse(localStorage.getItem(key)||"[]");a.push(obj);localStorage.setItem(key,JSON.stringify(a));return a}
+$("orderForm").onsubmit=function(e){e.preventDefault();if(!cartCount()){toast("Bandeja vazia");return}
+var f=new FormData(e.target),ent=f.get("entrega"),t=totals(ent);
+var lines=Object.keys(cart).map(function(id){var d=D.dishes.find(function(x){return x.id==id});return cart[id]+"× "+d.name+" — "+mt(d.price*cart[id])});
+var order={nome:f.get("nome"),tel:f.get("tel"),entrega:ent,itens:lines,total:t.total,quando:new Date().toLocaleString("pt-MZ")};
+pushStore("doura_orders",order);pushStore("doura_clientes",{nome:order.nome,tel:order.tel,origem:"Pedido"});
+var msg="Olá "+D.brand+"! Pedido de "+order.nome+" ("+order.tel+"):\n"+lines.join("\n")+"\nTotal: "+mt(t.total);
+window.open("https://wa.me/258"+D.whatsapp.replace(/\D/g,"").replace(/^258/,"")+"?text="+encodeURIComponent(msg),"_blank");
+cart={};saveCart();$("drawer").classList.remove("open");toast("Pedido enviado ✦")};
+$("resForm").onsubmit=function(e){e.preventDefault();var f=new FormData(e.target);
+var r={nome:f.get("nome"),tel:f.get("tel"),data:f.get("data"),hora:f.get("hora"),pessoas:f.get("pessoas"),tipo:f.get("tipo"),estado:"Nova"};
+pushStore("doura_reservas",r);pushStore("doura_clientes",{nome:r.nome,tel:r.tel,origem:"Reserva"});
+toast("Reserva recebida, "+r.nome+" ✦");e.target.reset()};
+function renderChat(){var a=JSON.parse(localStorage.getItem("doura_chat")||"[]");
+$("msgs").innerHTML='<div class="msg them">Olá! Bem-vindo à '+esc(D.brand)+'. Como podemos ajudar?</div>'+a.map(function(m){return '<div class="msg '+(m.de==="cliente"?"me":"them")+'">'+esc(m.texto)+'</div>'}).join("");
+$("msgs").scrollTop=99999}
+$("chatForm").onsubmit=function(e){e.preventDefault();var v=new FormData(e.target).get("msg");
+pushStore("doura_chat",{de:"cliente",texto:v,quando:new Date().toLocaleString("pt-MZ")});e.target.reset();renderChat();
+setTimeout(function(){pushStore("doura_chat",{de:"casa",texto:"Obrigado! Respondemos já. Para reservar rápido, use o formulário acima ou o WhatsApp "+D.whatsappLabel+"."});renderChat()},900)};
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("in")})},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(e){io.observe(e)});
+renderCaps();renderMenu();saveCart();renderChat();
+</script><script src="a1.js"></script>
+<script src="a2.js"></script>
+<script src="a3.js"></script>
+<script src="a4.js"></script>
+<script src="a5.js"></script>
+<script>
+(function(){var A=window.__A||{};
+function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return A[k]||m})}
+function fixEl(el){if(!el||el.nodeType!==1)return;
+ ['src','poster','href'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('asset:')>-1)el.setAttribute(a,rep(v))});
+ var st=el.getAttribute&&el.getAttribute('style');if(st&&st.indexOf('asset:')>-1)el.setAttribute('style',rep(st));
+ if(el.tagName==='STYLE'&&el.textContent.indexOf('asset:')>-1)el.textContent=rep(el.textContent);
+ if(el.querySelectorAll)el.querySelectorAll('img,source,video,[style],style').forEach(fixEl);}
+function fix(){fixEl(document.documentElement)}
+fix();
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(fixEl)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','poster']});
+setInterval(fix,800);setTimeout(function(){},0);
+})();
+</script></body></html>
