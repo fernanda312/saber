@@ -248,6 +248,71 @@ footer{color:rgba(255,255,255,.6)}footer a{color:#fff;letter-spacing:.24em;text-
 .grid .add span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grid .add b{flex:none;width:24px;height:24px}
 .grid .prices{gap:6px}.grid .member{font-size:11px}
+
+/* v7 — degradê azul céu e preto, sem bordas, cards compactos criativos */
+:root{--sky:#8fd8ff;--sky2:#38b6ff;--deep:#06283f}
+body{background:linear-gradient(180deg,#000,#06283f 34%,#000 68%,#0a3552 100%)}
+.grad,.grad2,section,footer{background:linear-gradient(165deg,rgba(56,182,255,.34),#000 58%,rgba(6,40,63,.9))}
+section:before{-webkit-text-stroke:1px rgba(143,216,255,.22)}
+.kicker{color:var(--sky)}.kicker:after{background:linear-gradient(90deg,var(--sky),transparent)}
+.hero{background:linear-gradient(180deg,#38b6ff,#0a4d75 16%,#000 50%,#06283f 86%,#000)}
+.hero .poster{object-fit:contain;object-position:center;-webkit-mask-image:linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent);animation:heroDrift 14s ease-in-out infinite alternate}
+@keyframes heroDrift{from{transform:scale(1)}to{transform:scale(1.035)}}
+.hero .veil{background:linear-gradient(180deg,rgba(56,182,255,.28),transparent 30%,transparent 62%,#000)}
+.hero-word span:nth-child(2){color:var(--sky);text-shadow:0 2px 22px rgba(56,182,255,.8),0 18px 50px rgba(0,0,0,.75)}
+.hero-line{background:linear-gradient(90deg,transparent,var(--sky2),#fff,var(--sky2),transparent)}
+.pill,.chatbtn,.menu-cart,.wa,.bigbtn,.add,.chip.on{background:linear-gradient(135deg,var(--sky),#0a4d75 55%,#000);color:#fff;border:0;box-shadow:0 12px 28px rgba(56,182,255,.35)}
+.pill{border-radius:999px 999px 999px 8px}
+.menu{background:linear-gradient(160deg,#38b6ff,#06283f 42%,#000 85%)}
+.menu:before,.menu:after{display:none}
+.menu a{border:0}.menu a em{border-bottom:1px dotted rgba(255,255,255,.55)}
+.menu-cart b{background:#000;color:var(--sky)}
+.marquee{background:linear-gradient(90deg,#000,#0a4d75,#000);border:0;transform:rotate(-1.2deg) scale(1.03)}
+.mbook{width:104px;background:linear-gradient(160deg,var(--sky2),#000 78%);color:#fff;border-radius:46px 46px 14px 14px;box-shadow:0 16px 32px rgba(0,0,0,.5)}
+.mbook:before{display:none}.mbook img{height:118px;object-fit:contain;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent)}
+.mbook .t{font-size:13px;padding:7px 10px 1px;text-align:center}.mbook .p{color:var(--sky);text-align:center;padding:0 10px 9px}
+.rail{gap:14px;padding-top:20px}.rail .card{flex:0 0 166px}
+.grid{gap:22px 14px}.grid .card:nth-child(even){margin-top:22px}
+.card{background:linear-gradient(165deg,var(--sky2),#06283f 52%,#000);color:#fff;box-shadow:0 20px 40px rgba(0,0,0,.55);overflow:hidden}
+.card.v0{border-radius:78px 78px 18px 18px}.card.v1{border-radius:18px 54px 18px 54px}
+.card.v2{border-radius:54px 18px 54px 18px}.card.v3{border-radius:18px 18px 64px 64px;box-shadow:0 20px 40px rgba(0,0,0,.55)}
+.card .cover{margin:0;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(0,0,0,.25));border-radius:0;clip-path:none}
+.card .cover:before{display:none}
+.card .cover img,.grid .card .cover img,.card.v1 .cover img{height:148px;object-fit:contain;padding:8px 8px 0}
+.card .body{background:transparent;padding:10px 14px 14px;text-align:center}
+.card h3{font-size:17px}.author{color:rgba(255,255,255,.72);margin:4px 0 7px}
+.prices{justify-content:center}.price{font-size:16px}.member{color:var(--sky)}
+.badge{background:linear-gradient(90deg,var(--sky2),#000);border-radius:999px;top:16px;right:16px;padding:5px 10px}
+.folio-num{background:rgba(0,0,0,.55);color:var(--sky)}
+.add{margin-top:10px;border:0;border-radius:999px 999px 999px 10px;padding:10px 14px;justify-content:center;gap:10px;font-size:12px}
+.add b{border:0;background:rgba(255,255,255,.22);width:24px;height:24px}
+.cats{gap:14px}.cat{height:178px;border:0;box-shadow:0 20px 40px rgba(0,0,0,.55)}
+.cat:nth-child(1){border-radius:84px 84px 16px 16px}.cat:nth-child(2){border-radius:16px 84px 16px 84px}
+.cat:nth-child(3){border-radius:84px 16px 84px 16px}.cat:nth-child(4){border-radius:16px 16px 84px 84px}
+.cat:nth-child(5){border-radius:64px}.cat:nth-child(6){border-radius:16px 64px 16px 64px}
+.cat img{object-fit:cover}
+.cat span{background:linear-gradient(135deg,var(--sky2),#000);color:#fff;border:0;box-shadow:0 12px 26px rgba(0,0,0,.45)}
+.cat span small{color:rgba(255,255,255,.8)}
+.chip{border:0;background:rgba(143,216,255,.16);color:#fff;border-radius:999px 999px 999px 8px}
+.search{background:linear-gradient(135deg,rgba(143,216,255,.3),rgba(0,0,0,.55));color:#fff;border:0;border-radius:999px 999px 999px 12px}
+.search::placeholder{color:rgba(255,255,255,.75)}
+.space-video{border:0;border-radius:84px 84px 20px 20px;height:min(72svh,600px);box-shadow:0 26px 54px rgba(56,182,255,.28)}
+.event{background:linear-gradient(160deg,var(--sky2),#06283f 55%,#000);border:0;border-radius:64px 20px 64px 20px;color:#fff;margin-top:20px}
+.event:nth-child(even){border-radius:20px 64px 20px 64px}
+.event-img img{height:196px;object-fit:cover}
+.event .when{background:linear-gradient(90deg,var(--sky2),#000);color:#fff}
+.event p{color:rgba(255,255,255,.82)}.event-num{color:var(--sky)}
+.contact-card{background:linear-gradient(160deg,var(--sky2),#06283f 58%,#000);color:#fff;border-radius:64px 20px 64px 20px;box-shadow:0 24px 48px rgba(0,0,0,.5)}
+.contact-card p{color:rgba(255,255,255,.88)}
+.sheet .box{background:linear-gradient(170deg,#0a4d75,#000 72%);color:#fff;border-radius:44px 44px 0 0}
+.sheet img.heroimg{height:260px;object-fit:contain;background:linear-gradient(180deg,rgba(143,216,255,.35),transparent);border-radius:64px 64px 16px 16px}
+.sheet .x,.qty button{background:linear-gradient(135deg,var(--sky2),#000);color:#fff;border:0}
+.field{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px 999px 999px 12px}
+.field::placeholder{color:rgba(255,255,255,.7)}
+.rowline{border-bottom:1px dotted rgba(143,216,255,.4)}
+.msg{background:rgba(143,216,255,.18);color:#fff}.msg.eu{background:linear-gradient(135deg,var(--sky2),#000)}
+.toast{background:linear-gradient(135deg,var(--sky2),#000);color:#fff;border:0}
+.chatbtn{border-radius:999px 999px 999px 10px}
 </style></head>
 <body>
 <header class="hero" id="inicio">
@@ -296,7 +361,7 @@ footer{color:rgba(255,255,255,.6)}footer a{color:#fff;letter-spacing:.24em;text-
  <input class="field" id="chatInput" placeholder="Escreve a tua mensagem…" onkeydown="if(event.key==='Enter')sendChat()">
  <button class="bigbtn" onclick="sendChat()">Enviar</button>
 </div></div>
-<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script><script src="h1.js"></script><script src="h2.js"></script><script src="data.js"></script>
+<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="data.js"></script>
 <script>
 let D=folioLoad(),cart={},filter='todos',detailQty=1;
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -326,7 +391,7 @@ function render(){
  $('spaceTitle').textContent=D.sections.spaceTitle;$('spaceText').textContent=D.sections.spaceText;
  const sv=$('spaceVideo');sv.poster=D.spacePoster||'';if(D.spaceVideo)sv.src=D.spaceVideo;
  let casaLoading=false;async function loadCasa(){if(sv.src||casaLoading)return;casaLoading=true;
-  for(let i=1;i<=2;i++){await new Promise(r=>{const s=document.createElement('script');s.src='v'+i+'.js';s.onload=r;s.onerror=r;document.head.appendChild(s)})}
+  for(let i=1;i<=5;i++){await new Promise(r=>{const s=document.createElement('script');s.src='v'+i+'.js';s.onload=r;s.onerror=r;document.head.appendChild(s)})}
   if(window.A&&A.casa_mp4)sv.src=A.casa_mp4}
  new IntersectionObserver(es=>es.forEach(async e=>{if(e.isIntersecting){loadCasa().then(()=>sv.play().catch(()=>{}))}else sv.pause()}),{threshold:.05,rootMargin:'900px 0px'}).observe(sv);
  $('eventsTitle').textContent=D.sections.eventsTitle;

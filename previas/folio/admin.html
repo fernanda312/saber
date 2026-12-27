@@ -21,6 +21,13 @@ textarea{min-height:70px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#fff;color:#000;font-weight:800;padding:13px 22px;border-radius:999px;opacity:0;transition:.3s;z-index:9}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 a{color:#fff}
+
+body{background:linear-gradient(180deg,#38b6ff,#06283f 40%,#000)}
+.card{background:linear-gradient(165deg,rgba(56,182,255,.5),#06283f 60%,#000);color:#fff;border-radius:44px 16px 44px 16px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+label{color:var(--sky,#8fd8ff)}input,textarea,select{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px 999px 999px 12px}
+select option{color:#111}.btn{background:linear-gradient(135deg,#8fd8ff,#0a4d75 55%,#000);color:#fff;border:0;border-radius:999px 999px 999px 10px}
+.btn.ghost{background:rgba(143,216,255,.2);color:#fff}.item{border:0;background:rgba(255,255,255,.07);border-radius:28px 12px 28px 12px}
+.toast{background:linear-gradient(135deg,#38b6ff,#000);color:#fff}
 </style></head>
 <body>
 <h1 id="brand">FÓLIO</h1><p class="sub">Admin da livraria · <a href="index.html">Ver o site</a></p>
@@ -80,7 +87,7 @@ a{color:#fff}
 <button class="btn" style="width:100%;padding:18px" onclick="saveAll()">Guardar tudo</button>
 <div class="toast" id="toast"></div>
 
-<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script><script src="h1.js"></script><script src="h2.js"></script><script src="data.js"></script>
+<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="data.js"></script>
 <script>
 let D=folioLoad();const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
