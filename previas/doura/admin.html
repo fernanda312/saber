@@ -63,6 +63,10 @@ a{color:#e3c98d}
  <label>Bar — título</label><textarea id="barTitle" rows="2"></textarea>
  <label>Bar — texto</label><textarea id="barText" rows="3"></textarea>
  <label>Bar — imagem (ficheiro)</label><input type="file" accept="image/*" data-file="barImg"><img class="prev" id="prev-barImg">
+ <label>Final do site — texto pequeno</label><input id="finalKicker">
+ <label>Final do site — título</label><textarea id="finalTitle" rows="2"></textarea>
+ <label>Final do site — vídeo (ficheiro, opcional)</label><input type="file" accept="video/*" data-file="finalVideo">
+ <button class="fantasma" id="tirarFinalVideo">Tirar vídeo do final</button>
  <label>Reserva — título</label><input id="reservaTitle">
  <label>Reserva — imagem (ficheiro)</label><input type="file" accept="image/*" data-file="eventoImg"><img class="prev" id="prev-eventoImg">
  <label>Galeria — adicionar imagem (ficheiro)</label><input type="file" accept="image/*" id="galeriaNova">
@@ -96,12 +100,12 @@ a{color:#e3c98d}
 <button id="chatEnviar">Enviar resposta</button></div>
 
 <div class="aviso" id="aviso"></div>
-<script src="img1.js"></script><script src="img2.js"></script><script src="img3.js"></script><script src="img4.js"></script><script src="img5.js"></script><script src="img6.js"></script><script src="img7.js"></script><script src="video1.js"></script><script src="video2.js"></script><script src="som1.js"></script><script src="data.js"></script>
+<script src="img1.js"></script><script src="img2.js"></script><script src="img3.js"></script><script src="img4.js"></script><script src="img5.js"></script><script src="img6.js"></script><script src="img7.js"></script><script src="video1.js"></script><script src="video2.js"></script><script src="som1.js"></script><script src="fim1.js"></script><script src="fim2.js"></script><script src="fim3.js"></script><script src="data.js"></script>
 <script>
 let D=loadDoura();const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function aviso(t){const a=$("aviso");a.textContent=t;a.classList.add("on");setTimeout(()=>a.classList.remove("on"),2400)}
-const campos=["brand","tagline","heroKicker","heroTitle","heroBtn","introKicker","introTitle","introText","assinaturaKicker","assinaturaTitle","cartaKicker","cartaTitle","salaKicker","salaTitle","salaText","barKicker","barTitle","barText","reservaTitle","whatsapp","whatsappLabel","taxa","hours","zone","address"];
+const campos=["brand","tagline","heroKicker","heroTitle","heroBtn","introKicker","introTitle","introText","assinaturaKicker","assinaturaTitle","cartaKicker","cartaTitle","salaKicker","salaTitle","salaText","barKicker","barTitle","barText","finalKicker","finalTitle","reservaTitle","whatsapp","whatsappLabel","taxa","hours","zone","address"];
 campos.forEach(c=>$(c).value=D[c]??"");
 ["logo","heroImg","introImg","salaImg","barImg","eventoImg"].forEach(c=>{if(D[c])$("prev-"+c).src=D[c];else $("prev-"+c).style.display="none"});
 document.querySelectorAll("[data-file]").forEach(inp=>inp.onchange=()=>{
@@ -110,6 +114,7 @@ document.querySelectorAll("[data-file]").forEach(inp=>inp.onchange=()=>{
  r.readAsDataURL(f)});
 $("tirarVideo").onclick=()=>{D.heroVideo="";aviso("Vídeo retirado. Carregue em Guardar tudo.")};
 $("tirarIntroVideo").onclick=()=>{D.introVideo="";aviso("Vídeo retirado, fica a imagem. Carregue em Guardar tudo.")};
+$("tirarFinalVideo").onclick=()=>{D.finalVideo="";aviso("Vídeo do final retirado. Carregue em Guardar tudo.")};
 $("tirarSom").onclick=()=>{D.somAmbiente="";aviso("Som retirado. Carregue em Guardar tudo.")};
 function desenhaGaleria(){$("galeriaLista").innerHTML=D.gallery.map((g,i)=>`<div class="linha"><img class="prev" src="${g}" style="width:90px;height:64px"> <button class="perigo" data-del-gal="${i}">Apagar</button></div>`).join("")}
 desenhaGaleria();
