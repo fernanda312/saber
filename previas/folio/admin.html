@@ -2,17 +2,17 @@
 <html lang="pt"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin — FÓLIO</title>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Karla,sans-serif;background:linear-gradient(180deg,#000,#2a0505 60%,#000);color:#fff;padding:22px 18px 80px}
-h1,h2{font-family:Marcellus,serif;font-weight:400}h1{letter-spacing:.3em;font-size:28px}h2{font-size:24px;margin-bottom:14px}
-.sub{color:#d8c9c9;margin:6px 0 22px}
+body{font-family:Jost,sans-serif;background:#000;color:#fff;padding:22px 18px 80px}
+h1,h2{font-family:Italiana,serif;font-weight:400}h1{letter-spacing:.3em;font-size:28px}h2{font-size:24px;margin-bottom:14px}
+.sub{color:#c9c9c9;margin:6px 0 22px}
 .card{background:#fff;color:#111;border-radius:20px;padding:20px;margin-bottom:18px}
 label{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#777;margin:14px 0 5px}
 input,textarea,select{width:100%;border:1.5px solid #ddd;border-radius:12px;padding:12px 14px;font:inherit;background:#fff}
 textarea{min-height:70px}
-.btn{background:linear-gradient(90deg,#5c0a0a,#b3121a);color:#fff;border:0;padding:14px 22px;border-radius:999px;font-weight:800;cursor:pointer}
+.btn{background:#000;color:#fff;border:0;padding:14px 22px;border-radius:999px;font-weight:800;cursor:pointer}
 .btn.dark{background:#000}.btn.ghost{background:#eee;color:#111}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .item{border:1px solid #eee;border-radius:16px;padding:14px;margin-top:12px}
@@ -20,7 +20,7 @@ textarea{min-height:70px}
 .thumbrow{display:flex;gap:12px;align-items:center}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#fff;color:#000;font-weight:800;padding:13px 22px;border-radius:999px;opacity:0;transition:.3s;z-index:9}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-a{color:#ff8f94}
+a{color:#fff}
 </style></head>
 <body>
 <h1 id="brand">FÓLIO</h1><p class="sub">Admin da livraria · <a href="index.html">Ver o site</a></p>
@@ -80,7 +80,7 @@ a{color:#ff8f94}
 <button class="btn" style="width:100%;padding:18px" onclick="saveAll()">Guardar tudo</button>
 <div class="toast" id="toast"></div>
 
-<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="h1.js"></script><script src="h2.js"></script><script src="h3.js"></script><script src="h4.js"></script><script src="data.js"></script>
+<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script><script src="h1.js"></script><script src="h2.js"></script><script src="data.js"></script>
 <script>
 let D=folioLoad();const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
