@@ -354,6 +354,21 @@ document.getElementById('site').innerHTML=`
   <a class="btn dark rv" href="#espetaculos">${esc(D.palcoBtn)}</a>
  </div>
 </section>
+<section class="cardsSec" id="espetaculos">
+ <div class="head"><p class="eyebrow rv">Calendário</p><h2 class="rv">Próximos espetáculos</h2></div>
+ <div class="rail auto">${D.espetaculos.map((s,i)=>`
+  <article class="card">
+   <figure onclick="openShow(${i})"><img src="${IMG(s.img)}" alt="${esc(s.nome)}">
+    <div class="date">${esc(s.data.split(' ')[0])} ${esc(s.data.split(' ')[1]||'')}<small>${esc(s.hora)}</small></div></figure>
+   <p class="city">${esc(s.cidade)}</p>
+   <h3>${esc(s.nome)}</h3>
+   <div class="pills"><span class="pill">${esc(s.tag)}</span><span class="pill line">${mt(s.preco)}</span></div>
+   <div class="rowBtns">
+    <a class="btn red" target="_blank" href="https://wa.me/${D.whats}?text=${encodeURIComponent('Olá! Quero bilhetes para '+s.nome+' ('+s.data+', '+s.hora+').')}">Comprar bilhetes</a>
+    <button class="btn outline" onclick="openShow(${i})">Saber mais</button>
+   </div>
+  </article>`).join('')}</div>
+</section>
 ${dept('formacao',false,D.formaEyebrow,D.formaTit,D.formaTxt,D.formaImg,D.formaBtn,'#inscricao')}
 ${dept('comunidade',true,D.comEyebrow,D.comTit,D.comTxt,D.comImg,D.comBtn,'#programas')}
 ${dept('aulas-dept',false,D.aulasEyebrow,D.aulasTit,D.aulasTxt,D.aulasImg,D.aulasBtn,'#aulas')}
@@ -376,21 +391,6 @@ ${dept('aulas-dept',false,D.aulasEyebrow,D.aulasTit,D.aulasTxt,D.aulasImg,D.aula
   <p class="lead rv">${esc(D.apoioTxt)}</p>
   <a class="btn dark rv" href="#inscricao">${esc(D.apoioBtn)}</a>
  </div>
-</section>
-<section class="cardsSec" id="espetaculos">
- <div class="head"><p class="eyebrow rv">Calendário</p><h2 class="rv">Próximos espetáculos</h2></div>
- <div class="rail auto">${D.espetaculos.map((s,i)=>`
-  <article class="card">
-   <figure onclick="openShow(${i})"><img src="${IMG(s.img)}" alt="${esc(s.nome)}">
-    <div class="date">${esc(s.data.split(' ')[0])} ${esc(s.data.split(' ')[1]||'')}<small>${esc(s.hora)}</small></div></figure>
-   <p class="city">${esc(s.cidade)}</p>
-   <h3>${esc(s.nome)}</h3>
-   <div class="pills"><span class="pill">${esc(s.tag)}</span><span class="pill line">${mt(s.preco)}</span></div>
-   <div class="rowBtns">
-    <a class="btn red" target="_blank" href="https://wa.me/${D.whats}?text=${encodeURIComponent('Olá! Quero bilhetes para '+s.nome+' ('+s.data+', '+s.hora+').')}">Comprar bilhetes</a>
-    <button class="btn outline" onclick="openShow(${i})">Saber mais</button>
-   </div>
-  </article>`).join('')}</div>
 </section>
 <section class="cardsSec" id="programas">
  <div class="head"><p class="eyebrow rv">Comunidade</p><h2 class="rv">Programas</h2></div>
