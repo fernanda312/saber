@@ -381,7 +381,7 @@ footer a.admin-link{text-decoration:underline}
 
 <div class="toast" id="toast"></div>
 
-<script src="hero-video-1.js"></script><script src="hero-video-2.js"></script><script src="hero-video-3.js"></script><script src="hero-video-4.js"></script><script>document.getElementById("heroVideo").src="data:video/mp4;base64,"+window.__V;</script><script src="comer-video-1.js"></script><script src="comer-video-2.js"></script><script src="comer-video-3.js"></script><script>document.getElementById("restVideo").src="data:video/mp4;base64,"+window.__V2;</script><script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="imagens-5.js"></script><script src="imagens-6.js"></script><script src="imagens-7.js"></script><script src="imagens-8.js"></script><script src="imagens-9.js"></script><script src="data.js"></script>
+<script src="hero-video-1.js"></script><script src="hero-video-2.js"></script><script src="hero-video-3.js"></script><script src="hero-video-4.js"></script><script>document.getElementById("heroVideo").src="data:video/mp4;base64,"+window.__V;</script><script src="comer-video-1.js"></script><script src="comer-video-2.js"></script><script src="comer-video-3.js"></script><script>document.getElementById("restVideo").src="data:video/mp4;base64,"+window.__V2;</script><script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="imagens-5.js"></script><script src="imagens-6.js"></script><script src="imagens-7.js"></script><script src="imagens-8.js"></script><script src="imagens-9.js"></script><script src="imagens-10.js"></script><script src="imagens-11.js"></script><script src="imagens-12.js"></script><script src="data.js"></script>
 <script>
 var D = window.MARE_LOAD();
 var $ = function(id){ return document.getElementById(id); };
@@ -470,11 +470,11 @@ $("bkSuite").innerHTML = D.suites.map(function(s){
 }).join("");
 
 var MENU = [
-  {n:"01",t:"Ficar",href:"#ficar"},
-  {n:"02",t:"Viver",href:"#viver"},
-  {n:"03",t:"Comer",href:"#comer"},
-  {n:"04",t:"Olhar",href:"#olhar"},
-  {n:"05",t:"Reservar",href:"#reservar"}
+  {n:"01",t:D.suitesTitulo.title,href:"#ficar"},
+  {n:"02",t:D.expTitulo.title,href:"#viver"},
+  {n:"03",t:D.restaurante.title,href:"#comer"},
+  {n:"04",t:D.galeriaTitulo.title,href:"#olhar"},
+  {n:"05",t:D.reserva.title,href:"#reservar"}
 ];
 $("menuLinks").innerHTML = MENU.map(function(m,i){
   return '<button class="menu-link" data-menu="'+i+'"><span class="n">'+m.n+'</span><span class="t">'+m.t+'</span></button>';

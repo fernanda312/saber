@@ -102,7 +102,7 @@ td select{padding:8px;font-size:14px;width:auto}
     <h2>Hero (primeiro ecrã)</h2><p class="sub">Vídeo a ocupar o telemóvel inteiro, só o nome, uma frase curta e o botão.</p>
     <div class="grid">
       <div><label>Vídeo do hero (ficheiro)</label><div class="pick"><input type="file" accept="video/*" data-imgpath="hero.video"><p class="hint">Vídeo vertical de alta qualidade, a ocupar o telemóvel inteiro.</p></div></div>
-      <div><label>Imagem do hero (poster)</label><div class="imgfield"><img data-prev="hero.img" alt=""><div class="pick"><input type="file" accept="image/*" data-imgpath="hero.img"><p class="hint">Foto vertical funciona melhor no telemóvel.</p></div></div></div>
+      <div><label>Imagem do hero (poster)</label><div class="imgfield"><img data-prev="hero.poster" alt=""><div class="pick"><input type="file" accept="image/*" data-imgpath="hero.poster"><p class="hint">Foto vertical funciona melhor no telemóvel.</p></div></div></div>
       <div class="grid two">
         <div><label>Nome no hero</label><input data-path="hero.title"></div>
         <div><label>Frase curta</label><input data-path="hero.sub"></div>
@@ -138,7 +138,8 @@ td select{padding:8px;font-size:14px;width:auto}
       <div><label>Imagem pequena 1</label><div class="imgfield"><img data-prev="restaurante.img2" alt=""><div class="pick"><input type="file" accept="image/*" data-imgpath="restaurante.img2"></div></div></div>
       <div><label>Imagem pequena 2</label><div class="imgfield"><img data-prev="restaurante.img3" alt=""><div class="pick"><input type="file" accept="image/*" data-imgpath="restaurante.img3"></div></div></div>
     </div></div>
-    <div class="card"><h3>Testemunhos</h3><div id="testList"></div></div>
+    <div class="card"><h3>Testemunhos</h3><div id="testList"></div>
+      <button class="btn sea small" id="addTest" type="button">+ Adicionar testemunho</button></div>
     <div class="card"><h3>Reserva e rodapé</h3><div class="grid">
       <div class="grid two">
         <div><label>Reserva — título (ex.: Reservar)</label><input data-path="reserva.title"></div>
@@ -211,7 +212,7 @@ td select{padding:8px;font-size:14px;width:auto}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="imagens-5.js"></script><script src="imagens-6.js"></script><script src="imagens-7.js"></script><script src="imagens-8.js"></script><script src="imagens-9.js"></script><script src="data.js"></script>
+<script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="imagens-5.js"></script><script src="imagens-6.js"></script><script src="imagens-7.js"></script><script src="imagens-8.js"></script><script src="imagens-9.js"></script><script src="imagens-10.js"></script><script src="imagens-11.js"></script><script src="imagens-12.js"></script><script src="data.js"></script>
 <script>
 var D = window.MARE_LOAD();
 var $ = function(id){ return document.getElementById(id); };
@@ -258,6 +259,7 @@ function bindSimple(){
       if(!inp.files[0]) return;
       fileToDataURL(inp.files[0],function(url){
         setPath(D,inp.dataset.imgpath,url);
+        if(inp.dataset.imgpath==="hero.poster") D.hero.img=url;
         var prev=document.querySelector('[data-prev="'+inp.dataset.imgpath+'"]');
         if(prev) prev.src=url;
         if(inp.dataset.imgpath==="brand.logoImg") $("logoPrev").src=url;
@@ -265,10 +267,10 @@ function bindSimple(){
       });
     };
   });
-  $("logoPrev").src = D.brand.logoImg || __I[7];
+  $("logoPrev").src = D.brand.logoImg || __I[11];
   $("admLogo").textContent = D.brand.logoText || D.brand.name;
 }
-$("logoClear").onclick=function(){ D.brand.logoImg=""; $("logoPrev").src=__I[7]; toast("Logo só com texto. Carregue em Guardar."); };
+$("logoClear").onclick=function(){ D.brand.logoImg=""; $("logoPrev").src=__I[11]; toast("Logo só com texto. Carregue em Guardar."); };
 
 /* testemunhos */
 function renderTest(){
@@ -276,15 +278,24 @@ function renderTest(){
     return '<div class="grid" style="margin-bottom:16px">'+
       '<div><label>Nome</label><input data-test="'+i+'" data-k="nome" value="'+esc(t.nome)+'"></div>'+
       '<div><label>Texto</label><textarea data-test="'+i+'" data-k="texto">'+esc(t.texto)+'</textarea></div>'+
-      '<div><label>Foto</label><div class="imgfield"><img src="'+esc(t.img)+'" alt=""><div class="pick"><input type="file" accept="image/*" data-testimg="'+i+'"></div></div></div></div>';
+      '<div><label>Foto (opcional)</label><div class="imgfield">'+(t.img?'<img src="'+esc(t.img)+'" alt="">':'')+'<div class="pick"><input type="file" accept="image/*" data-testimg="'+i+'"></div></div></div>'+
+      '<div><button class="btn danger small" data-del-test="'+i+'">Apagar testemunho</button></div></div>';
   }).join("");
   document.querySelectorAll("[data-test]").forEach(function(inp){
     inp.oninput=function(){ D.testemunhos[Number(inp.dataset.test)][inp.dataset.k]=inp.value; };
+  });
+  document.querySelectorAll("[data-del-test]").forEach(function(b){
+    b.onclick=function(){ if(confirm("Apagar este testemunho?")){ D.testemunhos.splice(Number(b.dataset.delTest),1); renderTest(); } };
   });
   document.querySelectorAll("[data-testimg]").forEach(function(inp){
     inp.onchange=function(){ if(inp.files[0]) fileToDataURL(inp.files[0],function(u){ D.testemunhos[Number(inp.dataset.testimg)].img=u; renderTest(); toast("Foto trocada. Guardar para aplicar."); }); };
   });
 }
+
+$("addTest").onclick=function(){
+  D.testemunhos.push({nome:"Nome",texto:"Texto do testemunho.",img:""});
+  renderTest(); toast("Testemunho adicionado. Edite e carregue em Guardar.");
+};
 
 /* quartos */
 function renderSuites(){
@@ -302,7 +313,8 @@ function renderSuites(){
       '<div><label>Foto principal</label><div class="imgfield"><img src="'+esc(s.img)+'" alt=""><div class="pick"><input type="file" accept="image/*" data-simg="'+i+'"></div></div></div>'+
       '<div><label>Fotos do detalhe (até 3, por ficheiro)</label><div class="grid">'+
         [0,1,2].map(function(g){
-          return '<div class="imgfield"><img src="'+esc((s.gallery||[])[g]||s.img)+'" alt=""><div class="pick"><input type="file" accept="image/*" data-sgal="'+i+':'+g+'"></div></div>';
+          var gv=(s.gallery||[])[g];
+          return '<div class="imgfield">'+(gv?'<img src="'+esc(gv)+'" alt="">':'<div style="width:96px;height:76px;background:var(--suave);flex:none"></div>')+'<div class="pick"><input type="file" accept="image/*" data-sgal="'+i+':'+g+'"></div></div>';
         }).join("")+
       '</div></div></div></div>';
   }).join("");
@@ -333,8 +345,8 @@ function renderSuites(){
 $("addSuite").onclick=function(){
   var n=D.suites.length+1;
   D.suites.push({id:"s"+Date.now(),cap:("0"+n).slice(-2),name:"Nova villa",price:10000,guests:2,size:"60 m²",
-    desc:"Descrição curta da villa.",img:__I[4],
-    gallery:[__I[15]],amenities:["Vista mar","Pequeno-almoço incluído","Wi-Fi"]});
+    desc:"Descrição curta da villa.",img:__I[6],
+    gallery:[__I[21]],amenities:["Vista mar","Pequeno-almoço incluído","Wi-Fi"]});
   renderSuites(); toast("Quarto adicionado. Edite e carregue em Guardar.");
 };
 
@@ -383,7 +395,7 @@ function renderGal(){
   });
 }
 $("addGal").onclick=function(){
-  D.galeria.push({img:__I[10],legenda:"Nova foto"});
+  D.galeria.push({img:__I[14],legenda:"Nova foto"});
   renderGal(); toast("Foto adicionada. Troque o ficheiro e carregue em Guardar.");
 };
 
@@ -467,14 +479,18 @@ document.querySelectorAll("#tabs button").forEach(function(b){
 
 /* guardar / exportar / importar / repor */
 $("saveBtn").onclick=function(){
-  try{ localStorage.setItem("mare_data_v3",JSON.stringify(D)); toast("Guardado! Abra o site para ver."); }
+  try{ window.MARE_SAVE(D); toast("Guardado! Abra o site para ver."); }
   catch(e){ toast("Sem espaço no navegador — fotos muito grandes. Exporte o data.js."); }
 };
 $("exportBtn").onclick=function(){
   var head="/* MARÉ — dados exportados do admin em "+new Date().toISOString()+" */\n";
   var body=head+"window.MARE_DEFAULT = "+JSON.stringify(D,null,2)+";\n"+
-    "window.MARE_LOAD = function(){ try{ var raw=localStorage.getItem('mare_data_v3'); if(raw){ var d=JSON.parse(raw); if(d&&d.brand) return d; } }catch(e){} return JSON.parse(JSON.stringify(window.MARE_DEFAULT)); };\n"+
-    "window.MARE_FMT = function(v){ return Number(v||0).toLocaleString('pt-PT').replace(/,/g,'.') + ' MT'; };\n";
+    "window.MARE_KEY='mare_data_v4';\n"+
+    "function mareDiff(v,def){if(JSON.stringify(v)===JSON.stringify(def))return undefined;if(v&&def&&typeof v==='object'&&typeof def==='object'){var out=Array.isArray(v)?{__arr:v.length}:{},any=false;Object.keys(v).forEach(function(k){var d=mareDiff(v[k],def[k]);if(d!==undefined){out[k]=d;any=true;}});if(Array.isArray(v)&&v.length!==(def.length||0))any=true;return any?out:undefined;}return v;}\n"+
+    "function mareApply(base,diff){if(diff===undefined)return base;if(diff&&typeof diff==='object'&&!Array.isArray(diff)&&('__arr' in diff||(base&&typeof base==='object'))){var out=('__arr' in diff)?(Array.isArray(base)?base.slice():[]):Object.assign({},base);if('__arr' in diff)out.length=diff.__arr;Object.keys(diff).forEach(function(k){if(k!=='__arr')out[k]=mareApply(out[k],diff[k]);});return out;}return diff;}\n"+
+    "window.MARE_LOAD=function(){var def=JSON.parse(JSON.stringify(window.MARE_DEFAULT));try{var raw=localStorage.getItem(window.MARE_KEY);if(raw){var d=JSON.parse(raw);if(d&&typeof d==='object')return mareApply(def,d);}}catch(e){}return def;};\n"+
+    "window.MARE_SAVE=function(d){localStorage.setItem(window.MARE_KEY,JSON.stringify(mareDiff(d,window.MARE_DEFAULT)||{}));};\n"+
+    "window.MARE_FMT=function(v){return String(Math.round(Number(v||0))).replace(/\\B(?=(\\d{3})+(?!\\d))/g,'.')+' MT';};\n";
   var a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([body],{type:"text/javascript"}));
   a.download="data.js"; a.click(); URL.revokeObjectURL(a.href);
@@ -489,7 +505,7 @@ $("importFile").onchange=function(){
       var m=txt.match(/window\.MARE_DEFAULT\s*=\s*(\{[\s\S]*?\});\s*\nwindow\.MARE_LOAD/) || txt.match(/(\{[\s\S]*\})/);
       var obj=JSON.parse(m[1]);
       if(!obj.brand) throw new Error("formato");
-      D=obj; localStorage.setItem("mare_data_v3",JSON.stringify(D));
+      D=obj; window.MARE_SAVE(D);
       init(); toast("Importado e guardado.");
     }catch(e){ toast("Ficheiro não reconhecido. Use o data.js exportado aqui."); }
   };
@@ -497,7 +513,7 @@ $("importFile").onchange=function(){
 };
 $("resetBtn").onclick=function(){
   if(!confirm("Repor textos, preços e fotos de fábrica?")) return;
-  localStorage.removeItem("mare_data_v3");
+  localStorage.removeItem(window.MARE_KEY);
   D=JSON.parse(JSON.stringify(window.MARE_DEFAULT));
   init(); toast("Reposto de fábrica.");
 };
@@ -507,6 +523,41 @@ init();
 /* prova: admin.html?prova=reservas abre a tab */
 var prova=new URLSearchParams(location.search).get("prova");
 if(prova){ var b=document.querySelector('[data-tab="'+prova+'"]'); if(b) b.click(); }
+</script>
+
+<!-- login do admin: regra única dos 10 sites — senha inicial admin123, editável no admin -->
+<div id="loginGate" style="position:fixed;inset:0;z-index:99;background:#ffffff;color:#0b211a;display:flex;align-items:center;justify-content:center;padding:24px;font-family:inherit">
+ <form id="loginForm" style="width:100%;max-width:340px">
+  <p style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.7">MARÉ — admin</p>
+  <h2 style="border:0;padding:0;margin:10px 0 6px;font-size:26px">Entrar</h2>
+  <p style="font-size:14px;line-height:1.6;opacity:.8">Senha inicial: admin123. Pode mudá-la dentro do admin.</p>
+  <label>Senha</label>
+  <input id="loginPass" type="password" autocomplete="current-password" required style="width:100%;padding:14px;font-size:16px;margin-top:6px;background:transparent;color:#0b211a;border:1px solid #0b211a">
+  <p id="loginErro" style="color:#c0392b;font-size:14px;min-height:20px;margin-top:10px"></p>
+  <button type="submit" style="width:100%;background:#07402f;color:#fff;border:1px solid #07402f;padding:15px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer">Entrar</button>
+  <p style="margin-top:18px"><a href="index.html" style="font-size:13px;color:#0b211a">← ver o site</a></p>
+ </form>
+</div>
+<script>
+(function(){
+ const SK='mare_admin',gate=document.getElementById('loginGate');
+ window.adminSair=function(){sessionStorage.removeItem(SK);location.reload();};
+ // campo editável da senha, no fim do admin
+ const card=document.createElement('div');
+ card.innerHTML='<h2 style="font-size:22px;margin:28px 0 8px">Acesso ao admin</h2><label>Senha do admin</label><input id="novaSenhaAdmin" type="password" autocomplete="new-password" style="width:100%;padding:14px;font-size:16px;margin:6px 0"><button type="button" id="guardarSenhaAdmin" style="padding:13px 22px;cursor:pointer">Guardar senha</button> <button type="button" onclick="adminSair()" style="padding:13px 22px;cursor:pointer">Sair</button><p id="senhaAdminOk" style="font-size:14px;margin-top:8px"></p>';
+ document.body.appendChild(card);
+ document.getElementById('guardarSenhaAdmin').onclick=function(){
+  const v=document.getElementById('novaSenhaAdmin').value.trim();
+  if(v.length<4){document.getElementById('senhaAdminOk').textContent='Senha demasiado curta (mínimo 4).';return}
+  D.adminPass=v; try{window.MARE_SAVE(D)}catch(e){}
+  document.getElementById('novaSenhaAdmin').value='';
+  document.getElementById('senhaAdminOk').textContent='Senha guardada. Use-a na próxima entrada.';};
+ if(sessionStorage.getItem(SK)==='1'){gate.remove();return}
+ document.body.style.overflow='hidden';
+ document.getElementById('loginForm').onsubmit=function(e){e.preventDefault();
+  if(document.getElementById('loginPass').value===((typeof D!=='undefined'&&D.adminPass)||'admin123')){sessionStorage.setItem(SK,'1');gate.remove();document.body.style.overflow='';}
+  else{document.getElementById('loginErro').textContent='Senha errada. Tente outra vez.';document.getElementById('loginPass').select();}};
+})();
 </script>
 </body>
 </html>
