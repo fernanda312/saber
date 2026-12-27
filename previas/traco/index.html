@@ -152,7 +152,7 @@ footer a{color:var(--gold2)}
 .panel:hover,.artist:hover{transform:translateY(-4px);box-shadow:0 30px 60px rgba(0,0,0,.5)}
 footer .big{animation:floaty 8s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
-</style></head><body>
+img[src^="asset:"]{opacity:0}</style></head><body>
 <div id="progress"></div>
 <header id="topo"><a class="logo" href="#hero" id="logoBox">TRAÇO</a>
 <div class="hbtns"><a class="pill" href="#marcar">Marcar</a><button class="pill" id="openMenu" aria-label="Abrir menu">Menu</button></div></header>
@@ -249,7 +249,7 @@ footer .big{animation:floaty 8s ease-in-out infinite}
 <div class="bar"><button id="lightPrev" aria-label="Anterior">‹</button><span id="lightCount"></span><button id="lightNext" aria-label="Seguinte">›</button></div>
 </div>
 
-<script src="vid-heroVideo-1.js?v=8"></script><script src="vid-heroVideo-2.js?v=8"></script><script src="vid-heroVideo-3.js?v=8"></script><script src="vid-heroVideo-4.js?v=8"></script><script src="vid-video3-1.js?v=8"></script><script src="vid-video3-2.js?v=8"></script><script src="vid-video3-3.js?v=8"></script><script src="vid-stripVideo1-1.js?v=8"></script><script src="vid-stripVideo1-2.js?v=8"></script><script src="vid-stripVideo2-1.js?v=8"></script><script src="vid-stripVideo2-2.js?v=8"></script><script src="imagens-1.js?v=8"></script><script src="imagens-2.js?v=8"></script><script src="imagens-3.js?v=8"></script><script src="imagens-4.js?v=8"></script><script src="imagens-5.js?v=8"></script><script src="imagens-6.js?v=8"></script><script src="imagens-7.js?v=8"></script><script src="imagens-8.js?v=8"></script><script src="imagens-9.js?v=8"></script><script src="data.js?v=8"></script>
+<script src="data.js?v=9"></script>
 <script>
 const D=tracoLoad(),$=id=>document.getElementById(id);
 const pad=i=>String(i+1).padStart(2,'0');
@@ -334,7 +334,7 @@ $('bkStyle').addEventListener('change',updateSum);updateSum();
 document.querySelectorAll('[data-book-artist]').forEach(a=>a.addEventListener('click',()=>{$('bkArtist').value=a.dataset.bookArtist}));
 $('bookForm').addEventListener('submit',e=>{e.preventDefault();
  const s=curStyle(),dep=s.price*D.depositPercent/100,total=dep+D.bookingFee;
- const b={name:$('bkName').value.trim(),phone:$('bkPhone').value.trim(),style:s.name,artist:$('bkArtist').value,date:$('bkDate').value,idea:$('bkIdea').value.trim(),price:s.price,deposit:dep,fee:D.bookingFee,total:total,status:'Novo',at:new Date().toISOString()};
+ const b={id:Date.now(),name:$('bkName').value.trim(),phone:$('bkPhone').value.trim(),style:s.name,artist:$('bkArtist').value,date:$('bkDate').value,idea:$('bkIdea').value.trim(),price:s.price,deposit:dep,fee:D.bookingFee,total:total,status:'Novo',at:new Date().toISOString()};
  D.bookings.push(b);
  if(!D.clients.some(c=>c.phone===b.phone))D.clients.push({name:b.name,phone:b.phone,at:b.at});
  tracoSave(D);
@@ -362,4 +362,15 @@ addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement.scroll
  $('progress').style.width=(h>0?y/h*100:0)+'%';
  $('topo').classList.toggle('solid',y>innerHeight*.72)},{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();closeStyle();closeLight()}});
-</script></body></html>
+</script><script>(function(){window.__A=window.__A||{};
+function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return window.__A[k]||m})}
+function fixEl(el){if(!el||el.nodeType!==1)return;
+ ['src','poster','href'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('asset:')>-1&&rep(v)!==v)el.setAttribute(a,rep(v))});
+ var st=el.getAttribute&&el.getAttribute('style');if(st&&st.indexOf('asset:')>-1&&rep(st)!==st)el.setAttribute('style',rep(st));
+ if(el.tagName==='STYLE'&&el.textContent.indexOf('asset:')>-1&&rep(el.textContent)!==el.textContent)el.textContent=rep(el.textContent);
+ if(el.querySelectorAll)el.querySelectorAll('img,source,video,[style],style').forEach(fixEl);}
+function fix(){fixEl(document.documentElement)}
+window.__fixAssets=fix;fix();
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(fixEl)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','poster']});
+var n=0;var iv=setInterval(function(){fix();if(++n>40)clearInterval(iv)},500);})();</script>
+<script defer src="a1.js?v=9"></script><script defer src="a2.js?v=9"></script><script defer src="a3.js?v=9"></script><script defer src="a4.js?v=9"></script><script defer src="a5.js?v=9"></script><script defer src="a6.js?v=9"></script><script defer src="a7.js?v=9"></script><script defer src="a8.js?v=9"></script><script defer src="a9.js?v=9"></script><script defer src="a10.js?v=9"></script><script defer src="a11.js?v=9"></script><script defer src="a12.js?v=9"></script><script defer src="a13.js?v=9"></script><script defer src="a14.js?v=9"></script><script defer src="a15.js?v=9"></script><script defer src="a16.js?v=9"></script><script defer src="a17.js?v=9"></script><script defer src="a18.js?v=9"></script><script defer src="a19.js?v=9"></script></body></html>

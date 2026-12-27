@@ -1,22 +1,22 @@
 /* TRAÇO — dados partilhados site + admin (prévia local) */
-const TRACO_KEY='traco_v8';
+const TRACO_KEY='traco_v9';
 const TRACO_DEFAULT={
- brand:'TRAÇO', tagline:'Tatuagem premium', logo:'',
+ brand:'TRAÇO', tagline:'Tatuagem premium', logo:'', adminPass:'admin123',
  heroKicker:'', heroWord:'Arte na pele.',
  heroSub:'', heroCta:'Marcar sessão',
- heroVideo:'data:video/mp4;base64,'+window.__V.heroVideo, heroPoster:__I[26],
- heroImages:[__I[26]],
+ heroVideo:'asset:33', heroPoster:'asset:0',
+ heroImages:['asset:0'],
  marquee:'TINTA PRETA · FINE LINE · REALISMO · ORNAMENTAL · FLORAL · GEOMÉTRICO · ',
- stripVideo1:'data:video/mp4;base64,'+window.__V.stripVideo1, stripVideo1Poster:__I[16],
- stripVideo2:'data:video/mp4;base64,'+window.__V.stripVideo2, stripVideo2Poster:__I[17],
- stripImages:[__I[11],__I[12],__I[13],__I[14],__I[15]],
+ stripVideo1:'asset:31', stripVideo1Poster:'asset:1',
+ stripVideo2:'asset:32', stripVideo2Poster:'asset:2',
+ stripImages:['asset:3','asset:4','asset:5','asset:6','asset:7'],
  stylesTitle:'Estilos', stylesSub:'Toca num cartão para ver de perto.',
  artistsTitle:'Artistas', artistsSub:'Quatro mãos. Quatro assinaturas.',
  galleryTitle:'Pele', gallerySub:'Trabalhos recentes em tinta preta.',
  spaceTitle:'O espaço', spaceText:'Privado. Limpo. Calmo.',
- spaceImage:__I[4], detailImage:__I[6], menuImage:__I[27], bookingImage:__I[28],
- video2:'assets-v3/video-navio.mp4', video2Poster:__I[30],
- video3:'data:video/mp4;base64,'+window.__V.video3, video3Poster:__I[29],
+ spaceImage:'asset:26', detailImage:'asset:8', menuImage:'asset:27', bookingImage:'asset:28',
+ video2:'', video2Poster:'asset:29',
+ video3:'asset:34', video3Poster:'asset:30',
  pressQuote:'“A linha mais fina, a mão mais segura. Tatuagem como arte — não como moda.”',
  pressSource:'— Revista de cultura, edição de arte corporal',
  hours:'Ter–Dom · 10h–20h', closed:'Segunda · fechado',
@@ -28,26 +28,33 @@ const TRACO_DEFAULT={
  chatTitle:'Falar connosco', chatSub:'Pergunta rápida? Escreve aqui.',
  footerText:'Arte na pele, para sempre.',
  styles:[
-  {name:'Fine line',desc:'Linha fina, delicada, precisa. Desenho à medida.',price:2500,img:__I[6]},
-  {name:'Cor viva',desc:'Cor saturada que respira na pele. Flor, retrato, símbolo.',price:4500,img:__I[5]},
-  {name:'Realismo',desc:'Profundidade, luz e retrato em preto e cinzento. Peça de assinatura.',price:6500,img:__I[10]},
-  {name:'Ornamental',desc:'Ornamento desenhado para o movimento do corpo.',price:4500,img:__I[9]},
-  {name:'Floral',desc:'Rosas e peónias em tinta preta, com volume e sombra.',price:4000,img:__I[7]},
-  {name:'Geométrico',desc:'Padrão, simetria e precisão na pele.',price:4000,img:__I[8]}
+  {name:'Fine line',desc:'Linha fina, delicada, precisa. Desenho à medida.',price:2500,img:'asset:8'},
+  {name:'Cor viva',desc:'Cor saturada que respira na pele. Flor, retrato, símbolo.',price:4500,img:'asset:9'},
+  {name:'Realismo',desc:'Profundidade, luz e retrato em preto e cinzento. Peça de assinatura.',price:6500,img:'asset:10'},
+  {name:'Ornamental',desc:'Ornamento desenhado para o movimento do corpo.',price:4500,img:'asset:11'},
+  {name:'Floral',desc:'Rosas e peónias em tinta preta, com volume e sombra.',price:4000,img:'asset:12'},
+  {name:'Geométrico',desc:'Padrão, simetria e precisão na pele.',price:4000,img:'asset:13'}
  ],
  artists:[
-  {name:'Kiala',role:'Fine line · ornamental',bio:'Linha fina e ornamento, desenhados à mão para o teu corpo.',img:__I[0]},
-  {name:'Délcio',role:'Geométrico · peças grandes',bio:'Geometria e composição forte em tinta preta, sem perder detalhe.',img:__I[1]},
-  {name:'Luana',role:'Realismo preto e cinzento',bio:'Retratos e floral com luz, sombra e presença.',img:__I[2]},
-  {name:'Mário',role:'Cover-up · floral',bio:'Transforma peças antigas em histórias novas.',img:__I[3]}
+  {name:'Kiala',role:'Fine line · ornamental',bio:'Linha fina e ornamento, desenhados à mão para o teu corpo.',img:'asset:14'},
+  {name:'Délcio',role:'Geométrico · peças grandes',bio:'Geometria e composição forte em tinta preta, sem perder detalhe.',img:'asset:15'},
+  {name:'Luana',role:'Realismo preto e cinzento',bio:'Retratos e floral com luz, sombra e presença.',img:'asset:16'},
+  {name:'Mário',role:'Cover-up · floral',bio:'Transforma peças antigas em histórias novas.',img:'asset:17'}
  ],
- gallery:[__I[18],__I[19],__I[20],__I[21],__I[22],__I[23],__I[24],__I[25]],
+ gallery:['asset:18','asset:19','asset:20','asset:21','asset:22','asset:23','asset:24','asset:25'],
  bookings:[], clients:[], chat:[]
 };
+function tracoMerge(base,over){if(Array.isArray(over))return over;if(over&&typeof over==='object'){const o=Object.assign({},base);for(const k in over)o[k]=tracoMerge(base?base[k]:undefined,over[k]);return o}return over===undefined?base:over}
+function tracoDiff(val,def){if(JSON.stringify(val)===JSON.stringify(def))return undefined;
+ if(val&&def&&typeof val==='object'&&typeof def==='object'&&!Array.isArray(val)){const o={};for(const k in val){const d=tracoDiff(val[k],def[k]);if(d!==undefined)o[k]=d}return o}
+ return val}
 function tracoLoad(){
- try{const raw=localStorage.getItem(TRACO_KEY); if(raw){const d=JSON.parse(raw); return Object.assign(JSON.parse(JSON.stringify(TRACO_DEFAULT)),d);}}catch(e){}
+ try{const raw=localStorage.getItem(TRACO_KEY); if(raw){return tracoMerge(JSON.parse(JSON.stringify(TRACO_DEFAULT)),JSON.parse(raw));}}catch(e){}
  return JSON.parse(JSON.stringify(TRACO_DEFAULT));
 }
-function tracoSave(d){try{localStorage.setItem(TRACO_KEY,JSON.stringify(d));return true;}catch(e){alert('Espaço cheio no aparelho. Usa fotos mais leves.');return false;}}
+/* Guarda só o que mudou face ao padrão: as fotos/vídeos de origem (data URI
+   na prévia) não entram no localStorage — sem isto a quota estourava e
+   marcações/chat/edições do admin não persistiam. */
+function tracoSave(d){try{localStorage.setItem(TRACO_KEY,JSON.stringify(tracoDiff(d,TRACO_DEFAULT)||{}));return true;}catch(e){alert('Espaço cheio no aparelho. Usa fotos/vídeos mais leves.');return false;}}
 function mt(v){return String(Math.round(Number(v||0))).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' MT';}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
