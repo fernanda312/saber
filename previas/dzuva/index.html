@@ -387,7 +387,7 @@ footer a:nth-child(even){padding-left:0}
 <button class="fechar" onclick="document.getElementById('admin').classList.remove('aberto')">Fechar</button>
 <h2>Administração</h2>
 <div id="adminLogin">
-<p style="opacity:.72;margin:10px 0">Senha de prévia: admin123</p>
+<p style="opacity:.72;margin:10px 0">Senha inicial: admin123 (editável em Marca e hero)</p>
 <input type="password" id="adminSenha" placeholder="Senha" style="margin-bottom:12px" onkeydown="if(event.key==='Enter')entrarAdmin()">
 <button class="btn inverso" onclick="entrarAdmin()">Entrar</button>
 </div>
@@ -398,6 +398,7 @@ footer a:nth-child(even){padding-left:0}
 <label>Imagem do hero por ficheiro</label><input type="file" accept="image/*" onchange="videoHero(this)">
 <label>WhatsApp (só números, com 258)</label><input id="aWhats">
 <label>Taxa de entrega (MT)</label><input id="aTaxa" type="number">
+<label>Senha do admin</label><input id="aSenhaAdmin" type="password" autocomplete="new-password">
 <button class="btn inverso" style="margin-top:14px" onclick="guardarMarca()">Guardar</button>
 <h3>Imagens das secções (por ficheiro)</h3>
 <label>Quem somos</label><input type="file" accept="image/*" onchange="fotoSeccao('quem',this)">
@@ -426,7 +427,7 @@ const FAIXA=[['faixa1','Painel'],['faixa2','Energia'],['faixa3','Luz em casa'],[
 document.getElementById('faixaTrilho').innerHTML=[...FAIXA,...FAIXA].map(([k,rot])=>`<figure><img data-faixa="${k}" src="${IMGALL[k]}" alt="${rot}"><figcaption>${rot}</figcaption></figure>`).join('');
 const IMG={'p1':__I[11],'p2':__I[15],'p3':__I[16],'p4':__I[17],'p5':__I[18],'p6':__I[19],'p7':__I[20],'p8':__I[21],'p9':__I[22],'p10':__I[12],'p11':__I[13],'p12':__I[14]};
 const CATS=['Todos','Sistemas para casa','Inversores','Aparelhos','Lanternas'];
-const PADRAO={marca:'dzuva',heroTitulo:'Luz para todas as noites.',heroSub:'Kits solares. Paga aos poucos.',
+const PADRAO={marca:'dzuva',adminPass:'admin123',heroTitulo:'Luz para todas as noites.',heroSub:'Kits solares. Paga aos poucos.',
 v8:1,whats:'258840000000',taxa:350,heroVideo:'',imagens:{},calcId:2,
 produtos:[
 {id:1,nome:'Kit Casa Luz 3',cat:'Sistemas para casa',desc:'Painel, bateria e 3 luzes.',preco:4850,mes:450,img:'p1'},
@@ -550,11 +551,11 @@ $('waBtn').href=`https://wa.me/${S.whats}?text=${encodeURIComponent('Olá! Quero
 function fotoSeccao(chave,input){const f=input.files[0];if(!f)return;const r=new FileReader();
 r.onload=()=>{S.imagens=S.imagens||{};S.imagens[chave]=r.result;guardar();aplicarMarca();toast('Foto guardada')};r.readAsDataURL(f)}
 function abrirAdmin(){$('admin').classList.add('aberto')}
-function entrarAdmin(){if($('adminSenha').value!=='admin123'){toast('Senha errada');return}
+function entrarAdmin(){if($('adminSenha').value!==((typeof S!=='undefined'&&S.adminPass)||'admin123')){toast('Senha errada');return}
 $('adminSenha').value='';$('adminLogin').style.display='none';$('adminPainel').style.display='block';renderAdmin()}
 function renderAdmin(){
 $('aMarca').value=S.marca;$('aHeroTitulo').value=S.marca;
-$('aWhats').value=S.whats;$('aTaxa').value=S.taxa;
+$('aWhats').value=S.whats;$('aTaxa').value=S.taxa;$('aSenhaAdmin').value=S.adminPass||'admin123';
 $('aProdutos').innerHTML=S.produtos.map(p=>`<div class="reg">
 <label style="font-weight:700;display:block">Nome</label><input value="${esc(p.nome)}" onchange="editarProdTexto(${p.id},'nome',this.value)">
 <label style="font-weight:700;display:block;margin-top:8px">Categoria</label>
@@ -575,7 +576,7 @@ $('aChat').innerHTML=S.chat.map(m=>`<div class="reg">${m.de==='eu'?'Cliente':'Lo
 +`<div style="display:flex;gap:8px;margin-top:10px"><input id="aChatInput" placeholder="Responder…">
 <button class="btn inverso" onclick="responderChat()">Enviar</button></div>`;}
 function guardarMarca(){S.marca=$('aHeroTitulo').value||$('aMarca').value;
-S.whats=$('aWhats').value.replace(/\D/g,'');S.taxa=+$('aTaxa').value||0;guardar();aplicarMarca();renderCesto();toast('Guardado')}
+S.whats=$('aWhats').value.replace(/\D/g,'');S.taxa=+$('aTaxa').value||0;if($('aSenhaAdmin').value.trim().length>=4)S.adminPass=$('aSenhaAdmin').value.trim();guardar();aplicarMarca();renderCesto();toast('Guardado')}
 function videoHero(input){const f=input.files[0];if(!f)return;const r=new FileReader();
 r.onload=()=>{S.heroVideo=r.result;guardar();aplicarMarca();toast('Imagem guardada')};r.readAsDataURL(f)}
 function editarProdTexto(id,campo,v){const p=S.produtos.find(x=>x.id===id);if(!p)return;p[campo]=v;guardar();renderProdutos();toast('Guardado')}
