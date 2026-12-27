@@ -74,7 +74,7 @@ section{padding:64px 0 8px;position:relative;overflow-x:clip}main{overflow-x:cli
 .bigvid cite{display:block;margin-top:12px;font-family:Jost;font-style:normal;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
 /* artistas */
 .artist{margin:0 22px 34px;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,var(--ink2),#1b120d);border:1px solid rgba(201,163,92,.22)}
-.artist img{width:100%;aspect-ratio:4/3.4;object-fit:cover}
+.artist img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:center 18%}
 .artist .in{padding:22px}
 .artist h3{font-family:Marcellus,serif;font-size:30px}
 .artist .role{color:var(--gold2);letter-spacing:.18em;text-transform:uppercase;font-size:12px;margin:6px 0 10px}
@@ -190,7 +190,7 @@ footer .big{animation:floaty 8s ease-in-out infinite}
 </section>
 
 <div class="bigvid rv z">
-<video id="video2" autoplay muted loop playsinline preload="metadata"></video>
+<video id="heroVideo" autoplay muted loop playsinline preload="auto"></video>
 <div class="shade"></div>
 <blockquote><span id="pressQuote"></span><cite id="pressSource"></cite></blockquote>
 </div>
@@ -235,11 +235,6 @@ footer .big{animation:floaty 8s ease-in-out infinite}
 <div class="chat-row"><input id="chatInput" placeholder="Escreve aqui…" aria-label="Mensagem"><button id="chatSend" type="button">Enviar</button></div>
 </div>
 </section>
-<div class="bigvid rv z" id="finalVideoWrap">
-<video id="heroVideo" autoplay muted loop playsinline preload="metadata"></video>
-<div class="shade"></div>
-<blockquote>Arte na pele.<cite>TRAÇO · Tinta preta</cite></blockquote>
-</div>
 </main>
 
 <footer>
@@ -255,7 +250,7 @@ footer .big{animation:floaty 8s ease-in-out infinite}
 <div class="bar"><button id="lightPrev" aria-label="Anterior">‹</button><span id="lightCount"></span><button id="lightNext" aria-label="Seguinte">›</button></div>
 </div>
 
-<script src="vid-heroVideo-1.js"></script><script src="vid-heroVideo-2.js"></script><script src="vid-heroVideo-3.js"></script><script src="vid-video2-1.js"></script><script src="vid-video2-2.js"></script><script src="vid-video2-3.js"></script><script src="vid-video3-1.js"></script><script src="vid-video3-2.js"></script><script src="vid-video3-3.js"></script><script src="vid-stripVideo1-1.js"></script><script src="vid-stripVideo1-2.js"></script><script src="vid-stripVideo1-3.js"></script><script src="vid-stripVideo2-1.js"></script><script src="vid-stripVideo2-2.js"></script><script src="vid-stripVideo2-3.js"></script><script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="imagens-5.js"></script><script src="imagens-6.js"></script><script src="imagens-7.js"></script><script src="imagens-8.js"></script><script src="imagens-9.js"></script><script src="data.js"></script>
+<script src="vid-heroVideo-1.js"></script><script src="vid-heroVideo-2.js"></script><script src="vid-video3-1.js"></script><script src="vid-video3-2.js"></script><script src="vid-video3-3.js"></script><script src="vid-stripVideo1-1.js"></script><script src="vid-stripVideo1-2.js"></script><script src="vid-stripVideo2-1.js"></script><script src="vid-stripVideo2-2.js"></script><script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="imagens-5.js"></script><script src="imagens-6.js"></script><script src="imagens-7.js"></script><script src="imagens-8.js"></script><script src="imagens-9.js"></script><script src="data.js"></script>
 <script>
 const D=tracoLoad(),$=id=>document.getElementById(id);
 const pad=i=>String(i+1).padStart(2,'0');
@@ -263,8 +258,7 @@ if(D.logo)$('logoBox').innerHTML='<img src="'+D.logo+'" alt="'+esc(D.brand)+'">'
 $('heroWord').innerHTML=esc(D.heroWord).replace(/pele\.?$/i,'<em>pele.</em>');
 $('heroCta').textContent=D.heroCta;
 $('heroPoster').src=D.heroPoster||D.heroImages[0];
-const hv=$('heroVideo');if(D.heroVideo)hv.src=D.heroVideo;
-$('video2').poster=D.video2Poster||'';if(D.video2)$('video2').src=D.video2;
+const hv=$('heroVideo');hv.poster=D.video2Poster||'';if(D.heroVideo)hv.src=D.heroVideo;
 $('video3').poster=D.video3Poster||'';if(D.video3)$('video3').src=D.video3;
 $('lightImg').src=D.gallery[0];$('menuImg').src=D.menuImage;$('spaceImg').src=D.spaceImage;$('bookingImg').src=D.bookingImage;
 $('stylesTitle').textContent=D.stylesTitle;$('stylesSub').textContent=D.stylesSub;$('pricesNote').textContent=D.pricesNote;

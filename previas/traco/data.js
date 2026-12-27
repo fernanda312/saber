@@ -1,5 +1,5 @@
 /* TRAÇO — dados partilhados site + admin (prévia local) */
-const TRACO_KEY='traco_v6';
+const TRACO_KEY='traco_v7';
 const TRACO_DEFAULT={
  brand:'TRAÇO', tagline:'Tatuagem premium', logo:'',
  heroKicker:'', heroWord:'Arte na pele.',
@@ -15,7 +15,7 @@ const TRACO_DEFAULT={
  galleryTitle:'Pele', gallerySub:'Trabalhos recentes em tinta preta.',
  spaceTitle:'O espaço', spaceText:'Privado. Limpo. Calmo.',
  spaceImage:__I[4], detailImage:__I[6], menuImage:__I[27], bookingImage:__I[28],
- video2:'data:video/mp4;base64,'+window.__V.video2, video2Poster:__I[30],
+ video2:'assets-v3/video-navio.mp4', video2Poster:__I[30],
  video3:'data:video/mp4;base64,'+window.__V.video3, video3Poster:__I[29],
  pressQuote:'“A linha mais fina, a mão mais segura. Tatuagem como arte — não como moda.”',
  pressSource:'— Revista de cultura, edição de arte corporal',

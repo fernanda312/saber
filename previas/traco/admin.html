@@ -27,7 +27,7 @@ a{color:#0b0b0b}
 <div class="tabs" id="tabs"></div>
 <div id="panels"></div>
 </div><div class="saved" id="saved">Guardado ✓</div>
-<script src="vid-heroVideo-1.js"></script><script src="vid-heroVideo-2.js"></script><script src="vid-heroVideo-3.js"></script><script src="vid-video2-1.js"></script><script src="vid-video2-2.js"></script><script src="vid-video2-3.js"></script><script src="vid-video3-1.js"></script><script src="vid-video3-2.js"></script><script src="vid-video3-3.js"></script><script src="vid-stripVideo1-1.js"></script><script src="vid-stripVideo1-2.js"></script><script src="vid-stripVideo1-3.js"></script><script src="vid-stripVideo2-1.js"></script><script src="vid-stripVideo2-2.js"></script><script src="vid-stripVideo2-3.js"></script><script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="imagens-5.js"></script><script src="imagens-6.js"></script><script src="imagens-7.js"></script><script src="imagens-8.js"></script><script src="imagens-9.js"></script><script src="data.js"></script>
+<script src="vid-heroVideo-1.js"></script><script src="vid-heroVideo-2.js"></script><script src="vid-video3-1.js"></script><script src="vid-video3-2.js"></script><script src="vid-video3-3.js"></script><script src="vid-stripVideo1-1.js"></script><script src="vid-stripVideo1-2.js"></script><script src="vid-stripVideo2-1.js"></script><script src="vid-stripVideo2-2.js"></script><script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="imagens-5.js"></script><script src="imagens-6.js"></script><script src="imagens-7.js"></script><script src="imagens-8.js"></script><script src="imagens-9.js"></script><script src="data.js"></script>
 <script>
 let D=tracoLoad();const $=id=>document.getElementById(id);
 $('brandName').textContent=D.brand;document.title='Admin — '+D.brand;
@@ -45,12 +45,12 @@ const TABS=[
    +vidField('Vídeo 1 da faixa',D.stripVideo1,'stripVideo1')+imgField('Capa do vídeo 1 da faixa',D.stripVideo1Poster,'stripVideo1Poster')
    +vidField('Vídeo 2 da faixa',D.stripVideo2,'stripVideo2')+imgField('Capa do vídeo 2 da faixa',D.stripVideo2Poster,'stripVideo2Poster')
    +D.stripImages.map((g,i)=>imgField('Foto '+(i+1)+' da faixa',g,'strip:'+i)).join('')
-   +imgField('Foto do hero',D.heroPoster,'heroPoster')+vidField('Vídeo final (antes do rodapé)',D.heroVideo,'heroVideo')],
+   +imgField('Foto do hero',D.heroPoster,'heroPoster')+vidField('Vídeo da citação (antes era o do hero)',D.heroVideo,'heroVideo')],
  ['seccoes','Secções e textos',()=>field('Título estilos','stylesTitle')+field('Subtítulo estilos','stylesSub')
    +field('Título artistas','artistsTitle')+field('Subtítulo artistas','artistsSub')
    +field('Título galeria','galleryTitle')+field('Subtítulo galeria','gallerySub')
    +field('Título espaço','spaceTitle')+field('Texto espaço','spaceText')
-   +vidField('Vídeo grande (citação)',D.video2,'video2')+imgField('Capa do vídeo grande',D.video2Poster,'video2Poster')+vidField('Vídeo do estúdio',D.video3,'video3')+imgField('Capa do vídeo do estúdio',D.video3Poster,'video3Poster')+imgField('Foto do espaço',D.spaceImage,'spaceImage')+imgField('Foto do menu',D.menuImage,'menuImage')+imgField('Foto da marcação',D.bookingImage,'bookingImage')+imgField('Foto detalhe',D.detailImage,'detailImage')
+   +imgField('Capa do vídeo da citação',D.video2Poster,'video2Poster')+vidField('Vídeo do estúdio',D.video3,'video3')+imgField('Capa do vídeo do estúdio',D.video3Poster,'video3Poster')+imgField('Foto do espaço',D.spaceImage,'spaceImage')+imgField('Foto do menu',D.menuImage,'menuImage')+imgField('Foto da marcação',D.bookingImage,'bookingImage')+imgField('Foto detalhe',D.detailImage,'detailImage')
    +field('Título marcação','bookingTitle')+field('Subtítulo marcação','bookingSub')
    +area('Citação','pressQuote')+field('Fonte da citação','pressSource')+field('Título chat','chatTitle')+field('Subtítulo chat','chatSub')+field('Texto rodapé','footerText')],
  ['estilos','Estilos e preços',()=>D.styles.map((s,i)=>'<div class="card"><strong>Estilo '+(i+1)+'</strong>'
