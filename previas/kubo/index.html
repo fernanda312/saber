@@ -1,11 +1,11 @@
 <!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KUBO — Kits por idade</title><script src="data.js"></script>
 <style>
-@font-face{font-family:Jakarta;src:url(asset:0);font-weight:400}
-@font-face{font-family:Jakarta;src:url(asset:1);font-weight:500}
-@font-face{font-family:Jakarta;src:url(asset:2);font-weight:600}
-@font-face{font-family:Jakarta;src:url(asset:3);font-weight:700}
-@font-face{font-family:Jakarta;src:url(asset:4);font-weight:800}
+@font-face{font-family:Jakarta;src:url(asset:18);font-weight:400}
+@font-face{font-family:Jakarta;src:url(asset:19);font-weight:500}
+@font-face{font-family:Jakarta;src:url(asset:20);font-weight:600}
+@font-face{font-family:Jakarta;src:url(asset:21);font-weight:700}
+@font-face{font-family:Jakarta;src:url(asset:22);font-weight:800}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--pink:#e79ebb;--pinkd:#c97b9b;--baby:#fdeef3;--ink:#000;--mut:#5c5c5c;--line:#efefef;--grad:linear-gradient(120deg,#000 0%,#262626 100%)}
 html{scroll-behavior:smooth}body{font-family:Jakarta,system-ui,sans-serif;background:#fff;color:var(--ink);overflow-x:hidden}
@@ -542,14 +542,15 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io2.disconnect();
  let n=0;const t=setInterval(()=>{n+=3;if(n>=90){n=90;clearInterval(t)}$("statNum").textContent=n+"%"},28)}),{threshold:.4});
 io2.observe($("stat"));
-</script><script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script><script src="a10.js"></script><script src="a11.js"></script><script src="a12.js"></script><script src="a13.js"></script><script src="a14.js"></script><script src="a15.js"></script><script src="a16.js"></script><script src="a17.js"></script>
-<script>(function(){var A=window.__A||{};
-function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return A[k]||m})}
+</script><script>(function(){window.__A=window.__A||{};
+function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return window.__A[k]||m})}
 function fixEl(el){if(!el||el.nodeType!==1)return;
- ['src','poster','href'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('asset:')>-1)el.setAttribute(a,rep(v))});
- var st=el.getAttribute&&el.getAttribute('style');if(st&&st.indexOf('asset:')>-1)el.setAttribute('style',rep(st));
- if(el.tagName==='STYLE'&&el.textContent.indexOf('asset:')>-1)el.textContent=rep(el.textContent);
+ ['src','poster','href'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('asset:')>-1&&rep(v)!==v)el.setAttribute(a,rep(v))});
+ var st=el.getAttribute&&el.getAttribute('style');if(st&&st.indexOf('asset:')>-1&&rep(st)!==st)el.setAttribute('style',rep(st));
+ if(el.tagName==='STYLE'&&el.textContent.indexOf('asset:')>-1&&rep(el.textContent)!==el.textContent)el.textContent=rep(el.textContent);
  if(el.querySelectorAll)el.querySelectorAll('img,source,video,[style],style').forEach(fixEl);}
-function fix(){fixEl(document.documentElement)}fix();
+function fix(){fixEl(document.documentElement)}
+window.__fixAssets=fix;fix();
 new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(fixEl)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','poster']});
-setInterval(fix,800);})();</script></body></html>
+var n=0;var iv=setInterval(function(){fix();if(++n>40)clearInterval(iv)},500);})();</script>
+<script defer src="a1.js"></script><script defer src="a2.js"></script><script defer src="a3.js"></script><script defer src="a4.js"></script><script defer src="a5.js"></script><script defer src="a6.js"></script><script defer src="a7.js"></script><script defer src="a8.js"></script><script defer src="a9.js"></script><script defer src="a10.js"></script><script defer src="a11.js"></script></body></html>
