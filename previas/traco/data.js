@@ -1,5 +1,5 @@
 /* TRAÇO — dados partilhados site + admin (prévia local) */
-const TRACO_KEY='traco_v7';
+const TRACO_KEY='traco_v8';
 const TRACO_DEFAULT={
  brand:'TRAÇO', tagline:'Tatuagem premium', logo:'',
  heroKicker:'', heroWord:'Arte na pele.',

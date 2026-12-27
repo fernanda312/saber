@@ -97,7 +97,7 @@ section{padding:64px 0 8px;position:relative;overflow-x:clip}main{overflow-x:cli
 .mini-vid span{position:absolute;left:20px;bottom:18px;font-family:Marcellus,serif;font-size:22px;text-shadow:0 2px 18px #000}
 /* marcar + chat */
 .panel{margin:0 22px;background:linear-gradient(165deg,#2a1c13,var(--ink2));border:1px solid rgba(201,163,92,.28);border-radius:28px;padding:26px 22px}
-.panel img.top{width:calc(100% + 44px);margin:-26px -22px 22px;aspect-ratio:16/9;object-fit:cover;border-radius:28px 28px 0 0}
+.panel img.top{max-width:none;width:calc(100% + 44px);margin:-26px -22px 22px;aspect-ratio:16/9;object-fit:cover;object-position:center 18%;border-radius:28px 28px 0 0}
 label{display:block;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:18px 0 8px}
 input,select,textarea{width:100%;background:rgba(247,239,228,.06);border:1px solid rgba(247,239,228,.18);border-radius:14px;padding:14px 16px;color:var(--cream);font:inherit;font-weight:300;transition:border-color .3s}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
@@ -147,8 +147,7 @@ footer a{color:var(--gold2)}
 .card:hover img,.artist:hover img,.wall button:hover img,.space:hover img{transform:scale(1.045)}
 .mq-item{animation:bob 5.5s ease-in-out infinite}.mq-item:nth-child(even){animation-delay:-2.7s}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-7px) rotate(.4deg)}}
-.bigvid video,.mini-vid video{animation:vidZoom 16s ease-in-out infinite alternate}
-@keyframes vidZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+/* vídeo da citação sem zoom: quadro inteiro, qualidade máxima */
 .panel,.artist,.info{transition:transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .8s}
 .panel:hover,.artist:hover{transform:translateY(-4px);box-shadow:0 30px 60px rgba(0,0,0,.5)}
 footer .big{animation:floaty 8s ease-in-out infinite}
@@ -250,7 +249,7 @@ footer .big{animation:floaty 8s ease-in-out infinite}
 <div class="bar"><button id="lightPrev" aria-label="Anterior">‹</button><span id="lightCount"></span><button id="lightNext" aria-label="Seguinte">›</button></div>
 </div>
 
-<script src="vid-heroVideo-1.js"></script><script src="vid-heroVideo-2.js"></script><script src="vid-video3-1.js"></script><script src="vid-video3-2.js"></script><script src="vid-video3-3.js"></script><script src="vid-stripVideo1-1.js"></script><script src="vid-stripVideo1-2.js"></script><script src="vid-stripVideo2-1.js"></script><script src="vid-stripVideo2-2.js"></script><script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="imagens-5.js"></script><script src="imagens-6.js"></script><script src="imagens-7.js"></script><script src="imagens-8.js"></script><script src="imagens-9.js"></script><script src="data.js"></script>
+<script src="vid-heroVideo-1.js?v=8"></script><script src="vid-heroVideo-2.js?v=8"></script><script src="vid-heroVideo-3.js?v=8"></script><script src="vid-heroVideo-4.js?v=8"></script><script src="vid-video3-1.js?v=8"></script><script src="vid-video3-2.js?v=8"></script><script src="vid-video3-3.js?v=8"></script><script src="vid-stripVideo1-1.js?v=8"></script><script src="vid-stripVideo1-2.js?v=8"></script><script src="vid-stripVideo2-1.js?v=8"></script><script src="vid-stripVideo2-2.js?v=8"></script><script src="imagens-1.js?v=8"></script><script src="imagens-2.js?v=8"></script><script src="imagens-3.js?v=8"></script><script src="imagens-4.js?v=8"></script><script src="imagens-5.js?v=8"></script><script src="imagens-6.js?v=8"></script><script src="imagens-7.js?v=8"></script><script src="imagens-8.js?v=8"></script><script src="imagens-9.js?v=8"></script><script src="data.js?v=8"></script>
 <script>
 const D=tracoLoad(),$=id=>document.getElementById(id);
 const pad=i=>String(i+1).padStart(2,'0');
@@ -258,7 +257,7 @@ if(D.logo)$('logoBox').innerHTML='<img src="'+D.logo+'" alt="'+esc(D.brand)+'">'
 $('heroWord').innerHTML=esc(D.heroWord).replace(/pele\.?$/i,'<em>pele.</em>');
 $('heroCta').textContent=D.heroCta;
 $('heroPoster').src=D.heroPoster||D.heroImages[0];
-const hv=$('heroVideo');hv.poster=D.video2Poster||'';if(D.heroVideo)hv.src=D.heroVideo;
+const hv=$('heroVideo');hv.muted=true;hv.poster=D.video2Poster||'';if(D.heroVideo){hv.src=D.heroVideo;hv.load()} hv.addEventListener('canplay',()=>{const r=hv.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)hv.play().catch(()=>{})});
 $('video3').poster=D.video3Poster||'';if(D.video3)$('video3').src=D.video3;
 $('lightImg').src=D.gallery[0];$('menuImg').src=D.menuImage;$('spaceImg').src=D.spaceImage;$('bookingImg').src=D.bookingImage;
 $('stylesTitle').textContent=D.stylesTitle;$('stylesSub').textContent=D.stylesSub;$('pricesNote').textContent=D.pricesNote;
