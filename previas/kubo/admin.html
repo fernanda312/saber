@@ -95,7 +95,7 @@ function render(){const m=$("main");let h="";
   ${F("Título","heroTitle",D.heroTitle,{area:1,rows:2})}
   ${F("Texto de apoio","heroSub",D.heroSub,{area:1})}
   ${F("Sinais de confiança (um por linha)","checks",lines(D.checks),{area:1,rows:3})}
-  ${VID("Vídeo do início","heroVideo")}${D.heroImgs.map((im,i)=>IMG("Foto do início "+(i+1),"heroImgs."+i,im)).join("")}
+  ${D.heroImgs.map((im,i)=>IMG("Foto do início "+(i+1),"heroImgs."+i,im)).join("")}
   </div></div>`}
  if(cur==="seccoes"){h=`<div class="card"><h2>Títulos e textos das secções</h2><p class="hint">Tudo o que se lê no site, secção a secção.</p><div class="grid">
   <div class="grid2">${F("Título — idade","secAge",D.secAge)}${F("Título — kits","secKits",D.secKits)}</div>
@@ -194,7 +194,7 @@ window.saveReply=i=>{const c=kuboList("kubo_chat");c[i].reply=$("reply-"+i).valu
 $("saveBtn").onclick=()=>{collect();kuboSave(D);$("logoTop").innerHTML=esc(D.logoText)+"<i>.</i>";
  toast("Guardado ✓ O site já mostra as alterações.");renderTabs();render()};
 renderTabs();render();
-</script><script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script><script src="a10.js"></script>
+</script><script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script>
 <script>(function(){var A=window.__A||{};
 function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return A[k]||m})}
 function fixEl(el){if(!el||el.nodeType!==1)return;
