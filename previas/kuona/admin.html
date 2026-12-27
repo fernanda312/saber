@@ -1,0 +1,66 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KUONA — Admin</title><style>
+:root{--verde:#16120e;--ambar:#a8844f;--coral:#8a7c68;--creme:#f3eee5}
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:var(--creme);color:#16120e;margin:0;padding:20px;max-width:860px;margin:auto}
+h1{font-family:Georgia,serif;font-size:40px;margin:8px 0}h2{font-family:Georgia,serif;margin:0 0 14px}
+.cartao{background:#fff;border-radius:22px;padding:20px;margin:18px 0;box-shadow:0 4px 24px rgba(7,51,46,.08)}
+label{font-weight:700;font-size:13px;display:block;margin-top:12px}
+input,textarea,select{width:100%;padding:12px;border:1.5px solid #d8cbb2;border-radius:12px;font:inherit;margin-top:5px}
+button{background:var(--verde);color:#fff;border:0;padding:13px 22px;border-radius:999px;font-weight:800;cursor:pointer;margin:8px 6px 0 0}
+button.ambar{background:var(--ambar);color:var(--verde)}button.coral{background:var(--coral)}button.claro{background:#eae2d3;color:#16120e}
+img.mini{width:110px;height:110px;object-fit:cover;border-radius:16px;margin-top:8px}
+.linha{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eae2d3;flex-wrap:wrap}
+#ok{position:sticky;top:10px;background:var(--verde);color:#fff;padding:12px 18px;border-radius:999px;font-weight:800;display:none;text-align:center;z-index:5}
+.prod{border:1.5px dashed #d8cbb2;border-radius:18px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<p><a href="index.html">← Ver site</a></p><h1 id="titulo">Admin</h1>
+<p>Edita tudo aqui. Imagens sempre por ficheiro. Guarda neste aparelho até ligar a base de dados do comprador.</p>
+<div id="ok">Guardado ✓</div><div id="app"></div>
+<button class="coral" onclick="repor()">Repor conteúdo original</button>
+<script src="data.js"></script><script>
+let D=kuonaLoad();const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function guardar(){kuonaSave(D);$('ok').style.display='block';setTimeout(()=>$('ok').style.display='none',1600)}
+function campo(rot,path,val,area){return '<label>'+rot+(area?'<textarea rows="3" onchange="por(\''+path+'\',this.value)">'+esc(val)+'</textarea>':'<input value="'+esc(val)+'" onchange="por(\''+path+'\',this.value)">')+'</label>'}
+function num(rot,path,val){return '<label>'+rot+'<input type="number" value="'+val+'" onchange="por(\''+path+'\',Number(this.value))"></label>'}
+function foto(rot,path,src){return '<label>'+rot+' (ficheiro)<input type="file" accept="image/*" onchange="lerFoto(this,\''+path+'\')"></label>'+(src?'<img class="mini" src="'+src+'">':'')}
+function por(path,val){const p=path.split('.');let o=D;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p.at(-1)]=val;guardar();if(path==='brand')render()}
+function lerFoto(input,path){const f=input.files[0];if(!f)return;const img=new Image();
+ img.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,900/img.width);c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);por(path,c.toDataURL('image/jpeg',.82));render()};
+ img.src=URL.createObjectURL(f)}
+function render(){$('titulo').textContent='Admin · '+D.brand;
+ $('app').innerHTML=
+ '<div class="cartao"><h2>Marca e logo</h2><div class="grid">'+campo('Nome da marca','brand',D.brand)+campo('Assinatura','tagline',D.tagline)+'</div>'+foto('Logo','logo',D.logo)+'</div>'
+ +'<div class="cartao"><h2>Hero</h2>'+campo('Título','heroTitle',D.heroTitle,1)+campo('Subtítulo','heroSub',D.heroSub)+campo('Botão','heroCta',D.heroCta)
+ +D.heroImgs.map((s,i)=>foto('Foto do hero '+(i+1),'heroImgs.'+i,s)).join('')
+ +'<button class="claro" onclick="D.heroImgs.push(D.heroImgs[0]);guardar();render()">+ Foto</button>'+(D.heroImgs.length>1?'<button class="claro" onclick="D.heroImgs.pop();guardar();render()">− Última foto</button>':'')
+ +campo('Faixa em movimento','marquee',D.marquee)+'</div>'
+ +'<div class="cartao"><h2>Coleções</h2>'+campo('Título','catTitle',D.catTitle)
+ +D.cats.map((c,i)=>'<div class="prod">'+campo('Nome','cats.'+i+'.name',c.name)+campo('Nota','cats.'+i+'.note',c.note)+foto('Foto','cats.'+i+'.img',c.img)+'</div>').join('')+'</div>'
+ +'<div class="cartao"><h2>Produtos e preços (MT)</h2>'+campo('Título da loja','shopTitle',D.shopTitle)
+ +D.products.map((p,i)=>'<div class="prod"><div class="grid">'+campo('Nome','products.'+i+'.name',p.name)+campo('Categoria','products.'+i+'.cat',p.cat)
+ +num('Preço MT','products.'+i+'.price',p.price)+num('Stock','products.'+i+'.stock',p.stock)
+ +campo('Lente','products.'+i+'.lens',p.lens)+campo('Ponte','products.'+i+'.bridge',p.bridge)+campo('Haste','products.'+i+'.temple',p.temple)+'</div>'
+ +campo('Descrição','products.'+i+'.desc',p.desc,1)+foto('Foto do produto','products.'+i+'.img',p.img)
+ +'<br><button class="coral" onclick="D.products.splice('+i+',1);guardar();render()">Apagar produto</button></div>').join('')
+ +'<button class="ambar" onclick="novoProduto()">+ Novo produto</button></div>'
+ +'<div class="cartao"><h2>Secção encaixe</h2>'+campo('Título','fitTitle',D.fitTitle)+campo('Texto','fitText',D.fitText,1)+foto('Foto','fitImg',D.fitImg)+'</div>'
+ +'<div class="cartao"><h2>Lentes</h2>'+campo('Título','lensTitle',D.lensTitle)
+ +D.lenses.map((l,i)=>'<div class="prod"><div class="grid">'+campo('Nome','lenses.'+i+'.name',l.name)+num('Preço desde MT','lenses.'+i+'.price',l.price)+'</div>'+foto('Foto','lenses.'+i+'.img',l.img)+'</div>').join('')+'</div>'
+ +'<div class="cartao"><h2>Galeria e citação</h2>'+campo('Título','galleryTitle',D.galleryTitle)
+ +D.gallery.map((g,i)=>foto('Foto '+(i+1),'gallery.'+i,g)).join('')
+ +campo('Citação','quote',D.quote,1)+campo('Autor','quoteName',D.quoteName)+'</div>'
+ +'<div class="cartao"><h2>Exame, taxa e contactos</h2>'+campo('Título','bookTitle',D.bookTitle)+campo('Texto','bookText',D.bookText,1)
+ +'<div class="grid">'+num('Taxa de entrega MT','fee',D.fee)+campo('WhatsApp (só números, com 258)','whatsapp',D.whatsapp)
+ +campo('Telefone','phone',D.phone)+campo('Email','email',D.email)+campo('Morada','address',D.address)+campo('Horário','hours',D.hours)+'</div></div>'
+ +'<div class="cartao"><h2>Encomendas ('+D.orders.length+')</h2>'+(D.orders.length?D.orders.map((o,i)=>'<div class="linha"><span><b>'+esc(o.codigo)+'</b> · '+esc(o.nome)+' · '+esc(o.tel)+'<br>'+esc(o.itens)+'<br>'+esc(o.morada)+' · '+esc(o.data)+'</span><span><b>'+mt(o.total)+'</b><br><select onchange="por(\'orders.'+i+'.estado\',this.value)">'+['Nova','Confirmada','Entregue','Cancelada'].map(s=>'<option'+(s===o.estado?' selected':'')+'>'+s+'</option>').join('')+'</select></span></div>').join(''):'<p>Sem encomendas ainda.</p>')+'</div>'
+ +'<div class="cartao"><h2>Reservas de exame ('+D.bookings.length+')</h2>'+(D.bookings.length?D.bookings.map((b,i)=>'<div class="linha"><span><b>'+esc(b.nome)+'</b> · '+esc(b.tel)+'<br>'+esc(b.dia)+' às '+esc(b.hora)+'</span><select onchange="por(\'bookings.'+i+'.estado\',this.value)">'+['Nova','Confirmada','Feita','Cancelada'].map(s=>'<option'+(s===b.estado?' selected':'')+'>'+s+'</option>').join('')+'</select></div>').join(''):'<p>Sem reservas ainda.</p>')+'</div>'
+ +'<div class="cartao"><h2>Clientes ('+D.clients.length+')</h2>'+(D.clients.length?D.clients.map(c=>'<div class="linha"><span><b>'+esc(c.nome)+'</b></span><span>'+esc(c.tel)+' · desde '+esc(c.desde)+'</span></div>').join(''):'<p>Sem clientes ainda.</p>')+'</div>'
+ +'<div class="cartao"><h2>Chat</h2>'+D.chat.map(m=>'<div class="linha"><span>'+(m.from==='eu'?'Cliente':'Loja')+'</span><span>'+esc(m.text)+'</span></div>').join('')
+ +'<label>Responder como loja<textarea id="resp" rows="2"></textarea></label><button class="ambar" onclick="responder()">Enviar resposta</button></div>';
+}
+function novoProduto(){D.products.push({id:'p'+Date.now(),name:'Nova armação',cat:'Ópticos',price:6900,img:D.products[0]?.img||'assets/hero.jpg',desc:'',lens:'52 mm',bridge:'18 mm',temple:'140 mm',stock:10});guardar();render()}
+function responder(){const t=$('resp').value.trim();if(!t)return;D.chat.push({from:'loja',text:t});guardar();render()}
+function repor(){if(confirm('Repor todo o conteúdo original?')){localStorage.removeItem(KUONA_KEY);D=kuonaLoad();render()}}
+render();
+</script></body></html>
