@@ -1,22 +1,22 @@
 /* TRAÇO — dados partilhados site + admin (prévia local) */
-const TRACO_KEY='traco_v5';
+const TRACO_KEY='traco_v6';
 const TRACO_DEFAULT={
  brand:'TRAÇO', tagline:'Tatuagem premium', logo:'',
  heroKicker:'', heroWord:'Arte na pele.',
  heroSub:'', heroCta:'Marcar sessão',
- heroVideo:'data:video/mp4;base64,'+window.__V.heroVideo, heroPoster:__I[27],
- heroImages:[__I[27]],
+ heroVideo:'data:video/mp4;base64,'+window.__V.heroVideo, heroPoster:__I[26],
+ heroImages:[__I[26]],
  marquee:'TINTA PRETA · FINE LINE · REALISMO · ORNAMENTAL · FLORAL · GEOMÉTRICO · ',
- stripVideo1:'data:video/mp4;base64,'+window.__V.stripVideo1, stripVideo1Poster:__I[17],
- stripVideo2:'data:video/mp4;base64,'+window.__V.stripVideo2, stripVideo2Poster:__I[18],
- stripImages:[__I[12],__I[13],__I[14],__I[15],__I[16]],
+ stripVideo1:'data:video/mp4;base64,'+window.__V.stripVideo1, stripVideo1Poster:__I[16],
+ stripVideo2:'data:video/mp4;base64,'+window.__V.stripVideo2, stripVideo2Poster:__I[17],
+ stripImages:[__I[11],__I[12],__I[13],__I[14],__I[15]],
  stylesTitle:'Estilos', stylesSub:'Toca num cartão para ver de perto.',
  artistsTitle:'Artistas', artistsSub:'Quatro mãos. Quatro assinaturas.',
  galleryTitle:'Pele', gallerySub:'Trabalhos recentes em tinta preta.',
  spaceTitle:'O espaço', spaceText:'Privado. Limpo. Calmo.',
- spaceImage:__I[5], detailImage:__I[4], menuImage:__I[28], bookingImage:__I[29],
- video2:'data:video/mp4;base64,'+window.__V.video2, video2Poster:__I[31],
- video3:'data:video/mp4;base64,'+window.__V.video3, video3Poster:__I[30],
+ spaceImage:__I[4], detailImage:__I[6], menuImage:__I[27], bookingImage:__I[28],
+ video2:'data:video/mp4;base64,'+window.__V.video2, video2Poster:__I[30],
+ video3:'data:video/mp4;base64,'+window.__V.video3, video3Poster:__I[29],
  pressQuote:'“A linha mais fina, a mão mais segura. Tatuagem como arte — não como moda.”',
  pressSource:'— Revista de cultura, edição de arte corporal',
  hours:'Ter–Dom · 10h–20h', closed:'Segunda · fechado',
@@ -28,12 +28,12 @@ const TRACO_DEFAULT={
  chatTitle:'Falar connosco', chatSub:'Pergunta rápida? Escreve aqui.',
  footerText:'Arte na pele, para sempre.',
  styles:[
-  {name:'Fine line',desc:'Linha fina, delicada, precisa. Desenho à medida.',price:2500,img:__I[7]},
-  {name:'Cor viva',desc:'Cor saturada que respira na pele. Flor, retrato, símbolo.',price:4500,img:__I[6]},
-  {name:'Realismo',desc:'Profundidade, luz e retrato em preto e cinzento. Peça de assinatura.',price:6500,img:__I[11]},
-  {name:'Ornamental',desc:'Ornamento desenhado para o movimento do corpo.',price:4500,img:__I[10]},
-  {name:'Floral',desc:'Rosas e peónias em tinta preta, com volume e sombra.',price:4000,img:__I[8]},
-  {name:'Geométrico',desc:'Padrão, simetria e precisão na pele.',price:4000,img:__I[9]}
+  {name:'Fine line',desc:'Linha fina, delicada, precisa. Desenho à medida.',price:2500,img:__I[6]},
+  {name:'Cor viva',desc:'Cor saturada que respira na pele. Flor, retrato, símbolo.',price:4500,img:__I[5]},
+  {name:'Realismo',desc:'Profundidade, luz e retrato em preto e cinzento. Peça de assinatura.',price:6500,img:__I[10]},
+  {name:'Ornamental',desc:'Ornamento desenhado para o movimento do corpo.',price:4500,img:__I[9]},
+  {name:'Floral',desc:'Rosas e peónias em tinta preta, com volume e sombra.',price:4000,img:__I[7]},
+  {name:'Geométrico',desc:'Padrão, simetria e precisão na pele.',price:4000,img:__I[8]}
  ],
  artists:[
   {name:'Kiala',role:'Fine line · ornamental',bio:'Linha fina e ornamento, desenhados à mão para o teu corpo.',img:__I[0]},
@@ -41,7 +41,7 @@ const TRACO_DEFAULT={
   {name:'Luana',role:'Realismo preto e cinzento',bio:'Retratos e floral com luz, sombra e presença.',img:__I[2]},
   {name:'Mário',role:'Cover-up · floral',bio:'Transforma peças antigas em histórias novas.',img:__I[3]}
  ],
- gallery:[__I[19],__I[20],__I[21],__I[22],__I[23],__I[24],__I[25],__I[26]],
+ gallery:[__I[18],__I[19],__I[20],__I[21],__I[22],__I[23],__I[24],__I[25]],
  bookings:[], clients:[], chat:[]
 };
 function tracoLoad(){

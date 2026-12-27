@@ -19,7 +19,8 @@ header.solid{background:rgba(23,16,12,.88);backdrop-filter:blur(14px);padding:11
 .pill:active,.pill:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 /* HERO limpo, cola na secção seguinte */
 #hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--ink)}
-#hero video,#hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+#hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;animation:heroZoom 14s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.06) translateY(-8px)}}
 #hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,16,12,.42),transparent 30%,transparent 58%,rgba(23,16,12,.88) 92%,var(--ink) 100%)}
 .hero-in{position:absolute;left:22px;right:22px;bottom:44px;z-index:2}
 .hero-in h1{font-family:Marcellus,serif;font-size:clamp(38px,11vw,54px);line-height:1.04;letter-spacing:.02em;animation:rise 1s .15s both}
@@ -32,13 +33,13 @@ header.solid{background:rgba(23,16,12,.88);backdrop-filter:blur(14px);padding:11
 @keyframes drip{0%{transform:translateY(-24px)}100%{transform:translateY(66px)}}
 /* faixa criativa colada ao hero: vídeos + fotos únicos, arcos desencontrados */
 .marquee{overflow:hidden;background:linear-gradient(180deg,var(--ink),#1e130d 55%,var(--ink));padding:14px 0 2px}
-.mq-track{display:flex;gap:14px;width:max-content;align-items:flex-start;padding:0 7px;animation:mq 58s linear infinite}
+.mq-track{display:flex;gap:14px;width:max-content;align-items:center;padding:6px 7px;animation:mq 46s linear infinite;will-change:transform}
 .mq-item{position:relative;flex:0 0 auto;overflow:hidden;border:1px solid rgba(201,163,92,.45);box-shadow:0 18px 38px rgba(0,0,0,.5)}
 .mq-item img,.mq-item video{width:100%;height:100%;object-fit:cover}
-.mq-item.vid{width:168px;height:252px;border-radius:90px 90px 22px 22px}
-.mq-item.tall{width:150px;height:226px;border-radius:22px;margin-top:26px}
-.mq-item.arch{width:158px;height:238px;border-radius:80px 80px 22px 22px;margin-top:10px}
-.mq-item.round{width:146px;height:210px;border-radius:50% 50% 22px 22px/38% 38% 22px 22px;margin-top:34px}
+.mq-item.vid{width:196px;height:196px;border-radius:24px;margin-top:0}
+.mq-item.tall{width:196px;height:196px;border-radius:24px;margin-top:0}
+.mq-item.arch{width:196px;height:196px;border-radius:24px;margin-top:0}
+.mq-item.round{width:196px;height:196px;border-radius:24px;margin-top:0}
 .mq-item .tag{position:absolute;left:12px;bottom:12px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--cream);background:rgba(23,16,12,.55);backdrop-filter:blur(6px);border:1px solid rgba(247,239,228,.35);border-radius:999px;padding:6px 11px}
 .mq-item .play{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(23,16,12,.55);border:1px solid rgba(232,207,154,.7);color:var(--gold2);display:grid;place-items:center;font-size:11px}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -54,9 +55,10 @@ section{padding:64px 0 8px;position:relative;overflow-x:clip}main{overflow-x:cli
 .rv.l{transform:translateX(-46px)}.rv.r{transform:translateX(46px)}.rv.z{transform:scale(.94)}
 .rv.in{opacity:1;transform:none}
 /* estilos: cartões em deslize */
-.rail{display:flex;gap:16px;overflow-x:auto;padding:6px 22px 26px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail-wrap{overflow:hidden}.rail{display:flex;gap:16px;width:max-content;padding:6px 22px 26px;animation:railMove 42s linear infinite;will-change:transform}
+@keyframes railMove{to{transform:translateX(-50%)}}
 .rail::-webkit-scrollbar{display:none}
-.card{flex:0 0 74%;scroll-snap-align:center;border-radius:26px;overflow:hidden;position:relative;text-align:left;background:var(--ink2);box-shadow:0 24px 50px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card{flex:0 0 288px;border-radius:26px;overflow:hidden;position:relative;text-align:left;background:var(--ink2);box-shadow:0 24px 50px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .card:active{transform:translateY(4px) scale(.985)}
 .card img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .card .cap{position:absolute;left:0;right:0;bottom:0;padding:52px 20px 18px;background:linear-gradient(180deg,transparent,rgba(18,11,8,.92))}
@@ -139,6 +141,17 @@ footer a{color:var(--gold2)}
 #light img{max-height:100%;border-radius:18px;transition:opacity .35s,transform .35s}
 #light .bar{display:flex;justify-content:space-between;align-items:center;padding:16px 22px 34px;color:var(--mut);letter-spacing:.2em}
 #light .bar button{font-size:26px;padding:6px 16px;color:var(--cream)}
+.rv{transition-duration:1s}.sec-head h2,.artist h3,.card h3{animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.card img,.artist img,.wall img,.space img,.mq-item img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover img,.artist:hover img,.wall button:hover img,.space:hover img{transform:scale(1.045)}
+.mq-item{animation:bob 5.5s ease-in-out infinite}.mq-item:nth-child(even){animation-delay:-2.7s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-7px) rotate(.4deg)}}
+.bigvid video,.mini-vid video{animation:vidZoom 16s ease-in-out infinite alternate}
+@keyframes vidZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.panel,.artist,.info{transition:transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .8s}
+.panel:hover,.artist:hover{transform:translateY(-4px);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+footer .big{animation:floaty 8s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style></head><body>
 <div id="progress"></div>
@@ -160,8 +173,7 @@ footer a{color:var(--gold2)}
 
 <main>
 <section id="hero" style="padding:0">
-<img class="poster" id="heroPoster" alt="Tatuagem a cores em pele negra">
-<video id="heroVideo" autoplay muted loop playsinline preload="auto"></video>
+<img class="poster" id="heroPoster" alt="Braço com linha fina ondulada">
 <div class="shade"></div>
 <div class="hero-in"><h1 id="heroWord">Arte na <em>pele.</em></h1>
 <a class="cta" href="#marcar" id="heroCta">Marcar sessão</a></div>
@@ -173,7 +185,7 @@ footer a{color:var(--gold2)}
 
 <section id="estilos">
 <div class="sec-head rv"><small>01 · Preços desde</small><h2 id="stylesTitle">Estilos</h2><p id="stylesSub"></p></div>
-<div class="rail" id="rail"></div><div class="dots" id="dots"></div>
+<div class="rail-wrap"><div class="rail" id="rail"></div></div><div class="dots" id="dots"></div>
 <p class="note" style="padding:10px 22px 0" id="pricesNote"></p>
 </section>
 
@@ -223,6 +235,11 @@ footer a{color:var(--gold2)}
 <div class="chat-row"><input id="chatInput" placeholder="Escreve aqui…" aria-label="Mensagem"><button id="chatSend" type="button">Enviar</button></div>
 </div>
 </section>
+<div class="bigvid rv z" id="finalVideoWrap">
+<video id="heroVideo" autoplay muted loop playsinline preload="metadata"></video>
+<div class="shade"></div>
+<blockquote>Arte na pele.<cite>TRAÇO · Tinta preta</cite></blockquote>
+</div>
 </main>
 
 <footer>
@@ -238,7 +255,7 @@ footer a{color:var(--gold2)}
 <div class="bar"><button id="lightPrev" aria-label="Anterior">‹</button><span id="lightCount"></span><button id="lightNext" aria-label="Seguinte">›</button></div>
 </div>
 
-<script src="vid-heroVideo-1.js"></script><script src="vid-heroVideo-2.js"></script><script src="vid-heroVideo-3.js"></script><script src="vid-heroVideo-4.js"></script><script src="vid-heroVideo-5.js"></script><script src="vid-video2-1.js"></script><script src="vid-video2-2.js"></script><script src="vid-video3-1.js"></script><script src="vid-video3-2.js"></script><script src="vid-video3-3.js"></script><script src="vid-stripVideo1-1.js"></script><script src="vid-stripVideo1-2.js"></script><script src="vid-stripVideo2-1.js"></script><script src="vid-stripVideo2-2.js"></script><script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="imagens-5.js"></script><script src="imagens-6.js"></script><script src="imagens-7.js"></script><script src="imagens-8.js"></script><script src="imagens-9.js"></script><script src="data.js"></script>
+<script src="vid-heroVideo-1.js"></script><script src="vid-heroVideo-2.js"></script><script src="vid-heroVideo-3.js"></script><script src="vid-video2-1.js"></script><script src="vid-video2-2.js"></script><script src="vid-video2-3.js"></script><script src="vid-video3-1.js"></script><script src="vid-video3-2.js"></script><script src="vid-video3-3.js"></script><script src="vid-stripVideo1-1.js"></script><script src="vid-stripVideo1-2.js"></script><script src="vid-stripVideo1-3.js"></script><script src="vid-stripVideo2-1.js"></script><script src="vid-stripVideo2-2.js"></script><script src="vid-stripVideo2-3.js"></script><script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="imagens-5.js"></script><script src="imagens-6.js"></script><script src="imagens-7.js"></script><script src="imagens-8.js"></script><script src="imagens-9.js"></script><script src="data.js"></script>
 <script>
 const D=tracoLoad(),$=id=>document.getElementById(id);
 const pad=i=>String(i+1).padStart(2,'0');
@@ -246,10 +263,10 @@ if(D.logo)$('logoBox').innerHTML='<img src="'+D.logo+'" alt="'+esc(D.brand)+'">'
 $('heroWord').innerHTML=esc(D.heroWord).replace(/pele\.?$/i,'<em>pele.</em>');
 $('heroCta').textContent=D.heroCta;
 $('heroPoster').src=D.heroPoster||D.heroImages[0];
-const hv=$('heroVideo');hv.poster=D.heroPoster||'';if(D.heroVideo)hv.src=D.heroVideo;
+const hv=$('heroVideo');if(D.heroVideo)hv.src=D.heroVideo;
 $('video2').poster=D.video2Poster||'';if(D.video2)$('video2').src=D.video2;
 $('video3').poster=D.video3Poster||'';if(D.video3)$('video3').src=D.video3;
-$('menuImg').src=D.menuImage;$('spaceImg').src=D.spaceImage;$('bookingImg').src=D.bookingImage;
+$('lightImg').src=D.gallery[0];$('menuImg').src=D.menuImage;$('spaceImg').src=D.spaceImage;$('bookingImg').src=D.bookingImage;
 $('stylesTitle').textContent=D.stylesTitle;$('stylesSub').textContent=D.stylesSub;$('pricesNote').textContent=D.pricesNote;
 $('artistsTitle').textContent=D.artistsTitle;$('artistsSub').textContent=D.artistsSub;
 $('galleryTitle').textContent=D.galleryTitle;$('gallerySub').textContent=D.gallerySub;
@@ -267,22 +284,22 @@ $('footGrid').innerHTML=esc(D.hours)+' · '+esc(D.address)+'<br><a href="https:/
 /* faixa criativa: vídeos + fotos únicos (sem repetir galeria/estilos) */
 const mqItems=[
  {t:'vid',src:D.stripVideo1,poster:D.stripVideo1Poster,tag:'Blackwork'},
- {t:'tall',src:D.stripImages[0],tag:'Geométrico'},
- {t:'arch',src:D.stripImages[1],tag:'Fine line'},
+ {t:'tall',src:D.stripImages[0],tag:'Peça grande'},
+ {t:'arch',src:D.stripImages[1],tag:'Retrato'},
  {t:'vid',src:D.stripVideo2,poster:D.stripVideo2Poster,tag:'Floral preto'},
- {t:'round',src:D.stripImages[2],tag:'Ornamental'},
- {t:'tall',src:D.stripImages[3],tag:'Peça grande'},
- {t:'arch',src:D.stripImages[4],tag:'Retrato'}];
+ {t:'round',src:D.stripImages[2],tag:'Realismo'},
+ {t:'tall',src:D.stripImages[3],tag:'Costas'},
+ {t:'arch',src:D.stripImages[4],tag:'Floral preto'}];
 const mqHtml=mqItems.map(m=>m.t==='vid'
  ?'<div class="mq-item vid"><video src="'+m.src+'" poster="'+(m.poster||'')+'" autoplay muted loop playsinline preload="metadata"></video><span class="play">▶</span><span class="tag">'+esc(m.tag)+'</span></div>'
  :'<div class="mq-item '+m.t+'"><img src="'+m.src+'" alt="'+esc(m.tag)+'"><span class="tag">'+esc(m.tag)+'</span></div>').join('');
 $('mqTrack').innerHTML=mqHtml+mqHtml;
 $('mqWords').innerHTML='<span>'+esc(D.marquee.repeat(3))+'</span><span>'+esc(D.marquee.repeat(3))+'</span>';
 /* estilos */
-$('rail').innerHTML=D.styles.map((s,i)=>'<button class="card rv '+(i%2?'r':'l')+'" data-style="'+i+'"><img src="'+s.img+'" alt="'+esc(s.name)+'"><span class="num">'+pad(i)+'</span><span class="cap"><h3>'+esc(s.name)+'</h3><span class="price">desde '+mt(s.price)+'</span></span></button>').join('');
+const railHtml=D.styles.map((s,i)=>'<button class="card" data-style="'+i+'"><img src="'+s.img+'" alt="'+esc(s.name)+'"><span class="num">'+pad(i)+'</span><span class="cap"><h3>'+esc(s.name)+'</h3><span class="price">desde '+mt(s.price)+'</span></span></button>').join('');
+$('rail').innerHTML=railHtml+railHtml;
 $('dots').innerHTML=D.styles.map((_,i)=>'<i class="'+(i===0?'on':'')+'"></i>').join('');
-$('rail').addEventListener('scroll',()=>{const r=$('rail'),i=Math.round(r.scrollLeft/(r.scrollWidth/D.styles.length));
- document.querySelectorAll('#dots i').forEach((d,j)=>d.classList.toggle('on',j===Math.min(i,D.styles.length-1)))},{passive:true});
+let dotI=0;setInterval(()=>{dotI=(dotI+1)%D.styles.length;document.querySelectorAll('#dots i').forEach((d,j)=>d.classList.toggle('on',j===dotI))},3500);
 function openStyle(i){const s=D.styles[i],dep=s.price*D.depositPercent/100;
  $('styleSheet').innerHTML='<button class="x" id="styleClose" aria-label="Fechar">×</button><img src="'+s.img+'" alt="'+esc(s.name)+'"><div class="in"><h3>'+esc(s.name)+'</h3><div class="price">desde '+mt(s.price)+'</div><p>'+esc(s.desc)+'</p><p style="margin-top:12px">Sinal de '+D.depositPercent+'%: <b style="color:var(--gold2)">'+mt(dep)+'</b> · taxa de marcação '+mt(D.bookingFee)+'</p><a class="cta" href="#marcar" id="sheetBook">Marcar este estilo</a></div>';
  $('styleModal').classList.add('open');document.body.style.overflow='hidden';
