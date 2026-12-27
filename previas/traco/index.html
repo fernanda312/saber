@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TRAÇO — Tatuagem premium</title>
-<meta name="description" content="Estúdio de tatuagem premium. Fine line, cor, realismo e ornamental. Arte na pele, para sempre.">
+<meta name="description" content="Estúdio de tatuagem premium. Fine line, tinta preta, realismo e ornamental. Arte na pele, para sempre.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -30,10 +30,17 @@ header.solid{background:rgba(23,16,12,.88);backdrop-filter:blur(14px);padding:11
 .scroll-hint{position:absolute;right:22px;bottom:48px;z-index:2;width:1px;height:64px;background:rgba(247,239,228,.3);overflow:hidden}
 .scroll-hint i{display:block;width:100%;height:22px;background:var(--gold2);animation:drip 1.8s ease-in-out infinite}
 @keyframes drip{0%{transform:translateY(-24px)}100%{transform:translateY(66px)}}
-/* faixa de fotos em movimento — colada ao hero, sem buraco */
-.marquee{overflow:hidden;background:var(--ink);padding:6px 0 0}
-.mq-track{display:flex;gap:10px;width:max-content;animation:mq 34s linear infinite}
-.mq-track img{width:150px;height:190px;object-fit:cover;border-radius:16px}
+/* faixa criativa colada ao hero: vídeos + fotos únicos, arcos desencontrados */
+.marquee{overflow:hidden;background:linear-gradient(180deg,var(--ink),#1e130d 55%,var(--ink));padding:14px 0 2px}
+.mq-track{display:flex;gap:14px;width:max-content;align-items:flex-start;padding:0 7px;animation:mq 58s linear infinite}
+.mq-item{position:relative;flex:0 0 auto;overflow:hidden;border:1px solid rgba(201,163,92,.45);box-shadow:0 18px 38px rgba(0,0,0,.5)}
+.mq-item img,.mq-item video{width:100%;height:100%;object-fit:cover}
+.mq-item.vid{width:168px;height:252px;border-radius:90px 90px 22px 22px}
+.mq-item.tall{width:150px;height:226px;border-radius:22px;margin-top:26px}
+.mq-item.arch{width:158px;height:238px;border-radius:80px 80px 22px 22px;margin-top:10px}
+.mq-item.round{width:146px;height:210px;border-radius:50% 50% 22px 22px/38% 38% 22px 22px;margin-top:34px}
+.mq-item .tag{position:absolute;left:12px;bottom:12px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--cream);background:rgba(23,16,12,.55);backdrop-filter:blur(6px);border:1px solid rgba(247,239,228,.35);border-radius:999px;padding:6px 11px}
+.mq-item .play{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(23,16,12,.55);border:1px solid rgba(232,207,154,.7);color:var(--gold2);display:grid;place-items:center;font-size:11px}
 @keyframes mq{to{transform:translateX(-50%)}}
 .mq-words{overflow:hidden;border-top:1px solid rgba(201,163,92,.3);border-bottom:1px solid rgba(201,163,92,.3);margin-top:18px;padding:12px 0}
 .mq-words div{display:flex;width:max-content;animation:mq 26s linear infinite reverse;font-family:Marcellus,serif;letter-spacing:.3em;font-size:14px;color:var(--gold2);white-space:nowrap}
@@ -231,7 +238,7 @@ footer a{color:var(--gold2)}
 <div class="bar"><button id="lightPrev" aria-label="Anterior">‹</button><span id="lightCount"></span><button id="lightNext" aria-label="Seguinte">›</button></div>
 </div>
 
-<script src="vid-heroVideo-1.js"></script><script src="vid-video2-1.js"></script><script src="vid-video3-1.js"></script><script src="vid-video3-2.js"></script><script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="data.js"></script>
+<script src="vid-heroVideo-1.js"></script><script src="vid-heroVideo-2.js"></script><script src="vid-heroVideo-3.js"></script><script src="vid-heroVideo-4.js"></script><script src="vid-heroVideo-5.js"></script><script src="vid-video2-1.js"></script><script src="vid-video2-2.js"></script><script src="vid-video3-1.js"></script><script src="vid-video3-2.js"></script><script src="vid-video3-3.js"></script><script src="vid-stripVideo1-1.js"></script><script src="vid-stripVideo1-2.js"></script><script src="vid-stripVideo2-1.js"></script><script src="vid-stripVideo2-2.js"></script><script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="imagens-5.js"></script><script src="imagens-6.js"></script><script src="imagens-7.js"></script><script src="imagens-8.js"></script><script src="imagens-9.js"></script><script src="data.js"></script>
 <script>
 const D=tracoLoad(),$=id=>document.getElementById(id);
 const pad=i=>String(i+1).padStart(2,'0');
@@ -257,9 +264,19 @@ $('infoGrid').innerHTML='<div><small>Horário</small><p>'+esc(D.hours)+'<br>'+es
  +'<div><small>Contacto</small><p>'+esc(D.phoneDisplay)+'<br>'+esc(D.email)+'</p></div>'
  +'<div><small>Instagram</small><p>'+esc(D.instagram)+'</p></div>';
 $('footGrid').innerHTML=esc(D.hours)+' · '+esc(D.address)+'<br><a href="https://wa.me/'+esc(D.whatsapp)+'">'+esc(D.phoneDisplay)+'</a> · '+esc(D.instagram);
-/* faixa de fotos */
-const mq=D.gallery.concat(D.styles.map(s=>s.img));
-$('mqTrack').innerHTML=mq.concat(mq).map(g=>'<img src="'+g+'" alt="">').join('');
+/* faixa criativa: vídeos + fotos únicos (sem repetir galeria/estilos) */
+const mqItems=[
+ {t:'vid',src:D.stripVideo1,poster:D.stripVideo1Poster,tag:'Blackwork'},
+ {t:'tall',src:D.stripImages[0],tag:'Geométrico'},
+ {t:'arch',src:D.stripImages[1],tag:'Fine line'},
+ {t:'vid',src:D.stripVideo2,poster:D.stripVideo2Poster,tag:'Floral preto'},
+ {t:'round',src:D.stripImages[2],tag:'Ornamental'},
+ {t:'tall',src:D.stripImages[3],tag:'Peça grande'},
+ {t:'arch',src:D.stripImages[4],tag:'Retrato'}];
+const mqHtml=mqItems.map(m=>m.t==='vid'
+ ?'<div class="mq-item vid"><video src="'+m.src+'" poster="'+(m.poster||'')+'" autoplay muted loop playsinline preload="metadata"></video><span class="play">▶</span><span class="tag">'+esc(m.tag)+'</span></div>'
+ :'<div class="mq-item '+m.t+'"><img src="'+m.src+'" alt="'+esc(m.tag)+'"><span class="tag">'+esc(m.tag)+'</span></div>').join('');
+$('mqTrack').innerHTML=mqHtml+mqHtml;
 $('mqWords').innerHTML='<span>'+esc(D.marquee.repeat(3))+'</span><span>'+esc(D.marquee.repeat(3))+'</span>';
 /* estilos */
 $('rail').innerHTML=D.styles.map((s,i)=>'<button class="card rv '+(i%2?'r':'l')+'" data-style="'+i+'"><img src="'+s.img+'" alt="'+esc(s.name)+'"><span class="num">'+pad(i)+'</span><span class="cap"><h3>'+esc(s.name)+'</h3><span class="price">desde '+mt(s.price)+'</span></span></button>').join('');
