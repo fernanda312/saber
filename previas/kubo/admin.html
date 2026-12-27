@@ -69,9 +69,22 @@ img[src^="asset:"]{opacity:0}</style></head><body>
 <div class="savebar"><div class="savebar-in"><span id="saveHint">As alterações só entram no site depois de guardar.</span>
 <button class="btn green" id="saveBtn">Guardar alterações ✓</button></div></div>
 <div class="toast" id="toast"></div>
-<script src="data.js"></script>
+<div id="loginGate" style="position:fixed;inset:0;z-index:99;background:#000;display:none;place-items:center;padding:22px">
+<form id="loginForm" style="width:100%;max-width:360px;background:#111;border:1.5px solid #262626;border-radius:24px;padding:28px 24px">
+<div class="logo" id="loginBrand">kubo<i>.</i></div>
+<p style="color:#c8c8c8;font-weight:700;margin:8px 0 18px">Escreva a senha para entrar no admin.</p>
+<div class="field"><label>Senha</label><input type="password" id="loginPass" autocomplete="current-password" required></div>
+<p id="loginErr" style="color:#ff8fab;font-weight:800;margin-top:10px;display:none">Senha errada. Tente outra vez.</p>
+<button class="btn green" style="width:100%;margin-top:18px;justify-content:center">Entrar</button>
+<p style="margin-top:14px"><a href="index.html" style="color:#d98aa9;font-weight:800">← Ver o site</a></p>
+</form></div>
+
+<script src="data.js?v=12"></script>
 <script>
 let D=kuboLoad();const $=id=>document.getElementById(id);
+/* login do admin (senha editável em Loja; prévia: admin123) */
+if(sessionStorage.getItem("kubo_admin")!=="1"){$("loginGate").style.display="grid";document.body.style.overflow="hidden";$("loginBrand").textContent=D.logoText;
+ $("loginForm").onsubmit=e=>{e.preventDefault();if($("loginPass").value===(D.adminPass||"admin123")){sessionStorage.setItem("kubo_admin","1");$("loginGate").remove();document.body.style.overflow=""}else{$("loginErr").style.display="block";$("loginPass").select()}}}
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),2600)}
 $("logoTop").innerHTML=esc(D.logoText)+"<i>.</i>";
@@ -83,16 +96,16 @@ window.go=id=>{collect();cur=id;renderTabs();render()};
 function F(label,path,val,opts={}){const t=opts.area?`<textarea data-path="${path}" ${opts.rows?`rows="${opts.rows}"`:""}>${esc(val)}</textarea>`
  :`<input data-path="${path}" type="${opts.type||"text"}" value="${esc(val)}">`;
  return `<div class="field"><label>${label}</label>${t}</div>`}
-function IMG(label,path,val){return `<div class="imgrow"><img class="thumb" src="${esc(val)}" alt="">
+function IMG(label,path,val){return `<div class="imgrow">${val?`<img class="thumb" src="${esc(val)}" alt="">`:`<div class="thumb" style="display:grid;place-items:center;color:#c8c8c8;font-weight:800;font-size:12px;text-align:center;background:#1a1a1a">Sem foto</div>`}
  <div class="field"><label>${label} (ficheiro)</label><input type="file" accept="image/*" data-img="${path}"></div></div>`}
-function VID(label,path){return `<div class="field"><label>${label} (ficheiro de vídeo)</label><input type="file" accept="video/*" data-img="${path}"></div>`}
+function VID(label,path){return `<div class="field"><label>${label} (ficheiro de vídeo)</label><input type="file" accept="video/*" data-vid="${path}"></div>`}
 function lines(arr){return (arr||[]).join("\n")}
 function render(){const m=$("main");let h="";
  if(cur==="loja"){h=`<div class="card"><h2>Loja e contactos</h2><p class="hint">Nome, contactos e taxa de entrega que aparecem no site.</p><div class="grid">
   <div class="grid2">${F("Nome da loja","logoText",D.logoText)}${F("Taxa de entrega (MT)","delivery",D.delivery,{type:"number"})}</div>
   ${IMG("Logótipo (opcional — sem ficheiro usa o nome)", "logoImg", D.logoImg||D.heroImgs[0])}
   <div class="grid2">${F("WhatsApp","whatsapp",D.whatsapp)}${F("Email","email",D.email)}</div>
-  ${F("Zona de entrega","zone",D.zone)}${F("Barra do topo","announce",D.announce)}</div></div>`}
+  ${F("Zona de entrega","zone",D.zone)}${F("Barra do topo","announce",D.announce)}${F("Senha do admin","adminPass",D.adminPass||"admin123")}</div></div>`}
  if(cur==="hero"){h=`<div class="card"><h2>Ecrã inicial</h2><p class="hint">Foto grande, título curto e os três sinais de confiança.</p><div class="grid">
   ${F("Linha pequena (eyebrow)","heroEyebrow",D.heroEyebrow)}
   ${F("Título","heroTitle",D.heroTitle,{area:1,rows:2})}
@@ -194,7 +207,10 @@ function fileToData(file,cb){const r=new FileReader();r.onload=()=>{const im=new
  im.src=r.result};r.readAsDataURL(file)}
 function bindImgs(){document.querySelectorAll("[data-img]").forEach(inp=>inp.onchange=()=>{
  if(!inp.files[0])return;const path=inp.dataset.img;
- fileToData(inp.files[0],src=>{collect();setPath(D,path,src);render();toast("Foto trocada — guarde para publicar")})})}
+ fileToData(inp.files[0],src=>{collect();setPath(D,path,src);render();toast("Foto trocada — guarde para publicar")})});
+ document.querySelectorAll("[data-vid]").forEach(inp=>inp.onchange=()=>{
+ if(!inp.files[0])return;const path=inp.dataset.vid;const r=new FileReader();
+ r.onload=()=>{collect();setPath(D,path,r.result);render();toast("Vídeo trocado — guarde para publicar")};r.readAsDataURL(inp.files[0])})}
 window.addKit=()=>{collect();const id=Math.max(0,...D.kits.map(k=>k.id))+1;
  D.kits.push({id,name:"Kit Novo",age:"0–3 meses",min:0,max:3,price:2500,img:D.heroImgs[0],color:"#dce9d6",desc:"Descreva este kit.",items:["Brinquedo de madeira","Livro","Guia dos pais"]});
  render();toast("Kit adicionado — preencha e guarde")};
@@ -209,7 +225,7 @@ window.delOrder=i=>{const o=kuboList("kubo_orders");o.splice(i,1);kuboSetList("k
 window.delClient=i=>{const c=kuboList("kubo_clients");c.splice(i,1);kuboSetList("kubo_clients",c);render()};
 window.delMsg=i=>{const c=kuboList("kubo_chat");c.splice(i,1);kuboSetList("kubo_chat",c);render()};
 window.saveReply=i=>{const c=kuboList("kubo_chat");c[i].reply=$("reply-"+i).value;kuboSetList("kubo_chat",c);toast("Resposta guardada ✓")};
-$("saveBtn").onclick=()=>{collect();kuboSave(D);$("logoTop").innerHTML=esc(D.logoText)+"<i>.</i>";
+$("saveBtn").onclick=()=>{collect();if(!kuboSave(D))return;$("logoTop").innerHTML=esc(D.logoText)+"<i>.</i>";
  toast("Guardado ✓ O site já mostra as alterações.");renderTabs();render()};
 renderTabs();render();
 </script><script>(function(){window.__A=window.__A||{};
@@ -223,4 +239,4 @@ function fix(){fixEl(document.documentElement)}
 window.__fixAssets=fix;fix();
 new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(fixEl)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','poster']});
 var n=0;var iv=setInterval(function(){fix();if(++n>40)clearInterval(iv)},500);})();</script>
-<script defer src="a1.js"></script><script defer src="a2.js"></script><script defer src="a3.js"></script><script defer src="a4.js"></script><script defer src="a5.js"></script><script defer src="a6.js"></script><script defer src="a7.js"></script><script defer src="a8.js"></script><script defer src="a9.js"></script><script defer src="a10.js"></script><script defer src="a11.js"></script></body></html>
+<script defer src="a1.js?v=12"></script><script defer src="a2.js?v=12"></script><script defer src="a3.js?v=12"></script><script defer src="a4.js?v=12"></script><script defer src="a5.js?v=12"></script><script defer src="a6.js?v=12"></script><script defer src="a7.js?v=12"></script><script defer src="a8.js?v=12"></script><script defer src="a9.js?v=12"></script><script defer src="a10.js?v=12"></script><script defer src="a11.js?v=12"></script></body></html>

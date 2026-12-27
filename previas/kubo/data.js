@@ -1,5 +1,5 @@
 const KUBO_DEFAULT={
- logoText:"kubo", logoImg:"",
+ logoText:"kubo", logoImg:"", adminPass:"admin123",
  whatsapp:"+258 84 000 0000", email:"ola@kubo.exemplo", zone:"Entregas em todo o país",
  delivery:250,
  announce:"Kits por idade · entrega em todo o país",
@@ -56,8 +56,13 @@ const KUBO_DEFAULT={
   {q:"Os materiais são seguros?",a:"Madeira natural com acabamento suave e peças grandes para as idades mais novas, pensadas para mãos e bocas curiosas."}
  ]
 };
-function kuboLoad(){try{const s=localStorage.getItem("kubo_v8");if(s)return Object.assign({},JSON.parse(JSON.stringify(KUBO_DEFAULT)),JSON.parse(s))}catch(e){}return JSON.parse(JSON.stringify(KUBO_DEFAULT))}
-function kuboSave(d){localStorage.setItem("kubo_v8",JSON.stringify(d))}
+function kuboMerge(base,over){if(Array.isArray(over))return over;if(over&&typeof over==="object"){const o=Object.assign({},base);for(const k in over)o[k]=kuboMerge(base?base[k]:undefined,over[k]);return o}return over===undefined?base:over}
+function kuboDiff(val,def){if(JSON.stringify(val)===JSON.stringify(def))return undefined;
+ if(val&&def&&typeof val==="object"&&typeof def==="object"&&!Array.isArray(val)){const o={};for(const k in val){const d=kuboDiff(val[k],def[k]);if(d!==undefined)o[k]=d}return o}
+ return val}
+function kuboLoad(){try{const s=localStorage.getItem("kubo_v9");if(s)return kuboMerge(JSON.parse(JSON.stringify(KUBO_DEFAULT)),JSON.parse(s))}catch(e){}return JSON.parse(JSON.stringify(KUBO_DEFAULT))}
+/* Guarda só diferenças face ao padrão (quota do aparelho). */
+function kuboSave(d){try{localStorage.setItem("kubo_v9",JSON.stringify(kuboDiff(d,KUBO_DEFAULT)||{}));return true}catch(e){alert("Espaço cheio no aparelho. Usa fotos/vídeos mais leves.");return false}}
 function kuboList(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}}
 function kuboSetList(k,v){localStorage.setItem(k,JSON.stringify(v))}
 const mt=n=>String(Math.round(Number(n||0))).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" MT";

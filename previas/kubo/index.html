@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KUBO — Kits por idade</title><script src="data.js"></script>
+<title>KUBO — Kits por idade</title><script src="data.js?v=12"></script>
 <style>
 @font-face{font-family:Jakarta;src:url(asset:18);font-weight:400}
 @font-face{font-family:Jakarta;src:url(asset:19);font-weight:500}
@@ -492,7 +492,7 @@ function openDetail(id){const k=[...D.kits,...(D.toys||[])].find(x=>x.id===id);i
  bindAdds($("detailBody"));openSheet("detailWrap")}
 function addToCart(id){const line=cart.find(c=>c.id===id);
  if(line)line.qty++;else cart.push({id,qty:1});
- saveCart();closeSheets();toast("Adicionado ao cesto ✓");renderCart()}
+ saveCart();renderCart();openSheet("cartWrap");toast("Adicionado ao cesto ✓")}
 function bindAdds(root){root.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addToCart(+b.dataset.add));
  root.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openDetail(+b.dataset.open))}
 bindAdds(document);
@@ -553,4 +553,4 @@ function fix(){fixEl(document.documentElement)}
 window.__fixAssets=fix;fix();
 new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(fixEl)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','poster']});
 var n=0;var iv=setInterval(function(){fix();if(++n>40)clearInterval(iv)},500);})();</script>
-<script defer src="a1.js"></script><script defer src="a2.js"></script><script defer src="a3.js"></script><script defer src="a4.js"></script><script defer src="a5.js"></script><script defer src="a6.js"></script><script defer src="a7.js"></script><script defer src="a8.js"></script><script defer src="a9.js"></script><script defer src="a10.js"></script><script defer src="a11.js"></script></body></html>
+<script defer src="a1.js?v=12"></script><script defer src="a2.js?v=12"></script><script defer src="a3.js?v=12"></script><script defer src="a4.js?v=12"></script><script defer src="a5.js?v=12"></script><script defer src="a6.js?v=12"></script><script defer src="a7.js?v=12"></script><script defer src="a8.js?v=12"></script><script defer src="a9.js?v=12"></script><script defer src="a10.js?v=12"></script><script defer src="a11.js?v=12"></script></body></html>
