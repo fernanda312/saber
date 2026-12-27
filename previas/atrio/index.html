@@ -2,558 +2,187 @@
 <html lang="pt"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ÁTRIO — clube de trabalho</title>
-<meta name="description" content="ÁTRIO — clube de trabalho e vida social para criativos em Moçambique. Salão, galeria, atelier e estúdios privados.">
+<meta name="description" content="ÁTRIO — clube de trabalho e vida social para criativos em Moçambique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--papel:#ece5d8;--papel2:#e2d9c6;--tinta:#16130e;--barro:#b5502a;--verde:#22392e;--linha:1px solid #16130e}
-*{margin:0;padding:0;box-sizing:border-box;border-radius:0!important}
+:root{--b:#fff;--p:#000}
+*{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:Archivo,system-ui,sans-serif;background:var(--papel);color:var(--tinta);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:Inter,system-ui,sans-serif;background:var(--b);color:var(--p);overflow-x:hidden;font-weight:300}
 img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit;text-decoration:none}
-.mono{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-::selection{background:var(--barro);color:var(--papel)}
-header{position:fixed;inset:0 0 auto 0;z-index:60;background:var(--papel);border-bottom:var(--linha)}
-.barra{display:flex;align-items:stretch;justify-content:space-between;height:52px}
-.marca{display:flex;align-items:center;gap:10px;padding:0 16px;font-weight:900;letter-spacing:.22em;font-size:17px}
-.marca img{width:auto;height:30px;object-fit:contain}
-.marca small{white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:.65}
-nav.topo{display:none}
-.barra .acoes{display:flex}
-.barra button,.barra a.cta{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:none;border:0;border-left:var(--linha);padding:0 13px;cursor:pointer;white-space:nowrap;color:var(--tinta);display:flex;align-items:center}
-.barra a.cta{background:var(--tinta);color:var(--papel)}
-.barra button:hover{background:var(--papel2)}
-.barra a.cta:hover{background:var(--barro)}
-#menu{position:fixed;inset:0;z-index:70;background:var(--verde);color:var(--papel);transform:translateY(-102%);transition:transform .55s cubic-bezier(.76,0,.24,1);display:flex;flex-direction:column}
-#menu.aberto{transform:none}
-#menu .cab{display:flex;justify-content:space-between;align-items:center;height:52px;border-bottom:1px solid #ece5d855;padding:0 16px}
-#menu .cab button{background:none;border:0;color:var(--papel);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;cursor:pointer;text-transform:uppercase}
-#menu nav{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 20px}
-#menu nav a{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px solid #ece5d833;font-weight:800;text-transform:uppercase;font-size:clamp(26px,7.4vw,44px);letter-spacing:-.01em;line-height:1;opacity:0;transform:translateY(18px);transition:.45s}
-#menu.aberto nav a{opacity:1;transform:none}
-#menu nav a .n{font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:11px;color:#e08a5f}
-#menu nav a .pontos{flex:1;border-bottom:2px dotted #ece5d866;transform:translateY(-6px)}
-#menu nav a .pg{font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:11px;opacity:.7}
-#menu nav a:hover{color:#e8b48f;padding-left:8px}
-#menu .tira{display:grid;grid-template-columns:repeat(3,1fr);height:104px;border-top:1px solid #ece5d855}
-#menu .tira div{overflow:hidden}
-#menu .tira div+div{border-left:1px solid #ece5d855}
-.hero{height:100svh;min-height:620px;padding:66px 14px 0;display:flex;flex-direction:column}
-.hero .meta{display:flex;flex-wrap:nowrap;white-space:nowrap;font-size:10px;justify-content:space-between;gap:10px;padding:8px 2px;border-top:var(--linha)}
-.hero .meta .dir{color:var(--barro)}
-.prancha{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--papel2)}
-.prancha figure{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
-.prancha figure.on{opacity:1}
-.prancha figure img{transform:scale(1.06);transition:transform 4.5s ease}
-.prancha figure.on img{transform:scale(1)}
-.prancha .selo{position:absolute;top:0;left:0;background:var(--barro);color:var(--papel);padding:7px 12px;z-index:3}
-.legenda{display:flex;white-space:nowrap;font-size:10px;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:var(--linha)}
-.legenda .dots{display:flex;gap:6px}
-.legenda .dots button{width:26px;height:3px;border:0;background:#16130e33;cursor:pointer;padding:0}
-.legenda .dots button.on{background:var(--barro)}
-.hero h1{font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.025em;font-size:clamp(48px,13.6vw,170px);white-space:nowrap;padding:14px 0 4px}
-.hero h1 .l2{display:flex;align-items:center;gap:.18em}
-.hero h1 .ast{color:var(--barro);font-size:.62em;animation:gira 9s linear infinite;display:inline-block}
-@keyframes gira{to{transform:rotate(360deg)}}
-.hero h1 .chip{flex:none;display:inline-block;width:1.05em;height:.62em;overflow:hidden;vertical-align:baseline;transform:translateY(.06em)}
-.hero .baixo{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;padding:10px 0 22px;border-top:var(--linha);margin-top:10px}
-.hero .baixo p{font-size:15px;line-height:1.45;max-width:34ch;font-weight:500}
-.botao{display:inline-flex;align-items:center;gap:10px;background:var(--tinta);color:var(--papel);padding:16px 22px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:var(--linha);cursor:pointer;transition:.25s;white-space:nowrap}
-.botao:hover{background:var(--barro);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--tinta)}
-.faixa{border-top:var(--linha);border-bottom:var(--linha);overflow:hidden;background:var(--papel);padding:10px 0}
-.faixa .corre{display:flex;width:max-content;animation:corre 22s linear infinite;font-weight:800;letter-spacing:.1em;font-size:14px;text-transform:uppercase;white-space:nowrap}
-@keyframes corre{to{transform:translateX(-50%)}}
-section{padding:64px 14px 10px}
-.cab-sec{display:flex;justify-content:space-between;align-items:baseline;border-top:3px solid var(--tinta);padding-top:12px;margin-bottom:26px;gap:12px}
-.cab-sec h2{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.92;font-size:clamp(34px,9.5vw,76px)}
-.cab-sec .mono{color:var(--barro);white-space:nowrap}
-.manifesto p.grande{font-size:clamp(26px,6.6vw,52px);font-weight:700;line-height:1.14;letter-spacing:-.015em;max-width:22ch}
-.manifesto p.grande em{font-style:normal;color:var(--barro)}
-.manifesto .fotos{display:grid;grid-template-columns:1.25fr .75fr;gap:12px;margin-top:30px}
-.manifesto .fotos figure{overflow:hidden}
-.manifesto .fotos .a{aspect-ratio:4/3}
-.manifesto .fotos .b{aspect-ratio:3/4.1;margin-top:44px}
-.manifesto .fotos span{display:block;height:100%}
-figcaption{padding:8px 2px 0}
-.planta{border:var(--linha);margin-bottom:14px;background:var(--papel);cursor:pointer;transition:.25s}
-.planta:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--tinta)}
-.planta .foto{aspect-ratio:16/10;overflow:hidden;position:relative}
-.planta .foto img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.planta:hover .foto img{transform:scale(1.05)}
-.planta .foto .num{position:absolute;top:0;left:0;background:var(--papel);border-right:var(--linha);border-bottom:var(--linha);padding:7px 12px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em}
-.planta .corpo{padding:16px;border-top:var(--linha);display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:start}
-.planta h3{font-size:26px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:1}
-.planta .preco{font-family:"IBM Plex Mono",monospace;font-size:13px;text-align:right}
-.planta .preco b{display:block;font-family:Archivo;font-size:22px;font-weight:900}
-.planta p{grid-column:1/-1;font-size:15px;line-height:1.5;opacity:.85}
-.planta .det{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.planta .det span{border:var(--linha);padding:5px 10px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
-.planta .abrir{grid-column:1/-1;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--barro);margin-top:6px}
-.tabela{border:var(--linha)}
-.tabela .cabecalho{display:grid;grid-template-columns:1fr auto;background:var(--tinta);color:var(--papel);padding:10px 16px}
-.escalao{border-top:var(--linha)}
-.escalao .linha{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;width:100%;background:none;border:0;padding:20px 16px;cursor:pointer;text-align:left;font-family:inherit;color:inherit;transition:background .2s}
-.escalao .linha:hover{background:var(--papel2)}
-.escalao .n{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--barro)}
-.escalao .nome{font-size:clamp(28px,8vw,52px);font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.02em;display:block}
-.escalao .acesso{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-top:4px;display:block}
-.escalao .valor{text-align:right}
-.escalao .valor b{font-size:clamp(20px,5.6vw,32px);font-weight:900;white-space:nowrap}
-.escalao .valor span{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
-.escalao .sinal{display:inline-block;font-size:16px;transition:transform .3s}
-.escalao.aberto .sinal{transform:rotate(45deg)}
-.escalao .painel{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.76,0,.24,1)}
-.escalao .dentro{display:grid;grid-template-columns:1fr;border-top:1px dashed #16130e66}
-.escalao .dentro .foto{aspect-ratio:16/9;overflow:hidden}
-.escalao .dentro .txt{padding:18px 16px 22px}
-.escalao .dentro p{font-size:16px;line-height:1.55;margin-bottom:14px}
-.escalao .dentro ul{list-style:none;margin-bottom:20px}
-.escalao .dentro li{padding:9px 0;border-top:1px solid #16130e2b;font-size:15px}
-.escalao .dentro li::before{content:"✳ ";color:var(--barro)}
-.escalao.dest .linha{background:var(--verde);color:var(--papel)}
-.escalao.dest .acesso,.escalao.dest .valor span{opacity:.75}
-.nota-planos{padding:14px 2px 0;font-size:14px;line-height:1.55}
-.nota-planos b{color:var(--barro)}
-.agenda{border-top:var(--linha)}
-.evento{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:18px 4px;border-bottom:var(--linha);cursor:pointer;transition:.2s;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font-family:inherit;color:inherit}
-.evento:hover{background:var(--papel2)}
-.evento .quando{text-align:center;border:var(--linha);padding:9px 0}
-.evento .quando b{display:block;font-size:17px;font-weight:900;letter-spacing:.06em}
-.evento .quando span{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em}
-.evento h3{font-size:21px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
-.evento p{font-size:14px;opacity:.8;margin-top:3px;line-height:1.4}
-.evento .preco{font-family:"IBM Plex Mono",monospace;font-size:12px;text-align:right;white-space:nowrap}
-.evento .preco b{display:block;font-family:Archivo;font-size:18px;font-weight:900}
-.evento .mini{grid-column:1/-1;display:none;grid-template-columns:120px 1fr;gap:14px;align-items:center}
-.evento.aberto .mini{display:grid}
-.evento .mini .foto{aspect-ratio:4/3;overflow:hidden;display:block}
-.evento .mini ul{list-style:none;font-size:14px;line-height:1.9}
-.evento .mini li::before{content:"✳ ";color:var(--barro)}
-.contactos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.contactos figure{position:relative;overflow:hidden;aspect-ratio:3/4;cursor:pointer;background:var(--tinta)}
-.contactos figure img{opacity:.94;transition:.5s}
-.contactos figure:hover img{opacity:1;transform:scale(1.06)}
-.contactos figcaption{position:absolute;left:0;bottom:0;background:var(--papel);padding:3px 8px;font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.12em}
-.contactos figure.larga{grid-column:span 2;aspect-ratio:auto}
-.vozes{border:var(--linha);padding:30px 20px;background:var(--verde);color:var(--papel);position:relative;overflow:hidden}
-.vozes .aspas{font-size:70px;font-weight:900;line-height:.6;color:#e08a5f}
-.vozes blockquote{font-size:clamp(24px,6.4vw,42px);font-weight:700;line-height:1.18;letter-spacing:-.01em;min-height:2.4em;transition:opacity .4s}
-.vozes .quem{margin-top:16px;opacity:.75}
-.vozes .setas{display:flex;margin-top:22px}
-.vozes .setas button{background:none;border:1px solid #ece5d888;color:var(--papel);width:52px;height:44px;font-size:18px;cursor:pointer}
-.vozes .setas button+button{border-left:0}
-.vozes .setas button:hover{background:var(--barro)}
-.registo{border:var(--linha);background:#f4eee1}
-.registo .topo{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:var(--linha);background:var(--papel2)}
-.registo form{padding:8px 16px 20px}
-.campo{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;border-bottom:1px dashed #16130e55;padding:13px 0}
-.campo label{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
-.campo input,.campo select,.campo textarea{border:0;background:transparent;font-family:Archivo;font-size:17px;font-weight:600;padding:4px 0;width:100%;color:var(--tinta);outline:none}
-.campo textarea{resize:vertical;min-height:26px}
-.campo:focus-within{border-bottom:2px solid var(--barro)}
-.registo .rodape-form{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-top:18px}
-#okVisita{font-weight:700;color:var(--verde);display:none}
-.chat{border:var(--linha)}
-.chat .topo{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:var(--linha)}
-#mensagens{max-height:320px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.bolha{max-width:82%;padding:11px 14px;font-size:15px;line-height:1.45;border:var(--linha)}
-.bolha.eu{align-self:flex-end;background:var(--tinta);color:var(--papel)}
-.bolha.casa{align-self:flex-start;background:#f4eee1}
-.chat form{display:flex;border-top:var(--linha)}
-.chat input{flex:1;border:0;background:transparent;padding:16px;font-family:Archivo;font-size:16px;outline:none;min-width:0}
-.chat button{background:var(--barro);color:var(--papel);border:0;border-left:var(--linha);padding:0 22px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-footer{margin-top:70px;background:var(--tinta);color:var(--papel);padding:34px 14px 26px}
-footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-bottom:26px;border-bottom:1px solid #ece5d844}
-footer h4{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#e08a5f;margin-bottom:12px;font-weight:500}
-footer p,footer a{font-size:15px;line-height:1.75;display:block}
-footer a:hover{color:#e8b48f}
-footer .gigante{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.82;font-size:clamp(76px,23vw,300px);text-align:center;padding:26px 0 6px}
-footer .gigante sup{font-size:.18em;color:#e08a5f}
-footer .base{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:1px solid #ece5d844;opacity:.8}
-#detalhe{position:fixed;inset:0;z-index:80;display:none}
-#detalhe.aberto{display:block}
-#detalhe .fundo{position:absolute;inset:0;background:#16130ecc}
-#detalhe .folha{position:absolute;left:0;right:0;bottom:0;max-height:92svh;overflow:auto;background:var(--papel);border-top:3px solid var(--tinta);animation:sobe .45s cubic-bezier(.76,0,.24,1)}
+h1,h2,h3{font-family:Marcellus,serif;font-weight:400}
+.k{font-size:10px;letter-spacing:.34em;text-transform:uppercase}
+header{position:fixed;inset:0 0 auto;z-index:70;mix-blend-mode:difference;color:#fff}
+.barra{display:flex;justify-content:space-between;align-items:center;padding:20px 22px}
+.marca{font-family:Marcellus,serif;font-size:21px;letter-spacing:.42em}
+.marca img{height:34px;width:auto;object-fit:contain;filter:invert(1)}
+#menuBtn{background:none;border:0;color:#fff;font:500 11px Inter;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;display:flex;gap:10px;align-items:center}
+#menuBtn i{display:block;width:26px;height:1px;background:#fff;position:relative}
+#menuBtn i:before,#menuBtn i:after{content:"";position:absolute;left:0;width:26px;height:1px;background:#fff}
+#menuBtn i:before{top:-7px}#menuBtn i:after{top:7px}
+#menu{position:fixed;inset:0;background:#000;color:#fff;z-index:65;clip-path:inset(0 0 100% 0);transition:clip-path .65s cubic-bezier(.76,0,.24,1);display:flex;flex-direction:column;justify-content:center;padding:90px 26px 34px}
+#menu.aberto{clip-path:inset(0 0 0 0)}
+#menu a{display:flex;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid #333;font-family:Marcellus,serif;font-size:34px;opacity:0;transform:translateY(18px);transition:.5s}
+#menu.aberto a{opacity:1;transform:none}
+#menu a small{font:400 10px Inter;letter-spacing:.3em}
+#menu .fim{margin-top:26px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.7;line-height:2}
+.hero{height:100svh;position:relative;background:#000;color:#fff;overflow:hidden}
+.hero .foto img{object-position:32% center}.hero .foto{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.hero .foto.on{opacity:1}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(to top,#000 4%,transparent)}
+.hero .dentro{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 24px 42px;text-align:center}
+.hero h1{font-size:15px;letter-spacing:.55em;margin-bottom:14px;font-family:Inter}
+.hero .frase{font-family:Marcellus,serif;font-size:38px;line-height:1.15;max-width:320px;margin:0 auto 26px}
+.btn{display:inline-block;background:#fff;color:#000;padding:15px 34px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;border:1px solid #fff;cursor:pointer;transition:.3s;font-family:Inter}
+.btn:hover{background:#000;color:#fff}
+.btn.preto{background:#000;color:#fff;border-color:#000}
+.btn.preto:hover{background:#fff;color:#000}
+.intro{padding:110px 26px 84px;text-align:center;background:linear-gradient(#000,#fff 150px)}
+.intro p{font-family:Marcellus,serif;font-size:26px;line-height:1.45;max-width:340px;margin:18px auto 0}
+.sec{padding:70px 0 10px}
+.sec .cab{padding:0 24px 34px}
+.sec h2{font-size:32px;margin-top:10px}
+.cap{position:relative;height:78svh;margin:0 0 14px;overflow:hidden;cursor:pointer;background:#000}
+.cap .veu{position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.88),transparent);color:#fff;display:flex;flex-direction:column;justify-content:end;padding:24px}
+.cap .num{font-size:10px;letter-spacing:.34em}
+.cap h3{font-size:34px;margin:8px 0 6px}
+.cap .preco{font-size:13px;letter-spacing:.14em}
+.cap .mais{position:absolute;top:20px;right:20px;width:42px;height:42px;border:1px solid #fff;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:20px}
+.planos{background:#000;color:#fff;margin-top:70px;padding:76px 24px 120px;background-image:linear-gradient(#000 88%,#fff)}
+.planos h2{font-size:32px;margin:10px 0 8px}
+.planos .nota{font-size:13px;opacity:.75;margin-bottom:36px;line-height:1.6}
+.plano{border-top:1px solid #444;padding:24px 0;cursor:pointer}
+.plano:last-of-type{border-bottom:1px solid #444}
+.plano .linha{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.plano h3{font-size:26px;letter-spacing:.08em}
+.plano .valor{font-family:Marcellus,serif;font-size:22px;white-space:nowrap}
+.plano .valor small{font:300 11px Inter;opacity:.7}
+.plano .acesso{font-size:10px;letter-spacing:.3em;text-transform:uppercase;opacity:.65;margin-top:6px}
+.plano .det{max-height:0;overflow:hidden;transition:max-height .55s ease}
+.plano.aberto .det{max-height:460px}
+.plano .det img{height:190px;margin:20px 0}
+.plano .det p{font-size:14px;line-height:1.65;opacity:.85}
+.plano ul{list-style:none;margin:14px 0 20px}
+.plano li{font-size:13px;padding:7px 0;border-bottom:1px solid #2c2c2c}
+.plano li:before{content:"— "}
+.selo{white-space:nowrap;font-size:8px;letter-spacing:.18em;border:1px solid #fff;padding:4px 8px;vertical-align:middle;margin-left:10px;font-family:Inter}
+.prog{padding:76px 24px}
+.prog h2{font-size:32px;margin:10px 0 34px}
+.evento{display:flex;gap:20px;padding:22px 0;border-top:1px solid #000;cursor:pointer;align-items:center}
+.evento:last-child{border-bottom:1px solid #000}
+.evento .dia{text-align:center;min-width:52px}
+.evento .dia b{font-family:Marcellus,serif;font-size:24px;font-weight:400;display:block}
+.evento .dia span{font-size:10px;letter-spacing:.2em}
+.evento h3{font-size:21px}
+.evento p{font-size:13px;opacity:.7;margin-top:4px}
+.evento .seta{margin-left:auto;font-size:22px}
+.vozes{padding:20px 24px 80px;text-align:center}
+.vozes blockquote{font-family:Marcellus,serif;font-size:27px;line-height:1.4;max-width:330px;margin:0 auto}
+.vozes cite{display:block;font:400 10px Inter;letter-spacing:.3em;text-transform:uppercase;margin-top:18px;font-style:normal;opacity:.6}
+.visita{background:#000;color:#fff;padding:110px 24px 80px;background-image:linear-gradient(#fff,#000 140px)}
+.visita h2{font-size:34px;margin:10px 0 30px}
+.visita label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;display:block;margin:22px 0 8px;opacity:.75}
+.visita input,.visita select,.visita textarea{width:100%;background:transparent;border:0;border-bottom:1px solid #555;color:#fff;padding:12px 2px;font:300 16px Inter;border-radius:0}
+.visita select option{color:#000}
+.visita .btn{margin-top:36px;width:100%}
+#okVisita{margin-top:18px;font-size:14px;line-height:1.6}
+.chat{padding:76px 24px}
+.chat h2{font-size:30px;margin:10px 0 24px}
+#chatLog{border:1px solid #000;padding:18px;min-height:110px;font-size:14px;line-height:1.7;margin-bottom:14px}
+.chat .row{display:flex;gap:10px}
+.chat input{flex:1;border:1px solid #000;padding:14px;font:300 15px Inter;min-width:0}
+footer{background:#000;color:#fff;padding:100px 24px 40px;text-align:center;background-image:linear-gradient(#fff,#000 130px)}
+footer .grande{font-family:Marcellus,serif;font-size:58px;letter-spacing:.28em;margin:26px 0 8px}
+footer p{font-size:12px;letter-spacing:.16em;line-height:2;text-transform:uppercase;opacity:.8}
+footer a{text-decoration:underline}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.72);display:none;align-items:end}
+.modal.aberto{display:flex}
+.folha{background:#fff;width:100%;max-height:92svh;overflow:auto;animation:sobe .45s cubic-bezier(.22,1,.36,1)}
 @keyframes sobe{from{transform:translateY(60px);opacity:0}}
-#detalhe .foto{aspect-ratio:16/10;overflow:hidden;position:relative}
-#detalhe .fechar{position:absolute;top:0;right:0;background:var(--papel);border:0;border-left:var(--linha);border-bottom:var(--linha);width:52px;height:52px;font-size:20px;cursor:pointer;z-index:2}
-#detalhe .corpo{padding:20px 16px 30px}
-#detalhe h3{font-size:34px;font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.02em}
-#detalhe .preco{font-family:"IBM Plex Mono",monospace;margin:10px 0;color:var(--barro);font-size:14px}
-#detalhe p{font-size:16px;line-height:1.6;margin-bottom:14px}
-#detalhe ul{list-style:none;margin-bottom:22px}
-#detalhe li{padding:10px 0;border-top:1px solid #16130e2b;font-size:15px}
-#detalhe li::before{content:"✳ ";color:var(--barro)}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
-.rv.vis{opacity:1;transform:none}
-.clip{clip-path:inset(0 0 100% 0);transition:clip-path .8s cubic-bezier(.76,0,.24,1)}
-.clip.vis{clip-path:inset(0 0 0 0)}
-@media(min-width:860px){
-  .hero,section{padding-left:34px;padding-right:34px}
-  nav.topo{display:flex;align-items:stretch}
-  nav.topo a{display:flex;align-items:center;padding:0 16px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-left:var(--linha)}
-  nav.topo a:hover{background:var(--papel2)}
-  .plantas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .planta{margin-bottom:0}
-  .planta:nth-child(odd){transform:translateY(34px)}
-  .planta:nth-child(odd):hover{transform:translate(-3px,31px)}
-  .escalao .dentro{grid-template-columns:1fr 1fr}
-  .escalao .dentro .foto{aspect-ratio:auto;min-height:300px}
-  .contactos{grid-template-columns:repeat(5,1fr)}
-  #detalhe .folha{left:auto;width:min(560px,92vw);top:0;max-height:none}
-  footer .cols{grid-template-columns:repeat(4,1fr)}
-  .manifesto p.grande{max-width:26ch}
-}
+.folha .topo{position:relative;height:44svh;background:#000}
+.folha .topo:after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(to top,#fff,transparent)}
+.folha .x{position:absolute;top:16px;right:16px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid #fff;background:rgba(0,0,0,.35);color:#fff;font-size:18px;cursor:pointer}
+.folha .corpo{padding:6px 24px 40px}
+.folha h3{font-size:34px;margin:8px 0}
+.folha .preco{font-family:Marcellus,serif;font-size:24px;margin:12px 0}
+.folha p{font-size:15px;line-height:1.7;opacity:.85}
+.folha ul{list-style:none;margin:18px 0 26px}
+.folha li{padding:10px 0;border-bottom:1px solid #ddd;font-size:14px}
+.folha li:before{content:"— "}
+.folha .btn{width:100%}
+.rev{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.rev.on{opacity:1;transform:none}
+@media(min-width:760px){.cap{height:88svh}.hero .frase{font-size:54px;max-width:560px}.sec,.prog,.chat{max-width:860px;margin:auto}.planos,.visita{padding-left:max(24px,calc(50% - 430px));padding-right:max(24px,calc(50% - 430px))}}
 </style></head><body>
-<header><div class="barra">
-  <a class="marca" href="#topo"><span id="marcaNome">ÁTRIO</span><small id="marcaSub">clube de trabalho</small></a>
-  <nav class="topo"><a href="#espacos">Espaços</a><a href="#membros">Membros</a><a href="#programa">Programa</a><a href="#arquivo">Arquivo</a></nav>
-  <div class="acoes"><button onclick="menu(true)" aria-label="Abrir índice">Índice +</button><a class="cta" href="#visita">Visita ↗</a></div>
-</div></header>
-<div id="menu" aria-hidden="true">
-  <div class="cab"><span class="mono">ÁTRIO — índice</span><button onclick="menu(false)">Fechar ✕</button></div>
-  <nav id="menuNav"></nav>
-  <div class="tira" id="menuTira"></div>
-</div>
+<header><div class="barra"><a class="marca" id="marca" href="#topo">ÁTRIO</a>
+<button id="menuBtn" onclick="menu()">Menu <i></i></button></div></header>
+<nav id="menu"></nav>
 <main id="topo">
-<div class="hero">
-  <div class="meta mono"><span id="heroKicker">coworking premium — moçambique</span><span class="dir">para criativos ✳</span></div>
-  <div class="prancha" id="prancha"><span class="selo mono">membros &amp; convidados</span></div>
-  <div class="legenda"><span class="mono" id="legendaFoto">FIG. 01</span><span class="dots" id="dots"></span></div>
-  <h1><span id="heroT1">A CASA</span><span class="l2"><span class="chip" id="heroChip"></span><span id="heroT2">DO NOVO</span><span class="ast">✳</span></span></h1>
-  <div class="baixo"><p id="heroTexto"></p><a class="botao" href="#visita"><span id="heroBotao">Pedir visita</span> ↗</a></div>
-</div>
-<div class="faixa"><div class="corre" id="faixa"></div></div>
-<section class="manifesto" id="casa">
-  <div class="cab-sec rv"><h2>A casa</h2><span class="mono" id="manifestoKicker">01 — A casa</span></div>
-  <p class="grande rv" id="manifesto"></p>
-  <div class="fotos">
-    <figure class="a clip"><span data-foto="3"></span><figcaption class="mono">FIG. 04 — A sala de estar</figcaption></figure>
-    <figure class="b clip"><span data-foto="10"></span><figcaption class="mono">FIG. 05 — Café &amp; bar</figcaption></figure>
-  </div>
-</section>
-<section id="espacos">
-  <div class="cab-sec rv"><h2 id="espacosTitulo">Plantas da casa</h2><span class="mono" id="espacosKicker">02 — Espaços</span></div>
-  <div class="plantas" id="listaEspacos"></div>
-</section>
-<section id="membros">
-  <div class="cab-sec rv"><h2 id="planosTitulo">Quatro formas de pertencer</h2><span class="mono" id="planosKicker">03 — Membros</span></div>
-  <div class="tabela rv">
-    <div class="cabecalho mono"><span>Escalão / acesso</span><span>Mensalidade</span></div>
-    <div id="listaPlanos"></div>
-  </div>
-  <p class="nota-planos" id="planosNota"></p>
-</section>
-<section id="programa">
-  <div class="cab-sec rv"><h2 id="programaTitulo">O último da casa</h2><span class="mono" id="programaKicker">04 — Programa</span></div>
-  <div class="agenda" id="listaPrograma"></div>
-</section>
-<section id="arquivo">
-  <div class="cab-sec rv"><h2 id="galeriaTitulo">Folha de contactos</h2><span class="mono" id="galeriaKicker">05 — Arquivo</span></div>
-  <div class="contactos" id="galeria"></div>
-  <div class="vozes rv" style="margin-top:26px">
-    <div class="aspas">“</div>
-    <blockquote id="vozTexto"></blockquote>
-    <p class="quem mono" id="vozQuem"></p>
-    <div class="setas"><button onclick="voz(-1)" aria-label="Anterior">←</button><button onclick="voz(1)" aria-label="Seguinte">→</button></div>
-  </div>
-</section>
-<section id="visita">
-  <div class="cab-sec rv"><h2 id="visitaTitulo">Venha conhecer a casa</h2><span class="mono" id="visitaKicker">06 — Visita</span></div>
-  <div class="registo rv">
-    <div class="topo mono"><span>Livro de visitas</span><span id="taxaVisitaTxt"></span></div>
-    <form id="formVisita">
-      <div class="campo"><label>Nome</label><input required id="vNome" placeholder="O seu nome" autocomplete="name"></div>
-      <div class="campo"><label>Contacto</label><input required id="vContacto" placeholder="84 000 0000" autocomplete="tel"></div>
-      <div class="campo"><label>Interesse</label><select id="vInteresse"></select></div>
-      <div class="campo"><label>Data</label><input type="date" id="vData"></div>
-      <div class="campo"><label>Mensagem</label><textarea id="vMsg" placeholder="Conte-nos o que procura…"></textarea></div>
-      <div class="rodape-form"><span id="okVisita">Pedido registado ✓ Abrimos o WhatsApp para confirmar.</span>
-      <button class="botao" type="submit"><span id="visitaBotao">Enviar pedido</span> ↗</button></div>
-    </form>
-  </div>
-  <div class="chat rv" style="margin-top:26px" id="chat">
-    <div class="topo"><span class="mono" id="chatTitulo">Perguntar à casa</span><span class="mono" style="color:var(--barro)">● responde a casa</span></div>
-    <div id="mensagens"></div>
-    <form id="formChat"><input id="chatInput" placeholder="Escreva a sua pergunta…" autocomplete="off"><button type="submit">Enviar</button></form>
-  </div>
-</section>
+<section class="hero" id="hero"></section>
+<section class="intro rev" id="intro"></section>
+<section class="sec" id="espacos"></section>
+<section class="planos" id="planos"></section>
+<section class="prog" id="programa"></section>
+<section class="vozes rev" id="vozes"></section>
+<section class="visita" id="visita"></section>
+<section class="chat" id="chat"></section>
 </main>
-<footer>
-  <div class="cols">
-    <div><h4>A casa</h4><p id="fMorada"></p><p id="fHorarios"></p></div>
-    <div><h4>Contactos</h4><a id="fTel" href="#"></a><a id="fEmail" href="#"></a><a id="fWhats" href="#" target="_blank" rel="noopener">WhatsApp ↗</a></div>
-    <div><h4>Índice</h4><a href="#espacos">Espaços</a><a href="#membros">Membros</a><a href="#programa">Programa</a><a href="#visita">Pedir visita</a></div>
-    <div><h4>Gestão</h4><a href="admin.html">Admin da casa ↗</a><p id="fRodape"></p></div>
-  </div>
-  <div class="gigante"><span id="marcaGigante">ÁTRIO</span><sup>®</sup></div>
-  <div class="base mono"><span id="baseMarca">ÁTRIO — clube de trabalho</span><span>Moçambique ✳ <span id="ano"></span></span></div>
-</footer>
-<div id="detalhe"><div class="fundo" onclick="fecharDetalhe()"></div>
-  <div class="folha"><button class="fechar" onclick="fecharDetalhe()" aria-label="Fechar">✕</button>
-  <div class="foto" id="detFoto"></div>
-  <div class="corpo"><span class="mono" id="detKicker" style="color:var(--barro)"></span>
-  <h3 id="detNome"></h3><p class="preco" id="detPreco"></p><p id="detTexto"></p>
-  <ul id="detLista"></ul>
-  <button class="botao" id="detBotao">Quero este ↗</button></div></div>
-</div>
+<footer id="rodape"></footer>
+<div class="modal" id="modal" onclick="if(event.target===this)fechar()"><div class="folha" id="folha"></div></div>
+<script src="data.js"></script>
 <script>
-/* ÁTRIO v2 — dados editáveis no admin (localStorage até ligar Supabase) */
-const ATRIO_PADRAO = {
-  marca: "ÁTRIO", marcaSub: "clube de trabalho", logo: "",
-  heroKicker: "coworking premium — moçambique",
-  heroTitulo1: "A CASA", heroTitulo2: "DO NOVO",
-  heroTexto: "Trabalho, gente e cultura debaixo do mesmo tecto. Um clube para quem está a construir o que vem a seguir.",
-  heroBotao: "Pedir visita",
-  faixa: "SALÃO ✳ GALERIA ✳ ATELIER ✳ ESTÚDIO ✳ PODCAST ✳ AUDITÓRIO ✳ CAFÉ & BAR ✳ PROGRAMA CULTURAL ✳ ",
-  manifestoKicker: "01 — A casa",
-  manifesto: "Não é um escritório. É a casa onde o trabalho encontra a vida social: mesas de biblioteca, café de especialidade, talks ao fim da tarde e gente que puxa por si.",
-  espacosKicker: "02 — Espaços", espacosTitulo: "PLANTAS DA CASA",
-  planosKicker: "03 — Membros", planosTitulo: "QUATRO FORMAS DE PERTENCER",
-  planosNota: "Inscrição única de membro: {inscricao} MT. Primeira visita gratuita, com marcação.",
-  programaKicker: "04 — Programa", programaTitulo: "O ÚLTIMO DA CASA",
-  galeriaKicker: "05 — Arquivo", galeriaTitulo: "FOLHA DE CONTACTOS",
-  visitaKicker: "06 — Visita", visitaTitulo: "VENHA CONHECER A CASA",
-  visitaBotao: "Enviar pedido pelo WhatsApp",
-  chatTitulo: "Perguntar à casa",
-  fotos: ["asset:0","asset:1","asset:2","asset:3","asset:4","asset:5","asset:6","asset:7","asset:8","asset:9","asset:10","asset:11","asset:12","asset:13","asset:14","asset:15","asset:16","asset:17","asset:18","asset:19"],
-  legendas: ["FIG. 01 — O salão","FIG. 02 — A biblioteca","FIG. 03 — Membro em residência"],
-  espacos: [
-    {nome:"O Salão", texto:"Mesas livres, sofás fundos e café sempre quente. Chegue, sente-se, comece.", preco:9500, unidade:"/ mês", foto:14, detalhes:["10 dias por mês","salas de reunião à hora","programa cultural incluído"]},
-    {nome:"A Galeria", texto:"Mesas de biblioteca e luz o dia inteiro, para quem trabalha todos os dias.", preco:16500, unidade:"/ mês", foto:4, detalhes:["acesso todos os dias","2 h de sala / mês","até 3 convidados / dia"]},
-    {nome:"O Atelier", texto:"A sua mesa, o seu armário, o seu canto. Ninguém mexe nas suas coisas.", preco:28000, unidade:"/ mês", foto:5, detalhes:["mesa fixa só sua","armário com chave","6 h de sala / mês"]},
-    {nome:"Estúdio Privado", texto:"Porta que fecha, equipa dentro, nome na porta. A casa dentro da casa.", preco:65000, unidade:"/ mês", foto:6, detalhes:["equipas de 2 a 10","logo na porta","salas e programa incluídos"]},
-    {nome:"Sala de Reunião", texto:"Vidro, ecrã grande e café incluído. Para fechar o negócio com calma.", preco:2500, unidade:"/ hora", foto:7, detalhes:["até 12 pessoas","ecrã e quadro","café incluído"]}
-  ],
-  planos: [
-    {nome:"SALÃO", acesso:"10 dias / mês", preco:9500, texto:"Para quem vem buscar inspiração e gente boa, sem compromisso diário.", foto:0, detalhes:["mesas livres do salão","café e internet rápida","programa cultural e eventos","convidados bem-vindos"], destaque:false},
-    {nome:"GALERIA", acesso:"todos os dias", preco:16500, texto:"A casa aberta todos os dias: mesas de biblioteca, sofás e salas à hora.", foto:11, detalhes:["acesso livre todos os dias","2 h de sala de reunião / mês","café e internet rápida","programa cultural incluído"], destaque:true},
-    {nome:"ATELIER", acesso:"mesa fixa", preco:28000, texto:"Mesa só sua dentro do salão, com armário e a energia da casa à volta.", foto:12, detalhes:["mesa fixa e armário com chave","acesso todos os dias","6 h de sala de reunião / mês","morada comercial da casa"], destaque:false},
-    {nome:"ESTÚDIO", acesso:"escritório privado", preco:65000, texto:"Escritório privado para a sua equipa, com tudo da casa incluído.", foto:3, detalhes:["equipas de 2 a 10 pessoas","logo na porta do estúdio","salas e programa incluídos","concierge da casa"], destaque:false}
-  ],
-  programa: [
-    {dia:"QUA", hora:"18:30", nome:"Talk de membros", texto:"Uma história, uma lição, um copo no fim.", preco:0, unidade:"membros", foto:9, detalhes:["auditório da casa","entrada livre para membros"]},
-    {dia:"QUI", hora:"17:00", nome:"Estúdio de podcast", texto:"Grave como profissional, com vídeo incluído.", preco:3500, unidade:"/ hora", foto:8, detalhes:["microfones de estúdio","vídeo e som tratados"]},
-    {dia:"SEX", hora:"19:00", nome:"Café & bar da casa", texto:"O fim de tarde onde os negócios nascem.", preco:0, unidade:"membros", foto:10, detalhes:["café de especialidade","carta curta de bar"]},
-    {dia:"SÁB", hora:"10:00", nome:"Auditório & lançamentos", texto:"Apresente ao mundo, com som e ecrã gigante.", preco:45000, unidade:"/ evento", foto:9, detalhes:["até 120 pessoas","som, luz e ecrã gigante"]}
-  ],
-  testemunhos: [
-    {texto:"Entrei para trabalhar. Fiquei pela gente.", nome:"membro do salão"},
-    {texto:"A minha equipa cresceu sem mudar de casa.", nome:"fundadora, estúdio privado"},
-    {texto:"O podcast saiu daqui directo para o mundo.", nome:"criadora de conteúdo"}
-  ],
-  taxaInscricao: 5000, taxaVisita: 0,
-  whatsapp: "258840000000", telefone: "84 000 0000", email: "ola@atrio.co.mz",
-  morada: "Zona da Polana · Moçambique",
-  horarios: "segunda a sexta · 08:00–22:00 — sábado · 09:00–18:00",
-  rodape: "visitas com marcação · membros todos os dias"
-};
-function atrioDados(){
-  let g = {};
-  try { g = JSON.parse(localStorage.getItem("atrio-site-v2") || "{}"); } catch(e){}
-  const D = Object.assign({}, ATRIO_PADRAO, g);
-  if (!g.fotos || g.fotos.some(f => /^https?:/.test(f))) D.fotos = ATRIO_PADRAO.fotos;
-  return D;
-}
-
-</script>
-<script>
-const D = atrioDados();
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const mt = v => Number(v||0).toLocaleString("pt-PT").replace(/,/g," ") + " MT";
-const foto = i => D.fotos[((i % D.fotos.length) + D.fotos.length) % D.fotos.length];
-const img = (i, alt) => `<img src="${esc(foto(i))}" alt="${esc(alt||"ÁTRIO — clube de trabalho")}" loading="lazy">`;
-if (D.logo) $("marcaNome").innerHTML = `<img src="${esc(D.logo)}" alt="${esc(D.marca)}">`;
-else $("marcaNome").textContent = D.marca;
-$("marcaSub").textContent = D.marcaSub;
-$("marcaGigante").textContent = D.marca;
-$("baseMarca").textContent = D.marca + " — " + D.marcaSub;
-document.title = D.marca + " — " + D.marcaSub;
-$("heroKicker").textContent = D.heroKicker;
-$("heroT1").textContent = D.heroTitulo1;
-$("heroT2").textContent = D.heroTitulo2;
-$("heroTexto").textContent = D.heroTexto;
-$("heroBotao").textContent = D.heroBotao;
-$("heroChip").innerHTML = img(15, "Membro da casa");
-$("faixa").innerHTML = `<span>${esc(D.faixa)}</span><span>${esc(D.faixa)}</span>`;
-$("manifestoKicker").textContent = D.manifestoKicker;
-$("manifesto").innerHTML = esc(D.manifesto).replace(/casa/i, "<em>casa</em>");
-$("espacosKicker").textContent = D.espacosKicker; $("espacosTitulo").textContent = D.espacosTitulo;
-$("planosKicker").textContent = D.planosKicker; $("planosTitulo").textContent = D.planosTitulo;
-$("planosNota").innerHTML = esc(D.planosNota).replace("{inscricao}", "<b>" + mt(D.taxaInscricao).replace(" MT","") + "</b>");
-$("programaKicker").textContent = D.programaKicker; $("programaTitulo").textContent = D.programaTitulo;
-$("galeriaKicker").textContent = D.galeriaKicker; $("galeriaTitulo").textContent = D.galeriaTitulo;
-$("visitaKicker").textContent = D.visitaKicker; $("visitaTitulo").textContent = D.visitaTitulo;
-$("visitaBotao").textContent = D.visitaBotao;
-$("chatTitulo").textContent = D.chatTitulo;
-$("taxaVisitaTxt").textContent = D.taxaVisita > 0 ? "visita " + mt(D.taxaVisita) : "primeira visita gratuita";
-$("fMorada").textContent = D.morada; $("fHorarios").textContent = D.horarios; $("fRodape").textContent = D.rodape;
-$("fTel").textContent = D.telefone; $("fTel").href = "tel:+" + D.whatsapp;
-$("fEmail").textContent = D.email; $("fEmail").href = "mailto:" + D.email;
-$("fWhats").href = "https://wa.me/" + D.whatsapp;
-$("ano").textContent = new Date().getFullYear();
-document.querySelectorAll("[data-foto]").forEach(el => el.innerHTML = img(+el.dataset.foto));
-const pranchas = [0,1,2];
-$("prancha").insertAdjacentHTML("beforeend", pranchas.map((f,i) =>
-  `<figure class="${i===0?"on":""}">${img(f, D.legendas[i]||"")}</figure>`).join(""));
-$("dots").innerHTML = pranchas.map((_,i) =>
-  `<button class="${i===0?"on":""}" onclick="prancha(${i})" aria-label="Foto ${i+1}"></button>`).join("");
-let pi = 0, pTimer;
-function prancha(i){
-  pi = i;
-  document.querySelectorAll("#prancha figure").forEach((f,k) => f.classList.toggle("on", k===i));
-  document.querySelectorAll("#dots button").forEach((b,k) => b.classList.toggle("on", k===i));
-  $("legendaFoto").textContent = D.legendas[i] || ("FIG. 0" + (i+1));
-  clearInterval(pTimer); pTimer = setInterval(() => prancha((pi+1)%pranchas.length), 3600);
-}
-prancha(0);
-const INDICE = [["A casa","#casa","p.01"],["Espaços","#espacos","p.02"],["Membros","#membros","p.03"],["Programa","#programa","p.04"],["Arquivo","#arquivo","p.05"],["Visita","#visita","p.06"]];
-$("menuNav").innerHTML = INDICE.map(([t,h,p],i) =>
-  `<a href="${h}" onclick="menu(false)" style="transition-delay:${i*60}ms"><span class="n">0${i+1}</span>${t}<span class="pontos"></span><span class="pg">${p}</span></a>`).join("");
-$("menuTira").innerHTML = [1,10,15].map(f => `<div>${img(f)}</div>`).join("");
-function menu(abrir){
-  $("menu").classList.toggle("aberto", abrir);
-  $("menu").setAttribute("aria-hidden", !abrir);
-  document.body.style.overflow = abrir ? "hidden" : "";
-}
-$("listaEspacos").innerHTML = D.espacos.map((e,i) => `
-<article class="planta rv" onclick="detalhe('espaco',${i})">
-  <div class="foto">${img(e.foto, e.nome)}<span class="num">PLANTA 0${i+1}</span></div>
-  <div class="corpo"><h3>${esc(e.nome)}</h3>
-  <div class="preco"><b>${mt(e.preco)}</b>${esc(e.unidade)}</div>
-  <p>${esc(e.texto)}</p>
-  <div class="det">${(e.detalhes||[]).map(d=>`<span>${esc(d)}</span>`).join("")}</div>
-  <span class="abrir">Abrir ficha ↗</span></div>
-</article>`).join("");
-$("listaPlanos").innerHTML = D.planos.map((p,i) => `
-<div class="escalao ${p.destaque?"dest":""}" id="esc${i}">
-  <button class="linha" onclick="escalao(${i})" aria-expanded="false">
-    <span class="n">0${i+1}</span>
-    <span><span class="nome">${esc(p.nome)}</span><span class="acesso">${esc(p.acesso)}${p.destaque?" · o mais escolhido":""}</span></span>
-    <span class="valor"><b>${mt(p.preco)}</b><span>/ mês <span class="sinal">+</span></span></span>
-  </button>
-  <div class="painel"><div class="dentro">
-    <div class="foto">${img(p.foto, "Plano " + p.nome)}</div>
-    <div class="txt"><p>${esc(p.texto)}</p>
-    <ul>${(p.detalhes||[]).map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
-    <button class="botao" onclick="quero('${esc(p.nome)}')">Quero ser ${esc(p.nome.toLowerCase())} ↗</button></div>
-  </div></div>
-</div>`).join("");
-function escalao(i){
-  document.querySelectorAll(".escalao").forEach((el,k) => {
-    const aberto = k===i && !el.classList.contains("aberto");
-    el.classList.toggle("aberto", aberto);
-    el.querySelector(".painel").style.maxHeight = aberto ? el.querySelector(".dentro").scrollHeight + "px" : "0";
-    el.querySelector(".linha").setAttribute("aria-expanded", aberto);
-  });
-}
-$("listaPrograma").innerHTML = D.programa.map((e,i) => `
-<button class="evento rv" onclick="this.classList.toggle('aberto')">
-  <span class="quando"><b>${esc(e.dia)}</b><span>${esc(e.hora)}</span></span>
-  <span><h3>${esc(e.nome)}</h3><p>${esc(e.texto)}</p></span>
-  <span class="preco"><b>${e.preco>0?mt(e.preco):"—"}</b>${esc(e.unidade)}</span>
-  <span class="mini"><span class="foto">${img(e.foto, e.nome)}</span>
-  <span><ul>${(e.detalhes||[]).map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
-  <span class="mono" style="color:var(--barro)" onclick="event.stopPropagation();quero('${esc(e.nome)}')">Reservar ↗</span></span></span>
-</button>`).join("");
-const ordem = [0,1,15,3,10,5,11,8,19,12,4,2,14,6,9];
-$("galeria").innerHTML = ordem.map((f,i) => `
-<figure class="${i===0?"larga":""} rv" onclick="detalheFoto(${f},${i})">${img(f,"Arquivo ÁTRIO "+(i+1))}<figcaption>ÁTRIO/${String(i+1).padStart(2,"0")}</figcaption></figure>`).join("");
-let vi = 0;
-function voz(d){
-  vi = (vi + d + D.testemunhos.length) % D.testemunhos.length;
-  const t = D.testemunhos[vi];
-  $("vozTexto").style.opacity = 0;
-  setTimeout(() => { $("vozTexto").textContent = t.texto; $("vozQuem").textContent = "— " + t.nome; $("vozTexto").style.opacity = 1; }, 220);
-}
-$("vozTexto").textContent = D.testemunhos[0].texto;
-$("vozQuem").textContent = "— " + D.testemunhos[0].nome;
-setInterval(() => voz(1), 6000);
-let detInteresse = "";
-function abrirFolha(kicker, nome, preco, texto, detalhes, fotoIdx, interesse){
-  $("detKicker").textContent = kicker;
-  $("detNome").textContent = nome;
-  $("detPreco").textContent = preco;
-  $("detTexto").textContent = texto;
-  $("detLista").innerHTML = (detalhes||[]).map(d=>`<li>${esc(d)}</li>`).join("");
-  $("detFoto").innerHTML = img(fotoIdx, nome);
-  detInteresse = interesse || nome;
-  $("detalhe").classList.add("aberto");
-  document.body.style.overflow = "hidden";
-}
-function detalhe(tipo, i){
-  const e = D.espacos[i];
-  abrirFolha("Planta 0"+(i+1)+" — espaços", e.nome, mt(e.preco)+" "+e.unidade, e.texto, e.detalhes, e.foto, e.nome);
-}
-function detalheFoto(f, i){
-  abrirFolha("Arquivo ÁTRIO/"+String(i+1).padStart(2,"0"), "A casa, por dentro", D.morada,
-    "Fotografia do arquivo da casa. Venha ver ao vivo — a primeira visita é gratuita.",
-    ["visitas com marcação","membros todos os dias", D.horarios], f, "Visita à casa");
-}
-function fecharDetalhe(){ $("detalhe").classList.remove("aberto"); document.body.style.overflow = ""; }
-$("detBotao").onclick = () => { fecharDetalhe(); quero(detInteresse); };
-document.addEventListener("keydown", e => { if (e.key === "Escape"){ fecharDetalhe(); menu(false); } });
-const interesses = [...D.planos.map(p=>"Plano "+p.nome), ...D.espacos.map(e=>e.nome), ...D.programa.map(e=>e.nome), "Visita à casa", "Outro"];
-$("vInteresse").innerHTML = interesses.map(x=>`<option>${esc(x)}</option>`).join("");
-function quero(nome){
-  const sel = $("vInteresse");
-  [...sel.options].forEach(o => { if (o.text.toLowerCase().includes(nome.toLowerCase()) || nome.toLowerCase().includes(o.text.toLowerCase().replace("plano ",""))) sel.value = o.text; });
-  document.getElementById("visita").scrollIntoView({behavior:"smooth"});
-  setTimeout(() => $("vNome").focus({preventScroll:true}), 650);
-}
-$("formVisita").addEventListener("submit", e => {
-  e.preventDefault();
-  const r = {nome:$("vNome").value.trim(), contacto:$("vContacto").value.trim(),
-    interesse:$("vInteresse").value, data:$("vData").value, mensagem:$("vMsg").value.trim(),
-    estado:"nova", quando:new Date().toISOString()};
-  const lista = JSON.parse(localStorage.getItem("atrio-reservas") || "[]");
-  lista.unshift(r); localStorage.setItem("atrio-reservas", JSON.stringify(lista));
-  const clientes = JSON.parse(localStorage.getItem("atrio-clientes") || "[]");
-  if (!clientes.some(c => c.contacto === r.contacto)){
-    clientes.unshift({nome:r.nome, contacto:r.contacto, plano:r.interesse});
-    localStorage.setItem("atrio-clientes", JSON.stringify(clientes));
-  }
-  $("okVisita").style.display = "inline";
-  const msg = `Olá ${D.marca}! Sou ${r.nome}. Quero ${r.interesse}${r.data ? " no dia " + r.data : ""}.${r.mensagem ? " " + r.mensagem : ""} (contacto: ${r.contacto})`;
-  window.open("https://wa.me/" + D.whatsapp + "?text=" + encodeURIComponent(msg), "_blank");
-});
-function bolhas(){
-  const msgs = JSON.parse(localStorage.getItem("atrio-chat") || "[]");
-  $("mensagens").innerHTML = (msgs.length ? msgs : [{de:"casa", texto:"Olá! Pergunte o que quiser sobre espaços, planos e visitas."}])
-    .map(m => `<div class="bolha ${m.de==="eu"?"eu":"casa"}">${esc(m.texto)}</div>`).join("");
-  $("mensagens").scrollTop = $("mensagens").scrollHeight;
-}
-bolhas();
-$("formChat").addEventListener("submit", e => {
-  e.preventDefault();
-  const texto = $("chatInput").value.trim(); if (!texto) return;
-  const msgs = JSON.parse(localStorage.getItem("atrio-chat") || "[]");
-  msgs.push({de:"eu", texto});
-  const t = texto.toLowerCase();
-  let resp = "Obrigado pela mensagem! A casa responde já já. Se for urgente, fale connosco no WhatsApp " + D.telefone + ".";
-  if (/pre[çc]o|plano|mensal|quanto/.test(t)) resp = "Planos: " + D.planos.map(p=>p.nome+" "+mt(p.preco)+"/mês").join(" · ") + ". Inscrição única de " + mt(D.taxaInscricao) + ".";
-  else if (/visita|conhecer|ver/.test(t)) resp = "A primeira visita é gratuita, com marcação. Preencha o livro de visitas aqui na página ou fale no WhatsApp " + D.telefone + ".";
-  else if (/onde|morada|local/.test(t)) resp = "Estamos na " + D.morada + ". " + D.horarios + ".";
-  else if (/podcast|audit|evento|sala/.test(t)) resp = D.programa.map(p=>p.nome+": "+(p.preco>0?mt(p.preco)+" "+p.unidade:p.unidade)).join(" · ") + ".";
-  msgs.push({de:"casa", texto:resp});
-  localStorage.setItem("atrio-chat", JSON.stringify(msgs));
-  $("chatInput").value = ""; bolhas();
-});
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("vis"); io.unobserve(e.target); } }), {threshold:.12});
-document.querySelectorAll(".rv,.clip").forEach(el => io.observe(el));
-</script><script src="a1.js"></script>
-<script src="a2.js"></script>
-<script>
-(function(){var A=window.__A||{};
-function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return A[k]||m})}
-function fixEl(el){if(!el||el.nodeType!==1)return;
- ['src','poster','href'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('asset:')>-1)el.setAttribute(a,rep(v))});
- var st=el.getAttribute&&el.getAttribute('style');if(st&&st.indexOf('asset:')>-1)el.setAttribute('style',rep(st));
- if(el.querySelectorAll)el.querySelectorAll('img,source,video,[style]').forEach(fixEl);}
-function fix(){document.querySelectorAll('img,source,video,[style]').forEach(fixEl)}
-new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(fixEl)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','poster']});
-setInterval(fix,800);
-})();
+const D=atrioDados(), $=id=>document.getElementById(id);
+const mt=n=>Number(n||0).toLocaleString('pt-PT')+' MT';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if(D.logo)$('marca').innerHTML='<img src="'+D.logo+'" alt="'+esc(D.marca)+'">';else $('marca').textContent=D.marca;
+document.title=D.marca+' — '+D.marcaSub;
+const links=[['A casa','#intro'],['Espaços','#espacos'],['Membros','#planos'],['Programa','#programa'],['Visita','#visita'],['Perguntar','#chat']];
+$('menu').innerHTML=links.map((l,i)=>'<a href="'+l[1]+'" onclick="menu(false)" style="transition-delay:'+(i*70)+'ms"><small>0'+(i+1)+'</small>'+l[0]+'</a>').join('')
+ +'<div class="fim">'+esc(D.morada)+'<br>'+esc(D.telefone)+'</div>';
+function menu(abrir){$('menu').classList.toggle('aberto',abrir);document.body.style.overflow=$('menu').classList.contains('aberto')?'hidden':''}
+const heroFotos=[0,1,3];
+$('hero').innerHTML=heroFotos.map((f,i)=>'<div class="foto'+(i?'':' on')+'"><img src="'+D.fotos[f]+'" alt=""></div>').join('')
+ +'<div class="dentro"><h1>'+esc(D.marca)+'</h1><div class="frase">'+esc(D.heroTitulo2)+'</div><a class="btn" href="#visita">'+esc(D.heroBotao)+'</a></div>';
+let hi=0;setInterval(()=>{const fs=document.querySelectorAll('.hero .foto');fs[hi].classList.remove('on');hi=(hi+1)%fs.length;fs[hi].classList.add('on')},5200);
+$('intro').innerHTML='<div class="k">'+esc(D.manifestoKicker)+'</div><p>'+esc(D.manifesto)+'</p>';
+$('espacos').innerHTML='<div class="cab rev"><div class="k">'+esc(D.espacosKicker)+'</div><h2>'+esc(D.espacosTitulo)+'</h2></div>'
+ +D.espacos.map((e,i)=>'<article class="cap rev" onclick="detalhe(\'espaco\','+i+')"><img src="'+D.fotos[e.foto]+'" alt="'+esc(e.nome)+'"><span class="mais">+</span><div class="veu"><span class="num">0'+(i+1)+' — Espaço</span><h3>'+esc(e.nome)+'</h3><span class="preco">desde '+mt(e.preco)+' '+esc(e.unidade)+'</span></div></article>').join('');
+$('planos').innerHTML='<div class="k rev">'+esc(D.planosKicker)+'</div><h2 class="rev">'+esc(D.planosTitulo)+'</h2><p class="nota rev">'+esc(D.planosNota.replace('{inscricao}',Number(D.taxaInscricao).toLocaleString('pt-PT')))+'</p>'
+ +D.planos.map((p,i)=>'<article class="plano rev" onclick="this.classList.toggle(\'aberto\')"><div class="linha"><h3>'+esc(p.nome)+(p.destaque?'<span class="selo">O mais escolhido</span>':'')+'</h3><span class="valor">'+mt(p.preco)+' <small>/ mês</small></span></div><div class="acesso">'+esc(p.acesso)+'</div><div class="det"><img src="'+D.fotos[p.foto]+'" alt="'+esc(p.nome)+'"><p>'+esc(p.texto)+'</p><ul>'+p.detalhes.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul><button class="btn" onclick="event.stopPropagation();pedir(\'Plano '+esc(p.nome)+'\')">Quero ser '+esc(p.nome.toLowerCase())+'</button></div></article>').join('');
+$('programa').innerHTML='<div class="k rev">'+esc(D.programaKicker)+'</div><h2 class="rev">'+esc(D.programaTitulo)+'</h2>'
+ +D.programa.map((e,i)=>'<article class="evento rev" onclick="detalhe(\'programa\','+i+')"><div class="dia"><b>'+esc(e.dia)+'</b><span>'+esc(e.hora)+'</span></div><div><h3>'+esc(e.nome)+'</h3><p>'+(e.preco?mt(e.preco)+' '+esc(e.unidade):'Membros')+'</p></div><span class="seta">→</span></article>').join('');
+let vi=0;function voz(){$('vozes').innerHTML='<blockquote>“'+esc(D.testemunhos[vi].texto)+'”</blockquote><cite>'+esc(D.testemunhos[vi].nome)+'</cite>';vi=(vi+1)%D.testemunhos.length}
+voz();setInterval(voz,6000);
+$('visita').innerHTML='<div class="k rev">'+esc(D.visitaKicker)+'</div><h2 class="rev">'+esc(D.visitaTitulo)+'</h2>'
+ +'<label>Nome</label><input id="vNome" autocomplete="name"><label>Telefone / WhatsApp</label><input id="vTel" inputmode="tel">'
+ +'<label>O que procura</label><select id="vTipo"><option>Visita à casa</option>'+D.planos.map(p=>'<option>Plano '+esc(p.nome)+'</option>').join('')+D.espacos.map(e=>'<option>'+esc(e.nome)+'</option>').join('')+'</select>'
+ +'<label>Dia preferido</label><input id="vDia" type="date"><label>Mensagem</label><textarea id="vMsg" rows="3"></textarea>'
+ +'<button class="btn" onclick="enviarVisita()">'+esc(D.visitaBotao)+'</button><p id="okVisita"></p>';
+$('chat').innerHTML='<div class="k rev">Chat</div><h2 class="rev">'+esc(D.chatTitulo)+'</h2><div id="chatLog">Olá. Pergunte por planos, espaços ou visitas.</div><div class="row"><input id="chatIn" placeholder="Escreva a sua pergunta" onkeydown="if(event.key===\'Enter\')falar()"><button class="btn preto" onclick="falar()">Enviar</button></div>';
+$('rodape').innerHTML='<div class="k">'+esc(D.marcaSub)+'</div><div class="grande">'+esc(D.marca)+'</div><p>'+esc(D.morada)+'<br>'+esc(D.horarios)+'<br>'+esc(D.telefone)+' · '+esc(D.email)+'<br>'+esc(D.rodape)+'<br><a href="admin.html">admin</a></p>';
+function detalhe(tipo,i){const e=(tipo==='espaco'?D.espacos:D.programa)[i];
+ $('folha').innerHTML='<div class="topo"><img src="'+D.fotos[e.foto]+'" alt="'+esc(e.nome)+'"><button class="x" onclick="fechar()">×</button></div><div class="corpo"><div class="k">'+(tipo==='espaco'?'Espaço':'Programa')+'</div><h3>'+esc(e.nome)+'</h3><p>'+esc(e.texto)+'</p><div class="preco">'+(e.preco?mt(e.preco)+' <small>'+esc(e.unidade)+'</small>':'Membros')+'</div><ul>'+(e.detalhes||[]).map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul><button class="btn preto" onclick="pedir(\''+esc(e.nome)+'\')">Reservar</button></div>';
+ $('modal').classList.add('aberto');document.body.style.overflow='hidden'}
+function fechar(){$('modal').classList.remove('aberto');document.body.style.overflow=''}
+function pedir(oque){fechar();const sel=$('vTipo');sel.value=[...sel.options].some(o=>o.value===oque)?oque:'Visita à casa';$('vMsg').value='Quero: '+oque;document.querySelector('#visita').scrollIntoView({behavior:'smooth'})}
+function guardar(k,v){const a=JSON.parse(localStorage.getItem(k)||'[]');a.push(v);localStorage.setItem(k,JSON.stringify(a))}
+function enviarVisita(){const nome=$('vNome').value.trim(),tel=$('vTel').value.trim();
+ if(!nome||!tel){$('okVisita').textContent='Ponha o nome e o telefone para a casa responder.';return}
+ const r={nome,telefone:tel,tipo:$('vTipo').value,dia:$('vDia').value,mensagem:$('vMsg').value,data:new Date().toISOString(),estado:'novo'};
+ guardar('atrio-reservas',r);guardar('atrio-clientes',{nome,telefone:tel,data:r.data});
+ $('okVisita').textContent='Pedido guardado, '+nome+'. A abrir o WhatsApp da casa…';
+ const txt=encodeURIComponent('Olá '+D.marca+', sou '+nome+'. Quero: '+r.tipo+(r.dia?' no dia '+r.dia:'')+'. '+r.mensagem);
+ setTimeout(()=>location.href='https://wa.me/'+D.whatsapp+'?text='+txt,700)}
+function falar(){const q=$('chatIn').value.trim();if(!q)return;$('chatIn').value='';
+ guardar('atrio-chat',{pergunta:q,data:new Date().toISOString()});
+ const s=q.toLowerCase();let r='A casa responde já no WhatsApp '+D.telefone+'. Planos desde '+mt(D.planos[0].preco)+'/mês e a primeira visita é gratuita, com marcação.';
+ if(/preç|plano|membro|quanto/.test(s))r=D.planos.map(p=>p.nome+' '+mt(p.preco)+'/mês').join(' · ')+'. Inscrição única '+mt(D.taxaInscricao)+'.';
+ else if(/visita|conhecer|marcar/.test(s))r='A primeira visita é gratuita. Preencha o formulário de visita aqui em cima e a casa confirma pelo WhatsApp.';
+ else if(/onde|morada|local/.test(s))r='Estamos na '+D.morada+'. '+D.horarios+'.';
+ else if(/podcast|evento|programa|talk/.test(s))r=D.programa.map(e=>e.dia+' '+e.hora+' '+e.nome).join(' · ')+'.';
+ $('chatLog').innerHTML+='<br><br><b>Você:</b> '+esc(q)+'<br><b>'+esc(D.marca)+':</b> '+esc(r)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
 </script></body></html>

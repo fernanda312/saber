@@ -3,21 +3,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>admin — ÁTRIO clube de trabalho</title>
 <style>
-:root{--papel:#ece5d8;--tinta:#16130e;--barro:#b5502a;--verde:#22392e}
+:root{--papel:#ffffff;--tinta:#000000;--barro:#000000;--verde:#000000}
 *{box-sizing:border-box;border-radius:0!important}
 body{font-family:Archivo,system-ui,sans-serif;background:var(--papel);color:var(--tinta);margin:0;padding:22px 16px 60px;max-width:820px;margin:auto}
 h1{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;font-size:34px;margin:6px 0}
 h2{font-weight:900;text-transform:uppercase;margin:38px 0 6px;border-top:3px solid var(--tinta);padding-top:12px;font-size:22px}
 label{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.13em;text-transform:uppercase;margin:16px 0 6px;color:var(--barro)}
-input,textarea,select{width:100%;padding:12px 14px;border:1px solid var(--tinta);font-size:15px;background:#f4eee1;font-family:inherit}
+input,textarea,select{width:100%;padding:12px 14px;border:1px solid var(--tinta);font-size:15px;background:#ffffff;font-family:inherit}
 button{background:var(--tinta);color:var(--papel);border:1px solid var(--tinta);padding:14px 26px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin:22px 8px 0 0}
 button:hover{background:var(--barro)}
 button.claro{background:transparent;color:var(--tinta)}
 button.pequeno{padding:9px 16px;margin:8px 6px 0 0}
 img.prev{width:150px;height:105px;object-fit:cover;border:1px solid var(--tinta);background:#ddd}
 img.logoPrev{width:auto;height:56px;object-fit:contain;background:var(--tinta);padding:8px}
-.nota{border:1px solid var(--tinta);background:#f4eee1;padding:14px 16px;line-height:1.55}
-.cartao{background:#f4eee1;border:1px solid var(--tinta);padding:14px 16px;margin:10px 0;line-height:1.6}
+.nota{border:1px solid var(--tinta);background:#ffffff;padding:14px 16px;line-height:1.55}
+.cartao{background:#ffffff;border:1px solid var(--tinta);padding:14px 16px;margin:10px 0;line-height:1.6}
 #ok{color:var(--verde);font-weight:700}
 .fotoBloco{display:inline-block;vertical-align:top;margin:0 10px 14px 0;width:160px}
 .fotoBloco span{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--barro);display:block;margin:6px 0}
@@ -37,10 +37,10 @@ Em baixo: reservas/visitas, clientes/membros e chat. Carregue em <b>guardar tudo
 <div id="campos"></div>
 
 <h2>Fotos do site (por ficheiro)</h2>
-<p class="ajuda">Hero, espaços, planos, programa e arquivo usam estas fotos, nesta ordem (nº 1–20).</p>
+<p class="ajuda">Hero, espaços, planos, programa e arquivo usam estas fotos, nesta ordem (nº 1–8).</p>
 <div id="fotos"></div>
 
-<h2>Espaços</h2><p class="ajuda">Um por linha: nome | texto | preço MT | unidade | nº da foto (1–20) | detalhe1; detalhe2</p>
+<h2>Espaços</h2><p class="ajuda">Um por linha: nome | texto | preço MT | unidade | nº da foto (1–8) | detalhe1; detalhe2</p>
 <textarea id="espacos" rows="6"></textarea>
 <h2>Planos e preços (MT / mês)</h2><p class="ajuda">Um por linha: nome | acesso | preço | texto | nº da foto | detalhe1; detalhe2 | destaque (sim/não)</p>
 <textarea id="planos" rows="5"></textarea>
@@ -66,66 +66,7 @@ Em baixo: reservas/visitas, clientes/membros e chat. Carregue em <b>guardar tudo
 <input id="resposta" placeholder="Responder como a casa…">
 <button class="pequeno" onclick="responder()">enviar resposta</button>
 
-<script>
-/* ÁTRIO v2 — dados editáveis no admin (localStorage até ligar Supabase) */
-const ATRIO_PADRAO = {
-  marca: "ÁTRIO", marcaSub: "clube de trabalho", logo: "",
-  heroKicker: "coworking premium — moçambique",
-  heroTitulo1: "A CASA", heroTitulo2: "DO NOVO",
-  heroTexto: "Trabalho, gente e cultura debaixo do mesmo tecto. Um clube para quem está a construir o que vem a seguir.",
-  heroBotao: "Pedir visita",
-  faixa: "SALÃO ✳ GALERIA ✳ ATELIER ✳ ESTÚDIO ✳ PODCAST ✳ AUDITÓRIO ✳ CAFÉ & BAR ✳ PROGRAMA CULTURAL ✳ ",
-  manifestoKicker: "01 — A casa",
-  manifesto: "Não é um escritório. É a casa onde o trabalho encontra a vida social: mesas de biblioteca, café de especialidade, talks ao fim da tarde e gente que puxa por si.",
-  espacosKicker: "02 — Espaços", espacosTitulo: "PLANTAS DA CASA",
-  planosKicker: "03 — Membros", planosTitulo: "QUATRO FORMAS DE PERTENCER",
-  planosNota: "Inscrição única de membro: {inscricao} MT. Primeira visita gratuita, com marcação.",
-  programaKicker: "04 — Programa", programaTitulo: "O ÚLTIMO DA CASA",
-  galeriaKicker: "05 — Arquivo", galeriaTitulo: "FOLHA DE CONTACTOS",
-  visitaKicker: "06 — Visita", visitaTitulo: "VENHA CONHECER A CASA",
-  visitaBotao: "Enviar pedido pelo WhatsApp",
-  chatTitulo: "Perguntar à casa",
-  fotos: ["asset:0","asset:1","asset:2","asset:3","asset:4","asset:5","asset:6","asset:7","asset:8","asset:9","asset:10","asset:11","asset:12","asset:13","asset:14","asset:15","asset:16","asset:17","asset:18","asset:19"],
-  legendas: ["FIG. 01 — O salão","FIG. 02 — A biblioteca","FIG. 03 — Membro em residência"],
-  espacos: [
-    {nome:"O Salão", texto:"Mesas livres, sofás fundos e café sempre quente. Chegue, sente-se, comece.", preco:9500, unidade:"/ mês", foto:14, detalhes:["10 dias por mês","salas de reunião à hora","programa cultural incluído"]},
-    {nome:"A Galeria", texto:"Mesas de biblioteca e luz o dia inteiro, para quem trabalha todos os dias.", preco:16500, unidade:"/ mês", foto:4, detalhes:["acesso todos os dias","2 h de sala / mês","até 3 convidados / dia"]},
-    {nome:"O Atelier", texto:"A sua mesa, o seu armário, o seu canto. Ninguém mexe nas suas coisas.", preco:28000, unidade:"/ mês", foto:5, detalhes:["mesa fixa só sua","armário com chave","6 h de sala / mês"]},
-    {nome:"Estúdio Privado", texto:"Porta que fecha, equipa dentro, nome na porta. A casa dentro da casa.", preco:65000, unidade:"/ mês", foto:6, detalhes:["equipas de 2 a 10","logo na porta","salas e programa incluídos"]},
-    {nome:"Sala de Reunião", texto:"Vidro, ecrã grande e café incluído. Para fechar o negócio com calma.", preco:2500, unidade:"/ hora", foto:7, detalhes:["até 12 pessoas","ecrã e quadro","café incluído"]}
-  ],
-  planos: [
-    {nome:"SALÃO", acesso:"10 dias / mês", preco:9500, texto:"Para quem vem buscar inspiração e gente boa, sem compromisso diário.", foto:0, detalhes:["mesas livres do salão","café e internet rápida","programa cultural e eventos","convidados bem-vindos"], destaque:false},
-    {nome:"GALERIA", acesso:"todos os dias", preco:16500, texto:"A casa aberta todos os dias: mesas de biblioteca, sofás e salas à hora.", foto:11, detalhes:["acesso livre todos os dias","2 h de sala de reunião / mês","café e internet rápida","programa cultural incluído"], destaque:true},
-    {nome:"ATELIER", acesso:"mesa fixa", preco:28000, texto:"Mesa só sua dentro do salão, com armário e a energia da casa à volta.", foto:12, detalhes:["mesa fixa e armário com chave","acesso todos os dias","6 h de sala de reunião / mês","morada comercial da casa"], destaque:false},
-    {nome:"ESTÚDIO", acesso:"escritório privado", preco:65000, texto:"Escritório privado para a sua equipa, com tudo da casa incluído.", foto:3, detalhes:["equipas de 2 a 10 pessoas","logo na porta do estúdio","salas e programa incluídos","concierge da casa"], destaque:false}
-  ],
-  programa: [
-    {dia:"QUA", hora:"18:30", nome:"Talk de membros", texto:"Uma história, uma lição, um copo no fim.", preco:0, unidade:"membros", foto:9, detalhes:["auditório da casa","entrada livre para membros"]},
-    {dia:"QUI", hora:"17:00", nome:"Estúdio de podcast", texto:"Grave como profissional, com vídeo incluído.", preco:3500, unidade:"/ hora", foto:8, detalhes:["microfones de estúdio","vídeo e som tratados"]},
-    {dia:"SEX", hora:"19:00", nome:"Café & bar da casa", texto:"O fim de tarde onde os negócios nascem.", preco:0, unidade:"membros", foto:10, detalhes:["café de especialidade","carta curta de bar"]},
-    {dia:"SÁB", hora:"10:00", nome:"Auditório & lançamentos", texto:"Apresente ao mundo, com som e ecrã gigante.", preco:45000, unidade:"/ evento", foto:9, detalhes:["até 120 pessoas","som, luz e ecrã gigante"]}
-  ],
-  testemunhos: [
-    {texto:"Entrei para trabalhar. Fiquei pela gente.", nome:"membro do salão"},
-    {texto:"A minha equipa cresceu sem mudar de casa.", nome:"fundadora, estúdio privado"},
-    {texto:"O podcast saiu daqui directo para o mundo.", nome:"criadora de conteúdo"}
-  ],
-  taxaInscricao: 5000, taxaVisita: 0,
-  whatsapp: "258840000000", telefone: "84 000 0000", email: "ola@atrio.co.mz",
-  morada: "Zona da Polana · Moçambique",
-  horarios: "segunda a sexta · 08:00–22:00 — sábado · 09:00–18:00",
-  rodape: "visitas com marcação · membros todos os dias"
-};
-function atrioDados(){
-  let g = {};
-  try { g = JSON.parse(localStorage.getItem("atrio-site-v2") || "{}"); } catch(e){}
-  const D = Object.assign({}, ATRIO_PADRAO, g);
-  if (!g.fotos || g.fotos.some(f => /^https?:/.test(f))) D.fotos = ATRIO_PADRAO.fotos;
-  return D;
-}
-
-</script>
+<script src="data.js"></script>
 <script>
 const TEXTOS = [
  ["marca","nome da marca"],["marcaSub","subtítulo da marca"],
@@ -201,13 +142,13 @@ function guardar(){
     return {texto:p[0], nome:p[1]||""}; });
   D.legendas = $("legendas").value.split("\n").map(s=>s.trim()).filter(Boolean);
   try {
-    localStorage.setItem("atrio-site-v2", JSON.stringify(D));
+    localStorage.setItem("atrio-site-v3", JSON.stringify(D));
     $("ok").textContent = "Guardado ✓ Abra o site para ver.";
   } catch(e){ $("ok").textContent = "Não coube no aparelho — use fotos mais leves."; }
 }
 function repor(){
   if (!confirm("Repor o site original? Perde as suas edições.")) return;
-  localStorage.removeItem("atrio-site-v2"); location.reload();
+  localStorage.removeItem("atrio-site-v3"); location.reload();
 }
 
 /* reservas / clientes / chat */
@@ -262,17 +203,4 @@ function responder(){
   $("resposta").value = ""; mostrarChat();
 }
 mostrarReservas(); mostrarClientes(); mostrarChat();
-</script><script src="a1.js"></script>
-<script src="a2.js"></script>
-<script>
-(function(){var A=window.__A||{};
-function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return A[k]||m})}
-function fixEl(el){if(!el||el.nodeType!==1)return;
- ['src','poster','href'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('asset:')>-1)el.setAttribute(a,rep(v))});
- var st=el.getAttribute&&el.getAttribute('style');if(st&&st.indexOf('asset:')>-1)el.setAttribute('style',rep(st));
- if(el.querySelectorAll)el.querySelectorAll('img,source,video,[style]').forEach(fixEl);}
-function fix(){document.querySelectorAll('img,source,video,[style]').forEach(fixEl)}
-new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(fixEl)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','poster']});
-setInterval(fix,800);
-})();
 </script></body></html>
