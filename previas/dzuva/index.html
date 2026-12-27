@@ -1,109 +1,122 @@
 <!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DZUVA — Energia solar</title><meta name="description" content="Soluções solares fiáveis e acessíveis para casa. Kits, inversores e lanternas, paga aos poucos.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<title>DZUVA — Energia solar</title><meta name="description" content="Kits solares para casa. Paga aos poucos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--laranja:#ff4612;--tinta:#101828;--cinza:#707c8b;--fundo:#f9f9f9;--linha:#eaeaea}
+:root{--preto:#000;--branco:#fff}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}
-body{font-family:'Source Sans 3',system-ui,sans-serif;background:#fff;color:var(--tinta);overflow-x:hidden;font-size:17px;line-height:1.45}
-img{display:block;width:100%;height:100%;object-fit:cover}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-input,select,textarea{font:inherit;width:100%;padding:12px;border:1px solid #d1d5dc;border-radius:10px;background:#fff}
-.eyebrow{color:var(--laranja);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-h2{font-size:34px;font-weight:300;line-height:1.12;margin:8px 0 12px}h2 b{font-weight:700}
-.sec{padding:52px 22px}.sec p.lead{color:var(--cinza);font-size:18px}
-.btn{display:inline-block;background:var(--laranja);color:#fff;font-weight:700;padding:14px 26px;border-radius:99px;text-decoration:none;transition:transform .25s}
-.btn:active{transform:scale(.97)}.btn.claro{background:#fff;color:var(--tinta)}
-.top{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;gap:12px;padding:14px 20px;transition:background .3s,box-shadow .3s}
-.top.solido{background:#fff;box-shadow:0 1px 0 var(--linha)}
-.logo{font-size:28px;font-weight:700;letter-spacing:-.03em;color:#fff;text-decoration:none;transition:color .3s}
-.logo i{font-style:normal;color:var(--laranja)}.top.solido .logo{color:var(--tinta)}
+body{font-family:Inter,system-ui,sans-serif;background:#fff;color:#000;overflow-x:hidden;font-size:15px;line-height:1.5}
+h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif}
+img,video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;width:100%;padding:12px;border:1.5px solid #000;border-radius:12px;background:#fff;color:#000}
+.sec{padding:54px 20px}.preto{background:#000;color:#fff}.branco{background:#fff;color:#000}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:'';width:26px;height:2px;background:currentColor}
+h2{font-size:25px;font-weight:600;line-height:1.15;margin:10px 0 8px;max-width:300px}
+.lead{opacity:.72;max-width:320px}
+.btn{display:inline-block;background:#fff;color:#000;font-weight:700;padding:13px 24px;border-radius:99px;text-decoration:none;font-size:14px;transition:transform .25s}
+.btn:active{transform:scale(.96)}.btn.inverso{background:#000;color:#fff}
+.top{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;padding:14px 18px;color:#fff;transition:background .3s,color .3s}
+.top.solido{background:#fff;color:#000;box-shadow:0 1px 0 #000}
+.logo{font-size:23px;font-weight:700;letter-spacing:-.02em;color:inherit;text-decoration:none}
+.logo i{font-style:normal;opacity:.45}
 .top .acoes{margin-left:auto;display:flex;gap:8px}
-.icone{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);font-size:19px;position:relative}
-.icone .n{position:absolute;top:-4px;right:-4px;background:var(--laranja);color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
-.menu{position:fixed;inset:0;z-index:80;background:#fff;transform:translateY(-102%);transition:transform .55s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;padding:84px 26px 0}
-.menu.aberto{transform:none}
-.menu a{font-size:34px;font-weight:300;color:var(--tinta);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--linha);display:flex;gap:14px;align-items:baseline;opacity:0;transform:translateY(14px)}
-.menu.aberto a{animation:sobe .5s forwards}.menu a small{color:var(--laranja);font-size:13px;font-weight:700}
-.menu .faixa{margin:auto -26px 0;height:150px;display:grid;grid-template-columns:1fr 1fr 1fr}
-@keyframes sobe{to{opacity:1;transform:none}}
-.fechar{position:absolute;top:14px;right:20px;width:44px;height:44px;border-radius:50%;background:var(--fundo);font-size:20px;z-index:3}
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--tinta)}
-.hero .foto{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}.hero .foto.ativa{opacity:1}
-.hero .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,24,40,.42),transparent 34%,transparent 52%,rgba(16,24,40,.78))}
-.hero .txt{position:absolute;left:22px;right:22px;bottom:96px;color:#fff;z-index:2}
-.hero h1{font-size:40px;font-weight:300;line-height:1.05}.hero h1 b{font-weight:700}
-.hero .txt p{margin:10px 0 20px;font-size:18px}
-.hero .pontos{position:absolute;left:22px;bottom:44px;display:flex;gap:8px;z-index:2}
-.hero .pontos span{width:34px;height:4px;border-radius:99px;background:rgba(255,255,255,.4);overflow:hidden;position:relative}
-.hero .pontos span.ativo::after{content:'';position:absolute;inset:0;background:var(--laranja);transform-origin:left;animation:enche 4.5s linear forwards}
-@keyframes enche{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.hero .desce{position:absolute;right:22px;bottom:34px;color:#fff;font-size:12px;letter-spacing:.18em;text-transform:uppercase;writing-mode:vertical-rl;z-index:2;animation:flutua 2s ease-in-out infinite}
-@keyframes flutua{50%{transform:translateY(8px)}}
-.quem .foto{height:300px;border-radius:18px;overflow:hidden;margin-top:24px}
-.quem .selo{display:flex;gap:12px;align-items:center;margin-top:20px;background:var(--fundo);border-radius:14px;padding:16px}
-.quem .selo b{font-size:30px;color:var(--laranja)}
-.dif{background:var(--fundo)}
-.pilar{background:#fff;border-radius:18px;overflow:hidden;margin-top:20px;box-shadow:0 8px 30px rgba(16,24,40,.06)}
-.pilar .foto{height:210px}.pilar .corpo{padding:20px}
-.pilar h3{font-size:22px;margin-bottom:6px}.pilar p{color:var(--cinza)}
-.pilar .num{color:var(--laranja);font-weight:700;font-size:13px;letter-spacing:.14em}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:9px 16px;border-radius:99px;border:1px solid #d1d5dc;font-weight:600;color:var(--cinza)}
-.chip.ativo{background:var(--tinta);color:#fff;border-color:var(--tinta)}
-.grelha{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:var(--fundo);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card .foto{height:150px;position:relative}
-.card .cat{position:absolute;left:10px;top:10px;background:#fff;color:var(--laranja);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:99px}
-.card .corpo{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.card h3{font-size:18px;line-height:1.2}.card p{color:var(--cinza);font-size:14px;flex:1}
-.card .preco{font-size:20px;font-weight:700}.card .mes{color:var(--laranja);font-weight:700;font-size:14px}
-.card .add{margin-top:10px;background:var(--laranja);color:#fff;font-weight:700;padding:11px;border-radius:99px}
-.card .ver{margin-top:6px;color:var(--cinza);font-weight:600;padding:6px}
-.paygo{background:var(--tinta);color:#fff}.paygo p.lead{color:#b5bbc2}
-.calc{background:#fff;color:var(--tinta);border-radius:18px;padding:20px;margin-top:22px}
-.calc label{font-weight:700;font-size:14px;display:block;margin:14px 0 6px}
-.calc .resultado{margin-top:18px;background:var(--fundo);border-radius:14px;padding:16px;text-align:center}
-.calc .resultado b{font-size:34px;color:var(--laranja)}
-input[type=range]{accent-color:var(--laranja);padding:0;border:0}
-.numeros{display:grid;grid-template-columns:1fr 1fr;gap:22px 14px;margin-top:26px}
-.numeros .n b{font-size:38px;font-weight:300}.numeros .n b i{font-style:normal;color:var(--laranja)}
-.numeros .n span{display:block;color:var(--cinza);font-size:15px}
-.impacto .mapa{height:220px;border-radius:18px;overflow:hidden;margin-top:26px}
-.carbono{background:var(--fundo)}
-.faq{background:#fff;border-radius:14px;margin-top:12px;overflow:hidden}
-.faq button{width:100%;text-align:left;padding:18px;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:12px}
-.faq .resp{max-height:0;overflow:hidden;transition:max-height .45s ease;color:var(--cinza)}
-.faq .resp div{padding:0 18px 18px}.faq.aberta .resp{max-height:220px}
-.faq .sinal{color:var(--laranja);font-size:24px;line-height:1;transition:transform .3s}.faq.aberta .sinal{transform:rotate(45deg)}
-.contacto .foto{height:260px;border-radius:18px;overflow:hidden;margin-bottom:22px}
-.chat{background:var(--fundo);border-radius:18px;padding:16px;margin-top:20px}
-.chat .msgs{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow-y:auto;margin-bottom:12px}
-.balao{max-width:82%;padding:10px 14px;border-radius:16px;background:#fff}
-.balao.eu{align-self:flex-end;background:var(--laranja);color:#fff}
-.chat .linha{display:flex;gap:8px}.chat .linha button{background:var(--tinta);color:#fff;font-weight:700;padding:0 20px;border-radius:10px}
-footer{background:var(--tinta);color:#b5bbc2;padding:44px 22px 90px}
-footer .logo{color:#fff}footer a{color:#fff;text-decoration:none;display:block;padding:6px 0}
-footer .admin-link{margin-top:22px;color:#707c8b;font-size:14px}
-.veu2{position:fixed;inset:0;background:rgba(16,24,40,.55);z-index:90;opacity:0;pointer-events:none;transition:opacity .3s}
+.icone{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#000;font-size:17px;position:relative;border:1.5px solid #000}
+.icone .n{position:absolute;top:-5px;right:-5px;background:#000;color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 5px;border:1.5px solid #fff}
+.menu{position:fixed;inset:0;z-index:80;background:#000;color:#fff;clip-path:circle(0 at calc(100% - 40px) 36px);transition:clip-path .65s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;justify-content:center;padding:30px 26px}
+.menu.aberto{clip-path:circle(150% at calc(100% - 40px) 36px)}
+.menu a{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:500;color:#fff;text-decoration:none;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.25);display:flex;gap:16px;align-items:baseline;opacity:0;transform:translateX(-18px)}
+.menu.aberto a{animation:entra .5s forwards}.menu a small{font-size:12px;opacity:.55;font-family:Inter}
+@keyframes entra{to{opacity:1;transform:none}}
+.fechar{position:absolute;top:14px;right:18px;width:42px;height:42px;border-radius:50%;background:#fff;color:#000;font-size:17px;z-index:3;border:1.5px solid #000}
+.hero{background:#000;color:#fff;display:flex;flex-direction:column;padding:76px 18px 30px;position:relative;overflow:hidden}
+.hero .quadro{border-radius:26px;overflow:hidden;aspect-ratio:4/3;position:relative;background:#000;animation:surge 1s ease both}
+.hero .quadro video{object-fit:contain;object-position:center;position:absolute;inset:0}
+@keyframes surge{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+.hero .txt{padding-top:28px;animation:surge 1s .15s ease both}
+.hero h1{font-size:29px;font-weight:600;line-height:1.12;max-width:300px}
+.hero .txt p{opacity:.72;margin:10px 0 20px}
+.hero .sol{position:absolute;right:-46px;top:64px;width:120px;height:120px;border:1.5px solid rgba(255,255,255,.35);border-radius:50%;animation:gira 26s linear infinite}
+.hero .sol:before,.hero .sol:after{content:'';position:absolute;inset:18px;border:1.5px dashed rgba(255,255,255,.3);border-radius:50%}
+.hero .sol:after{inset:40px;background:#fff;border:0}
+@keyframes gira{to{transform:rotate(360deg)}}
+.faixa{font-family:'Space Grotesk',sans-serif;background:#fff;color:#000;border-block:1.5px solid #000;overflow:hidden;padding:11px 0;font-weight:600;font-size:14px;white-space:nowrap}
+.faixa div{display:inline-block;animation:corre 18s linear infinite}
+@keyframes corre{to{transform:translateX(-50%)}}
+.mosaico{position:relative;margin-top:28px}
+.mosaico .grande{border-radius:24px;overflow:hidden;aspect-ratio:3/2}
+.mosaico .pequena{position:absolute;right:0;bottom:-34px;width:52%;border:6px solid #fff;border-radius:20px;overflow:hidden;aspect-ratio:3/2;transform:rotate(2deg)}
+.mosaico .selo{position:absolute;left:-4px;bottom:-22px;width:92px;height:92px;background:#000;color:#fff;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:12px;font-weight:700;line-height:1.25;padding:12px;transform:rotate(-8deg)}
+.quem{padding-bottom:86px}
+.calha{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 20px 14px;margin:0 -20px;scrollbar-width:none}
+.calha::-webkit-scrollbar{display:none}
+.pilar{flex:0 0 78%;scroll-snap-align:center;background:#fff;color:#000;border-radius:26px;overflow:hidden;transform:rotate(-1.2deg)}
+.pilar:nth-child(2){transform:rotate(1.4deg) translateY(10px)}.pilar:nth-child(3){transform:rotate(-.6deg)}
+.pilar .foto{aspect-ratio:3/2}.pilar .corpo{padding:18px}
+.pilar .num{font-family:'Space Grotesk',sans-serif;font-size:38px;font-weight:700;line-height:1;-webkit-text-stroke:1.5px #000;color:transparent}
+.pilar h3{font-size:19px;margin:8px 0 5px}.pilar p{opacity:.72}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:20px 0 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 15px;border-radius:99px;border:1.5px solid #000;font-weight:600;font-size:13px;background:#fff}
+.chip.ativo{background:#000;color:#fff}
+.grelha{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.card{border:1.5px solid #000;border-radius:22px;overflow:hidden;background:#fff}
+.card:nth-child(even){transform:translateY(22px)}
+.card:nth-child(4n+2){background:#000;color:#fff}
+.card .foto{aspect-ratio:3/2}.card:nth-child(8n+1) .foto{aspect-ratio:4/3}.card:nth-child(8n+3) .foto{aspect-ratio:1}.card:nth-child(8n+4) .foto{aspect-ratio:4/3}
+.card .corpo{padding:14px}.card .cat{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+.card h3{font-size:16px;line-height:1.2;margin:5px 0 4px}.card p{font-size:13px;opacity:.72}
+.card .preco{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;margin-top:10px}
+.card .mes{font-size:12px;opacity:.72}
+.card .add{margin-top:12px;width:100%;background:#000;color:#fff;font-weight:700;padding:11px;border-radius:99px;font-size:13px}
+.card:nth-child(4n+2) .add{background:#fff;color:#000}
+.card .ver{width:100%;padding:8px 0 0;font-weight:600;font-size:13px;opacity:.75}
+#produtos{padding-bottom:84px}
+.calc{background:#fff;color:#000;border-radius:26px;padding:22px;margin-top:26px;transform:rotate(-.6deg)}
+.calc label{font-weight:700;font-size:13px;display:block;margin:14px 0 6px}
+.calc .resultado{margin-top:18px;background:#000;color:#fff;border-radius:18px;padding:18px;text-align:center}
+.calc .resultado b{font-family:'Space Grotesk',sans-serif;font-size:30px}
+input[type=range]{accent-color:#000;padding:0;border:0}
+.numeros{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;margin-top:30px}
+.numeros .n b{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:600}
+.numeros .n span{display:block;opacity:.72;font-size:13px}
+.impacto .foto{border-radius:24px;overflow:hidden;aspect-ratio:3/2;margin-top:30px}
+.carbono .foto{border-radius:24px;overflow:hidden;aspect-ratio:2/1;margin:26px 0 8px}
+.faq{border-bottom:1.5px solid #000}
+.faq button{width:100%;text-align:left;padding:17px 2px;font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:12px}
+.faq .resp{max-height:0;overflow:hidden;transition:max-height .45s ease;opacity:.75}
+.faq .resp div{padding:0 2px 17px}.faq.aberta .resp{max-height:200px}
+.faq .sinal{font-size:22px;line-height:1;transition:transform .3s}.faq.aberta .sinal{transform:rotate(45deg)}
+.contacto .foto{border-radius:24px;overflow:hidden;aspect-ratio:3/2;margin-bottom:28px}
+.chat{background:#fff;color:#000;border-radius:22px;padding:16px;margin-top:24px}
+.chat .msgs{display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto;margin-bottom:12px}
+.balao{max-width:82%;padding:10px 14px;border-radius:16px;background:#fff;border:1.5px solid #000}
+.balao.eu{align-self:flex-end;background:#000;color:#fff}
+.chat .linha{display:flex;gap:8px}.chat .linha button{background:#000;color:#fff;font-weight:700;padding:0 18px;border-radius:12px}
+footer{background:#fff;color:#000;padding:44px 20px 80px;border-top:1.5px solid #000}
+footer a{color:#000;text-decoration:none;display:block;padding:6px 0;font-weight:600}
+footer .admin-link{margin-top:22px;opacity:.6;font-size:13px}
+.veu2{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:90;opacity:0;pointer-events:none;transition:opacity .3s}
 .veu2.aberto{opacity:1;pointer-events:auto}
 .gaveta{position:fixed;top:0;right:0;bottom:0;width:min(92vw,400px);background:#fff;z-index:95;transform:translateX(103%);transition:transform .45s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;padding:22px}
-.gaveta.aberta{transform:none}.gaveta h3{font-size:26px}
+.gaveta.aberta{transform:none}.gaveta h3{font-size:24px}
 .gaveta .itens{flex:1;overflow-y:auto;margin:16px 0;display:flex;flex-direction:column;gap:12px}
-.item{display:flex;gap:12px;background:var(--fundo);border-radius:14px;padding:10px}
+.item{display:flex;gap:12px;border:1.5px solid #000;border-radius:16px;padding:10px}
 .item .foto{width:64px;height:64px;border-radius:10px;overflow:hidden;flex:none}
-.item .qtd{display:flex;gap:10px;align-items:center;margin-top:6px}.item .qtd button{width:28px;height:28px;border-radius:50%;background:#fff;font-weight:700}
-.modal{position:fixed;inset:auto 0 0;z-index:96;background:#fff;border-radius:22px 22px 0 0;max-height:92svh;overflow-y:auto;transform:translateY(104%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
-.modal.aberto{transform:none}.modal .foto{height:280px;position:relative}
-.modal .corpo{padding:22px;position:relative}.modal h3{font-size:28px}
-.totais{display:flex;justify-content:space-between;padding:8px 0;color:var(--cinza)}.totais b{color:var(--tinta)}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--tinta);color:#fff;padding:13px 20px;border-radius:99px;z-index:120;transition:transform .4s;font-weight:600;max-width:92vw;text-align:center}
+.item .qtd{display:flex;gap:10px;align-items:center;margin-top:6px}.item .qtd button{width:28px;height:28px;border-radius:50%;border:1.5px solid #000;font-weight:700}
+.modal{position:fixed;inset:auto 0 0;z-index:96;background:#fff;border-radius:24px 24px 0 0;max-height:92svh;overflow-y:auto;transform:translateY(104%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.modal.aberto{transform:none}.modal .foto{aspect-ratio:3/2;position:relative}
+.modal .corpo{padding:22px;position:relative}.modal h3{font-size:24px}
+.totais{display:flex;justify-content:space-between;padding:8px 0;opacity:.85}.totais b{opacity:1}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#000;color:#fff;border:1.5px solid #fff;padding:13px 20px;border-radius:99px;z-index:120;transition:transform .4s;font-weight:600;max-width:92vw;text-align:center}
 .toast.mostra{transform:translate(-50%,0)}
 .admin{position:fixed;inset:0;z-index:110;background:#fff;overflow-y:auto;padding:22px;display:none}
-.admin.aberto{display:block}.admin h3{font-size:26px;margin:22px 0 10px}
+.admin.aberto{display:block}.admin h3{font-size:22px;margin:24px 0 10px}
 .admin .linha2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.admin .reg{background:var(--fundo);border-radius:12px;padding:12px;margin-top:8px;font-size:15px}
-.rev{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.admin .reg{border:1.5px solid #000;border-radius:14px;padding:12px;margin-top:8px;font-size:14px}
+.rev{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .rev.visivel{opacity:1;transform:none}
-@media(min-width:700px){.sec{padding:70px 8vw}.grelha{grid-template-columns:repeat(4,1fr)}.pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.hero .txt{left:8vw;right:auto;max-width:560px}}
+.card.rev.visivel:nth-child(even){transform:translateY(22px)}
+@media(min-width:700px){.sec{padding:70px 8vw}.grelha{grid-template-columns:repeat(4,1fr)}.hero{padding-inline:8vw}.hero h1{font-size:40px;max-width:460px}}
 </style></head><body>
 <header class="top" id="topo">
 <a class="logo" href="#" id="logoTopo">dzuva<i>.</i></a>
@@ -113,91 +126,89 @@ footer .admin-link{margin-top:22px;color:#707c8b;font-size:14px}
 </div></header>
 <nav class="menu" id="menu">
 <button class="fechar" onclick="fecharMenu()">✕</button>
-<a href="#quem" onclick="fecharMenu()" style="animation-delay:.05s"><small>01</small>Quem somos</a>
-<a href="#diferenca" onclick="fecharMenu()" style="animation-delay:.12s"><small>02</small>A diferença</a>
-<a href="#produtos" onclick="fecharMenu()" style="animation-delay:.19s"><small>03</small>Produtos</a>
-<a href="#pagar" onclick="fecharMenu()" style="animation-delay:.26s"><small>04</small>Pagar aos poucos</a>
-<a href="#impacto" onclick="fecharMenu()" style="animation-delay:.33s"><small>05</small>Impacto</a>
-<a href="#contacto" onclick="fecharMenu()" style="animation-delay:.4s"><small>06</small>Contacto</a>
-<div class="faixa"><div><img data-img="pilar-inovacao" alt=""></div><div><img data-img="prod-lanterna" alt=""></div><div><img data-img="hero-noite" alt=""></div></div>
+<a href="#quem" onclick="fecharMenu()" style="animation-delay:.08s"><small>01</small>Quem somos</a>
+<a href="#diferenca" onclick="fecharMenu()" style="animation-delay:.16s"><small>02</small>A diferença</a>
+<a href="#produtos" onclick="fecharMenu()" style="animation-delay:.24s"><small>03</small>Produtos</a>
+<a href="#pagar" onclick="fecharMenu()" style="animation-delay:.32s"><small>04</small>Pagar aos poucos</a>
+<a href="#impacto" onclick="fecharMenu()" style="animation-delay:.4s"><small>05</small>Impacto</a>
+<a href="#contacto" onclick="fecharMenu()" style="animation-delay:.48s"><small>06</small>Contacto</a>
 </nav>
-<section class="hero" id="hero">
-<div class="foto ativa"><img data-img="hero-telhado" alt="Mulher no telhado com painel solar"></div>
-<div class="foto"><img data-img="hero-casa" alt="Casa com painéis solares"></div>
-<div class="foto"><img data-img="hero-noite" alt="Casa iluminada à noite"></div>
-<div class="veu"></div>
-<div class="txt"><p class="eyebrow" style="color:#ffb59d;white-space:nowrap;font-size:12px">Energia solar para casa</p>
-<h1 id="heroTitulo">Luz fiável,<br><b>para todas as noites.</b></h1>
-<p id="heroSub">Kits solares completos, paga aos poucos.</p>
-<a class="btn" href="#produtos">Ver produtos</a></div>
-<div class="pontos" id="pontos"><span class="ativo"></span><span></span><span></span></div>
-<div class="desce">Desliza ↓</div>
+<section class="hero">
+<div class="quadro"><video id="heroVideo" autoplay muted loop playsinline></video></div>
+<div class="txt">
+<h1 id="heroTitulo">Luz para todas as noites.</h1>
+<p id="heroSub">Kits solares. Paga aos poucos.</p>
+<a class="btn" href="#produtos">Ver produtos</a>
+</div>
 </section>
-<section class="sec quem" id="quem">
+<div class="faixa"><div>PAINEL ✦ BATERIA ✦ LUZ ✦ TV ✦ TELEMÓVEL ✦ PAGA AOS POUCOS ✦ PAINEL ✦ BATERIA ✦ LUZ ✦ TV ✦ TELEMÓVEL ✦ PAGA AOS POUCOS ✦&nbsp;</div></div>
+<section class="sec branco quem" id="quem">
 <p class="eyebrow rev">Quem somos</p>
-<h2 class="rev">Soluções solares <b>fiáveis e acessíveis</b></h2>
-<p class="lead rev">Energia limpa que ajuda a estudar, melhora a saúde e cria oportunidades. O nosso objetivo: mudar a vida de cada família, uma casa de cada vez.</p>
-<div class="foto rev"><img data-img="quem-somos" alt="Família com kit solar em casa"></div>
-<div class="selo rev"><b>1</b><span>kit completo chega a tua casa: painel, bateria, luzes e instalação simples.</span></div>
+<h2 class="rev">Energia limpa, casa a casa.</h2>
+<p class="lead rev">Para estudar, trabalhar e viver depois do pôr-do-sol.</p>
+<div class="mosaico rev">
+<div class="grande"><img data-img="quem" alt="Crianças com painel solar em casa"></div>
+<div class="pequena"><img data-img="quem2" alt="Crianças a estudar com luz solar"></div>
+<div class="selo">KIT COMPLETO EM CASA</div>
+</div>
 </section>
-<section class="sec dif" id="diferenca">
-<p class="eyebrow rev">A diferença DZUVA</p>
-<h2 class="rev">Feito para <b>a tua realidade</b></h2>
-<div class="pilares">
-<article class="pilar rev"><div class="foto"><img data-img="pilar-inovacao" alt=""></div><div class="corpo"><span class="num">01</span><h3>Inovação de produto</h3><p>Tecnologia solar premiada: acessível, durável e pensada nas pessoas.</p></div></article>
-<article class="pilar rev"><div class="foto"><img data-img="pilar-entrega" alt=""></div><div class="corpo"><span class="num">02</span><h3>Entrega até à última milha</h3><p>Chegamos a comunidades remotas, onde a rede elétrica não chega.</p></div></article>
-<article class="pilar rev"><div class="foto"><img data-img="pilar-paygo" alt=""></div><div class="corpo"><span class="num">03</span><h3>Pagar aos poucos</h3><p>Financiamento flexível: leva hoje, paga em prestações pequenas.</p></div></article>
+<section class="sec preto" id="diferenca">
+<p class="eyebrow rev">A diferença</p>
+<h2 class="rev">Feito para a tua realidade.</h2>
+<div class="calha">
+<article class="pilar rev"><div class="foto"><img data-img="dif1" alt="Mulher com painel solar"></div><div class="corpo"><span class="num">01</span><h3>Inovação</h3><p>Durável e acessível.</p></div></article>
+<article class="pilar rev"><div class="foto"><img data-img="dif2" alt="Painel solar numa casa"></div><div class="corpo"><span class="num">02</span><h3>Última milha</h3><p>Chegamos onde a rede não chega.</p></div></article>
+<article class="pilar rev"><div class="foto"><img data-img="dif3" alt="Família com luz solar"></div><div class="corpo"><span class="num">03</span><h3>Aos poucos</h3><p>Leva hoje. Paga em prestações.</p></div></article>
 </div></section>
-<section class="sec" id="produtos">
-<p class="eyebrow rev">Os nossos produtos</p>
-<h2 class="rev">Escolhe a <b>tua luz</b></h2>
+<section class="sec branco" id="produtos">
+<p class="eyebrow rev">Produtos</p>
+<h2 class="rev">Escolhe a tua luz.</h2>
 <div class="chips" id="chips"></div>
 <div class="grelha" id="grelha"></div>
 </section>
-<section class="sec paygo" id="pagar">
+<section class="sec preto" id="pagar">
 <p class="eyebrow rev">Pagar aos poucos</p>
-<h2 class="rev">Simula a <b>tua mensalidade</b></h2>
-<p class="lead rev">Sem banco, sem papelada. Escolhe o kit e o prazo.</p>
+<h2 class="rev">Simula a mensalidade.</h2>
 <div class="calc rev">
 <label>Produto</label><select id="calcProd"></select>
 <label>Prazo: <span id="calcMesesTxt">12</span> meses</label>
 <input type="range" id="calcMeses" min="3" max="24" value="12">
 <div class="resultado"><span>Por mês</span><br><b id="calcValor">—</b><br><small id="calcTotal"></small></div>
-<button class="btn" style="width:100%;margin-top:16px" onclick="pedirCalc()">Quero este plano</button>
+<button class="btn inverso" style="width:100%;margin-top:16px" onclick="pedirCalc()">Quero este plano</button>
 </div></section>
-<section class="sec impacto" id="impacto">
-<p class="eyebrow rev">Parceiros e impacto</p>
-<h2 class="rev">A criar <b>impacto real</b></h2>
+<section class="sec branco impacto" id="impacto">
+<p class="eyebrow rev">Impacto</p>
+<h2 class="rev">Impacto real.</h2>
 <div class="numeros">
-<div class="n rev"><b><span data-conta="12400">0</span><i>+</i></b><span>Casas com luz</span></div>
+<div class="n rev"><b><span data-conta="12400">0</span>+</b><span>Casas com luz</span></div>
 <div class="n rev"><b><span data-conta="850">0</span></b><span>Agentes locais</span></div>
 <div class="n rev"><b><span data-conta="320">0</span></b><span>Pontos de venda</span></div>
-<div class="n rev"><b><span data-conta="98">0</span><i>%</i></b><span>Clientes que recomendam</span></div>
+<div class="n rev"><b><span data-conta="98">0</span>%</b><span>Recomendam</span></div>
 </div>
-<div class="mapa rev"><img data-img="hero-casa" alt="Casa com energia solar"></div>
+<div class="foto rev"><img data-img="impacto" alt="Instalação de painel solar"></div>
 </section>
-<section class="sec carbono" id="carbono">
-<p class="eyebrow rev">Projetos de carbono</p>
-<h2 class="rev">O parceiro certo <b>para o clima</b></h2>
+<section class="sec branco carbono" id="carbono" style="padding-top:10px">
+<p class="eyebrow rev">Carbono</p>
+<h2 class="rev">Bom para o clima.</h2>
+<div class="foto rev"><img data-img="carbono" alt="Casa iluminada ao entardecer"></div>
 <div id="faqs"></div>
 </section>
-<section class="sec contacto" id="contacto">
-<div class="foto rev"><img data-img="prod-lanterna" alt="Criança a estudar com lanterna solar"></div>
-<p class="eyebrow rev">Fala connosco</p>
-<h2 class="rev">Explora soluções <b>sustentáveis</b></h2>
-<p class="lead rev">Pergunta o que quiseres. Respondemos aqui mesmo.</p>
+<section class="sec preto contacto" id="contacto">
+<div class="foto rev"><img data-img="contacto" alt="Mulher a acender a luz solar"></div>
+<p class="eyebrow rev">Contacto</p>
+<h2 class="rev">Fala connosco.</h2>
 <div class="chat rev">
 <div class="msgs" id="msgs"></div>
-<div class="linha"><input id="chatInput" placeholder="Escreve a tua mensagem…" onkeydown="if(event.key==='Enter')enviarChat()"><button onclick="enviarChat()">Enviar</button></div>
+<div class="linha"><input id="chatInput" placeholder="A tua mensagem…" onkeydown="if(event.key==='Enter')enviarChat()"><button onclick="enviarChat()">Enviar</button></div>
 </div>
-<p style="margin-top:18px"><a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a></p>
+<p style="margin-top:20px"><a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a></p>
 </section>
 <footer>
 <a class="logo" href="#">dzuva<i>.</i></a>
-<div style="margin-top:18px">
+<div style="margin-top:16px">
 <a href="#quem">Quem somos</a><a href="#produtos">Produtos</a><a href="#pagar">Pagar aos poucos</a><a href="#contacto">Contacto</a>
 </div>
-<p style="margin-top:18px">Energia solar para casa, em Moçambique.</p>
+<p style="margin-top:16px;opacity:.72">Energia solar para casa, em Moçambique.</p>
 <button class="admin-link" onclick="abrirAdmin()">Administração</button>
 </footer>
 <div class="veu2" id="veu2" onclick="fecharTudo()"></div>
@@ -207,67 +218,66 @@ footer .admin-link{margin-top:22px;color:#707c8b;font-size:14px}
 <div class="itens" id="cestoItens"></div>
 <div class="totais"><span>Subtotal</span><b id="cestoSub">0 MT</b></div>
 <div class="totais"><span>Entrega</span><b id="cestoTaxa">0 MT</b></div>
-<div class="totais" style="font-size:19px"><span>Total</span><b id="cestoTotal">0 MT</b></div>
-<button class="btn" style="width:100%;margin-top:14px" onclick="abrirCheckout()">Encomendar</button>
+<div class="totais" style="font-size:18px"><span>Total</span><b id="cestoTotal">0 MT</b></div>
+<button class="btn inverso" style="width:100%;margin-top:14px" onclick="abrirCheckout()">Encomendar</button>
 </aside>
 <div class="modal" id="modal"><div id="modalCorpo"></div></div>
 <div class="toast" id="toast"></div>
 <div class="admin" id="admin">
 <button class="fechar" onclick="document.getElementById('admin').classList.remove('aberto')">✕</button>
-<h2 style="font-weight:700">Administração</h2>
+<h2>Administração</h2>
 <div id="adminLogin">
-<p style="color:var(--cinza)">Senha de prévia: admin123</p>
-<input type="password" id="adminSenha" placeholder="Senha" style="margin:12px 0">
-<button class="btn" onclick="entrarAdmin()">Entrar</button>
+<p style="opacity:.72;margin:10px 0">Senha de prévia: admin123</p>
+<input type="password" id="adminSenha" placeholder="Senha" style="margin-bottom:12px">
+<button class="btn inverso" onclick="entrarAdmin()">Entrar</button>
 </div>
 <div id="adminPainel" style="display:none">
 <h3>Marca e hero</h3>
 <label>Nome da marca</label><input id="aMarca">
 <label>Título do hero</label><input id="aHeroTitulo">
 <label>Frase do hero</label><input id="aHeroSub">
+<label>Vídeo do hero por ficheiro</label><input type="file" accept="video/*" onchange="videoHero(this)">
 <label>WhatsApp (só números, com 258)</label><input id="aWhats">
 <label>Taxa de entrega (MT)</label><input id="aTaxa" type="number">
-<button class="btn" style="margin-top:14px" onclick="guardarMarca()">Guardar</button>
+<button class="btn inverso" style="margin-top:14px" onclick="guardarMarca()">Guardar</button>
 <h3>Produtos</h3><div id="aProdutos"></div>
-<button class="btn claro" style="border:1px solid #d1d5dc;margin-top:10px" onclick="novoProduto()">+ Novo produto</button>
+<button class="btn" style="border:1.5px solid #000;margin-top:10px" onclick="novoProduto()">+ Novo produto</button>
 <h3>Encomendas</h3><div id="aEncomendas"></div>
 <h3>Clientes</h3><div id="aClientes"></div>
 <h3>Chat</h3><div id="aChat"></div>
 </div></div>
-<script src="a1.js"></script><script src="a2.js"></script><script>
-const IMG=window.__A||{};
+<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="v1.js"></script><script src="v2.js"></script><script src="v3.js"></script><script>document.getElementById("heroVideo").src="data:video/mp4;base64,"+window.__V;</script><script>
+const IMGALL={'quem':__I[17],'quem2':__I[18],'dif1':__I[2],'dif2':__I[3],'dif3':__I[4],'impacto':__I[8],'carbono':__I[0],'contacto':__I[1]};
+document.querySelectorAll('img[data-img]').forEach(im=>im.src=IMGALL[im.dataset.img]);
+const IMG={'p1':__I[9],'p2':__I[10],'p3':__I[11],'p4':__I[12],'p5':__I[13],'p6':__I[14],'p7':__I[15],'p8':__I[16]};
 const CATS=['Todos','Sistemas para casa','Inversores','Aparelhos','Lanternas'];
-const PADRAO={marca:'dzuva',heroTitulo:'Luz fiável,<br><b>para todas as noites.</b>',heroSub:'Kits solares completos, paga aos poucos.',
-whats:'258840000000',taxa:350,
+const PADRAO={marca:'dzuva',heroTitulo:'Luz para todas as noites.',heroSub:'Kits solares. Paga aos poucos.',
+whats:'258840000000',taxa:350,heroVideo:'',
 produtos:[
-{id:1,nome:'Kit Casa Luz 3',cat:'Sistemas para casa',desc:'Painel, bateria e 3 luzes para toda a casa.',preco:4850,mes:450,img:'prod-sistema'},
-{id:2,nome:'Kit Família 6',cat:'Sistemas para casa',desc:'6 luzes, carrega telemóveis e liga a TV.',preco:12900,mes:1150,img:'quem-somos'},
-{id:3,nome:'Kit Casa Total',cat:'Sistemas para casa',desc:'Energia para a casa inteira, dia e noite.',preco:18900,mes:1650,img:'hero-casa'},
-{id:4,nome:'Inversor 1000W',cat:'Inversores',desc:'Alternativa limpa e silenciosa ao gerador.',preco:24500,mes:2100,img:'prod-inversor'},
-{id:5,nome:'Inversor Casa 2000W',cat:'Inversores',desc:'Frigorífico, TV e luzes sem cortes.',preco:39800,mes:3350,img:'hero-telhado'},
-{id:6,nome:'Ventoinha Solar',cat:'Aparelhos',desc:'Fresco o dia todo, sem gastar rede.',preco:3900,mes:380,img:'pilar-inovacao'},
-{id:7,nome:'Rádio + Luz',cat:'Aparelhos',desc:'Rádio, lanterna e carregador num só.',preco:2600,mes:260,img:'pilar-paygo'},
-{id:8,nome:'Lanterna Sol',cat:'Lanternas',desc:'Luz portátil para estudar e trabalhar.',preco:1450,mes:150,img:'prod-lanterna'}],
+{id:1,nome:'Kit Casa Luz 3',cat:'Sistemas para casa',desc:'Painel, bateria e 3 luzes.',preco:4850,mes:450,img:'p1'},
+{id:2,nome:'Kit Família 6',cat:'Sistemas para casa',desc:'6 luzes, telemóveis e TV.',preco:12900,mes:1150,img:'p2'},
+{id:3,nome:'Kit Casa Total',cat:'Sistemas para casa',desc:'A casa inteira, dia e noite.',preco:18900,mes:1650,img:'p3'},
+{id:4,nome:'Inversor 1000W',cat:'Inversores',desc:'Limpo e silencioso.',preco:24500,mes:2100,img:'p4'},
+{id:5,nome:'Inversor Casa 2000W',cat:'Inversores',desc:'Frigorífico, TV e luzes.',preco:39800,mes:3350,img:'p5'},
+{id:6,nome:'Luz de Estudo',cat:'Aparelhos',desc:'Para ler e estudar à noite.',preco:3900,mes:380,img:'p6'},
+{id:7,nome:'Rádio + Luz',cat:'Aparelhos',desc:'Rádio e luz num só.',preco:2600,mes:260,img:'p7'},
+{id:8,nome:'Lanterna Sol',cat:'Lanternas',desc:'Luz portátil todos os dias.',preco:1450,mes:150,img:'p8'}],
 faqs:[
-{q:'O que são projetos de carbono?',r:'Cada kit solar evita querosene e lenha. Essa redução de emissões gera créditos de carbono que financiam mais casas com luz.'},
-{q:'Créditos de alta qualidade',r:'Medimos o uso real dos kits e verificamos os resultados com parceiros independentes.'},
-{q:'Um parceiro de confiança',r:'Trabalhamos com agentes locais em cada comunidade, do primeiro dia ao pós-venda.'}],
-encomendas:[],clientes:[],chat:[{de:'loja',txt:'Olá! Queres ajuda a escolher o kit certo para a tua casa?'}]};
-let S;try{S=JSON.parse(localStorage.getItem('dzuva-v3'))||structuredClone(PADRAO)}catch(e){S=structuredClone(PADRAO)}
+{q:'O que são projetos de carbono?',r:'Cada kit evita querosene e lenha. Essa redução financia mais casas com luz.'},
+{q:'Créditos de alta qualidade',r:'Medimos o uso real dos kits e verificamos os resultados.'},
+{q:'Um parceiro de confiança',r:'Agentes locais em cada comunidade, do primeiro dia ao pós-venda.'}],
+encomendas:[],clientes:[],chat:[{de:'loja',txt:'Olá! Queres ajuda a escolher o kit certo?'}]};
+let S;try{S=JSON.parse(localStorage.getItem('dzuva-v4'))||structuredClone(PADRAO)}catch(e){S=structuredClone(PADRAO)}
 let cesto=[],catAtiva='Todos';
 const $=id=>document.getElementById(id),mt=v=>Number(v).toLocaleString('pt-MZ')+' MT';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const foto=p=>p.foto||IMG[p.img]||IMG['prod-sistema'];
-function guardar(){localStorage.setItem('dzuva-v3',JSON.stringify(S))}
+const foto=p=>p.foto||IMG[p.img]||IMG.p1;
+function guardar(){try{localStorage.setItem('dzuva-v4',JSON.stringify(S))}catch(e){toast('Ficheiro grande demais para guardar')}}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('mostra');setTimeout(()=>el.classList.remove('mostra'),2600)}
 function fecharMenu(){$('menu').classList.remove('aberto')}
-document.querySelectorAll('img[data-img]').forEach(im=>im.src=IMG[im.dataset.img]);
 addEventListener('scroll',()=>{$('topo').classList.toggle('solido',scrollY>innerHeight-90)},{passive:true});
-let hi=0;const fotos=document.querySelectorAll('.hero .foto'),pontos=document.querySelectorAll('#pontos span');
-setInterval(()=>{fotos[hi].classList.remove('ativa');pontos[hi].classList.remove('ativo');hi=(hi+1)%fotos.length;
-fotos[hi].classList.add('ativa');void pontos[hi].offsetWidth;pontos[hi].classList.add('ativo')},4500);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visivel');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visivel');io.unobserve(e.target)}}),{threshold:.12});
+function observar(){document.querySelectorAll('.rev:not(.visivel)').forEach(el=>io.observe(el))}
 const ioN=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;ioN.unobserve(e.target);
 const fim=+e.target.dataset.conta,t0=performance.now();
 const passo=t=>{const k=Math.min(1,(t-t0)/1400);e.target.textContent=Math.round(fim*k).toLocaleString('pt-MZ');if(k<1)requestAnimationFrame(passo)};
@@ -276,30 +286,30 @@ document.querySelectorAll('[data-conta]').forEach(el=>ioN.observe(el));
 function renderChips(){$('chips').innerHTML=CATS.map(c=>`<button class="chip ${c===catAtiva?'ativo':''}" onclick="catAtiva='${c}';renderChips();renderProdutos()">${c}</button>`).join('')}
 function renderProdutos(){
 const lista=S.produtos.filter(p=>catAtiva==='Todos'||p.cat===catAtiva);
-$('grelha').innerHTML=lista.map(p=>`<article class="card">
-<div class="foto"><img src="${foto(p)}" alt="${esc(p.nome)}"><span class="cat">${esc(p.cat)}</span></div>
-<div class="corpo"><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p>
+$('grelha').innerHTML=lista.map(p=>`<article class="card rev">
+<div class="foto"><img src="${foto(p)}" alt="${esc(p.nome)}"></div>
+<div class="corpo"><span class="cat">${esc(p.cat)}</span><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p>
 <div class="preco">${mt(p.preco)}</div><div class="mes">ou ${mt(p.mes)}/mês</div>
-<button class="add" onclick="adicionar(${p.id})">Adicionar ao cesto</button>
-<button class="ver" onclick="verProduto(${p.id})">Ver detalhes</button></div></article>`).join('')||'<p style="color:var(--cinza)">Sem produtos nesta categoria.</p>';
-$('calcProd').innerHTML=S.produtos.map(p=>`<option value="${p.id}">${esc(p.nome)} — ${mt(p.preco)}</option>`).join('');calc();}
+<button class="add" onclick="adicionar(${p.id})">Adicionar</button>
+<button class="ver" onclick="verProduto(${p.id})">Detalhes</button></div></article>`).join('')||'<p>Sem produtos nesta categoria.</p>';
+$('calcProd').innerHTML=S.produtos.map(p=>`<option value="${p.id}">${esc(p.nome)} — ${mt(p.preco)}</option>`).join('');calc();observar();}
 function verProduto(id){const p=S.produtos.find(x=>x.id===id);if(!p)return;
 $('modalCorpo').innerHTML=`<div class="foto"><img src="${foto(p)}" alt="${esc(p.nome)}"><button class="fechar" onclick="fecharTudo()">✕</button></div>
 <div class="corpo"><p class="eyebrow">${esc(p.cat)}</p><h3>${esc(p.nome)}</h3>
-<p style="color:var(--cinza);margin:8px 0">${esc(p.desc)}</p>
+<p style="opacity:.72;margin:8px 0">${esc(p.desc)}</p>
 <div class="totais"><span>Preço</span><b>${mt(p.preco)}</b></div>
 <div class="totais"><span>Pagar aos poucos</span><b>${mt(p.mes)}/mês</b></div>
 <div class="totais"><span>Entrega</span><b>${mt(S.taxa)}</b></div>
-<button class="btn" style="width:100%;margin-top:14px" onclick="adicionar(${p.id});fecharTudo();abrirCesto()">Adicionar ao cesto</button></div>`;
+<button class="btn inverso" style="width:100%;margin-top:14px" onclick="adicionar(${p.id});fecharTudo();abrirCesto()">Adicionar ao cesto</button></div>`;
 $('modal').classList.add('aberto');$('veu2').classList.add('aberto');}
 function adicionar(id){const it=cesto.find(x=>x.id===id);it?it.qtd++:cesto.push({id,qtd:1});renderCesto();toast('Adicionado ao cesto ✓')}
 function renderCesto(){
 const n=cesto.reduce((a,x)=>a+x.qtd,0);$('cestoN').textContent=n;$('cestoN').style.display=n?'grid':'none';
 $('cestoItens').innerHTML=cesto.map(x=>{const p=S.produtos.find(y=>y.id===x.id);if(!p)return'';
 return`<div class="item"><div class="foto"><img src="${foto(p)}" alt=""></div>
-<div style="flex:1"><b>${esc(p.nome)}</b><br><span style="color:var(--laranja);font-weight:700">${mt(p.preco*x.qtd)}</span>
+<div style="flex:1"><b>${esc(p.nome)}</b><br><span style="font-weight:700">${mt(p.preco*x.qtd)}</span>
 <div class="qtd"><button onclick="mudarQtd(${p.id},-1)">−</button><span>${x.qtd}</span><button onclick="mudarQtd(${p.id},1)">+</button></div></div></div>`}).join('')
-||'<p style="color:var(--cinza)">O cesto está vazio. Escolhe um kit na loja.</p>';
+||'<p style="opacity:.72">O cesto está vazio.</p>';
 const sub=cesto.reduce((a,x)=>{const p=S.produtos.find(y=>y.id===x.id);return a+(p?p.preco*x.qtd:0)},0);
 $('cestoSub').textContent=mt(sub);$('cestoTaxa').textContent=mt(cesto.length?S.taxa:0);
 $('cestoTotal').textContent=mt(sub+(cesto.length?+S.taxa:0));}
@@ -315,7 +325,7 @@ $('modalCorpo').innerHTML=`<div class="corpo"><button class="fechar" onclick="fe
 <label style="font-weight:700;display:block;margin:14px 0 6px">Como queres pagar?</label>
 <select id="oPag"><option>Pagar aos poucos (mensal)</option><option>Pagar de uma vez</option></select>
 <div class="totais" style="margin-top:14px"><span>Total com entrega</span><b>${mt(sub+ +S.taxa)}</b></div>
-<button class="btn" style="width:100%;margin-top:12px" onclick="confirmarEncomenda()">Confirmar encomenda</button></div>`;
+<button class="btn inverso" style="width:100%;margin-top:12px" onclick="confirmarEncomenda()">Confirmar encomenda</button></div>`;
 $('gaveta').classList.remove('aberta');$('modal').classList.add('aberto');}
 function confirmarEncomenda(){const nome=$('oNome').value.trim(),tel=$('oTel').value.trim();
 if(!nome||!tel){toast('Escreve o nome e o telemóvel');return}
@@ -327,10 +337,10 @@ if(!S.clientes.find(c=>c.tel===tel))S.clientes.unshift({nome,tel});
 guardar();cesto=[];renderCesto();
 const msg=encodeURIComponent(`Olá! Sou ${nome}. Quero encomendar: ${itens}. Total ${mt(enc.total)} (${enc.pag}).`);
 $('modalCorpo').innerHTML=`<div class="corpo" style="text-align:center;padding:44px 22px">
-<div style="font-size:52px">☀️</div><h3>Encomenda registada!</h3>
-<p style="color:var(--cinza);margin:10px 0 20px">Obrigado, ${esc(nome)}. Falamos contigo em breve.</p>
-<a class="btn" href="https://wa.me/${S.whats}?text=${msg}" target="_blank" rel="noopener">Confirmar no WhatsApp</a>
-<button style="display:block;margin:14px auto 0;color:var(--cinza);font-weight:600" onclick="fecharTudo()">Fechar</button></div>`;}
+<div style="font-size:46px">☀</div><h3>Encomenda registada!</h3>
+<p style="opacity:.72;margin:10px 0 20px">Obrigado, ${esc(nome)}. Falamos contigo em breve.</p>
+<a class="btn inverso" href="https://wa.me/${S.whats}?text=${msg}" target="_blank" rel="noopener">Confirmar no WhatsApp</a>
+<button style="display:block;margin:14px auto 0;font-weight:600;opacity:.72" onclick="fecharTudo()">Fechar</button></div>`;}
 function calc(){const p=S.produtos.find(x=>x.id==$('calcProd').value);if(!p)return;
 const meses=+$('calcMeses').value;$('calcMesesTxt').textContent=meses;
 const mensal=Math.ceil(p.preco*1.12/meses/10)*10;
@@ -343,10 +353,10 @@ function renderFaqs(){$('faqs').innerHTML=S.faqs.map(f=>`<div class="faq">
 function renderChat(){$('msgs').innerHTML=S.chat.map(m=>`<div class="balao ${m.de==='eu'?'eu':''}">${esc(m.txt)}</div>`).join('');$('msgs').scrollTop=1e6}
 function enviarChat(){const v=$('chatInput').value.trim();if(!v)return;
 S.chat.push({de:'eu',txt:v});$('chatInput').value='';guardar();renderChat();
-setTimeout(()=>{S.chat.push({de:'loja',txt:'Obrigado pela mensagem! Um agente responde já a seguir. Se for urgente, toca no botão WhatsApp.'});
-guardar();renderChat()},900)}
+setTimeout(()=>{S.chat.push({de:'loja',txt:'Obrigado! Um agente responde já a seguir.'});guardar();renderChat()},900)}
 function aplicarMarca(){$('logoTopo').innerHTML=esc(S.marca)+'<i>.</i>';
-$('heroTitulo').innerHTML=S.heroTitulo;$('heroSub').textContent=S.heroSub;
+$('heroTitulo').textContent=S.heroTitulo;$('heroSub').textContent=S.heroSub;
+if(S.heroVideo)$('heroVideo').src=S.heroVideo;
 $('waBtn').href=`https://wa.me/${S.whats}?text=${encodeURIComponent('Olá! Quero saber mais sobre os kits solares.')}`}
 function abrirAdmin(){$('admin').classList.add('aberto')}
 function entrarAdmin(){if($('adminSenha').value!=='admin123'){toast('Senha errada');return}
@@ -359,22 +369,24 @@ $('aProdutos').innerHTML=S.produtos.map(p=>`<div class="reg"><b>${esc(p.nome)}</
 <span>Mensalidade MT<input type="number" value="${p.mes}" onchange="editarProd(${p.id},'mes',this.value)"></span></div>
 <label style="font-weight:700;display:block;margin-top:8px">Foto por ficheiro</label>
 <input type="file" accept="image/*" onchange="fotoProd(${p.id},this)">
-<button style="color:var(--laranja);font-weight:700;margin-top:8px" onclick="apagarProd(${p.id})">Apagar produto</button></div>`).join('');
-$('aEncomendas').innerHTML=S.encomendas.map(e=>`<div class="reg"><b>${esc(e.nome)}</b> · ${esc(e.tel)}<br>${esc(e.itens)}<br>${mt(e.total)} · ${esc(e.pag)} · ${esc(e.data)} · ${esc(e.estado)}</div>`).join('')||'<p style="color:var(--cinza)">Sem encomendas.</p>';
-$('aClientes').innerHTML=S.clientes.map(c=>`<div class="reg"><b>${esc(c.nome)}</b> · ${esc(c.tel)}</div>`).join('')||'<p style="color:var(--cinza)">Sem clientes.</p>';
+<button style="font-weight:700;margin-top:8px" onclick="apagarProd(${p.id})">Apagar produto</button></div>`).join('');
+$('aEncomendas').innerHTML=S.encomendas.map(e=>`<div class="reg"><b>${esc(e.nome)}</b> · ${esc(e.tel)}<br>${esc(e.itens)}<br>${mt(e.total)} · ${esc(e.pag)} · ${esc(e.data)} · ${esc(e.estado)}</div>`).join('')||'<p style="opacity:.72">Sem encomendas.</p>';
+$('aClientes').innerHTML=S.clientes.map(c=>`<div class="reg"><b>${esc(c.nome)}</b> · ${esc(c.tel)}</div>`).join('')||'<p style="opacity:.72">Sem clientes.</p>';
 $('aChat').innerHTML=S.chat.map(m=>`<div class="reg">${m.de==='eu'?'Cliente':'Loja'}: ${esc(m.txt)}</div>`).join('')
-+`<div style="display:flex;gap:8px;margin-top:10px"><input id="aChatInput" placeholder="Responder ao cliente…">
-<button class="btn" onclick="responderChat()">Enviar</button></div>`;}
++`<div style="display:flex;gap:8px;margin-top:10px"><input id="aChatInput" placeholder="Responder…">
+<button class="btn inverso" onclick="responderChat()">Enviar</button></div>`;}
 function guardarMarca(){S.marca=$('aMarca').value;S.heroTitulo=$('aHeroTitulo').value;S.heroSub=$('aHeroSub').value;
 S.whats=$('aWhats').value.replace(/\D/g,'');S.taxa=+$('aTaxa').value||0;guardar();aplicarMarca();renderCesto();toast('Guardado ✓')}
+function videoHero(input){const f=input.files[0];if(!f)return;const r=new FileReader();
+r.onload=()=>{S.heroVideo=r.result;guardar();aplicarMarca();toast('Vídeo guardado ✓')};r.readAsDataURL(f)}
 function editarProd(id,campo,v){const p=S.produtos.find(x=>x.id===id);p[campo]=+v||0;guardar();renderProdutos();toast('Guardado ✓')}
 function fotoProd(id,input){const f=input.files[0];if(!f)return;const r=new FileReader();
 r.onload=()=>{S.produtos.find(x=>x.id===id).foto=r.result;guardar();renderProdutos();toast('Foto guardada ✓')};r.readAsDataURL(f)}
 function apagarProd(id){S.produtos=S.produtos.filter(x=>x.id!==id);guardar();renderProdutos();renderAdmin()}
 function novoProduto(){const id=Math.max(0,...S.produtos.map(p=>p.id))+1;
-S.produtos.unshift({id,nome:'Novo produto',cat:'Sistemas para casa',desc:'Descrição do produto.',preco:5000,mes:500,img:'prod-sistema'});
+S.produtos.unshift({id,nome:'Novo produto',cat:'Sistemas para casa',desc:'Descrição do produto.',preco:5000,mes:500,img:'p1'});
 guardar();renderProdutos();renderAdmin()}
 function responderChat(){const v=$('aChatInput').value.trim();if(!v)return;
 S.chat.push({de:'loja',txt:v});guardar();renderChat();renderAdmin()}
-aplicarMarca();renderChips();renderProdutos();renderFaqs();renderChat();renderCesto();
+aplicarMarca();renderChips();renderProdutos();renderFaqs();renderChat();renderCesto();observar();
 </script></body></html>
