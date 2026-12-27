@@ -415,7 +415,7 @@ ${dept('aulas-dept',false,D.aulasEyebrow,D.aulasTit,D.aulasTxt,D.aulasImg,D.aula
 <section class="cardsSec" id="galeria">
  <div class="head"><p class="eyebrow rv">Momentos</p><h2 class="rv">Em movimento</h2></div>
  <div class="rail auto" id="vidRail">${D.videos.map(v=>`
-  <article class="card" style="flex-basis:68%"><figure style="height:380px"><video class="mvVid" data-v="${esc(v)}" muted loop playsinline preload="none" style="width:100%;height:100%;object-fit:cover;display:block"></video></figure></article>`).join('')}</div>
+  <article class="card" style="flex-basis:72%"><figure style="height:350px"><video class="mvVid" data-v="${esc(v)}" muted loop playsinline preload="none" style="width:100%;height:100%;object-fit:contain;background:#000;display:block"></video></figure></article>`).join('')}</div>
  <div class="rail auto">${D.galeria.map(g=>`
   <article class="card" style="flex-basis:68%"><figure style="height:380px" onclick="light('${g}')"><img src="${IMG(g)}" alt="Dança em movimento" loading="lazy"></figure></article>`).join('')}</div>
 </section>
@@ -470,7 +470,7 @@ startSlides();observe();startAuto();loadVids();
 function loadVids(){const sec=document.getElementById('galeria');if(!sec)return;
  const fill=()=>{document.querySelectorAll('.mvVid').forEach(v=>{if(v.dataset.done)return;const src=(window.__VID&&window.__VID[v.dataset.v])||(String(v.dataset.v).startsWith('data:')?v.dataset.v:'');if(src){v.src=src;v.dataset.done=1;v.play().catch(()=>{})}})};
  if(window.__VID){fill();return}
- const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();let n=0;['a7.js','a8.js'].forEach(f=>{const sc=document.createElement('script');sc.src=f;sc.onload=()=>{if(++n==2)fill()};document.head.appendChild(sc)})}},{rootMargin:'600px 0px'});io.observe(sec)}
+ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();let n=0;['a7.js?v=7','a8.js?v=7'].forEach(f=>{const sc=document.createElement('script');sc.src=f;sc.onload=()=>{if(++n==2)fill()};document.head.appendChild(sc)})}},{rootMargin:'600px 0px'});io.observe(sec)}
 function startSlides(){clearInterval(slideTimer);
 slideTimer=setInterval(()=>moveSlide(1,true),4600)}
 function moveSlide(d,auto){const s=document.querySelectorAll('.slide');if(!s.length)return;
