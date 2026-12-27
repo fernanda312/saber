@@ -45,8 +45,8 @@ const KUBO_DEFAULT={
   {q:"Os materiais são seguros?",a:"Madeira natural com acabamento suave e peças grandes para as idades mais novas, pensadas para mãos e bocas curiosas."}
  ]
 };
-function kuboLoad(){try{const s=localStorage.getItem("kubo_v5");if(s)return Object.assign({},JSON.parse(JSON.stringify(KUBO_DEFAULT)),JSON.parse(s))}catch(e){}return JSON.parse(JSON.stringify(KUBO_DEFAULT))}
-function kuboSave(d){localStorage.setItem("kubo_v5",JSON.stringify(d))}
+function kuboLoad(){try{const s=localStorage.getItem("kubo_v6");if(s)return Object.assign({},JSON.parse(JSON.stringify(KUBO_DEFAULT)),JSON.parse(s))}catch(e){}return JSON.parse(JSON.stringify(KUBO_DEFAULT))}
+function kuboSave(d){localStorage.setItem("kubo_v6",JSON.stringify(d))}
 function kuboList(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}}
 function kuboSetList(k,v){localStorage.setItem(k,JSON.stringify(v))}
 const mt=n=>String(Math.round(Number(n||0))).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" MT";
