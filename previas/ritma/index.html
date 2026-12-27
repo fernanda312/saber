@@ -1,0 +1,239 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RITMA — Escola de Dança</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,700;0,900;1,900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Archivo,sans-serif;background:#0d0a08;color:#f6ead9;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}img{display:block;width:100%;height:100%;object-fit:cover}
+/* HERO ÚNICO: palco em 3 faixas diagonais que respiram + letreiro vertical */
+.hero{height:100svh;min-height:620px;position:relative;overflow:hidden;background:#000}
+.strips{position:absolute;inset:0;display:flex;gap:6px;transform:skewX(-6deg) scale(1.15)}
+.strip{flex:1;overflow:hidden;transition:flex .7s cubic-bezier(.7,0,.2,1);position:relative}
+.strip.on{flex:2.6}.strip img{animation:kb 5s ease-in-out infinite alternate;filter:saturate(1.1)}
+@keyframes kb{from{transform:scale(1.05) translateX(-1%)}to{transform:scale(1.18) translateX(2%)}}
+.heroShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 35%,transparent 55%,rgba(0,0,0,.88));pointer-events:none}
+.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 20px}
+.logo{font-weight:900;letter-spacing:.35em;font-size:20px}.logo img{width:auto;height:38px;object-fit:contain}
+.menuBtn{background:#e8b33d;color:#140e04;border:0;border-radius:99px;padding:11px 18px;font-weight:900;cursor:pointer}
+.vert{position:absolute;right:10px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;letter-spacing:.6em;font-size:11px;font-weight:700;z-index:4;color:#e8b33d}
+.heroTxt{position:absolute;left:20px;right:52px;bottom:86px;z-index:4}
+.heroTxt small{letter-spacing:.4em;font-weight:700;color:#e8b33d}
+.heroTxt h1{font-size:clamp(50px,14.5vw,130px);line-height:.82;font-weight:900;font-style:italic;text-transform:uppercase}
+.heroTxt h1 em{font-family:"Instrument Serif",serif;font-weight:400;text-transform:none;color:#e8b33d}
+.heroTxt p{margin:14px 0 18px;font-size:17px;max-width:320px}
+.cta{display:inline-block;background:linear-gradient(90deg,#e8b33d,#c7512c);color:#fff;padding:15px 24px;border-radius:99px;font-weight:900}
+.marquee{position:absolute;bottom:0;left:0;right:0;background:#e8b33d;color:#140e04;overflow:hidden;white-space:nowrap;font-weight:900;padding:10px 0;z-index:5}
+.marquee div{display:inline-block;animation:mq 9s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+/* MENU ÚNICO: cortinas de palco que abrem dos dois lados, atos numerados */
+.curtain{position:fixed;inset:0;z-index:50;pointer-events:none}
+.curtain:before,.curtain:after{content:"";position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#5d130d 0 26px,#7d1d12 26px 52px);transition:transform .65s cubic-bezier(.7,0,.2,1)}
+.curtain:before{left:0;transform:translateX(-102%)}.curtain:after{right:0;transform:translateX(102%)}
+.curtain.open{pointer-events:auto}.curtain.open:before,.curtain.open:after{transform:none}
+.curtain nav{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:28px;opacity:0;transition:.3s .25s}
+.curtain.open nav{opacity:1}
+.curtain a{font-size:clamp(34px,10vw,64px);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.05}
+.curtain a span{font-size:13px;color:#e8b33d;letter-spacing:.3em;vertical-align:super;font-style:normal}
+.close{align-self:flex-end;background:none;border:2px solid #f6ead9;color:#fff;border-radius:99px;padding:9px 16px;font-weight:900;cursor:pointer}
+section{padding:74px 20px;max-width:1180px;margin:auto}
+.kick{color:#c7512c;letter-spacing:.4em;font-weight:900;font-size:12px}
+h2{font-size:clamp(40px,11vw,78px);line-height:.9;font-weight:900;font-style:italic;text-transform:uppercase;margin:10px 0 30px}
+h2 em{font-family:"Instrument Serif",serif;font-weight:400;text-transform:none;color:#e8b33d}
+/* transições próprias: máscara diagonal ao entrar */
+.rv{opacity:0}.rv.in{opacity:1;animation:wipe .9s cubic-bezier(.7,0,.2,1) both}
+@keyframes wipe{from{clip-path:polygon(0 0,0 0,-25% 100%,0 100%)}to{clip-path:polygon(0 0,125% 0,100% 100%,0 100%)}}
+/* CARDS ÚNICOS: bilhete de espetáculo com picotado + arco de palco */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px}
+.ticket{background:#f6ead9;color:#191007;border-radius:160px 160px 18px 18px;overflow:hidden;cursor:pointer;transform:rotate(-1.2deg);transition:.35s;position:relative}
+.ticket:nth-child(even){transform:rotate(1.4deg) translateY(14px)}
+.ticket:hover{transform:rotate(0) translateY(-8px)}
+.ticket .ph{height:300px;overflow:hidden}.ticket .ph img{transition:.6s}.ticket:hover .ph img{transform:scale(1.12) rotate(1deg)}
+.ticket .bd{padding:18px;border-top:3px dashed #c7512c;position:relative}
+.ticket .bd:before,.ticket .bd:after{content:"";position:absolute;top:-14px;width:26px;height:26px;background:#0d0a08;border-radius:50%}
+.ticket .bd:before{left:-14px}.ticket .bd:after{right:-14px}
+.ticket h3{font-size:26px;font-style:italic;text-transform:uppercase}.ticket p{opacity:.75;margin:6px 0}
+.price{font-weight:900;color:#c7512c;font-size:20px}
+/* galeria: fita de palco horizontal */
+.tape{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin:0 -20px;padding-left:20px}
+.tape figure{flex:0 0 72%;max-width:430px;height:480px;scroll-snap-align:center;border-radius:200px 200px 16px 16px;overflow:hidden;cursor:pointer}
+.tape figure:nth-child(even){border-radius:16px;transform:translateY(22px)}
+/* pacotes: degraus de escada de palco */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;align-items:end}
+.step{background:linear-gradient(180deg,#241407,#160d05);border:1px solid #e8b33d55;border-radius:20px;padding:24px}
+.step:nth-child(2){background:linear-gradient(180deg,#e8b33d,#c7512c);color:#fff;padding-top:56px}
+.step:nth-child(3){padding-top:88px}
+.step h3{text-transform:uppercase;font-style:italic}.step .price{font-size:34px;color:inherit;margin:12px 0}.step li{margin:7px 0 7px 18px}
+.step button,.send{width:100%;margin-top:18px;background:#f6ead9;color:#140e04;border:0;padding:14px;border-radius:99px;font-weight:900;cursor:pointer}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px}
+.bigPh{height:520px;border-radius:220px 220px 18px 18px;overflow:hidden}
+form{display:grid;gap:12px}input,select,textarea{width:100%;padding:15px;border-radius:14px;border:1px solid #ffffff33;background:#1c130b;color:#fff}
+.send{background:linear-gradient(90deg,#e8b33d,#c7512c);color:#fff}
+table{width:100%;border-collapse:collapse}td,th{padding:13px 6px;border-bottom:1px solid #ffffff22;text-align:left}
+.chatBox{background:#1c130b;border-radius:20px;padding:18px}.msgs{max-height:260px;overflow:auto;display:grid;gap:8px;margin-bottom:12px}
+.msg{background:#2b1c0e;padding:10px 14px;border-radius:16px;max-width:85%}.msg.me{margin-left:auto;background:#c7512c;color:#fff}
+footer{padding:50px 20px;background:#000;text-align:center}footer .logo{font-size:42px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:60;display:none;place-items:center;padding:18px}.modal.open{display:grid}
+.modalCard{background:#f6ead9;color:#191007;max-width:520px;width:100%;border-radius:24px;overflow:hidden;max-height:92svh;overflow-y:auto}
+.modalCard .ph{height:340px}.modalCard .bd{padding:22px}
+#admin{display:none;padding:24px;max-width:980px;margin:auto}#admin.open{display:block}
+#admin h2{font-size:38px}#admin .box{background:#1c130b;border-radius:18px;padding:18px;margin:16px 0;display:grid;gap:10px}
+#admin label{font-size:13px;opacity:.85}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.small{padding:10px 14px;border-radius:99px;border:0;font-weight:900;cursor:pointer;background:#e8b33d}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#e8b33d;color:#140e04;padding:13px 20px;border-radius:99px;font-weight:900;z-index:80;display:none}
+@media(min-width:800px){.tape figure{flex-basis:34%}.heroTxt{left:56px;bottom:110px}}
+</style></head><body>
+<div id="site">
+<header class="hero" id="inicio">
+ <div class="strips" id="strips"></div><div class="heroShade"></div>
+ <div class="top"><div class="logo" id="logo"></div><button class="menuBtn" onclick="curtain.classList.add('open')">MENU ☰</button></div>
+ <div class="vert">ESCOLA DE DANÇA — PALCO ABERTO</div>
+ <div class="heroTxt"><small id="heroKick"></small><h1 id="heroTitle"></h1><p id="heroSub"></p><a class="cta" href="#inscricao">Inscrever-me →</a></div>
+ <div class="marquee"><div id="mq"></div></div>
+</header>
+<div class="curtain" id="curtain"><nav><button class="close" onclick="curtain.classList.remove('open')">FECHAR ✕</button>
+<a href="#aulas" onclick="curtain.classList.remove('open')"><span>ATO I</span> Aulas</a>
+<a href="#palco" onclick="curtain.classList.remove('open')"><span>ATO II</span> Palco</a>
+<a href="#pacotes" onclick="curtain.classList.remove('open')"><span>ATO III</span> Pacotes</a>
+<a href="#inscricao" onclick="curtain.classList.remove('open')"><span>ATO IV</span> Inscrição</a>
+<a href="#contacto" onclick="curtain.classList.remove('open')"><span>ATO V</span> Contacto</a></nav></div>
+
+<section id="aulas"><p class="kick">ATO I</p><h2>Escolhe o teu <em>salto</em></h2><div class="grid" id="classGrid"></div></section>
+
+<section id="palco"><p class="kick">ATO II</p><h2>Corpos em <em>voo</em></h2><div class="tape" id="tape"></div></section>
+
+<section id="pacotes"><p class="kick">ATO III</p><h2>Sobe os <em>degraus</em></h2><div class="steps" id="packs"></div>
+<p style="margin-top:18px;opacity:.8" id="feeLine"></p></section>
+
+<section><div class="split"><div class="bigPh rv"><img id="aboutImg" alt="Bailarinos em palco"></div>
+<div><p class="kick">A ESCOLA</p><h2 id="aboutTitle"></h2><p id="aboutText" style="font-size:18px;line-height:1.6"></p>
+<table id="sched" style="margin-top:24px"></table></div></div></section>
+
+<section id="inscricao"><p class="kick">ATO IV</p><h2>Entra em <em>cena</em></h2>
+<div class="split"><form id="enrollForm">
+<input required name="nome" placeholder="Nome do aluno"><input required name="tel" placeholder="Telemóvel / WhatsApp">
+<select name="aula" id="enrollClass"></select><select name="pacote" id="enrollPack"></select>
+<textarea name="nota" placeholder="Idade, nível, pergunta…"></textarea>
+<button class="send">Enviar inscrição</button><p id="totalLine" style="opacity:.85"></p></form>
+<div class="chatBox"><h3 style="margin-bottom:12px">Fala connosco 💬</h3><div class="msgs" id="msgs"></div>
+<form id="chatForm" style="grid-template-columns:1fr auto"><input name="txt" required placeholder="A tua mensagem…"><button class="small">Enviar</button></form></div>
+</div></section>
+
+<footer id="contacto"><div class="logo" id="footLogo"></div><p id="contactLine" style="margin:16px 0;line-height:1.8"></p>
+<a class="cta" id="waBtn" target="_blank" rel="noopener">WhatsApp →</a>
+<p style="margin-top:26px;opacity:.5;font-size:13px"><a href="#admin">Admin</a></p></footer>
+</div>
+
+<div class="modal" id="modal"><div class="modalCard"><div class="ph"><img id="mImg" src="asset:0" alt="Aula de dança"></div><div class="bd">
+<h3 id="mTitle" style="font-size:32px;font-style:italic;text-transform:uppercase"></h3><p id="mText" style="margin:10px 0;line-height:1.6"></p>
+<p class="price" id="mPrice"></p><button class="send" id="mGo">Quero esta aula</button>
+<button class="send" style="background:#ddd;color:#111" onclick="modal.classList.remove('open')">Fechar</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<div id="admin"><h2>Admin RITMA</h2><p><a href="#" onclick="location.hash='';location.reload()">← Ver site</a> · Tudo guarda neste aparelho (prévia).</p><div id="adminBody"></div></div>
+
+<script>
+const DEF={logoText:"RITMA",logoImg:"",heroKick:"DANÇA É PARA TODOS",heroTitle:"O corpo<br><em>voa.</em>",heroSub:"Ballet, contemporâneo e ritmo africano. Todas as idades.",
+heroImgs:["asset:1","asset:2","asset:3"],
+aboutTitle:"Palco <em>aberto</em>",aboutText:"Uma escola onde cada aluno encontra o seu movimento — da primeira plié ao grande salto.",aboutImg:"asset:4",
+fee:500,whatsapp:"258840000000",phone:"+258 84 000 0000",email:"ola@ritma.exemplo",address:"Avenida Exemplo, nº 00",
+classes:[
+{n:"Ballet",p:2500,h:"Seg · Qua · 17h",d:"Técnica, postura e leveza.",img:"asset:5"},
+{n:"Contemporâneo",p:2200,h:"Ter · Qui · 18h",d:"Chão, voo e emoção.",img:"asset:6"},
+{n:"Afro Contemporâneo",p:1800,h:"Sex · 18h · Sáb 10h",d:"Raiz, ritmo e força.",img:"asset:7"},
+{n:"Hip Hop",p:1800,h:"Qua · Sex · 19h",d:"Energia e atitude.",img:"asset:8"},
+{n:"Ballet Infantil",p:1500,h:"Sáb · 09h",d:"Dos 4 aos 10 anos.",img:"asset:9"},
+{n:"Jazz",p:2000,h:"Ter · 19h",d:"Giro, salto, brilho.",img:"asset:10"}],
+packs:[
+{n:"Essencial",p:1800,items:["1 aula por semana","Turma regular"]},
+{n:"Palco",p:3200,items:["3 aulas por semana","Ensaio de espetáculo","Figurino incluído"]},
+{n:"Companhia",p:4500,items:["Aulas ilimitadas","Companhia jovem","Espetáculos"]} ],
+gallery:["asset:11","asset:12","asset:13","asset:14","asset:15","asset:16","asset:17","asset:18","asset:19","asset:20","asset:21","asset:22","asset:23","asset:24"],
+enrollments:[],students:[{n:"Aluna Exemplo",tel:"+258 84 000 0000",aula:"Ballet"}],chat:[{from:"escola",txt:"Olá! Pergunta-nos sobre aulas e horários."}]};
+let S;try{S=JSON.parse(localStorage.getItem("ritma"))||structuredClone(DEF)}catch(e){S=structuredClone(DEF)}
+const save=()=>localStorage.setItem("ritma",JSON.stringify(S));
+const mt=v=>Number(v).toLocaleString("pt-MZ")+" MT";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){toastEl.textContent=t;toastEl.style.display="block";setTimeout(()=>toastEl.style.display="none",2600)}
+const toastEl=document.getElementById("toast"),modal=document.getElementById("modal"),curtain=document.getElementById("curtain");
+function render(){
+ logo.innerHTML=S.logoImg?`<img src="${S.logoImg}" alt="logo">`:esc(S.logoText);footLogo.textContent=S.logoText;
+ heroKick.textContent=S.heroKick;heroTitle.innerHTML=S.heroTitle;heroSub.textContent=S.heroSub;
+ strips.innerHTML=S.heroImgs.map((s,i)=>`<div class="strip${i==1?" on":""}"><img src="${s}" alt="Bailarino em movimento"></div>`).join("");
+ mq.textContent=(S.heroKick+" ✦ "+S.logoText+" ✦ ").repeat(8);
+ classGrid.innerHTML=S.classes.map((c,i)=>`<article class="ticket rv" onclick="openClass(${i})"><div class="ph"><img src="${c.img}" alt="${esc(c.n)}"></div><div class="bd"><h3>${esc(c.n)}</h3><p>${esc(c.d)}<br>${esc(c.h)}</p><p class="price">${mt(c.p)}/mês</p></div></article>`).join("");
+ tape.innerHTML=S.gallery.map((g,i)=>`<figure onclick="openImg(${i})"><img src="${g}" alt="Bailarinos negros em palco ${i+1}"></figure>`).join("");
+ packs.innerHTML=S.packs.map((p,i)=>`<div class="step rv"><h3>${esc(p.n)}</h3><p class="price">${mt(p.p)}<small>/mês</small></p><ul>${p.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button onclick="pickPack(${i})">Escolher</button></div>`).join("");
+ feeLine.textContent=`Taxa de inscrição única: ${mt(S.fee)}.`;
+ aboutTitle.innerHTML=S.aboutTitle;aboutText.textContent=S.aboutText;aboutImg.src=S.aboutImg;
+ sched.innerHTML="<tr><th>Aula</th><th>Horário</th><th>Preço</th></tr>"+S.classes.map(c=>`<tr><td>${esc(c.n)}</td><td>${esc(c.h)}</td><td>${mt(c.p)}</td></tr>`).join("");
+ enrollClass.innerHTML=S.classes.map(c=>`<option>${esc(c.n)}</option>`).join("");
+ enrollPack.innerHTML=S.packs.map(p=>`<option value="${esc(p.n)}">${esc(p.n)} — ${mt(p.p)}/mês</option>`).join("");
+ contactLine.innerHTML=`${esc(S.address)}<br>${esc(S.phone)} · ${esc(S.email)}`;
+ waBtn.href="https://wa.me/"+S.whatsapp.replace(/\D/g,"");
+ msgs.innerHTML=S.chat.map(m=>`<div class="msg ${m.from=="eu"?"me":""}">${esc(m.txt)}</div>`).join("");
+ updateTotal();observe();
+ // rotação rápida das faixas do hero
+ clearInterval(window._rot);let k=1;window._rot=setInterval(()=>{const st=document.querySelectorAll(".strip");if(!st.length)return;st.forEach(x=>x.classList.remove("on"));k=(k+1)%st.length;st[k].classList.add("on")},2400);
+}
+function updateTotal(){const p=S.packs.find(x=>x.n==enrollPack.value);if(p)totalLine.textContent=`Total ao entrar: ${mt(p.p+S.fee)} (pacote + taxa ${mt(S.fee)}).`}
+enrollPack.onchange=updateTotal;
+function openClass(i){const c=S.classes[i];mImg.src=c.img;mTitle.textContent=c.n;mText.textContent=c.d+" · "+c.h;mPrice.textContent=mt(c.p)+"/mês";modal.classList.add("open");
+ mGo.onclick=()=>{modal.classList.remove("open");enrollClass.value=c.n;document.getElementById("inscricao").scrollIntoView({behavior:"smooth"})}}
+function openImg(i){mImg.src=S.gallery[i];mTitle.textContent="Palco RITMA";mText.textContent="";mPrice.textContent="";modal.classList.add("open");
+ mGo.onclick=()=>{modal.classList.remove("open");document.getElementById("inscricao").scrollIntoView({behavior:"smooth"})}}
+function pickPack(i){enrollPack.value=S.packs[i].n;updateTotal();document.getElementById("inscricao").scrollIntoView({behavior:"smooth"})}
+modal.onclick=e=>{if(e.target==modal)modal.classList.remove("open")};
+enrollForm.onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));S.enrollments.push({...f,data:new Date().toLocaleString("pt-MZ")});
+ S.students.push({n:f.nome,tel:f.tel,aula:f.aula});save();e.target.reset();toast("Inscrição recebida! ✦");window.open(waBtn.href+"?text="+encodeURIComponent(`Olá! Sou ${f.nome}, quero inscrever-me em ${f.aula} (${f.pacote}).`))};
+chatForm.onsubmit=e=>{e.preventDefault();const t=new FormData(e.target).get("txt");S.chat.push({from:"eu",txt:t});save();render();toast("Mensagem enviada")};
+function observe(){const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.05});document.querySelectorAll(".rv").forEach(el=>io.observe(el))}
+/* ADMIN completo */
+function fileInput(cb){return `<input type="file" accept="image/*" onchange="readFile(this,${cb})">`}
+window.readFile=(el,fn)=>{const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{fn(r.result);save();renderAdmin();toast("Imagem guardada")};r.readAsDataURL(f)};
+function renderAdmin(){
+ const inp=(label,val,path)=>`<label>${label}<input value="${esc(val)}" onchange="setPath('${path}',this.value)"></label>`;
+ adminBody.innerHTML=`
+ <div class="box"><h3>Logo e hero</h3>${inp("Nome / logo texto",S.logoText,"logoText")}<label>Logo por ficheiro ${fileInput("v=>S.logoImg=v")}</label>
+ ${inp("Frase pequena do hero",S.heroKick,"heroKick")}<label>Título do hero (aceita &lt;br&gt; e &lt;em&gt;)<textarea onchange="setPath('heroTitle',this.value)">${esc(S.heroTitle)}</textarea></label>
+ ${inp("Subtítulo",S.heroSub,"heroSub")}
+ ${S.heroImgs.map((_,i)=>`<label>Imagem hero ${i+1} por ficheiro ${fileInput(`v=>S.heroImgs[${i}]=v`)}</label>`).join("")}</div>
+ <div class="box"><h3>Secção escola</h3><label>Título<textarea onchange="setPath('aboutTitle',this.value)">${esc(S.aboutTitle)}</textarea></label>
+ <label>Texto<textarea onchange="setPath('aboutText',this.value)">${esc(S.aboutText)}</textarea></label>
+ <label>Imagem por ficheiro ${fileInput("v=>S.aboutImg=v")}</label></div>
+ <div class="box"><h3>Aulas</h3>${S.classes.map((c,i)=>`<div class="row"><input value="${esc(c.n)}" onchange="S.classes[${i}].n=this.value;save()">
+ <input type="number" value="${c.p}" onchange="S.classes[${i}].p=+this.value;save()"></div>
+ <div class="row"><input value="${esc(c.h)}" onchange="S.classes[${i}].h=this.value;save()"><input value="${esc(c.d)}" onchange="S.classes[${i}].d=this.value;save()"></div>
+ <label>Imagem da aula por ficheiro ${fileInput(`v=>S.classes[${i}].img=v`)}</label>
+ <button class="small" onclick="S.classes.splice(${i},1);save();renderAdmin()">Apagar aula</button>`).join("")}
+ <button class="small" onclick="S.classes.push({n:'Nova aula',p:1500,h:'Sáb · 10h',d:'Descrição',img:'asset:25'});save();renderAdmin()">+ Aula</button></div>
+ <div class="box"><h3>Pacotes, taxa e WhatsApp</h3>${S.packs.map((p,i)=>`<div class="row"><input value="${esc(p.n)}" onchange="S.packs[${i}].n=this.value;save()">
+ <input type="number" value="${p.p}" onchange="S.packs[${i}].p=+this.value;save()"></div>
+ <label>Itens (um por linha)<textarea onchange="S.packs[${i}].items=this.value.split('\\n');save()">${esc(p.items.join("\n"))}</textarea></label>`).join("")}
+ ${inp("Taxa de inscrição (MT)",S.fee,"fee")}${inp("WhatsApp (só números)",S.whatsapp,"whatsapp")}
+ ${inp("Telefone",S.phone,"phone")}${inp("Email",S.email,"email")}${inp("Morada",S.address,"address")}</div>
+ <div class="box"><h3>Galeria (imagem por ficheiro)</h3>${S.gallery.map((_,i)=>`<label>Foto ${i+1} ${fileInput(`v=>S.gallery[${i}]=v`)}</label>`).join("")}</div>
+ <div class="box"><h3>Inscrições (${S.enrollments.length})</h3>${S.enrollments.map((e,i)=>`<p>${esc(e.nome)} · ${esc(e.tel)} · ${esc(e.aula)} · ${esc(e.pacote)} · ${esc(e.data)} <button class="small" onclick="S.enrollments.splice(${i},1);save();renderAdmin()">✕</button></p>`).join("")||"<p>Sem inscrições.</p>"}</div>
+ <div class="box"><h3>Alunos / clientes</h3>${S.students.map((s,i)=>`<div class="row"><input value="${esc(s.n)}" onchange="S.students[${i}].n=this.value;save()"><input value="${esc(s.tel)}" onchange="S.students[${i}].tel=this.value;save()"></div>
+ <input value="${esc(s.aula)}" onchange="S.students[${i}].aula=this.value;save()"><button class="small" onclick="S.students.splice(${i},1);save();renderAdmin()">Apagar</button>`).join("")}
+ <button class="small" onclick="S.students.push({n:'Novo aluno',tel:'',aula:''});save();renderAdmin()">+ Aluno</button></div>
+ <div class="box"><h3>Chat</h3>${S.chat.map(m=>`<p><b>${m.from=="eu"?"Visitante":"Escola"}:</b> ${esc(m.txt)}</p>`).join("")}
+ <form onsubmit="event.preventDefault();S.chat.push({from:'escola',txt:this.t.value});save();renderAdmin()"><input name="t" required placeholder="Responder…"><button class="small">Responder</button></form></div>
+ <div class="box"><button class="small" onclick="if(confirm('Repor tudo?')){S=structuredClone(DEF);save();renderAdmin()}">Repor de fábrica</button></div>`;
+}
+window.setPath=(p,v)=>{S[p]=p=="fee"?+v:v;save();toast("Guardado")};
+function route(){const adm=location.hash=="#admin";document.getElementById("admin").classList.toggle("open",adm);document.getElementById("site").style.display=adm?"none":"";if(adm)renderAdmin();else render()}
+addEventListener("hashchange",route);route();
+</script><script src="a1.js"></script>
+<script src="a2.js"></script>
+<script>
+(function(){var A=window.__A||{};
+function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return A[k]||m})}
+function fixEl(el){if(!el||el.nodeType!==1)return;
+ ['src','poster','href'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('asset:')>-1)el.setAttribute(a,rep(v))});
+ var st=el.getAttribute&&el.getAttribute('style');if(st&&st.indexOf('asset:')>-1)el.setAttribute('style',rep(st));
+ if(el.tagName==='STYLE'&&el.textContent.indexOf('asset:')>-1)el.textContent=rep(el.textContent);
+ if(el.querySelectorAll)el.querySelectorAll('img,source,video,[style],style').forEach(fixEl);}
+function fix(){fixEl(document.documentElement)}
+fix();
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(fixEl)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','poster']});
+setInterval(fix,800);setTimeout(function(){},0);
+})();
+</script></body></html>

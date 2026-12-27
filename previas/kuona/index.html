@@ -1,0 +1,247 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KUONA — Ótica premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#07332e;--verde2:#0b4f43;--ambar:#f2a007;--coral:#e4572e;--creme:#fff6e8;--tinta:#12211d}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Archivo,system-ui,sans-serif;background:var(--creme);color:var(--tinta);overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}button{font:inherit;cursor:pointer;border:0}a{color:inherit;text-decoration:none}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:.92;letter-spacing:-.02em}
+/* MENU ÚNICO: espinha vertical de lente à esquerda (desktop) / régua superior com anel (telemóvel) */
+.espinha{position:fixed;left:0;top:0;bottom:0;width:74px;background:var(--verde);color:var(--creme);z-index:40;display:flex;flex-direction:column;align-items:center;padding:18px 0;gap:26px}
+.anel{width:46px;height:46px;border:3px solid var(--ambar);border-radius:50%;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:900;font-size:22px;}
+@keyframes gira{to{transform:rotate(360deg)}}
+.espinha nav{display:flex;flex-direction:column;gap:22px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:800}
+.espinha nav a{opacity:.75}.espinha nav a:hover{opacity:1;color:var(--ambar)}
+.espinha .saco{margin-top:auto;background:var(--ambar);color:var(--verde);width:46px;height:46px;border-radius:50%;font-weight:900}
+main{margin-left:74px}
+/* HERO ÚNICO: abertura de íris — slides revelados por círculo que abre como lente */
+.hero{height:100svh;min-height:560px;position:relative;background:var(--verde);overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;clip-path:circle(0% at 72% 38%);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1),opacity .3s}
+.slide.on{opacity:1;clip-path:circle(135% at 72% 38%)}
+.slide img{object-position:center 22%;transform:scale(1.06);transition:transform 4.5s ease}.slide.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(8deg,rgba(7,51,46,.88) 4%,transparent 46%)}
+.iris{position:absolute;right:6%;top:12%;width:150px;height:150px;border:2px dashed rgba(242,160,7,.85);border-radius:50%;z-index:3;animation:gira 22s linear infinite;pointer-events:none}
+.iris::before{content:"";position:absolute;inset:16px;border:1px solid rgba(255,246,232,.5);border-radius:50%}
+.hero-txt{position:absolute;z-index:4;left:6%;right:6%;bottom:7%;color:var(--creme)}
+.hero-txt small{letter-spacing:.34em;text-transform:uppercase;font-weight:800;color:var(--ambar);font-size:11px}
+.hero-txt h1{font-size:clamp(58px,15vw,132px);font-weight:900;white-space:pre-line;margin:10px 0}
+.hero-txt p{font-size:17px;opacity:.92}
+.cta{display:inline-block;margin-top:20px;background:var(--ambar);color:var(--verde);font-weight:900;padding:16px 28px;border-radius:999px 999px 999px 6px;transition:.25s}
+.cta:hover{transform:translateY(-3px) rotate(-1deg);background:var(--coral);color:#fff}
+.pontos{position:absolute;z-index:5;right:6%;bottom:8%;display:flex;gap:8px}
+.pontos button{width:34px;height:6px;border-radius:99px;background:rgba(255,246,232,.4)}.pontos button.on{background:var(--ambar)}
+/* faixa rápida */
+.faixa{background:var(--coral);color:#fff;overflow:hidden;white-space:nowrap;padding:13px 0;font-weight:900;letter-spacing:.18em}
+.faixa div{display:inline-block;animation:corre 16s linear infinite}@keyframes corre{to{transform:translateX(-50%)}}
+section{padding:64px 6%}
+.kicker{letter-spacing:.32em;text-transform:uppercase;font-size:11px;font-weight:900;color:var(--coral)}
+h2{font-size:clamp(38px,9vw,72px);margin:10px 0 28px}
+/* revelação própria: íris a abrir */
+.rev{clip-path:circle(18% at 50% 50%);opacity:.25;transition:clip-path .9s cubic-bezier(.7,0,.2,1),opacity .6s}
+.rev.in{clip-path:circle(120% at 50% 50%);opacity:1}
+/* CATEGORIAS: três lentes encostadas */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cat{position:relative;height:52svh;min-height:340px;border-radius:999px 999px 26px 26px;overflow:hidden}
+.cat:nth-child(2){transform:translateY(34px)}.cat img{transition:transform .8s}.cat:hover img{transform:scale(1.09) rotate(1deg)}
+.cat b{overflow-wrap:anywhere;position:absolute;left:0;right:0;bottom:0;padding:44px 16px 20px;text-align:center;color:#fff;font-family:Fraunces,serif;font-size:clamp(24px,4vw,40px);background:linear-gradient(transparent,rgba(7,51,46,.85))}
+.cat span{display:block;font-family:Archivo;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ambar)}
+/* CARDS ÚNICOS: forma de lente com ponte — topo em arco, fita capulana, preço em selo circular */
+.loja{background:var(--verde);color:var(--creme)}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.filtros button{background:transparent;color:var(--creme);border:1.5px solid rgba(255,246,232,.5);padding:10px 18px;border-radius:999px;font-weight:800}
+.filtros button.on{background:var(--ambar);color:var(--verde);border-color:var(--ambar)}
+.grelha{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.card{background:var(--creme);color:var(--tinta);border-radius:150px 150px 24px 24px;overflow:hidden;position:relative;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.card:hover{transform:translateY(-8px) rotate(-.6deg)}
+.card .foto{height:300px;cursor:pointer;overflow:hidden}.card .foto img{transition:transform .7s}.card:hover .foto img{transform:scale(1.08)}
+.fita{height:10px;background:repeating-linear-gradient(45deg,var(--ambar) 0 14px,var(--coral) 14px 28px,var(--verde2) 28px 42px)}
+.card .corpo{padding:18px;text-align:center}
+.card h3{font-family:Fraunces,serif;font-size:28px}.card small{letter-spacing:.22em;text-transform:uppercase;color:#7a6a55;font-weight:800}
+.selo{position:absolute;top:38px;right:26px;width:82px;height:82px;border-radius:50%;background:var(--ambar);color:var(--verde);display:grid;place-items:center;text-align:center;font-weight:900;font-size:14px;transform:rotate(9deg);border:2px dashed var(--verde);padding:6px}
+.add{margin-top:14px;width:100%;background:var(--verde);color:var(--creme);padding:15px;border-radius:999px;font-weight:900;transition:.25s}.add:hover{background:var(--coral)}
+/* encaixe */
+.encaixe{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+.encaixe .img{height:62svh;border-radius:50% 50% 24px 24px/38% 38% 24px 24px;overflow:hidden}
+.encaixe p{font-size:19px;line-height:1.55;max-width:42ch}
+.nums{display:flex;gap:26px;margin-top:26px}.nums b{font-family:Fraunces,serif;font-size:34px;color:var(--coral);display:block}.nums span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+/* lentes: linhas que deslizam */
+.lente{display:grid;grid-template-columns:120px 1fr auto;gap:20px;align-items:center;padding:18px 0;border-bottom:2px solid #ead9bd}
+.lente .img{height:96px;border-radius:999px;overflow:hidden}.lente h3{font-family:Fraunces,serif;font-size:30px}.lente b{font-size:20px;color:var(--verde2)}
+/* galeria mosaico inclinado */
+.mosaico{columns:3;column-gap:14px}.mosaico figure{break-inside:avoid;margin-bottom:14px;border-radius:22px;overflow:hidden}
+.mosaico figure:nth-child(odd){transform:rotate(-1.2deg)}.mosaico figure:nth-child(even){transform:rotate(1.1deg)}
+.mosaico img{height:auto;transition:transform .7s}.mosaico figure:hover img{transform:scale(1.07)}
+.citacao{background:var(--ambar);text-align:center}.citacao p{font-family:Fraunces,serif;font-size:clamp(28px,6vw,52px);line-height:1.15;max-width:22ch;margin:auto}.citacao small{display:block;margin-top:18px;letter-spacing:.26em;text-transform:uppercase;font-weight:900}
+/* reserva + rodapé */
+.reserva{display:grid;grid-template-columns:1fr 1fr;gap:34px;background:#fff}
+input,select,textarea{width:100%;padding:15px;border:1.5px solid #dcc9a8;border-radius:14px;font:inherit;margin:6px 0 14px;background:#fffdf7}
+label{font-weight:800;font-size:13px;letter-spacing:.06em}
+.enviar{width:100%;background:var(--coral);color:#fff;padding:17px;border-radius:999px;font-weight:900;font-size:16px}
+footer{background:var(--verde);color:var(--creme);padding:56px 6% 34px}
+footer .marca{font-family:Fraunces,serif;font-size:clamp(52px,12vw,110px);font-weight:900;line-height:1}
+footer .cols{display:flex;flex-wrap:wrap;gap:34px;margin-top:28px;line-height:1.8}
+footer a{text-decoration:underline;text-underline-offset:4px}
+/* modal / gaveta / chat */
+.veu{position:fixed;inset:0;background:rgba(7,51,46,.72);z-index:60;display:none;place-items:end center;backdrop-filter:blur(4px)}
+.veu.open{display:grid}
+.folha{position:relative;background:var(--creme);width:min(680px,100%);max-height:92svh;overflow:auto;border-radius:34px 34px 0 0;animation:sobe .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes sobe{from{transform:translateY(70px);opacity:0}}
+.folha .foto{height:46svh}.folha .corpo{padding:24px}
+.fechar{position:absolute;top:14px;right:14px;background:var(--verde);color:#fff;width:42px;height:42px;border-radius:50%;font-weight:900;z-index:2}
+.medidas{display:flex;gap:12px;margin:16px 0}.medidas div{flex:1;background:#fff;border:1.5px dashed var(--ambar);border-radius:16px;padding:12px;text-align:center}.medidas b{display:block;font-size:19px}
+.linha{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid #ead9bd}
+.chatbox{height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:6px 0}
+.balao{max-width:82%;padding:12px 16px;border-radius:20px 20px 20px 6px;background:#fff}
+.balao.eu{align-self:flex-end;background:var(--verde);color:#fff;border-radius:20px 20px 6px 20px}
+@media(max-width:760px){
+ .espinha{left:0;right:0;top:0;bottom:auto;width:auto;height:62px;flex-direction:row;padding:8px 14px;gap:14px}
+ .anel{width:40px;height:40px;font-size:18px;flex:none}
+ .espinha nav{flex-direction:row;writing-mode:horizontal-tb;transform:none;gap:16px;overflow-x:auto;font-size:10px;letter-spacing:.16em;scrollbar-width:none}
+ .espinha .saco{margin:0;width:40px;height:40px;flex:none}
+ main{margin:62px 0 0}.hero{height:calc(100svh - 62px)}
+ .cats{grid-template-columns:1fr 1fr 1fr;gap:8px}.cat{height:38svh;min-height:250px}.cat:nth-child(2){transform:translateY(18px)}
+ .encaixe,.reserva{grid-template-columns:1fr}.mosaico{columns:2}.iris{width:96px;height:96px}
+ .cat b{font-size:19px;padding:34px 6px 14px}.cat span{font-size:9px;letter-spacing:.08em}
+ .lente{grid-template-columns:84px 1fr}.lente b{grid-column:2}
+}
+</style></head><body>
+<header class="espinha"><a class="anel" href="#topo" id="anel">K</a>
+<nav><a href="#colecoes">Coleções</a><a href="#loja">Loja</a><a href="#lentes">Lentes</a><a href="#exame">Exame</a><a href="#" onclick="abrirChat();return false">Chat</a></nav>
+<button class="saco" onclick="abrirSaco()" aria-label="Saco">0</button></header>
+<main id="topo">
+<div class="hero" id="hero"></div>
+<div class="faixa"><div id="faixa"></div></div>
+<section id="colecoes"><span class="kicker">Coleções</span><h2 id="catTitle"></h2><div class="cats" id="cats"></div></section>
+<section class="loja" id="loja"><span class="kicker">Loja</span><h2 id="shopTitle"></h2>
+<div class="filtros" id="filtros"></div><div class="grelha" id="grelha"></div></section>
+<section class="encaixe"><div class="img rev"><img id="fitImg" alt="Detalhe de armação"></div>
+<div><span class="kicker">Encaixe</span><h2 id="fitTitle"></h2><p id="fitText"></p>
+<div class="nums"><div><b>+largo</b><span>Ponte do nariz</span></div><div><b>+longo</b><span>Hastes</span></div><div><b>+grande</b><span>Lentes</span></div></div></div></section>
+<section id="lentes"><span class="kicker">Prescrição</span><h2 id="lensTitle"></h2><div id="lenses"></div></section>
+<section><span class="kicker">Galeria</span><h2 id="galleryTitle"></h2><div class="mosaico" id="mosaico"></div></section>
+<section class="citacao"><p id="quote"></p><small id="quoteName"></small></section>
+<section class="reserva" id="exame"><div><span class="kicker">Exame de vista</span><h2 id="bookTitle"></h2><p id="bookText" style="font-size:18px;line-height:1.6"></p>
+<p style="margin-top:22px;line-height:1.9" id="contactos"></p></div>
+<form onsubmit="reservar(event)"><label>Nome</label><input id="rNome" required>
+<label>Telemóvel / WhatsApp</label><input id="rTel" required>
+<label>Dia</label><input id="rDia" type="date" required>
+<label>Hora</label><select id="rHora"><option>09:00</option><option>10:30</option><option>12:00</option><option>14:30</option><option>16:00</option></select>
+<button class="enviar">Reservar exame</button><p id="rOk" style="margin-top:12px;font-weight:800;color:var(--verde2)"></p></form></section>
+<footer><div class="marca" id="marca"></div><div class="cols">
+<div id="footContactos"></div>
+<div><a href="#loja">Loja</a><br><a href="#exame">Exame de vista</a><br><a href="#" onclick="abrirChat();return false">Falar connosco</a><br><a href="admin.html">Admin</a></div>
+</div><p style="margin-top:30px;opacity:.65;font-size:13px" id="footNota"></p></footer>
+</main>
+<div class="veu" id="veu"><div class="folha" id="folha"></div></div>
+<script>
+const KUONA_KEY='kuona_v1';
+const KUONA_DEFAULT={
+ brand:'KUONA',tagline:'Ótica premium',logo:'',
+ heroTitle:'Vê-te\nem cor.',heroSub:'Armações feitas para o teu rosto.',heroCta:'Ver armações',
+ heroImgs:['asset:0','asset:1','asset:2'],
+ marquee:'ÓPTICOS ✦ SOL ✦ LENTES ✦ EXAME DE VISTA ✦ ',
+ catTitle:'Escolhe o teu olhar',
+ cats:[
+  {name:'Ópticos',img:'asset:3',note:'Para todos os dias'},
+  {name:'Sol',img:'asset:4',note:'Cor que protege'},
+  {name:'Assinatura',img:'asset:5',note:'Peças com presença'}],
+ shopTitle:'Os mais pedidos',
+ fitTitle:'Feito para rostos reais',fitText:'Ponte mais larga. Hastes mais longas. Lentes maiores. Conforto que se sente o dia todo.',fitImg:'asset:6',
+ lensTitle:'Lentes à tua medida',
+ lenses:[
+  {name:'Visão simples',price:2500,img:'asset:7'},
+  {name:'Progressivas',price:8900,img:'asset:8'},
+  {name:'Fotocromáticas',price:6400,img:'asset:9'}],
+ galleryTitle:'Na rua, em cor',
+ gallery:['asset:10','asset:11','asset:12','asset:13','asset:14','asset:15','asset:16','asset:17'],
+ quote:'«Finalmente uma armação que assenta no meu rosto — e toda a gente pergunta onde comprei.»',quoteName:'Cliente KUONA',
+ bookTitle:'Marca o teu exame',bookText:'Escolhe o dia. Nós tratamos do resto.',
+ fee:350,whatsapp:'258840000000',phone:'+258 84 000 0000',email:'ola@kuona.co.mz',address:'Av. Julius Nyerere, Moçambique',hours:'Seg–Sáb · 08:30–17:30',
+ products:[
+  {id:'p1',name:'Esmeralda',cat:'Ópticos',price:7900,img:'asset:18',desc:'Olho de gato esmeralda, presença imediata.',lens:'52 mm',bridge:'18 mm',temple:'140 mm',stock:8},
+  {id:'p2',name:'Noite',cat:'Ópticos',price:6900,img:'asset:19',desc:'Preto profundo, linhas limpas.',lens:'54 mm',bridge:'17 mm',temple:'145 mm',stock:11},
+  {id:'p3',name:'Âmbar',cat:'Sol',price:8900,img:'asset:20',desc:'Sol quente, armação tartaruga.',lens:'55 mm',bridge:'18 mm',temple:'145 mm',stock:6},
+  {id:'p4',name:'Rio',cat:'Ópticos',price:5900,img:'asset:21',desc:'Redondo leve, espírito livre.',lens:'50 mm',bridge:'20 mm',temple:'140 mm',stock:14},
+  {id:'p5',name:'Baía',cat:'Ópticos',price:6400,img:'asset:22',desc:'Cor terrosa que abraça o rosto.',lens:'53 mm',bridge:'18 mm',temple:'142 mm',stock:9},
+  {id:'p6',name:'Savana',cat:'Ópticos',price:7200,img:'asset:23',desc:'Metal dourado, perfil sereno.',lens:'54 mm',bridge:'19 mm',temple:'145 mm',stock:7},
+  {id:'p7',name:'Ébano',cat:'Assinatura',price:9900,img:'asset:24',desc:'Quadrado marcante, acabamento premium.',lens:'56 mm',bridge:'17 mm',temple:'148 mm',stock:5},
+  {id:'p8',name:'Palma',cat:'Ópticos',price:5400,img:'asset:25',desc:'Leve para a cidade, todos os dias.',lens:'51 mm',bridge:'19 mm',temple:'140 mm',stock:16}],
+ orders:[],bookings:[],clients:[],chat:[{from:'loja',text:'Olá! Como podemos ajudar com o teu olhar?'}]
+};
+function kuonaLoad(){try{const s=localStorage.getItem(KUONA_KEY);if(s){const d=JSON.parse(s);return Object.assign({},structuredClone(KUONA_DEFAULT),d)}}catch(e){}return structuredClone(KUONA_DEFAULT)}
+function kuonaSave(d){try{localStorage.setItem(KUONA_KEY,JSON.stringify(d))}catch(e){alert('Imagem demasiado grande para guardar neste aparelho. Usa uma imagem mais leve.')}}
+const mt=n=>String(Math.round(Number(n||0))).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' MT';
+
+</script><script>
+let D=kuonaLoad(),saco=[],filtro='Tudo',slideAtual=0;
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(){
+ document.title=D.brand+' — '+D.tagline;$('anel').textContent=D.logo?'':D.brand[0];
+ if(D.logo)$('anel').innerHTML='<img src="'+D.logo+'" style="border-radius:50%">';
+ $('hero').innerHTML=D.heroImgs.map((s,i)=>'<div class="slide'+(i?'':' on')+'"><img src="'+s+'" alt="Modelo com armação '+esc(D.brand)+'"></div>').join('')
+  +'<div class="iris"></div><div class="hero-txt"><small>'+esc(D.brand)+' · '+esc(D.tagline)+'</small><h1>'+esc(D.heroTitle)+'</h1><p>'+esc(D.heroSub)+'</p><a class="cta" href="#loja">'+esc(D.heroCta)+' →</a></div>'
+  +'<div class="pontos">'+D.heroImgs.map((_,i)=>'<button class="'+(i?'':'on')+'" onclick="slide('+i+')" aria-label="Foto '+(i+1)+'"></button>').join('')+'</div>';
+ $('faixa').textContent=(D.marquee.repeat(4));
+ $('catTitle').textContent=D.catTitle;$('shopTitle').textContent=D.shopTitle;
+ $('cats').innerHTML=D.cats.map(c=>'<a class="cat rev" href="#loja" onclick="filtrar(\''+esc(c.name)+'\')"><img src="'+c.img+'" alt="'+esc(c.name)+'"><b>'+esc(c.name)+'<span>'+esc(c.note)+'</span></b></a>').join('');
+ const cats=['Tudo',...new Set(D.products.map(p=>p.cat))];
+ $('filtros').innerHTML=cats.map(c=>'<button class="'+(c===filtro?'on':'')+'" onclick="filtrar(\''+esc(c)+'\')">'+esc(c)+'</button>').join('');
+ $('grelha').innerHTML=D.products.filter(p=>filtro==='Tudo'||p.cat===filtro).map(p=>
+  '<article class="card"><div class="selo">'+mt(p.price)+'</div><div class="foto" onclick="detalhe(\''+p.id+'\')"><img src="'+p.img+'" alt="Armação '+esc(p.name)+'"></div><div class="fita"></div><div class="corpo"><small>'+esc(p.cat)+'</small><h3>'+esc(p.name)+'</h3><button class="add" onclick="juntar(\''+p.id+'\')">Juntar ao saco</button></div></article>').join('');
+ $('fitTitle').textContent=D.fitTitle;$('fitText').textContent=D.fitText;$('fitImg').src=D.fitImg;
+ $('lensTitle').textContent=D.lensTitle;
+ $('lenses').innerHTML=D.lenses.map(l=>'<div class="lente"><div class="img"><img src="'+l.img+'" alt="'+esc(l.name)+'"></div><h3>'+esc(l.name)+'</h3><b>desde '+mt(l.price)+'</b></div>').join('');
+ $('galleryTitle').textContent=D.galleryTitle;
+ $('mosaico').innerHTML=D.gallery.map(g=>'<figure class="rev"><img src="'+g+'" alt="Modelo com óculos"></figure>').join('');
+ $('quote').textContent=D.quote;$('quoteName').textContent=D.quoteName;
+ $('bookTitle').textContent=D.bookTitle;$('bookText').textContent=D.bookText;
+ const ct=esc(D.address)+'<br>'+esc(D.hours)+'<br><a href="tel:'+esc(D.phone)+'">'+esc(D.phone)+'</a><br><a href="mailto:'+esc(D.email)+'">'+esc(D.email)+'</a>';
+ $('contactos').innerHTML=ct;$('footContactos').innerHTML=ct;
+ $('marca').textContent=D.brand;$('footNota').textContent='© '+new Date().getFullYear()+' '+D.brand+' · '+D.tagline+' · Moçambique';
+ document.querySelector('.saco').textContent=saco.reduce((a,i)=>a+i.q,0);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+ document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+}
+function slide(i){slideAtual=i;document.querySelectorAll('.slide').forEach((s,j)=>s.classList.toggle('on',j===i));document.querySelectorAll('.pontos button').forEach((s,j)=>s.classList.toggle('on',j===i))}
+setInterval(()=>{if(D.heroImgs.length)slide((slideAtual+1)%D.heroImgs.length)},3400);
+function filtrar(c){filtro=c;render()}
+function folha(html){$('folha').innerHTML='<button class="fechar" onclick="fechar()">✕</button>'+html;$('veu').classList.add('open')}
+function fechar(){$('veu').classList.remove('open')}
+$('veu').addEventListener('click',e=>{if(e.target.id==='veu')fechar()});
+function detalhe(id){const p=D.products.find(x=>x.id===id);
+ folha('<div class="foto"><img src="'+p.img+'" alt="Armação '+esc(p.name)+'"></div><div class="fita"></div><div class="corpo"><small style="letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--coral)">'+esc(p.cat)+'</small><h2 style="margin:6px 0">'+esc(p.name)+'</h2><p style="font-size:18px;line-height:1.55">'+esc(p.desc)+'</p><div class="medidas"><div>Lente<b>'+esc(p.lens)+'</b></div><div>Ponte<b>'+esc(p.bridge)+'</b></div><div>Haste<b>'+esc(p.temple)+'</b></div></div><p style="font-weight:900;font-size:24px">'+mt(p.price)+'</p><button class="add" onclick="juntar(\''+p.id+'\');abrirSaco()">Juntar ao saco</button><a class="add" style="display:block;text-align:center;background:var(--coral)" target="_blank" href="https://wa.me/'+D.whatsapp+'?text='+encodeURIComponent('Olá '+D.brand+'! Quero a armação '+p.name+' ('+mt(p.price)+').')+'">Pedir no WhatsApp</a></div>')}
+function juntar(id){const i=saco.find(x=>x.id===id);i?i.q++:saco.push({id,q:1});render()}
+function abrirSaco(){const sub=saco.reduce((a,i)=>a+D.products.find(p=>p.id===i.id).price*i.q,0);
+ folha('<div class="corpo"><h2>O teu saco</h2>'+(saco.length?saco.map(i=>{const p=D.products.find(x=>x.id===i.id);return '<div class="linha"><span><b>'+esc(p.name)+'</b> × '+i.q+'</span><span>'+mt(p.price*i.q)+' <button onclick="tirar(\''+p.id+'\')" aria-label="Remover">✕</button></span></div>'}).join('')
+ +'<div class="linha"><span>Entrega</span><span>'+mt(D.fee)+'</span></div><div class="linha" style="font-size:20px"><b>Total</b><b>'+mt(sub+D.fee)+'</b></div>'
+ +'<form onsubmit="encomendar(event)"><label>Nome</label><input id="oNome" required><label>Telemóvel / WhatsApp</label><input id="oTel" required><label>Morada de entrega</label><input id="oMorada" required><button class="enviar">Confirmar encomenda</button></form>'
+ :'<p style="font-size:18px">Ainda está vazio. Escolhe uma armação na loja.</p>')+'</div>')}
+function tirar(id){saco=saco.filter(i=>i.id!==id);render();abrirSaco()}
+function registarCliente(nome,tel){if(!D.clients.some(c=>c.tel===tel))D.clients.push({nome,tel,desde:new Date().toISOString().slice(0,10)})}
+function encomendar(e){e.preventDefault();const sub=saco.reduce((a,i)=>a+D.products.find(p=>p.id===i.id).price*i.q,0);
+ const o={codigo:'KU-'+Date.now().toString().slice(-6),nome:$('oNome').value,tel:$('oTel').value,morada:$('oMorada').value,itens:saco.map(i=>D.products.find(p=>p.id===i.id).name+' ×'+i.q).join(', '),total:sub+D.fee,estado:'Nova',data:new Date().toISOString().slice(0,10)};
+ D.orders.unshift(o);registarCliente(o.nome,o.tel);kuonaSave(D);saco=[];render();
+ folha('<div class="corpo" style="text-align:center;padding:44px 24px"><h2>Obrigado, '+esc(o.nome.split(' ')[0])+'!</h2><p style="font-size:18px;line-height:1.6">Encomenda <b>'+o.codigo+'</b> registada.<br>Total: <b>'+mt(o.total)+'</b>.<br>Confirmamos contigo no WhatsApp.</p><a class="cta" target="_blank" href="https://wa.me/'+D.whatsapp+'?text='+encodeURIComponent('Olá! Sou '+o.nome+', encomenda '+o.codigo+' ('+mt(o.total)+').')+'">Confirmar no WhatsApp</a></div>')}
+function reservar(e){e.preventDefault();const b={nome:$('rNome').value,tel:$('rTel').value,dia:$('rDia').value,hora:$('rHora').value,estado:'Nova'};
+ D.bookings.unshift(b);registarCliente(b.nome,b.tel);kuonaSave(D);
+ $('rOk').innerHTML='Reserva registada para '+esc(b.dia)+' às '+esc(b.hora)+'. <a style="text-decoration:underline" target="_blank" href="https://wa.me/'+D.whatsapp+'?text='+encodeURIComponent('Olá '+D.brand+'! Sou '+b.nome+', reservei exame dia '+b.dia+' às '+b.hora+'.')+'">Confirmar no WhatsApp →</a>';e.target.reset()}
+function abrirChat(){folha('<div class="corpo"><h2>Chat</h2><div class="chatbox" id="chatbox">'+D.chat.map(m=>'<div class="balao'+(m.from==='eu'?' eu':'')+'">'+esc(m.text)+'</div>').join('')+'</div><form onsubmit="enviarChat(event)" style="display:flex;gap:10px"><input id="chatTxt" placeholder="Escreve a tua mensagem…" required style="margin:0"><button class="enviar" style="width:auto;padding:0 24px">Enviar</button></form><p style="margin-top:14px"><a style="text-decoration:underline;font-weight:800" target="_blank" href="https://wa.me/'+D.whatsapp+'">Ou fala no WhatsApp →</a></p></div>');
+ const c=$('chatbox');c.scrollTop=c.scrollHeight}
+function enviarChat(e){e.preventDefault();D.chat.push({from:'eu',text:$('chatTxt').value});kuonaSave(D);abrirChat()}
+render();
+</script><script src="a1.js"></script>
+<script src="a2.js"></script>
+<script>
+(function(){var A=window.__A||{};
+function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return A[k]||m})}
+function fixEl(el){if(!el||el.nodeType!==1)return;
+ ['src','poster','href'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('asset:')>-1)el.setAttribute(a,rep(v))});
+ var st=el.getAttribute&&el.getAttribute('style');if(st&&st.indexOf('asset:')>-1)el.setAttribute('style',rep(st));
+ if(el.tagName==='STYLE'&&el.textContent.indexOf('asset:')>-1)el.textContent=rep(el.textContent);
+ if(el.querySelectorAll)el.querySelectorAll('img,source,video,[style],style').forEach(fixEl);}
+function fix(){fixEl(document.documentElement)}
+fix();
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(fixEl)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','poster']});
+setInterval(fix,800);setTimeout(function(){},0);
+})();
+</script></body></html>
