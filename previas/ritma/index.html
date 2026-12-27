@@ -1,297 +1,407 @@
 <!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RITMA — Escola de Dança</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#170b2b;--violet:#5b21b6;--coral:#ff4a1c;--amber:#ffb000;--teal:#00796b;--paper:#f3ecdf;--lav:#e7ddf5}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:"Space Grotesk",sans-serif;background:var(--ink);color:var(--paper);overflow-x:hidden}
-a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}img{display:block;width:100%;height:100%;object-fit:cover}
-.disp{font-family:Unbounded,sans-serif}.serif{font-family:Fraunces,serif;font-style:italic;font-weight:400}
-/* ===== HERO: fotografia enorme a ecrã inteiro, nome em letras gigantes na base, 3 departamentos em cor (espírito Ailey) ===== */
-.hero{height:100svh;min-height:640px;position:relative;overflow:hidden;background:var(--ink)}
-.slides{position:absolute;inset:0}.slide{position:absolute;inset:0;opacity:0;clip-path:inset(100% 0 0 0);transition:clip-path .85s cubic-bezier(.76,0,.24,1),opacity .3s}
-.slide.on{opacity:1;clip-path:inset(0 0 0 0)}.slide img{animation:pan 6s ease-in-out infinite alternate;object-position:center 22%}
-@keyframes pan{from{transform:scale(1.03) translateY(0)}to{transform:scale(1.13) translateY(-2.5%)}}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,11,43,.62),transparent 30%,transparent 52%,rgba(23,11,43,.92) 88%);pointer-events:none;z-index:2}
-.top{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:20px}
-.logo{font-family:Unbounded;font-weight:900;letter-spacing:.14em;font-size:19px}.logo b{color:var(--coral)}.logo img{width:auto;height:40px;object-fit:contain}
-.menuBtn{background:var(--paper);color:var(--ink);border:0;border-radius:99px;padding:12px 20px;font-weight:700;cursor:pointer;letter-spacing:.08em}
-.vert{position:absolute;left:14px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;letter-spacing:.55em;font-size:10px;font-weight:700;z-index:5;color:var(--amber)}
-.heroMid{position:absolute;left:20px;right:20px;bottom:178px;z-index:5}
-.heroMid .frase{font-family:Fraunces,serif;font-style:italic;font-size:clamp(26px,7.4vw,44px);line-height:1.05;max-width:340px;text-shadow:0 2px 24px rgba(0,0,0,.6)}
-.heroMid .frase em{color:var(--amber)}
-.cta{display:inline-block;margin-top:16px;background:var(--coral);color:#fff;padding:15px 26px;border-radius:99px;font-weight:700;letter-spacing:.04em;box-shadow:0 10px 30px rgba(255,74,28,.45)}
-.bigName{position:absolute;left:0;right:0;bottom:64px;z-index:4;display:flex;justify-content:center;pointer-events:none;overflow:hidden}
-.bigName span{font-family:Unbounded;font-weight:900;font-size:24.5vw;line-height:.86;letter-spacing:-.02em;color:var(--paper);display:inline-block;transform:translateY(110%);animation:rise .8s cubic-bezier(.2,.9,.25,1.15) forwards;text-shadow:0 6px 40px rgba(0,0,0,.45)}
-.bigName span:last-child{color:var(--coral)}
-@keyframes rise{to{transform:none}}
-.dept{position:absolute;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:1fr 1fr 1fr}
-.dept a{padding:16px 14px 18px;font-weight:700;letter-spacing:.1em;font-size:13px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
-.dept a i{font-style:normal;font-size:16px}.dept .d1{background:var(--coral);color:#fff}.dept .d2{background:var(--violet);color:#fff}.dept .d3{background:var(--teal);color:#fff}
-/* ===== MENU: ecrã violeta, ligações gigantes com miniatura ===== */
-.menu{position:fixed;inset:0;z-index:60;background:var(--violet);clip-path:circle(0% at calc(100% - 64px) 44px);transition:clip-path .7s cubic-bezier(.76,0,.24,1);visibility:hidden}
-.menu.open{clip-path:circle(150% at calc(100% - 64px) 44px);visibility:visible}
-.menu nav{height:100%;display:flex;flex-direction:column;justify-content:center;padding:26px;gap:4px}
-.menu a.mlink{display:flex;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.22);opacity:0;transform:translateX(-34px);transition:.5s}
-.menu.open a.mlink{opacity:1;transform:none}
-.menu a.mlink img{width:58px;height:58px;border-radius:50%;flex:none;border:2px solid var(--amber)}
-.menu a.mlink b{font-family:Unbounded;font-weight:700;font-size:clamp(21px,6vw,34px);text-transform:uppercase;line-height:1}
-.menu a.mlink small{display:block;font-family:"Space Grotesk";font-weight:400;letter-spacing:.22em;font-size:10px;color:var(--lav);margin-top:5px;text-transform:uppercase}
-.close{align-self:flex-end;background:var(--paper);color:var(--ink);border:0;border-radius:99px;padding:11px 20px;font-weight:700;cursor:pointer;margin-bottom:14px}
-/* ===== secções em blocos de cor próprios ===== */
-section{padding:78px 20px}.wrap{max-width:1120px;margin:auto}
-.kick{letter-spacing:.42em;font-weight:700;font-size:11px;text-transform:uppercase}
-h2{font-family:Unbounded;font-weight:900;font-size:clamp(34px,9.6vw,72px);line-height:1.02;text-transform:uppercase;margin:12px 0 26px}
-h2 .serif{text-transform:none;color:var(--amber);letter-spacing:0}
-.rv{opacity:0;transform:translateY(46px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.25,1)}
+:root{--red:#e10600;--red2:#ff2a1f;--darkred:#5c0000;--ink:#000;--paper:#fff;--grey:#d9d9d9;--mut:#bdbdbd}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:"Libre Franklin",Helvetica,Arial,sans-serif;color:var(--paper);overflow-x:hidden;
+background:linear-gradient(180deg,#000 0%,#1a0000 18%,#000 38%,#2b0000 58%,#000 78%,#3d0000 100%)}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.cond{font-family:Oswald,sans-serif;text-transform:uppercase}
+/* ===== cabeçalho igual ao original: barra preta, logo condensado, ícones, hambúrguer em círculo ===== */
+header.top{position:fixed;top:0;left:0;right:0;z-index:50;height:72px;background:#000;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.14)}
+.logo{font-family:Oswald;font-weight:600;font-size:34px;letter-spacing:.06em;line-height:1}
+.logo b{color:var(--red2);font-weight:600}.logo img{height:44px;width:auto;object-fit:contain}
+.topIcons{display:flex;align-items:center;gap:18px}
+.topIcons a{font-size:19px;line-height:1;opacity:.95}
+.burger{width:52px;height:52px;border-radius:50%;border:0;background:#262626;color:#fff;font-size:20px;cursor:pointer;transition:background .25s}
+
+/* menu ecrã inteiro preto, ligações grandes como o rodapé/menu do original */
+.menu{position:fixed;inset:0;z-index:60;background:linear-gradient(160deg,#000 55%,#4a0000);transform:translateY(-102%);transition:transform .55s cubic-bezier(.76,0,.24,1);overflow:auto;padding:20px}
+.menu.open{transform:none}
+.menu .close{float:right;width:52px;height:52px;border-radius:50%;border:0;background:#262626;color:#fff;font-size:19px;cursor:pointer}
+.menu nav{clear:both;padding-top:34px;display:grid;gap:2px}
+.menu a.big{font-family:Oswald;font-weight:500;text-transform:uppercase;font-size:42px;line-height:1.12;opacity:0;transform:translateY(18px);transition:.45s}
+.menu.open a.big{opacity:1;transform:none}
+.menu a.big:hover{color:var(--red2)}
+.menu .small{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--mut);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.menu .contact{margin-top:26px;color:var(--mut);line-height:1.7;font-size:15px}
+/* ===== hero carrossel ecrã inteiro, título em baixo, 2 botões, barra de progresso (original) ===== */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.slide.on{opacity:1}
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 34%,transparent 46%,rgba(0,0,0,.88) 92%);pointer-events:none}
+.heroInner{position:absolute;left:20px;right:20px;bottom:44px;z-index:3}
+.arrows{display:flex;gap:10px;margin-bottom:16px}
+.arrows button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.35);color:#fff;font-size:19px;cursor:pointer}
+.hero h1{font-family:Oswald;font-weight:500;text-transform:uppercase;font-size:36px;line-height:1.12;max-width:340px}
+.hero h1 em{font-style:normal;color:var(--red2)}
+.ctas{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 26px;border-radius:6px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;cursor:pointer;border:1px solid transparent;transition:.25s;text-align:center}
+.btn.red{background:linear-gradient(90deg,var(--darkred),var(--red));color:#fff}
+.btn.ghost{background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.7);color:#fff}
+.btn.dark{background:#262626;color:#fff;width:100%}
+.btn.light{background:var(--grey);color:#000;width:100%}
+.btn.black{background:#000;color:#fff;border-color:#000}
+.btn.outline{background:transparent;border-color:rgba(255,255,255,.75);color:#fff}
+.progress{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.22);z-index:4}
+.progress i{display:block;height:100%;width:0;background:var(--red2)}
+.progress i.run{animation:prog 4.6s linear forwards}
+@keyframes prog{to{width:100%}}
+section{scroll-margin-top:72px}
+/* ===== banners escuros ecrã quase inteiro (Legacy / Performances / Support do original) ===== */
+.banner{position:relative;min-height:92svh;display:flex;align-items:flex-end;overflow:hidden}
+.banner .bg{position:absolute;inset:0}
+.banner .scrim{background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 36%,rgba(0,0,0,.92) 90%)}
+.bannerInner{position:relative;z-index:2;padding:26px 20px 34px;width:100%}
+.eyebrow{white-space:nowrap;display:flex;align-items:center;gap:12px;letter-spacing:.32em;text-transform:uppercase;font-size:12px;font-weight:600;margin-bottom:18px}
+.eyebrow::before{content:"";width:4px;height:16px;background:var(--red2);flex:none}
+.banner p.lead{font-size:21px;line-height:1.45;max-width:560px;margin-bottom:24px}
+.play{position:absolute;right:20px;bottom:104px;z-index:3;width:56px;height:56px;border-radius:50%;border:0;background:rgba(60,60,60,.85);color:#fff;font-size:17px;cursor:pointer}
+/* ===== departamentos em fundo claro no original -> aqui degradê preto/vermelho ===== */
+.dept{padding:64px 20px 54px;background:linear-gradient(180deg,#000,#260000 130%)}
+.dept.alt{background:linear-gradient(180deg,#260000,#000 130%)}
+.dept .eyebrow{color:#fff}
+.dept h2{font-family:Oswald;font-weight:500;text-transform:uppercase;font-size:44px;line-height:1.04;color:var(--red2);max-width:330px}
+.dept p{font-size:18px;line-height:1.55;margin:20px 0 26px;max-width:540px;color:#f2f2f2}
+.dept figure{height:430px;border-radius:4px;overflow:hidden;margin-bottom:22px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.25,1)}
 .rv.in{opacity:1;transform:none}
-.imgRv img{clip-path:inset(0 0 100% 0);transition:clip-path .95s cubic-bezier(.76,0,.24,1)}
-.imgRv.in img{clip-path:inset(0 0 0 0)}
-/* manifesto */
-.manif{background:var(--paper);color:var(--ink)}
-.manif .big{font-family:Unbounded;font-weight:700;font-size:clamp(27px,7.6vw,56px);line-height:1.16;text-transform:uppercase}
-.manif .big .serif{text-transform:none;color:var(--coral)}
-.manif .big .hl{background:var(--amber);padding:0 .18em;border-radius:.2em}
-.manifPhoto{height:62svh;min-height:380px;margin:38px -20px -78px;overflow:hidden;position:relative}
-.manifPhoto img{transform:scale(1.12)}
-.manifPhoto figcaption{position:absolute;left:20px;bottom:18px;background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:99px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-/* palco */
-.palco{background:var(--coral);color:#fff}.palco h2 .serif{color:var(--ink)}
-.show{position:relative;height:520px;border-radius:26px;overflow:hidden;margin-bottom:22px;cursor:pointer}
-.show img{transition:transform .8s cubic-bezier(.2,.8,.25,1)}.show:hover img{transform:scale(1.07)}
-.show .info{position:absolute;inset:auto 0 0 0;padding:56px 22px 22px;background:linear-gradient(transparent,rgba(23,11,43,.9))}
-.show .data{font-family:Unbounded;font-weight:900;font-size:44px;line-height:1;color:var(--amber)}
-.show h3{font-family:Unbounded;font-weight:700;font-size:24px;text-transform:uppercase;margin:8px 0 4px}
-.show p{opacity:.9}.show .tag{position:absolute;top:18px;left:18px;background:#fff;color:var(--coral);font-weight:700;padding:8px 14px;border-radius:99px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-/* formação */
-.forma{background:var(--violet);color:#fff}
-.formaGrid{display:grid;gap:22px}.formaGrid figure{border-radius:26px;overflow:hidden;height:430px}
-.idades{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
-.idades span{border:2px solid rgba(255,255,255,.55);border-radius:99px;padding:10px 18px;font-weight:700}
-.idades span.on{background:var(--amber);color:var(--ink);border-color:var(--amber)}
-.quote{font-family:Fraunces,serif;font-style:italic;font-size:clamp(26px,7vw,42px);line-height:1.2;margin-top:8px}
-.quote em{color:var(--amber)}
-/* aulas: lista-horário que expande (sem cartões) */
-.aulas{background:var(--paper);color:var(--ink)}.aulas h2 .serif{color:var(--teal)}
-.row{border-top:3px solid var(--ink)}
-.row:last-child{border-bottom:3px solid var(--ink)}
-.rowHead{width:100%;background:none;border:0;color:inherit;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;padding:22px 2px;cursor:pointer}
-.rowHead .num{font-family:Unbounded;font-weight:900;color:var(--coral);font-size:19px}
-.rowHead h3{font-family:Unbounded;font-weight:700;font-size:clamp(19px,5.4vw,30px);text-transform:uppercase;line-height:1.08}
-.rowHead small{display:block;font-family:"Space Grotesk";letter-spacing:.18em;font-size:11px;text-transform:uppercase;opacity:.65;margin-top:6px}
-.rowHead .pr{text-align:right}.rowHead .pr b{font-family:Unbounded;font-size:17px;color:var(--teal);white-space:nowrap}
-.rowHead .pr i{display:block;font-style:normal;font-size:22px;line-height:1;transition:.35s}
-.row.open .rowHead .pr i{transform:rotate(45deg)}
-.rowBody{max-height:0;overflow:hidden;transition:max-height .65s cubic-bezier(.76,0,.24,1)}
-.row.open .rowBody{max-height:640px}
-.rowBody .in{padding:2px 2px 26px;display:grid;gap:16px}
-.rowBody figure{height:320px;border-radius:22px;overflow:hidden}
-.rowBody p{font-size:17px;line-height:1.5;max-width:560px}
-.btn{display:inline-block;background:var(--ink);color:var(--paper);border:0;padding:14px 24px;border-radius:99px;font-weight:700;cursor:pointer}
-.btn.coral{background:var(--coral);color:#fff}.btn.teal{background:var(--teal);color:#fff}
-/* galeria irregular */
-.galeria{background:var(--ink)}
-.gal{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.gal figure{border-radius:20px;overflow:hidden;cursor:pointer;height:250px}
-.gal figure:nth-child(3n+1){height:380px}.gal figure:nth-child(3n+2){height:200px;margin-top:44px}.gal figure:nth-child(3n){height:300px}
-.gal img{transition:transform .7s}.gal figure:hover img{transform:scale(1.08)}
-/* pacotes: faixas de cor inteiras */
-.pacotes{padding:0}.pacotes .head{padding:78px 20px 34px;background:var(--lav);color:var(--ink)}
-.band{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:34px 22px;cursor:pointer;color:#fff;transition:filter .3s}
-.band:hover{filter:brightness(1.12)}.band h3{font-family:Unbounded;font-weight:900;font-size:clamp(23px,6.4vw,40px);text-transform:uppercase;line-height:1.05}
-.band p{opacity:.92;margin-top:8px;max-width:480px}
-.band .bp{text-align:right}.band .bp b{font-family:Unbounded;font-weight:900;font-size:clamp(26px,7vw,46px);white-space:nowrap}
-.band .bp small{display:block;letter-spacing:.2em;text-transform:uppercase;font-size:11px;opacity:.85}
-.band.sel{outline:5px solid var(--ink);outline-offset:-5px}
-/* inscrição + chat */
-.insc{background:var(--teal);color:#fff}.insc h2 .serif{color:var(--amber)}
-form{display:grid;gap:14px;max-width:560px}
-label{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
-input,select,textarea{width:100%;padding:16px;border:0;border-radius:16px;background:#fff;color:var(--ink);font-size:16px;margin-top:6px}
-.ok{background:var(--ink);border-radius:18px;padding:20px;display:none;line-height:1.55}
-.chatBox{background:rgba(255,255,255,.13);border-radius:22px;padding:20px;max-width:560px;margin-top:44px}
-.msgs{display:grid;gap:10px;margin:14px 0;max-height:280px;overflow:auto}
-.msg{background:#fff;color:var(--ink);padding:11px 15px;border-radius:16px 16px 16px 4px;max-width:85%}
-.msg.me{justify-self:end;background:var(--amber);border-radius:16px 16px 4px 16px}
+.clip{clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.76,0,.24,1)}
+.clip.in{clip-path:inset(0 0 0 0)}
+/* ===== repertório: banner preto, separadores verticais à direita (original) ===== */
+.rep{position:relative;min-height:92svh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.rep .bg{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+.rep .bg.on{opacity:1}
+.repTop{position:relative;z-index:2;display:flex;justify-content:space-between;gap:16px;padding:30px 20px}
+.tabs{display:grid;gap:0;text-align:left}
+.tabs button{background:none;border:0;border-left:3px solid rgba(255,255,255,.25);color:rgba(255,255,255,.45);font-family:Oswald;text-transform:uppercase;font-size:21px;line-height:1.15;padding:8px 0 8px 14px;cursor:pointer;text-align:left;max-width:150px}
+.tabs button.on{border-left-color:#fff;color:#fff}
+.repBottom{position:relative;z-index:2;padding:20px}
+.repTitles{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.repTitles button{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:99px;padding:10px 16px;cursor:pointer;font-size:14px}
+.repTitles button.on{background:var(--red);border-color:var(--red)}
+/* ===== cartões em carrossel horizontal (espetáculos / programas / aulas do original) ===== */
+.cardsSec{padding:60px 0 54px;background:linear-gradient(180deg,#000,#200000 140%)}
+.cardsSec .head{padding:0 20px}
+.cardsSec h2{font-family:Oswald;font-weight:500;text-transform:uppercase;font-size:34px;line-height:1.1}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 8px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 82%;max-width:340px;scroll-snap-align:start}
+.card figure{position:relative;height:400px;border-radius:4px;overflow:hidden;cursor:pointer}
+.card .date{position:absolute;left:16px;top:14px;font-family:Oswald;font-weight:500;text-transform:uppercase;font-size:52px;line-height:.98;text-shadow:0 2px 18px rgba(0,0,0,.65)}
+.card .date small{display:block;font-size:30px}
+.card .city{letter-spacing:.24em;text-transform:uppercase;font-size:12px;color:var(--mut);margin:16px 0 8px}
+.card h3{font-size:23px;font-weight:600;line-height:1.25}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pill{background:#fff;color:#000;border-radius:5px;padding:6px 10px;font-size:13px;font-weight:600}
+.pill.line{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.65);font-weight:500}
+.pill.red{background:var(--red);color:#fff}
+.card .rowBtns{display:grid;gap:10px}
+.card .meta{color:var(--mut);margin-top:8px;line-height:1.5}
+.card .price{font-family:Oswald;font-size:22px;color:var(--red2);margin-top:8px}
+/* pacotes + inscrição + chat */
+.pack{padding:60px 20px;background:linear-gradient(180deg,#200000,#000 120%)}
+.pack h2,.insc h2{font-family:Oswald;font-weight:500;text-transform:uppercase;font-size:34px;margin-bottom:8px}
+.packCard{border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:22px;margin-top:16px;cursor:pointer;transition:.3s;background:rgba(0,0,0,.45)}
+.packCard.sel{border-color:var(--red2);background:linear-gradient(120deg,#2b0000,#000)}
+.packCard h3{font-family:Oswald;text-transform:uppercase;font-size:24px;font-weight:500}
+.packCard .pp{font-family:Oswald;font-size:30px;color:var(--red2);margin:8px 0}
+.packCard p{color:#e8e8e8;line-height:1.5}
+.insc{padding:60px 20px 66px;background:linear-gradient(180deg,#000,#300000 150%)}
+form{display:grid;gap:14px;max-width:560px;margin-top:22px}
+label{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+input,select,textarea{width:100%;padding:15px;border:1px solid rgba(255,255,255,.35);border-radius:6px;background:rgba(0,0,0,.55);color:#fff;font-size:16px;margin-top:6px}
+.ok{border:1px solid var(--red2);border-radius:8px;padding:18px;display:none;line-height:1.6;background:rgba(0,0,0,.55)}
+.chatBox{border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:20px;max-width:560px;margin-top:40px;background:rgba(0,0,0,.45)}
+.msgs{display:grid;gap:10px;margin:14px 0;max-height:260px;overflow:auto}
+.msg{background:#262626;padding:11px 15px;border-radius:14px 14px 14px 4px;max-width:86%;line-height:1.45}
+.msg.me{justify-self:end;background:var(--red);border-radius:14px 14px 4px 14px}
 .chatRow{display:flex;gap:10px}.chatRow input{margin:0}.chatRow button{flex:none}
-/* rodapé */
-footer{background:var(--ink);padding:70px 20px 30px;overflow:hidden}
-.footGrid{display:grid;gap:30px;max-width:1120px;margin:auto}
-footer h4{letter-spacing:.34em;font-size:11px;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
-footer p{line-height:1.8;opacity:.92}
-.footName{font-family:Unbounded;font-weight:900;font-size:24.5vw;line-height:.9;text-align:center;color:transparent;-webkit-text-stroke:2px rgba(243,236,223,.4);margin-top:44px;user-select:none}
+/* rodapé igual ao original: ligações grandes, newsletter, morada */
+footer{background:#000;padding:56px 20px 30px;border-top:1px solid rgba(255,255,255,.14)}
+.footLinks{display:grid;gap:2px}
+.footLinks a{font-family:Oswald;font-weight:500;text-transform:uppercase;font-size:40px;line-height:1.14}
+.footLinks a:hover{color:var(--red2)}
+.news{margin:40px 0 8px}
+.news p{margin-bottom:12px;font-size:16px}
+.newsRow{display:flex;max-width:560px}
+.newsRow input{margin:0;border-radius:6px 0 0 6px;text-transform:uppercase;letter-spacing:.1em;font-size:14px}
+.newsRow button{flex:none;background:#fff;color:#000;border:0;border-radius:0 6px 6px 0;padding:0 24px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.follow{margin-top:34px;color:var(--mut);line-height:1.8}
+.addr{margin-top:26px;line-height:1.75;color:#e8e8e8}
+.legal{margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--mut);font-size:13px}
 /* modal / lightbox */
-.modal{position:fixed;inset:0;z-index:70;background:rgba(23,11,43,.94);display:none;align-items:flex-end;justify-content:center}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.93);display:none;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}
-.sheet{background:var(--paper);color:var(--ink);width:100%;max-width:640px;max-height:92svh;overflow:auto;border-radius:28px 28px 0 0;animation:up .5s cubic-bezier(.2,.9,.25,1)}
-@keyframes up{from{transform:translateY(70px);opacity:0}}
-.sheet figure{height:380px}.sheet .bd{padding:24px}
-.sheet h3{font-family:Unbounded;font-weight:900;font-size:28px;text-transform:uppercase;line-height:1.1}
-.sheet .meta{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--coral);font-weight:700;margin:10px 0}
-.sheet p{line-height:1.6;margin-bottom:18px}
-.x{position:sticky;top:14px;float:right;margin:14px;background:var(--ink);color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:19px;cursor:pointer;z-index:2}
-.light{position:fixed;inset:0;z-index:80;background:rgba(10,4,22,.97);display:none;align-items:center;justify-content:center;padding:18px}
-.light.open{display:flex}.light img{width:auto;height:auto;max-width:100%;max-height:88svh;border-radius:18px;object-fit:contain}
+.sheet{background:linear-gradient(180deg,#160000,#000);width:100%;max-width:640px;max-height:92svh;overflow:auto;border-radius:14px 14px 0 0;animation:up .45s cubic-bezier(.2,.9,.25,1)}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.sheet figure{height:360px}.sheet .bd{padding:24px}
+.sheet h3{font-family:Oswald;text-transform:uppercase;font-weight:500;font-size:28px;line-height:1.15}
+.sheet .meta{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--red2);font-weight:600;margin:10px 0}
+.sheet p{line-height:1.6;margin-bottom:16px;color:#f0f0f0}
+.x{position:sticky;top:14px;float:right;margin:14px;background:#000;color:#fff;border:1px solid rgba(255,255,255,.5);width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer;z-index:2}
+.light{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.97);display:none;align-items:center;justify-content:center;padding:16px}
+.light.open{display:flex}.light img{width:auto;height:auto;max-width:100%;max-height:90svh;object-fit:contain}
 /* admin */
-.admin{display:none;background:#f6f2ea;color:#1c1428;min-height:100svh;padding:26px 18px 70px}
-.admin.open{display:block}.admin h2{font-size:30px;color:var(--violet)}
-.admin h3{font-family:Unbounded;font-size:16px;margin:30px 0 12px;text-transform:uppercase;color:var(--coral)}
-.admin .card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 4px 18px rgba(23,11,43,.08)}
-.admin input,.admin select,.admin textarea{border:1.5px solid #ddd2c4;background:#fffdf8;padding:12px}
-.admin label{color:#6b5b7a}.admin .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.admin .thumb{width:100%;height:130px;border-radius:14px;object-fit:cover;margin:8px 0}
-.admin .del{background:#ffe3da;color:#a52a0c;border:0;padding:11px 18px;border-radius:99px;font-weight:700;cursor:pointer}
-.admin .add{background:var(--violet);color:#fff;border:0;padding:13px 22px;border-radius:99px;font-weight:700;cursor:pointer}
-.admin .save{background:var(--coral);color:#fff;border:0;padding:16px 30px;border-radius:99px;font-weight:700;cursor:pointer;font-size:16px}
-.admin table{width:100%;border-collapse:collapse;font-size:14px}.admin td,.admin th{padding:9px 6px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
-@media(min-width:820px){.formaGrid{grid-template-columns:1fr 1fr}.rowBody .in{grid-template-columns:1fr 1fr;align-items:center}.gal{grid-template-columns:repeat(4,1fr)}.footGrid{grid-template-columns:repeat(3,1fr)}.heroMid{bottom:230px}}
+.admin{display:none;background:linear-gradient(180deg,#000,#2b0000);min-height:100svh;padding:92px 18px 70px}
+.admin.open{display:block}.admin h2{font-family:Oswald;text-transform:uppercase;font-weight:500;font-size:30px}
+.admin h3{font-family:Oswald;text-transform:uppercase;font-weight:500;font-size:19px;margin:32px 0 12px;color:var(--red2)}
+.admin .cardA{border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:18px;margin-bottom:14px;background:rgba(0,0,0,.5)}
+.admin .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin .thumb{width:100%;height:130px;border-radius:6px;object-fit:cover;margin:8px 0}
+.admin .del{background:#3a0000;color:#ffb3ab;border:1px solid var(--red);padding:11px 18px;border-radius:6px;font-weight:600;cursor:pointer}
+.admin .add{background:#262626;color:#fff;border:1px solid rgba(255,255,255,.4);padding:13px 22px;border-radius:6px;font-weight:600;cursor:pointer}
+.admin .save{background:var(--red);color:#fff;border:0;padding:16px 30px;border-radius:6px;font-weight:700;cursor:pointer;font-size:16px}
+.admin table{width:100%;border-collapse:collapse;font-size:14px}.admin td,.admin th{padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.16);text-align:left;vertical-align:top}
+@media(min-width:820px){.hero h1{font-size:52px;max-width:560px}.dept h2{font-size:58px}.card{flex-basis:340px}.dept figure{height:560px}}
 </style></head><body>
 <div id="site"></div>
 <div class="menu" id="menu"></div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="light" id="light" onclick="this.classList.remove('open')"><img id="lightImg" alt="Dança em movimento" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
 <div class="admin" id="admin"></div>
-<script src="a1.js"></script><script src="a2.js"></script>
+<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script>
 <script>
-const IMG=n=>(window.__IMG&&window.__IMG[n])||('assets/'+n+'.jpg');
+const IMG=n=>(window.__IMG&&window.__IMG[n])||(String(n).startsWith('data:')?n:'assets-v3/'+n+'.jpg');
 const DEF={
-logo:'RITMA',logoImg:'',frase:'A dança é <em>para todos.</em>',cta:'Inscrever-me',
-hero:['foto-15','foto-08','foto-17'],
-manifesto:'O palco abre-se. <span class="serif">o corpo</span> conta a história. <span class="hl">Todos</span> podem dançar.',
-manifImg:'foto-02',manifCap:'Companhia em palco',
+logo:'RITMA',logoImg:'',heroTit:'A dança é <em>para todos.</em>',cta1:'Inscrever-me',cta2:'Ver aulas',
+hero:['hero-1','hero-2','hero-3'],
+histEyebrow:'Legado em movimento',histTxt:'Do primeiro palco aos alunos de hoje: a RITMA partilha a cultura e a alegria da dança através de espetáculos, formação, aulas e programas para a comunidade.',histImg:'manif',histBtn:'A nossa história',
+palcoEyebrow:'Palco',palcoImg:'palco-1',palcoBtn:'Próximos espetáculos',
+formaEyebrow:'Formação',formaTit:'Escola Ritma',formaTxt:'A escola oficial da RITMA oferece formação de alto nível num ambiente acolhedor, para alunos dos 3 aos 25 anos.',formaImg:'forma-1',formaBtn:'Saber mais',
+comEyebrow:'Comunidade',comTit:'Dança para a comunidade',comTxt:'Através da escola e dos programas comunitários, inspiramos pessoas de todas as idades a descobrir a sua criatividade e a alegria de dançar.',comImg:'forma-2',comBtn:'Ver programas',
+aulasEyebrow:'Aulas',aulasTit:'Aulas abertas',aulasTxt:'Aulas abertas para todas as idades, origens e níveis de experiência, com professores que dançam e ensinam com o coração.',aulasImg:'aula-contemp',aulasBtn:'Ver todas as aulas',
+repEyebrow:'Repertório atual',repBtn:'Ver em palco',
+repTabs:[{nome:'Companhia Ritma',img:'palco-2',titulos:['Terra em Movimento','Raízes','Noite Vermelha']},
+{nome:'Alunos Ritma',img:'manif',titulos:['Noite dos Alunos','Primeiros Passos','Festa da Escola']}],
+apoioEyebrow:'Apoia a Ritma',apoioTxt:'Cada inscrição e cada bilhete fazem crescer a escola e levam a dança de volta às pessoas.',apoioBtn:'Fazer inscrição',apoioImg:'hero-2',
 espetaculos:[
-{nome:'Terra em Movimento',data:'14 JUN',hora:'19h30',local:'Palco principal',img:'foto-01',desc:'A companhia da escola apresenta uma noite de dança contemporânea sobre raízes, ritmo e futuro. Bilhetes na secretaria.'},
-{nome:'Noite dos Alunos',data:'28 JUN',hora:'18h00',local:'Palco principal',img:'foto-05',desc:'Todos os alunos sobem ao palco: dos mais novos aos avançados. Uma festa para famílias e amigos.'}],
-formaTit:'Formação <span class="serif">a sério,</span> desde cedo.',
-formaTxt:'Treino de alto nível num ambiente acolhedor, com professores que dançam e ensinam com o coração.',
-formaImgs:['foto-13','foto-14'],idades:['3–5 anos','6–11 anos','12–17 anos','Adultos'],
-quote:'«A dança veio do povo — e deve voltar <em>para o povo</em>.»',
+{nome:'Terra em Movimento',data:'14 JUN',hora:'19h30',local:'Palco principal',cidade:'Palco Ritma',tag:'Companhia Ritma',preco:600,img:'palco-1',desc:'A companhia da escola apresenta uma noite de dança contemporânea sobre raízes, ritmo e futuro.'},
+{nome:'Noite dos Alunos',data:'28 JUN',hora:'18h00',local:'Palco principal',cidade:'Palco Ritma',tag:'Alunos Ritma',preco:400,img:'palco-2',desc:'Todos os alunos sobem ao palco: dos mais novos aos avançados. Uma festa para famílias e amigos.'},
+{nome:'Raízes',data:'12 JUL',hora:'19h00',local:'Palco principal',cidade:'Palco Ritma',tag:'Companhia Ritma',preco:600,img:'gal-5',desc:'Danças africanas e contemporâneo na mesma noite, com percussão ao vivo.'}],
+programas:[
+{nome:'Dança para alunos dos 3 aos 17 anos',tag:'Ritma Crianças',img:'forma-1',desc:'Turmas por idade, com jogo, música e técnica.'},
+{nome:'Programa de verão para jovens dos 11 aos 14',tag:'Ritma Verão',img:'gal-4',desc:'Semanas intensivas de dança nas férias escolares.'},
+{nome:'Dança para adultos na comunidade',tag:'Ritma Comunidade',img:'forma-2',desc:'Aulas abertas em centros comunitários e na escola.'},
+{nome:'Aulas online para aprender em casa',tag:'Ritma Online',img:'gal-7',desc:'Treino guiado por vídeo, ao teu ritmo.'}],
 aulas:[
-{nome:'Contemporâneo',horario:'Seg · Qua · Sex — 18h00',nivel:'Todos os níveis',preco:2500,img:'foto-12',desc:'O coração da escola: chão, salto, queda e voo. Técnica contemporânea com liberdade de expressão.'},
-{nome:'Ballet Clássico',horario:'Ter · Qui — 17h30',nivel:'Iniciante a avançado',preco:2500,img:'foto-16',desc:'Postura, barra e centro. A base que sustenta todos os outros estilos.'},
-{nome:'Danças Africanas',horario:'Sábado — 10h00',nivel:'Todos os níveis',preco:1800,img:'foto-07',desc:'Ritmos da nossa terra, percussão ao vivo e energia de comunidade.'},
-{nome:'Hip Hop',horario:'Seg · Qua — 19h30',nivel:'Jovens e adultos',preco:2000,img:'foto-06',desc:'Groove, freestyle e coreografia urbana com atitude.'},
-{nome:'Crianças em Movimento',horario:'Sábado — 09h00',nivel:'3 a 11 anos',preco:1500,img:'foto-13',desc:'Primeiros passos com jogo, música e muita alegria. Turmas por idade.'},
-{nome:'Alongamento e Corpo',horario:'Ter · Qui — 07h00',nivel:'Adultos',preco:1800,img:'foto-18',desc:'Força, flexibilidade e respiração para começar o dia leve.'}],
-galeria:['foto-03','foto-10','foto-04','foto-11','foto-09','foto-15','foto-02','foto-17'],
+{nome:'Contemporâneo',horario:'Seg · Qua · Sex — 18h00',nivel:'Todos os níveis',preco:2500,img:'aula-contemp',desc:'O coração da escola: chão, salto, queda e voo. Técnica contemporânea com liberdade de expressão.'},
+{nome:'Ballet Clássico',horario:'Ter · Qui — 17h30',nivel:'Iniciante a avançado',preco:2500,img:'aula-ballet',desc:'Postura, barra e centro. A base que sustenta todos os outros estilos.'},
+{nome:'Danças Africanas',horario:'Sábado — 10h00',nivel:'Todos os níveis',preco:1800,img:'aula-africanas',desc:'Ritmos da nossa terra, percussão ao vivo e energia de comunidade.'},
+{nome:'Hip Hop',horario:'Seg · Qua — 19h30',nivel:'Jovens e adultos',preco:2000,img:'aula-hiphop',desc:'Groove, freestyle e coreografia urbana com atitude.'},
+{nome:'Crianças em Movimento',horario:'Sábado — 09h00',nivel:'3 a 11 anos',preco:1500,img:'aula-criancas',desc:'Primeiros passos com jogo, música e muita alegria. Turmas por idade.'},
+{nome:'Alongamento e Corpo',horario:'Ter · Qui — 07h00',nivel:'Adultos',preco:1800,img:'aula-corpo',desc:'Força, flexibilidade e respiração para começar o dia leve.'}],
+galeria:['gal-1','gal-2','gal-3','gal-4','gal-5','gal-6','gal-7','gal-8'],
 pacotes:[
-{nome:'Aula Avulsa',desc:'Experimenta uma aula, sem compromisso.',preco:400,cor:'#ff4a1c'},
-{nome:'Mensal',desc:'Uma modalidade, todas as aulas do mês.',preco:2500,cor:'#5b21b6'},
-{nome:'Livre',desc:'Todas as modalidades, horário livre. O preferido dos alunos.',preco:4500,cor:'#00796b'}],
+{nome:'Aula Avulsa',desc:'Experimenta uma aula, sem compromisso.',preco:400},
+{nome:'Mensal',desc:'Uma modalidade, todas as aulas do mês.',preco:2500},
+{nome:'Livre',desc:'Todas as modalidades, horário livre. O preferido dos alunos.',preco:4500}],
 taxa:500,whats:'258840000000',telefone:'+258 84 000 0000',email:'ola@ritma.exemplo',morada:'Avenida Exemplo, nº 00',
-inscricoes:[],chat:[{de:'escola',txt:'Olá! Bem-vindo à RITMA. Pergunta o que quiseres sobre aulas e horários.'}]};
-let D;try{D=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem('ritma2')||'{}'))}catch(e){D=structuredClone(DEF)}
-const save=()=>localStorage.setItem('ritma2',JSON.stringify(D));
+inscricoes:[],newsletter:[],chat:[{de:'escola',txt:'Olá! Bem-vindo à RITMA. Pergunta o que quiseres sobre aulas e horários.'}]};
+let D;try{D=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem('ritma3')||'{}'))}catch(e){D=structuredClone(DEF)}
+const save=()=>localStorage.setItem('ritma3',JSON.stringify(D));
 const mt=v=>String(Number(v||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' MT';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let selPacote=1,slideTimer;
+let selPacote=1,slide=0,slideTimer,repTab=0,repTit=0;
+const dept=(id,alt,eyebrow,tit,txt,img,btn,href)=>`
+<section class="dept${alt?' alt':''}" id="${id}">
+ <p class="eyebrow rv">${esc(eyebrow)}</p>
+ <h2 class="rv">${esc(tit)}</h2>
+ <p class="rv">${esc(txt)}</p>
+ <figure class="clip"><img src="${IMG(img)}" alt="${esc(tit)}"></figure>
+ <a class="btn light rv" href="${href}">${esc(btn)}</a>
+</section>`;
 function render(){
 document.title=D.logo+' — Escola de Dança';
-const letters=D.logo.split('').map((c,i)=>`<span style="animation-delay:${.15+i*.11}s">${esc(c)}</span>`).join('');
 document.getElementById('site').innerHTML=`
-<header class="hero">
- <div class="slides">${D.hero.map((h,i)=>`<div class="slide${i==0?' on':''}"><img src="${IMG(h)}" alt="Bailarina em palco"></div>`).join('')}</div>
- <div class="shade"></div><div class="vert">ESCOLA DE DANÇA — PALCO ABERTO</div>
- <div class="top"><a class="logo" href="#">${D.logoImg?`<img src="${D.logoImg}" alt="${esc(D.logo)}">`:esc(D.logo.slice(0,-1))+'<b>'+esc(D.logo.slice(-1))+'</b>'}</a>
- <button class="menuBtn" onclick="openMenu()">MENU ☰</button></div>
- <div class="heroMid"><p class="frase">${D.frase}</p><a class="cta" href="#inscricao">${esc(D.cta)} →</a></div>
- <div class="bigName" aria-hidden="true">${letters}</div>
- <nav class="dept"><a class="d1" href="#palco">Palco <i>↗</i></a><a class="d2" href="#formacao">Formação <i>↗</i></a><a class="d3" href="#aulas">Aulas <i>↗</i></a></nav>
+<header class="top">
+ <a class="logo" href="#topo">${D.logoImg?`<img src="${D.logoImg}" alt="${esc(D.logo)}">`:esc(D.logo.slice(0,-1))+'<b>'+esc(D.logo.slice(-1))+'</b>'}</a>
+ <div class="topIcons">
+  <a href="#aulas" aria-label="Procurar aulas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+  <a href="#espetaculos" aria-label="Calendário"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a>
+  <a href="#inscricao" aria-label="Bilhetes e inscrição"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5z"/><path d="M14 6v2M14 11v2M14 16v2" stroke-dasharray="1 3"/></svg></a>
+  <button class="burger" onclick="openMenu()" aria-label="Abrir menu">☰</button>
+ </div>
 </header>
-<section class="manif"><div class="wrap">
- <p class="kick rv" style="color:var(--coral)">A nossa história</p>
- <p class="big rv" style="margin-top:16px">${D.manifesto}</p>
- <figure class="manifPhoto imgRv"><img src="${IMG(D.manifImg)}" alt="Companhia em palco"><figcaption>${esc(D.manifCap)}</figcaption></figure>
-</div></section>
-<section class="palco" id="palco"><div class="wrap">
- <p class="kick rv">01 — Palco</p><h2 class="rv">Espetáculos <span class="serif">ao vivo</span></h2>
- ${D.espetaculos.map((s,i)=>`<article class="show rv" onclick="openShow(${i})"><img src="${IMG(s.img)}" alt="${esc(s.nome)}"><span class="tag">Bilhetes abertos</span>
- <div class="info"><div class="data">${esc(s.data)}</div><h3>${esc(s.nome)}</h3><p>${esc(s.hora)} · ${esc(s.local)}</p></div></article>`).join('')}
-</div></section>
-<section class="forma" id="formacao"><div class="wrap">
- <p class="kick rv" style="color:var(--amber)">02 — Formação</p><h2 class="rv">${D.formaTit}</h2>
- <p class="rv" style="font-size:18px;line-height:1.6;max-width:560px">${esc(D.formaTxt)}</p>
- <div class="idades rv">${D.idades.map((a,i)=>`<span class="${i==1?'on':''}">${esc(a)}</span>`).join('')}</div>
- <div class="formaGrid">${D.formaImgs.map(f=>`<figure class="imgRv"><img src="${IMG(f)}" alt="Alunos em aula"></figure>`).join('')}</div>
- <p class="quote rv" style="margin-top:34px">${D.quote}</p>
-</div></section>
-<section class="aulas" id="aulas"><div class="wrap">
- <p class="kick rv" style="color:var(--teal)">03 — Aulas abertas</p><h2 class="rv">Escolhe o teu <span class="serif">ritmo</span></h2>
- <div>${D.aulas.map((a,i)=>`<div class="row rv" id="row${i}">
-  <button class="rowHead" onclick="toggleRow(${i})"><span class="num">0${i+1}</span>
-  <span><h3>${esc(a.nome)}</h3><small>${esc(a.horario)} · ${esc(a.nivel)}</small></span>
-  <span class="pr"><b>${mt(a.preco)}/mês</b><i>+</i></span></button>
-  <div class="rowBody"><div class="in"><figure><img src="${IMG(a.img)}" alt="${esc(a.nome)}"></figure>
-  <div><p>${esc(a.desc)}</p><p style="margin:14px 0"><b>${mt(a.preco)}/mês</b> · taxa de inscrição ${mt(D.taxa)}</p>
-  <button class="btn coral" onclick="pickAula(${i})">Inscrever-me nesta aula</button></div></div></div></div>`).join('')}</div>
-</div></section>
-<section class="galeria" id="galeria"><div class="wrap">
- <p class="kick rv" style="color:var(--amber)">Momentos</p><h2 class="rv">Em <span class="serif">movimento</span></h2>
- <div class="gal">${D.galeria.map(g=>`<figure class="rv" onclick="light('${g}')"><img src="${IMG(g)}" alt="Dança em movimento" loading="lazy"></figure>`).join('')}</div>
-</div></section>
-<section class="pacotes" id="pacotes"><div class="head"><div class="wrap">
- <p class="kick rv" style="color:var(--violet)">Pacotes</p><h2 class="rv" style="margin-bottom:6px">Preços <span class="serif" style="color:var(--coral)">claros</span></h2>
- <p class="rv">Toca num pacote para o escolheres na inscrição. Taxa única de inscrição: <b>${mt(D.taxa)}</b>.</p></div></div>
- ${D.pacotes.map((p,i)=>`<div class="band${i==selPacote?' sel':''}" style="background:${p.cor}" onclick="pickPacote(${i})">
- <div><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p></div>
- <div class="bp"><b>${mt(p.preco)}</b><small>${i==0?'por aula':'por mês'}</small></div></div>`).join('')}
+<section class="hero" id="topo">
+ ${D.hero.map((h,i)=>`<div class="slide${i==slide?' on':''}"><img src="${IMG(h)}" alt="Bailarina em palco"></div>`).join('')}
+ <div class="scrim"></div>
+ <div class="heroInner">
+  <div class="arrows"><button onclick="moveSlide(-1)" aria-label="Anterior">‹</button><button onclick="moveSlide(1)" aria-label="Seguinte">›</button></div>
+  <h1>${D.heroTit}</h1>
+  <div class="ctas"><a class="btn red" href="#inscricao">${esc(D.cta1)}</a><a class="btn ghost" href="#aulas">${esc(D.cta2)}</a></div>
+ </div>
+ <div class="progress"><i id="prog" class="run"></i></div>
 </section>
-<section class="insc" id="inscricao"><div class="wrap">
- <p class="kick rv" style="color:var(--amber)">Inscrição</p><h2 class="rv">Entra em <span class="serif">cena</span></h2>
+<section class="banner" id="historia">
+ <div class="bg"><img src="${IMG(D.histImg)}" alt="Companhia em palco"></div><div class="scrim"></div>
+ <button class="play" onclick="light('${D.histImg}')" aria-label="Ver fotografia">▶</button>
+ <div class="bannerInner">
+  <p class="eyebrow rv">${esc(D.histEyebrow)}</p>
+  <p class="lead rv">${esc(D.histTxt)}</p>
+  <a class="btn dark rv" href="#formacao">${esc(D.histBtn)}</a>
+ </div>
+</section>
+<section class="banner" id="palco">
+ <div class="bg"><img src="${IMG(D.palcoImg)}" alt="Espetáculo de dança"></div><div class="scrim"></div>
+ <button class="play" onclick="light('${D.palcoImg}')" aria-label="Ver fotografia">▶</button>
+ <div class="bannerInner">
+  <p class="eyebrow rv">${esc(D.palcoEyebrow)}</p>
+  <a class="btn dark rv" href="#espetaculos">${esc(D.palcoBtn)}</a>
+ </div>
+</section>
+${dept('formacao',false,D.formaEyebrow,D.formaTit,D.formaTxt,D.formaImg,D.formaBtn,'#inscricao')}
+${dept('comunidade',true,D.comEyebrow,D.comTit,D.comTxt,D.comImg,D.comBtn,'#programas')}
+${dept('aulas-dept',false,D.aulasEyebrow,D.aulasTit,D.aulasTxt,D.aulasImg,D.aulasBtn,'#aulas')}
+<section class="rep" id="repertorio">
+ ${D.repTabs.map((t,i)=>`<div class="bg${i==repTab?' on':''}"><img src="${IMG(t.img)}" alt="${esc(t.nome)}"></div>`).join('')}
+ <div class="scrim"></div>
+ <div class="repTop">
+  <p class="eyebrow">${esc(D.repEyebrow)}</p>
+  <div class="tabs">${D.repTabs.map((t,i)=>`<button class="${i==repTab?'on':''}" onclick="setRep(${i})">${esc(t.nome)}</button>`).join('')}</div>
+ </div>
+ <div class="repBottom">
+  <div class="repTitles">${D.repTabs[repTab].titulos.map((t,i)=>`<button class="${i==repTit?'on':''}" onclick="repTit=${i};render()">${esc(t)}</button>`).join('')}</div>
+  <a class="btn dark" href="#espetaculos">${esc(D.repBtn)}</a>
+ </div>
+</section>
+<section class="banner" id="apoio">
+ <div class="bg"><img src="${IMG(D.apoioImg)}" alt="Bailarina em palco"></div><div class="scrim"></div>
+ <div class="bannerInner">
+  <p class="eyebrow rv">${esc(D.apoioEyebrow)}</p>
+  <p class="lead rv">${esc(D.apoioTxt)}</p>
+  <a class="btn dark rv" href="#inscricao">${esc(D.apoioBtn)}</a>
+ </div>
+</section>
+<section class="cardsSec" id="espetaculos">
+ <div class="head"><p class="eyebrow rv">Calendário</p><h2 class="rv">Próximos espetáculos</h2></div>
+ <div class="rail">${D.espetaculos.map((s,i)=>`
+  <article class="card">
+   <figure onclick="openShow(${i})"><img src="${IMG(s.img)}" alt="${esc(s.nome)}">
+    <div class="date">${esc(s.data.split(' ')[0])} ${esc(s.data.split(' ')[1]||'')}<small>${esc(s.hora)}</small></div></figure>
+   <p class="city">${esc(s.cidade)}</p>
+   <h3>${esc(s.nome)}</h3>
+   <div class="pills"><span class="pill">${esc(s.tag)}</span><span class="pill line">${mt(s.preco)}</span></div>
+   <div class="rowBtns">
+    <a class="btn red" target="_blank" href="https://wa.me/${D.whats}?text=${encodeURIComponent('Olá! Quero bilhetes para '+s.nome+' ('+s.data+', '+s.hora+').')}">Comprar bilhetes</a>
+    <button class="btn outline" onclick="openShow(${i})">Saber mais</button>
+   </div>
+  </article>`).join('')}</div>
+</section>
+<section class="cardsSec" id="programas">
+ <div class="head"><p class="eyebrow rv">Comunidade</p><h2 class="rv">Programas</h2></div>
+ <div class="rail">${D.programas.map((p,i)=>`
+  <article class="card">
+   <figure style="height:340px" onclick="openProg(${i})"><img src="${IMG(p.img)}" alt="${esc(p.nome)}"></figure>
+   <h3 style="margin-top:16px">${esc(p.nome)}</h3>
+   <div class="pills"><span class="pill red">${esc(p.tag)}</span></div>
+  </article>`).join('')}</div>
+</section>
+<section class="cardsSec" id="aulas">
+ <div class="head"><p class="eyebrow rv">Aulas abertas</p><h2 class="rv">Escolhe a tua aula</h2></div>
+ <div class="rail">${D.aulas.map((a,i)=>`
+  <article class="card">
+   <figure style="height:380px" onclick="openAula(${i})"><img src="${IMG(a.img)}" alt="${esc(a.nome)}"></figure>
+   <h3 style="margin-top:16px">${esc(a.nome)}</h3>
+   <p class="meta">${esc(a.horario)}<br>${esc(a.nivel)}</p>
+   <p class="price">${mt(a.preco)}<small style="font-size:14px;color:#fff"> /mês</small></p>
+   <div class="rowBtns" style="margin-top:14px"><button class="btn red" onclick="pickAula(${i})">Inscrever-me</button></div>
+  </article>`).join('')}</div>
+</section>
+<section class="cardsSec" id="galeria">
+ <div class="head"><p class="eyebrow rv">Momentos</p><h2 class="rv">Em movimento</h2></div>
+ <div class="rail">${D.galeria.map(g=>`
+  <article class="card" style="flex-basis:68%"><figure style="height:420px" onclick="light('${g}')"><img src="${IMG(g)}" alt="Dança em movimento" loading="lazy"></figure></article>`).join('')}</div>
+</section>
+<section class="pack" id="pacotes">
+ <p class="eyebrow rv">Pacotes</p><h2 class="rv">Preços claros</h2>
+ <p class="rv" style="color:#e8e8e8">Toca num pacote para o escolheres na inscrição. Taxa única: <b>${mt(D.taxa)}</b>.</p>
+ ${D.pacotes.map((p,i)=>`<div class="packCard rv${i==selPacote?' sel':''}" onclick="pickPacote(${i})">
+  <h3>${esc(p.nome)}</h3><p class="pp">${mt(p.preco)}<small style="font-size:15px;color:#fff"> ${i==0?'/aula':'/mês'}</small></p><p>${esc(p.desc)}</p></div>`).join('')}
+</section>
+<section class="insc" id="inscricao">
+ <p class="eyebrow rv">Inscrição</p><h2 class="rv">Entra em cena</h2>
  <form onsubmit="return inscrever(event)">
   <div><label>O teu nome</label><input id="fNome" required placeholder="Nome completo"></div>
   <div><label>Telefone / WhatsApp</label><input id="fTel" required placeholder="+258 8X XXX XXXX"></div>
   <div><label>Aula</label><select id="fAula">${D.aulas.map(a=>`<option>${esc(a.nome)}</option>`).join('')}</select></div>
   <div><label>Pacote</label><select id="fPacote">${D.pacotes.map((p,i)=>`<option value="${i}"${i==selPacote?' selected':''}>${esc(p.nome)} — ${mt(p.preco)}</option>`).join('')}</select></div>
   <div><label>Data para começar</label><input id="fData" type="date"></div>
-  <button class="btn coral" style="padding:17px;font-size:16px">Enviar inscrição</button>
+  <button class="btn red" style="padding:17px;font-size:14px">Enviar inscrição</button>
   <div class="ok" id="okBox"></div>
  </form>
- <div class="chatBox"><p class="kick" style="color:var(--amber)">Fala connosco</p>
+ <div class="chatBox"><p class="eyebrow">Fala connosco</p>
   <div class="msgs" id="msgs">${D.chat.map(m=>`<div class="msg${m.de=='eu'?' me':''}">${esc(m.txt)}</div>`).join('')}</div>
   <div class="chatRow"><input id="chatIn" placeholder="Escreve a tua pergunta…" onkeydown="if(event.key=='Enter')sendChat()">
-  <button class="btn coral" onclick="sendChat()">Enviar</button></div></div>
-</div></section>
-<footer><div class="footGrid">
- <div><h4>Escola</h4><p>${esc(D.morada)}<br>${esc(D.telefone)}<br>${esc(D.email)}</p></div>
- <div><h4>Horário</h4><p>Seg a Sex · 07h00–20h30<br>Sábado · 09h00–13h00</p></div>
- <div><h4>Ligações</h4><p><a href="#palco">Palco</a><br><a href="#aulas">Aulas</a><br><a href="#inscricao">Inscrição</a><br><a href="#admin">Administração</a></p></div>
-</div><div class="footName">${esc(D.logo)}</div></footer>`;
-const links=[['#palco','Palco','Espetáculos ao vivo',D.espetaculos[0]?.img],['#formacao','Formação','Dos 3 anos aos adultos',D.formaImgs[0]],['#aulas','Aulas','Horários e preços',D.aulas[0]?.img],['#galeria','Galeria','Em movimento',D.galeria[0]],['#pacotes','Pacotes','Preços claros',D.galeria[1]],['#inscricao','Inscrição','Entra em cena',D.hero[0]]];
-document.getElementById('menu').innerHTML=`<nav><button class="close" onclick="closeMenu()">Fechar ✕</button>
-${links.map((l,i)=>`<a class="mlink" style="transition-delay:${.08+i*.07}s" href="${l[0]}" onclick="closeMenu()"><img src="${IMG(l[3])}" alt=""><span><b>${l[1]}</b><small>${l[2]}</small></span></a>`).join('')}
-<p style="margin-top:20px;letter-spacing:.2em;font-size:12px">${esc(D.telefone)} · ${esc(D.email)}</p></nav>`;
-document.getElementById('lightImg').src=IMG(D.hero[0]);startSlides();observe();
+  <button class="btn red" onclick="sendChat()">Enviar</button></div></div>
+</section>
+<footer>
+ <nav class="footLinks">
+  <a href="#historia">Sobre</a><a href="#palco">Palco</a><a href="#formacao">Formação</a>
+  <a href="#comunidade">Comunidade</a><a href="#aulas">Aulas</a><a href="#inscricao">Inscrição</a>
+ </nav>
+ <div class="news"><p>Recebe as novidades da escola</p>
+  <form class="newsRow" onsubmit="return newsletter(event)" style="margin:0">
+   <input id="newsEmail" type="email" required placeholder="Email">
+   <button>Inscrever</button></form>
+  <p id="newsOk" style="display:none;color:var(--red2);margin-top:12px">Inscrição registada. Obrigado!</p>
+ </div>
+ <p class="follow">Segue-nos<br>Instagram · Facebook · TikTok · YouTube</p>
+ <p class="addr">${esc(D.logo)} — Escola de Dança<br>${esc(D.morada)}<br>${esc(D.telefone)} · ${esc(D.email)}</p>
+ <div class="legal"><span>© ${new Date().getFullYear()} ${esc(D.logo)}. Todos os direitos reservados.</span>
+ <a href="#inscricao">Contactos</a><a href="#pacotes">Preços</a><a href="#admin">Administração</a></div>
+</footer>`;
+const links=[['#historia','Sobre'],['#palco','Palco'],['#formacao','Formação'],['#comunidade','Comunidade'],['#aulas','Aulas'],['#inscricao','Inscrição']];
+document.getElementById('menu').innerHTML=`<button class="close" onclick="closeMenu()" aria-label="Fechar menu">✕</button>
+<nav>${links.map((l,i)=>`<a class="big" style="transition-delay:${.06+i*.06}s" href="${l[0]}" onclick="closeMenu()">${l[1]}</a>`).join('')}
+<div class="small"><a href="#espetaculos" onclick="closeMenu()">Espetáculos</a><a href="#programas" onclick="closeMenu()">Programas</a><a href="#galeria" onclick="closeMenu()">Galeria</a><a href="#pacotes" onclick="closeMenu()">Pacotes</a><a href="#admin" onclick="closeMenu()">Administração</a></div>
+<p class="contact">${esc(D.morada)}<br>${esc(D.telefone)}<br>${esc(D.email)}</p></nav>`;
+document.getElementById('lightImg').src=IMG(D.hero[0]);
+startSlides();observe();
 }
-function startSlides(){clearInterval(slideTimer);let i=0;const s=document.querySelectorAll('.slide');if(s.length<2)return;
-slideTimer=setInterval(()=>{s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on')},3400)}
-function observe(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.04,rootMargin:'0px 0px 90px 0px'});
-document.querySelectorAll('.rv,.imgRv').forEach(el=>io.observe(el));
-const mp=document.querySelector('.manifPhoto img');
-addEventListener('scroll',()=>{if(!mp)return;const r=mp.parentElement.getBoundingClientRect();
-if(r.top<innerHeight&&r.bottom>0)mp.style.transform=`scale(1.12) translateY(${(r.top/innerHeight-.5)*-36}px)`},{passive:true})}
+function startSlides(){clearInterval(slideTimer);
+slideTimer=setInterval(()=>moveSlide(1,true),4600)}
+function moveSlide(d,auto){const s=document.querySelectorAll('.slide');if(!s.length)return;
+s[slide].classList.remove('on');slide=(slide+d+s.length)%s.length;s[slide].classList.add('on');
+const p=document.getElementById('prog');if(p){p.classList.remove('run');void p.offsetWidth;p.classList.add('run')}
+if(!auto)startSlides()}
+function observe(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05,rootMargin:'0px 0px 70px 0px'});
+document.querySelectorAll('.rv,.clip').forEach(el=>io.observe(el))}
 function openMenu(){document.getElementById('menu').classList.add('open')}
 function closeMenu(){document.getElementById('menu').classList.remove('open')}
-function toggleRow(i){const r=document.getElementById('row'+i),was=r.classList.contains('open');
-document.querySelectorAll('.row').forEach(x=>x.classList.remove('open'));if(!was)r.classList.add('open')}
+function setRep(i){repTab=i;repTit=0;render();document.getElementById('repertorio').scrollIntoView()}
 function light(g){document.getElementById('lightImg').src=IMG(g);document.getElementById('light').classList.add('open')}
+function sheet(html){document.getElementById('sheet').innerHTML=html;document.getElementById('modal').classList.add('open')}
 function openShow(i){const s=D.espetaculos[i];
-document.getElementById('sheet').innerHTML=`<button class="x" onclick="closeModal()">✕</button>
-<figure><img src="${IMG(s.img)}" alt="${esc(s.nome)}"></figure><div class="bd">
-<p class="meta">${esc(s.data)} · ${esc(s.hora)} · ${esc(s.local)}</p><h3>${esc(s.nome)}</h3><p>${esc(s.desc)}</p>
-<a class="btn coral" target="_blank" href="https://wa.me/${D.whats}?text=${encodeURIComponent('Olá! Quero bilhetes para '+s.nome+' ('+s.data+').')}">Pedir bilhetes no WhatsApp</a></div>`;
-document.getElementById('modal').classList.add('open')}
+sheet(`<button class="x" onclick="closeModal()">✕</button><figure><img src="${IMG(s.img)}" alt="${esc(s.nome)}"></figure>
+<div class="bd"><p class="meta">${esc(s.data)} · ${esc(s.hora)} · ${esc(s.local)}</p><h3>${esc(s.nome)}</h3>
+<p>${esc(s.desc)}</p><p><b>Bilhete: ${mt(s.preco)}</b></p>
+<a class="btn red" target="_blank" href="https://wa.me/${D.whats}?text=${encodeURIComponent('Olá! Quero bilhetes para '+s.nome+' ('+s.data+', '+s.hora+').')}">Comprar bilhetes no WhatsApp</a></div>`)}
+function openProg(i){const p=D.programas[i];
+sheet(`<button class="x" onclick="closeModal()">✕</button><figure><img src="${IMG(p.img)}" alt="${esc(p.nome)}"></figure>
+<div class="bd"><p class="meta">${esc(p.tag)}</p><h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p>
+<a class="btn red" href="#inscricao" onclick="closeModal()">Inscrever-me</a></div>`)}
+function openAula(i){const a=D.aulas[i];
+sheet(`<button class="x" onclick="closeModal()">✕</button><figure><img src="${IMG(a.img)}" alt="${esc(a.nome)}"></figure>
+<div class="bd"><p class="meta">${esc(a.horario)} · ${esc(a.nivel)}</p><h3>${esc(a.nome)}</h3>
+<p>${esc(a.desc)}</p><p><b>${mt(a.preco)}/mês</b> · taxa de inscrição ${mt(D.taxa)}</p>
+<button class="btn red" onclick="closeModal();pickAula(${i})">Inscrever-me nesta aula</button></div>`)}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id=='modal')closeModal()});
-function pickAula(i){document.getElementById('fAula').selectedIndex=i;document.getElementById('inscricao').scrollIntoView({behavior:'smooth'})}
+function pickAula(i){const s=document.getElementById('fAula');if(s)s.selectedIndex=i;document.getElementById('inscricao').scrollIntoView({behavior:'smooth'})}
 function pickPacote(i){selPacote=i;render();setTimeout(()=>document.getElementById('inscricao').scrollIntoView({behavior:'smooth'}),60)}
 function inscrever(e){e.preventDefault();
 const nome=fNome.value.trim(),tel=fTel.value.trim(),aula=fAula.value,p=D.pacotes[+fPacote.value],data=fData.value;
 D.inscricoes.push({nome,tel,aula,pacote:p.nome,preco:p.preco,data,quando:new Date().toLocaleString('pt-PT')});save();
 const total=p.preco+D.taxa,box=document.getElementById('okBox');box.style.display='block';
 box.innerHTML=`<b>Inscrição recebida, ${esc(nome.split(' ')[0])}!</b><br>${esc(aula)} · pacote ${esc(p.nome)}<br>Total a pagar na escola: <b>${mt(total)}</b> (${mt(p.preco)} + taxa ${mt(D.taxa)}).<br>
-<a style="color:var(--amber);font-weight:700" target="_blank" href="https://wa.me/${D.whats}?text=${encodeURIComponent(`Olá! Sou ${nome}. Quero inscrever-me em ${aula} (pacote ${p.nome}, ${mt(total)}).`)}">Confirmar já no WhatsApp →</a>`;
+<a style="color:var(--red2);font-weight:700" target="_blank" href="https://wa.me/${D.whats}?text=${encodeURIComponent('Olá! Sou '+nome+'. Quero inscrever-me em '+aula+' (pacote '+p.nome+', '+mt(total)+').')}">Confirmar já no WhatsApp →</a>`;
 box.scrollIntoView({behavior:'smooth',block:'center'});return false}
+function newsletter(e){e.preventDefault();D.newsletter.push({email:newsEmail.value.trim(),quando:new Date().toLocaleString('pt-PT')});save();
+document.getElementById('newsOk').style.display='block';newsEmail.value='';return false}
 function sendChat(){const v=chatIn.value.trim();if(!v)return;D.chat.push({de:'eu',txt:v});save();chatIn.value='';
 msgs.innerHTML+=`<div class="msg me">${esc(v)}</div>`;msgs.scrollTop=msgs.scrollHeight;
 setTimeout(()=>{const r='Obrigado pela mensagem! Respondemos em breve. Para inscrição rápida, usa o formulário acima ou o WhatsApp '+D.telefone+'.';
@@ -309,48 +419,59 @@ function imgP(path,input){fileTo(input,url=>{const p=path.split('.');let o=D;for
 function delItem(path,i){D[path].splice(i,1);save();render();renderAdmin()}
 function addItem(path,obj){D[path].push(obj);save();render();renderAdmin()}
 function renderAdmin(){
-const a=document.getElementById('admin');
-a.innerHTML=`<button class="add" onclick="location.hash=''">← Voltar ao site</button>
+document.getElementById('admin').innerHTML=`<button class="add" onclick="location.hash=''">← Voltar ao site</button>
 <h2 style="margin-top:18px">Administração ${esc(D.logo)}</h2>
-<p>Edita tudo e guarda automaticamente. Imagens sempre por ficheiro.</p>
-<h3>Marca e hero</h3><div class="card"><div class="grid2">${F('Nome / logo (texto)',D.logo,'logo')}${F('Botão do hero',D.cta,'cta')}</div>
-${TA('Frase do hero (usa <em>…</em> para destaque)',D.frase,'frase')}
+<p style="color:#e8e8e8;margin-top:8px">Edita tudo e guarda automaticamente. Imagens sempre por ficheiro.</p>
+<h3>Marca e hero</h3><div class="cardA"><div class="grid2">${F('Nome / logo (texto)',D.logo,'logo')}${F('Botão principal',D.cta1,'cta1')}${F('Botão secundário',D.cta2,'cta2')}</div>
+${TA('Título do hero (usa <em>…</em> para vermelho)',D.heroTit,'heroTit')}
 <div><label>Logo por ficheiro</label>${D.logoImg?`<img class="thumb" src="${D.logoImg}">`:''}<input type="file" accept="image/*" onchange="imgP('logoImg',this)"></div>
 <div class="grid2">${D.hero.map((h,i)=>IMGF('Foto do hero '+(i+1),h,'hero.'+i)).join('')}</div></div>
-<h3>Manifesto</h3><div class="card">${TA('Texto grande (aceita <span class="serif"> e <span class="hl">)',D.manifesto,'manifesto')}
-${IMGF('Foto larga',D.manifImg,'manifImg')}${F('Legenda da foto',D.manifCap,'manifCap')}</div>
-<h3>Espetáculos (Palco)</h3>
-${D.espetaculos.map((s,i)=>`<div class="card"><div class="grid2">${F('Nome',s.nome,'espetaculos.'+i+'.nome')}${F('Data',s.data,'espetaculos.'+i+'.data')}${F('Hora',s.hora,'espetaculos.'+i+'.hora')}${F('Local',s.local,'espetaculos.'+i+'.local')}</div>
+<h3>Banners e departamentos</h3><div class="cardA">
+${F('História — etiqueta',D.histEyebrow,'histEyebrow')}${TA('História — texto',D.histTxt,'histTxt')}${IMGF('História — foto',D.histImg,'histImg')}${F('História — botão',D.histBtn,'histBtn')}
+${IMGF('Palco — foto',D.palcoImg,'palcoImg')}${F('Palco — botão',D.palcoBtn,'palcoBtn')}
+${F('Formação — título',D.formaTit,'formaTit')}${TA('Formação — texto',D.formaTxt,'formaTxt')}${IMGF('Formação — foto',D.formaImg,'formaImg')}
+${F('Comunidade — título',D.comTit,'comTit')}${TA('Comunidade — texto',D.comTxt,'comTxt')}${IMGF('Comunidade — foto',D.comImg,'comImg')}
+${F('Aulas — título',D.aulasTit,'aulasTit')}${TA('Aulas — texto',D.aulasTxt,'aulasTxt')}${IMGF('Aulas — foto',D.aulasImg,'aulasImg')}
+${TA('Apoio — texto',D.apoioTxt,'apoioTxt')}${IMGF('Apoio — foto',D.apoioImg,'apoioImg')}</div>
+<h3>Repertório</h3>
+${D.repTabs.map((t,i)=>`<div class="cardA">${F('Separador '+(i+1),t.nome,'repTabs.'+i+'.nome')}${IMGF('Foto',t.img,'repTabs.'+i+'.img')}
+<div class="grid2">${t.titulos.map((x,j)=>F('Título '+(j+1),x,'repTabs.'+i+'.titulos.'+j)).join('')}</div></div>`).join('')}
+<h3>Espetáculos</h3>
+${D.espetaculos.map((s,i)=>`<div class="cardA"><div class="grid2">${F('Nome',s.nome,'espetaculos.'+i+'.nome')}${F('Data (ex. 14 JUN)',s.data,'espetaculos.'+i+'.data')}${F('Hora',s.hora,'espetaculos.'+i+'.hora')}${F('Local',s.local,'espetaculos.'+i+'.local')}${F('Etiqueta',s.tag,'espetaculos.'+i+'.tag')}${F('Bilhete MT',s.preco,'espetaculos.'+i+'.preco','number')}</div>
 ${TA('Descrição',s.desc,'espetaculos.'+i+'.desc')}${IMGF('Foto',s.img,'espetaculos.'+i+'.img')}
 <button class="del" onclick="delItem('espetaculos',${i})">Apagar espetáculo</button></div>`).join('')}
-<button class="add" onclick="addItem('espetaculos',{nome:'Novo espetáculo',data:'01 JAN',hora:'19h00',local:'Palco principal',img:'foto-01',desc:''})">+ Novo espetáculo</button>
-<h3>Formação</h3><div class="card">${TA('Título',D.formaTit,'formaTit')}${TA('Texto',D.formaTxt,'formaTxt')}${TA('Citação',D.quote,'quote')}
-<div class="grid2">${D.formaImgs.map((f,i)=>IMGF('Foto '+(i+1),f,'formaImgs.'+i)).join('')}</div>
-<div class="grid2">${D.idades.map((x,i)=>F('Idade '+(i+1),x,'idades.'+i)).join('')}</div></div>
+<button class="add" onclick="addItem('espetaculos',{nome:'Novo espetáculo',data:'01 JAN',hora:'19h00',local:'Palco principal',cidade:'Palco Ritma',tag:'Companhia Ritma',preco:500,img:'palco-1',desc:''})">+ Novo espetáculo</button>
+<h3>Programas</h3>
+${D.programas.map((p,i)=>`<div class="cardA">${F('Nome',p.nome,'programas.'+i+'.nome')}${F('Etiqueta',p.tag,'programas.'+i+'.tag')}
+${TA('Descrição',p.desc,'programas.'+i+'.desc')}${IMGF('Foto',p.img,'programas.'+i+'.img')}
+<button class="del" onclick="delItem('programas',${i})">Apagar programa</button></div>`).join('')}
+<button class="add" onclick="addItem('programas',{nome:'Novo programa',tag:'Ritma',img:'forma-1',desc:''})">+ Novo programa</button>
 <h3>Aulas</h3>
-${D.aulas.map((x,i)=>`<div class="card"><div class="grid2">${F('Nome',x.nome,'aulas.'+i+'.nome')}${F('Preço MT/mês',x.preco,'aulas.'+i+'.preco','number')}${F('Horário',x.horario,'aulas.'+i+'.horario')}${F('Nível',x.nivel,'aulas.'+i+'.nivel')}</div>
+${D.aulas.map((x,i)=>`<div class="cardA"><div class="grid2">${F('Nome',x.nome,'aulas.'+i+'.nome')}${F('Preço MT/mês',x.preco,'aulas.'+i+'.preco','number')}${F('Horário',x.horario,'aulas.'+i+'.horario')}${F('Nível',x.nivel,'aulas.'+i+'.nivel')}</div>
 ${TA('Descrição',x.desc,'aulas.'+i+'.desc')}${IMGF('Foto',x.img,'aulas.'+i+'.img')}
 <button class="del" onclick="delItem('aulas',${i})">Apagar aula</button></div>`).join('')}
-<button class="add" onclick="addItem('aulas',{nome:'Nova aula',horario:'Seg — 18h00',nivel:'Todos os níveis',preco:2000,img:'foto-12',desc:''})">+ Nova aula</button>
+<button class="add" onclick="addItem('aulas',{nome:'Nova aula',horario:'Seg — 18h00',nivel:'Todos os níveis',preco:2000,img:'aula-contemp',desc:''})">+ Nova aula</button>
 <h3>Pacotes e taxa</h3>
-${D.pacotes.map((p,i)=>`<div class="card"><div class="grid2">${F('Nome',p.nome,'pacotes.'+i+'.nome')}${F('Preço MT',p.preco,'pacotes.'+i+'.preco','number')}${F('Cor da faixa',p.cor,'pacotes.'+i+'.cor','color')}</div>
+${D.pacotes.map((p,i)=>`<div class="cardA"><div class="grid2">${F('Nome',p.nome,'pacotes.'+i+'.nome')}${F('Preço MT',p.preco,'pacotes.'+i+'.preco','number')}</div>
 ${TA('Descrição',p.desc,'pacotes.'+i+'.desc')}<button class="del" onclick="delItem('pacotes',${i})">Apagar pacote</button></div>`).join('')}
-<button class="add" onclick="addItem('pacotes',{nome:'Novo pacote',desc:'',preco:3000,cor:'#5b21b6'})">+ Novo pacote</button>
-<div class="card" style="margin-top:14px">${F('Taxa de inscrição (MT)',D.taxa,'taxa','number')}</div>
-<h3>Galeria</h3><div class="card"><div class="grid2">
+<button class="add" onclick="addItem('pacotes',{nome:'Novo pacote',desc:'',preco:3000})">+ Novo pacote</button>
+<div class="cardA" style="margin-top:14px">${F('Taxa de inscrição (MT)',D.taxa,'taxa','number')}</div>
+<h3>Galeria</h3><div class="cardA"><div class="grid2">
 ${D.galeria.map((g,i)=>`<div><img class="thumb" src="${IMG(g)}"><input type="file" accept="image/*" onchange="imgP('galeria.${i}',this)"><button class="del" onclick="delItem('galeria',${i})">Apagar</button></div>`).join('')}
 </div><label>Adicionar foto (ficheiro)</label><input type="file" accept="image/*" onchange="fileTo(this,u=>{D.galeria.push(u);save();render();renderAdmin()})"></div>
-<h3>Contactos</h3><div class="card"><div class="grid2">${F('WhatsApp (só números)',D.whats,'whats')}${F('Telefone',D.telefone,'telefone')}${F('Email',D.email,'email')}${F('Morada',D.morada,'morada')}</div></div>
-<h3>Inscrições e alunos (${D.inscricoes.length})</h3><div class="card">
+<h3>Contactos</h3><div class="cardA"><div class="grid2">${F('WhatsApp (só números)',D.whats,'whats')}${F('Telefone',D.telefone,'telefone')}${F('Email',D.email,'email')}${F('Morada',D.morada,'morada')}</div></div>
+<h3>Inscrições e alunos (${D.inscricoes.length})</h3><div class="cardA">
 ${D.inscricoes.length?`<table><tr><th>Nome</th><th>Contacto</th><th>Aula / Pacote</th><th>Quando</th><th></th></tr>
 ${D.inscricoes.map((x,i)=>`<tr><td><b>${esc(x.nome)}</b></td><td>${esc(x.tel)}</td><td>${esc(x.aula)} · ${esc(x.pacote)} · ${mt(x.preco)}</td><td>${esc(x.quando)}</td>
 <td><button class="del" onclick="delItem('inscricoes',${i})">Apagar</button></td></tr>`).join('')}</table>`:'<p>Ainda sem inscrições.</p>'}</div>
-<h3>Chat dos visitantes</h3><div class="card">
+<h3>Newsletter (${D.newsletter.length})</h3><div class="cardA">
+${D.newsletter.length?D.newsletter.map((x,i)=>`<p style="margin:8px 0">${esc(x.email)} · ${esc(x.quando)} <button class="del" onclick="delItem('newsletter',${i})">Apagar</button></p>`).join(''):'<p>Ainda sem emails.</p>'}</div>
+<h3>Chat dos visitantes</h3><div class="cardA">
 ${D.chat.map(m=>`<p style="margin:8px 0"><b>${m.de=='eu'?'Visitante':'Escola'}:</b> ${esc(m.txt)}</p>`).join('')}
 <div style="display:flex;gap:10px;margin-top:14px"><input id="admChat" placeholder="Responder como escola…" style="margin:0">
 <button class="add" onclick="admReply()">Responder</button></div></div>
 <button class="save" onclick="save();alert('Guardado! O site já está atualizado.')">Guardar tudo</button>
-<button class="del" style="margin-left:10px" onclick="if(confirm('Repor o site original?')){localStorage.removeItem('ritma2');location.reload()}">Repor original</button>`;
+<button class="del" style="margin-left:10px" onclick="if(confirm('Repor o site original?')){localStorage.removeItem('ritma3');location.reload()}">Repor original</button>`;
 }
 function admReply(){const v=document.getElementById('admChat').value.trim();if(!v)return;D.chat.push({de:'escola',txt:v});save();render();renderAdmin()}
 function route(){const adm=location.hash=='#admin';
