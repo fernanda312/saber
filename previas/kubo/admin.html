@@ -1,32 +1,33 @@
 <!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>kubo — Admin da loja</title>
 <style>
-@font-face{font-family:Nunito;src:url(asset:19);font-weight:400 1000}
+@font-face{font-family:Fraunces;src:url(asset:0);font-weight:400 900}
+@font-face{font-family:Quicksand;src:url(asset:1);font-weight:400 700}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#241a1e;--forest:#c2185b;--sage:#fde8ef;--sage2:#f8c9da;--clay:#8e0e42;--cream:#ffffff;--mut:#7a6a70;--line:#f3e2e9}
-body{font-family:Nunito,system-ui,sans-serif;background:var(--cream);color:var(--ink)}
-.top{background:var(--forest);color:#fff;padding:20px}
+:root{--ink:#000;--forest:#000;--sage:#fdeef3;--sage2:#f3c3d4;--clay:#000;--cream:#ffffff;--mut:#5c5c5c;--line:#efefef;--grad:linear-gradient(120deg,#000 0%,#262626 100%)}
+body{font-family:Quicksand,system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+.top{background:var(--grad);color:#fff;padding:20px}
 .top-in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{font-size:30px;font-weight:1000;letter-spacing:-.03em}.logo i{font-style:normal;color:#f2b880}
+.logo{font-family:Fraunces,serif;font-size:30px;font-weight:700;letter-spacing:-.03em}.logo i{font-style:normal;color:#e79ebb}
 .top p{opacity:.85;font-weight:700;font-size:14px}
 .top a{margin-left:auto;background:#fff;color:var(--forest);font-weight:900;padding:10px 18px;border-radius:999px;text-decoration:none}
 .tabs{position:sticky;top:0;z-index:5;background:rgba(251,247,240,.95);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--line)}
 .tabs-in{max-width:980px;margin:0 auto;padding:12px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .tabs-in::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;padding:10px 18px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:900;color:var(--forest);cursor:pointer;font:inherit}
-.tab.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.tab.on{background:var(--grad);color:#fff;border-color:var(--forest)}
 .tab b{background:var(--clay);color:#fff;border-radius:99px;padding:1px 8px;font-size:12px;margin-left:6px}
 main{max-width:980px;margin:0 auto;padding:26px 16px 90px}
 .card{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:22px;margin-bottom:18px}
-.card h2{font-size:22px;font-weight:1000;color:var(--forest);margin-bottom:6px}
+.card h2{font-family:Fraunces,serif;font-size:22px;font-weight:620;color:var(--forest);margin-bottom:6px}
 .card .hint{color:var(--mut);font-weight:600;font-size:14px;margin-bottom:16px;line-height:1.5}
 .grid{display:grid;gap:14px}.grid2{display:grid;gap:14px}
 @media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
 .field label{display:block;font-weight:900;font-size:13.5px;color:var(--forest);margin-bottom:6px}
 .field input,.field textarea,.field select{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-weight:600;background:#fff;color:var(--ink)}
 .field textarea{min-height:84px;resize:vertical}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--clay);color:#fff;font-weight:900;border-radius:999px;padding:13px 24px;border:0;cursor:pointer;font:inherit;font-size:15px}
-.btn.green{background:var(--forest)}.btn.ghost{background:#fff;color:var(--forest);border:2px solid var(--sage2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--grad);color:#fff;font-weight:900;border-radius:999px;padding:13px 24px;border:0;cursor:pointer;font:inherit;font-size:15px}
+.btn.green{background:var(--grad)}.btn.ghost{background:#fff;color:var(--forest);border:2px solid var(--sage2)}
 .btn.small{padding:9px 16px;font-size:14px}.btn.danger{background:#fff;color:#b3372a;border:2px solid #f0d5d0}
 .savebar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1.5px solid var(--line);padding:14px 16px;z-index:6}
 .savebar-in{max-width:980px;margin:0 auto;display:flex;gap:12px;align-items:center}
@@ -72,6 +73,7 @@ function F(label,path,val,opts={}){const t=opts.area?`<textarea data-path="${pat
  return `<div class="field"><label>${label}</label>${t}</div>`}
 function IMG(label,path,val){return `<div class="imgrow"><img class="thumb" src="${esc(val)}" alt="">
  <div class="field"><label>${label} (ficheiro)</label><input type="file" accept="image/*" data-img="${path}"></div></div>`}
+function VID(label,path){return `<div class="field"><label>${label} (ficheiro de vídeo)</label><input type="file" accept="video/*" data-img="${path}"></div>`}
 function lines(arr){return (arr||[]).join("\n")}
 function render(){const m=$("main");let h="";
  if(cur==="loja"){h=`<div class="card"><h2>Loja e contactos</h2><p class="hint">Nome, contactos e taxa de entrega que aparecem no site.</p><div class="grid">
@@ -84,7 +86,7 @@ function render(){const m=$("main");let h="";
   ${F("Título","heroTitle",D.heroTitle,{area:1,rows:2})}
   ${F("Texto de apoio","heroSub",D.heroSub,{area:1})}
   ${F("Sinais de confiança (um por linha)","checks",lines(D.checks),{area:1,rows:3})}
-  ${D.heroImgs.map((im,i)=>IMG("Foto do início "+(i+1),"heroImgs."+i,im)).join("")}
+  ${VID("Vídeo do início","heroVideo")}${D.heroImgs.map((im,i)=>IMG("Foto do início "+(i+1),"heroImgs."+i,im)).join("")}
   </div></div>`}
  if(cur==="seccoes"){h=`<div class="card"><h2>Títulos e textos das secções</h2><p class="hint">Tudo o que se lê no site, secção a secção.</p><div class="grid">
   <div class="grid2">${F("Título — idade","secAge",D.secAge)}${F("Título — kits","secKits",D.secKits)}</div>
@@ -102,7 +104,7 @@ function render(){const m=$("main");let h="";
   ${D.gallery.map((g,i)=>`<div class="imgrow"><img class="thumb" src="${esc(g)}" alt="">
     <div class="field"><label>Foto ${i+1}</label><input type="file" accept="image/*" data-img="gallery.${i}"></div>
     <button class="btn danger small" onclick="delGallery(${i})">Retirar</button></div>`).join("")}
-  <div class="field"><label>Adicionar foto à galeria</label><input type="file" accept="image/*" id="addGallery"></div>
+  ${VID("Vídeo da galeria","galleryVideo")}<div class="field"><label>Adicionar foto à galeria</label><input type="file" accept="image/*" id="addGallery"></div>
   </div></div>
   <div class="card"><h2>Mães (testemunhos)</h2><p class="hint">Nome, frase e foto de cada mãe.</p><div class="grid">
   ${D.testimonials.map((t,i)=>`<div class="grid">${F("Nome "+(i+1),"testimonials."+i+".name",t.name)}
@@ -183,7 +185,7 @@ window.saveReply=i=>{const c=kuboList("kubo_chat");c[i].reply=$("reply-"+i).valu
 $("saveBtn").onclick=()=>{collect();kuboSave(D);$("logoTop").innerHTML=esc(D.logoText)+"<i>.</i>";
  toast("Guardado ✓ O site já mostra as alterações.");renderTabs();render()};
 renderTabs();render();
-</script><script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script>
+</script><script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script>
 <script>(function(){var A=window.__A||{};
 function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return A[k]||m})}
 function fixEl(el){if(!el||el.nodeType!==1)return;
