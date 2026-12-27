@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FÓLIO — Livraria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101d17;--ink2:#1a2e24;--paper:#f4ecdc;--paper2:#eadfc8;--brass:#c19a3d;--ox:#7a1f1f;--mut:#6d6350}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:Archivo,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+.serif{font-family:Fraunces,Georgia,serif}
+/* ===== HERO: livro aberto ===== */
+.hero{height:100svh;min-height:560px;display:flex;flex-direction:column;background:var(--ink);position:relative;overflow:hidden}
+.band{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;color:var(--paper);border-bottom:1px solid #ffffff2b;z-index:5}
+.band .logo{font-family:Fraunces,serif;font-weight:900;letter-spacing:.35em;font-size:15px}
+.band .logo img{height:30px;width:auto}
+.band nav{display:none;gap:22px;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.band nav a{opacity:.85}.band nav a:hover{opacity:1;color:var(--brass)}
+.cartbtn{background:var(--brass);color:var(--ink);border:0;border-radius:99px;padding:9px 16px;font-weight:700;font-size:12px;letter-spacing:.08em}
+.spread{flex:1;display:grid;grid-template-columns:64px 1fr;position:relative;min-height:0}
+/* página esquerda: lombada com letras verticais */
+.spinepage{background:linear-gradient(90deg,#0b140f,var(--ink2) 70%,#0b140f);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0;position:relative;z-index:3}
+.spinepage .letters{writing-mode:vertical-rl;font-family:Fraunces,serif;font-weight:900;font-size:44px;letter-spacing:.28em;line-height:1}
+.spinepage .letters span{display:inline-block;animation:rise .5s both}
+.spinepage .letters span:nth-child(2){animation-delay:.07s}.spinepage .letters span:nth-child(3){animation-delay:.14s}
+.spinepage .letters span:nth-child(4){animation-delay:.21s}.spinepage .letters span:nth-child(5){animation-delay:.28s}
+@keyframes rise{from{opacity:0;transform:translateY(26px) rotate(4deg)}to{opacity:1;transform:none}}
+.spinepage small{writing-mode:vertical-rl;letter-spacing:.4em;font-size:9px;text-transform:uppercase;color:var(--brass)}
+/* página direita: fotografia com canto a virar */
+.photopage{position:relative;overflow:hidden;background:#000}
+.photopage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% center;opacity:0;transform:scale(1.12);transition:opacity .45s ease,transform 2.6s ease}
+.photopage img.on{opacity:1;transform:scale(1)}
+.photopage::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#00000055,transparent 22%),linear-gradient(0deg,#101d17d9,transparent 46%)}
+.curl{position:absolute;top:0;right:0;width:64px;height:64px;z-index:4;background:linear-gradient(225deg,transparent 49%,#f4ecdc 50%,#d8c9a6 100%);filter:drop-shadow(-4px 4px 6px #0008);animation:curl 2.4s ease-in-out infinite alternate;transform-origin:top right}
+@keyframes curl{from{transform:scale(.72)}to{transform:scale(1.12)}}
+.herotext{position:absolute;left:18px;bottom:26px;z-index:5;color:var(--paper);max-width:88%}
+.herotext .kick{letter-spacing:.42em;text-transform:uppercase;font-size:10px;color:var(--brass);font-weight:700}
+.herotext h1{font-family:Fraunces,serif;font-weight:900;font-size:clamp(52px,15vw,120px);line-height:.92;white-space:pre-line;margin:8px 0 16px}
+.herotext h1 em{font-style:italic;font-weight:300;color:var(--brass)}
+.cta{display:inline-block;background:var(--paper);color:var(--ink);padding:14px 26px;border-radius:2px 14px 14px 2px;font-weight:700;font-size:13px;letter-spacing:.06em;box-shadow:6px 6px 0 var(--ox);transition:transform .18s,box-shadow .18s}
+.cta:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ox)}
+.stamp{position:absolute;right:10px;bottom:170px;z-index:5;width:78px;height:78px;color:var(--paper);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pageno{position:absolute;right:18px;bottom:26px;z-index:5;color:#f4ecdcbb;font-family:Fraunces,serif;font-style:italic;font-size:13px}
+/* separadores de dicionário na margem direita do hero */
+.thumbtabs{position:absolute;right:0;top:110px;z-index:6;display:flex;flex-direction:column;gap:6px}
+.thumbtabs a{writing-mode:vertical-rl;background:var(--ox);color:var(--paper);font-size:9px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;padding:14px 5px;border-radius:8px 0 0 8px;transform:translateX(6px);transition:transform .18s}
+.thumbtabs a:nth-child(2){background:var(--brass);color:var(--ink)}
+.thumbtabs a:nth-child(3){background:var(--ink2)}
+.thumbtabs a:hover{transform:none}
+.ticker{background:var(--ox);color:var(--paper);overflow:hidden;padding:10px 0;line-height:1.5;font-family:Fraunces,serif;font-style:italic;font-size:14px;white-space:nowrap}
+.ticker div{display:inline-block;animation:tick 16s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* ===== secções / capítulos ===== */
+section{padding:64px 18px;max-width:1180px;margin:auto}
+.chap{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.chap small{letter-spacing:.4em;text-transform:uppercase;font-size:10px;color:var(--ox);font-weight:700}
+.chap::after{content:'';flex:1;border-top:1px solid #101d1733}
+h2{font-family:Fraunces,serif;font-weight:900;font-size:clamp(36px,9vw,64px);line-height:1;margin-bottom:10px}
+h2 em{font-style:italic;font-weight:300;color:var(--ox)}
+.note{color:var(--mut);font-size:14px;margin-bottom:26px}
+/* virar de página ao entrar */
+.turn{opacity:0;transform:perspective(900px) rotateY(-14deg) translateX(30px);transform-origin:left center;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.25,1)}
+.turn.in{opacity:1;transform:none}
+/* ===== cards-livro 3D ===== */
+.shelfwrap{margin:0 -18px;padding:6px 18px 0;overflow-x:auto;scrollbar-width:none}
+.shelfwrap::-webkit-scrollbar{display:none}
+.shelf{display:flex;gap:20px;width:max-content;padding:14px 4px 0}
+.plank{height:14px;background:linear-gradient(#8a5a2b,#5d3a17);border-radius:3px;box-shadow:0 14px 18px #101d1733;margin:0 -18px}
+.book{width:168px;flex:none;background:#fffdf6;border-radius:3px 12px 12px 3px;position:relative;overflow:hidden;box-shadow:0 10px 24px #101d1726;transition:transform .22s}
+.book:hover{transform:translateY(-8px) rotate(-1deg)}
+.book .cover{position:relative;height:210px;overflow:hidden}
+.book .cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.book:hover .cover img{transform:scale(1.09)}
+.book .cover::before{content:'';position:absolute;left:0;top:0;bottom:0;width:16px;background:var(--spine,#14261e);z-index:2;box-shadow:inset -3px 0 5px #0007}
+.book .cover::after{content:'';position:absolute;right:0;top:0;bottom:0;width:6px;z-index:2;background:repeating-linear-gradient(90deg,#fff8e7 0 1px,#d9cba8 1px 2px)}
+.ribbon{position:absolute;top:0;right:16px;z-index:3;background:var(--ox);color:#fff;font-weight:700;font-size:12px;padding:18px 8px 10px;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}
+.badge{position:absolute;left:22px;top:10px;z-index:3;background:var(--brass);color:var(--ink);font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:4px 8px;border-radius:99px}
+.book .meta{padding:12px 12px 14px 22px}
+.book h3{font-family:Fraunces,serif;font-size:17px;line-height:1.12}
+.book .author{color:var(--mut);font-size:12px;margin:3px 0 8px}
+.book .member{font-size:11px;color:var(--ox);font-weight:700}
+.book .add{margin-top:10px;width:100%;background:var(--ink);color:var(--paper);border:0;padding:11px;border-radius:2px 10px 10px 2px;font-weight:700;font-size:12px;letter-spacing:.05em}
+.book .add:active{background:var(--ox)}
+/* ===== estantes / categorias ===== */
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cat{position:relative;height:190px;border-radius:90px 90px 6px 6px;overflow:hidden;cursor:pointer;border:5px solid var(--ink2)}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cat:hover img{transform:scale(1.1)}
+.cat span{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 12px;text-align:center;color:#fff;font-family:Fraunces,serif;font-weight:700;font-size:19px;background:linear-gradient(transparent,#101d17e6)}
+/* ===== catálogo ===== */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1.5px solid var(--ink);background:transparent;padding:9px 16px;border-radius:2px 12px 12px 2px;font-weight:700;font-size:12px}
+.chip.on{background:var(--ink);color:var(--paper)}
+.search{flex:1;min-width:160px;border:1.5px solid #101d1744;background:#fffdf6;border-radius:99px;padding:11px 18px;font-family:inherit;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid .book{width:auto}
+/* ===== a casa: colagem ===== */
+.collage{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.collage .tall{grid-row:span 2;min-height:340px}
+.collage .sm{height:164px}
+.stats{display:flex;gap:12px;margin-top:16px}
+.stats div{flex:1;background:var(--ink);color:var(--paper);border-radius:6px;padding:18px 12px;text-align:center}
+.stats b{font-family:Fraunces,serif;font-size:28px;color:var(--brass);display:block}
+.stats small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+/* ===== eventos: bilhetes ===== */
+.tickets{display:grid;gap:16px}
+.ticket{display:grid;grid-template-columns:110px 1fr;background:#fffdf6;border-radius:10px;overflow:hidden;box-shadow:0 8px 20px #101d171f;position:relative}
+.ticket img{width:110px;height:100%;object-fit:cover}
+.ticket .t{padding:16px;border-left:2px dashed #c19a3d88;position:relative}
+.ticket .t::before,.ticket .t::after{content:'';position:absolute;left:-9px;width:16px;height:16px;border-radius:50%;background:var(--paper)}
+.ticket .t::before{top:-8px}.ticket .t::after{bottom:-8px}
+.ticket h3{font-family:Fraunces,serif;font-size:20px}
+.ticket .when{color:var(--ox);font-weight:700;font-size:12px;letter-spacing:.08em;margin:4px 0}
+.ticket p{color:var(--mut);font-size:13px}
+/* ===== contacto + chat ===== */
+.contact{display:grid;gap:22px}
+.cinfo p{margin:8px 0;font-size:15px}.cinfo b{color:var(--ox)}
+.whats{display:inline-block;margin-top:14px;background:#1e7a46;color:#fff;padding:14px 24px;border-radius:2px 14px 14px 2px;font-weight:700}
+.chatbox{background:#fffdf6;border:1.5px solid #101d1722;border-radius:12px;padding:16px}
+.chatbox h3{font-family:Fraunces,serif;margin-bottom:12px}
+.msgs{display:flex;flex-direction:column;gap:8px;max-height:240px;overflow:auto;margin-bottom:12px}
+.msg{max-width:82%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.4}
+.msg.loja{background:var(--paper2);align-self:flex-start;border-bottom-left-radius:3px}
+.msg.cliente{background:var(--ink);color:var(--paper);align-self:flex-end;border-bottom-right-radius:3px}
+.chatrow{display:flex;gap:8px}
+.chatrow input{flex:1;border:1.5px solid #101d1733;border-radius:99px;padding:12px 16px;font-family:inherit}
+.chatrow button{background:var(--ox);color:#fff;border:0;border-radius:99px;padding:0 20px;font-weight:700}
+footer{background:var(--ink);color:var(--paper);padding:48px 18px 34px;text-align:center}
+footer .flogo{font-family:Fraunces,serif;font-weight:900;letter-spacing:.4em;font-size:26px}
+footer nav{display:flex;justify-content:center;gap:20px;margin:18px 0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;flex-wrap:wrap}
+footer small{opacity:.6}
+/* ===== modal detalhe / carrinho ===== */
+.overlay{position:fixed;inset:0;background:#101d17b8;z-index:50;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--paper);width:100%;max-width:560px;max-height:92svh;overflow:auto;border-radius:22px 22px 0 0;padding:20px;animation:up .3s cubic-bezier(.2,.9,.25,1)}
+@keyframes up{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.sheet .x{float:right;background:var(--ink);color:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:16px}
+.detail{display:grid;grid-template-columns:130px 1fr;gap:16px;margin-top:8px}
+.detail img{width:130px;height:180px;object-fit:cover;border-radius:3px 12px 12px 3px;box-shadow:-6px 0 0 var(--spine,#14261e)}
+.detail h3{font-family:Fraunces,serif;font-size:26px;line-height:1.05}
+.detail .desc{color:var(--mut);font-size:14px;line-height:1.55;margin:10px 0}
+.price{font-family:Fraunces,serif;font-size:26px;font-weight:900}
+.qty{display:inline-flex;align-items:center;gap:14px;border:1.5px solid var(--ink);border-radius:99px;padding:6px 14px;margin:12px 0}
+.qty button{background:none;border:0;font-size:18px;font-weight:700}
+.bigbtn{width:100%;background:var(--ox);color:#fff;border:0;padding:16px;border-radius:2px 14px 14px 2px;font-weight:700;font-size:15px;margin-top:10px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed #101d1733;font-size:14px}
+.field{width:100%;border:1.5px solid #101d1733;background:#fffdf6;border-radius:10px;padding:13px 14px;font-family:inherit;margin:6px 0;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:var(--paper);padding:13px 22px;border-radius:99px;z-index:80;font-size:13px;font-weight:600;transition:transform .3s;box-shadow:0 12px 30px #0006}
+.toast.show{transform:translate(-50%,0)}
+@media(min-width:760px){
+ .band nav{display:flex}.spread{grid-template-columns:1fr 1.15fr}
+ .spinepage{align-items:flex-start;padding:40px 44px;justify-content:center;gap:18px}
+ .spinepage .letters{writing-mode:horizontal-tb;font-size:clamp(70px,9vw,130px);letter-spacing:.12em}
+ .spinepage small{writing-mode:horizontal-tb}
+ .herotext{left:44px;bottom:44px}.thumbtabs{display:none}
+ .cats{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(4,1fr)}
+ .tickets{grid-template-columns:repeat(3,1fr)}.ticket{grid-template-columns:1fr}.ticket img{width:100%;height:150px}
+ .contact{grid-template-columns:1fr 1fr}.collage .sm{height:230px}
+ .overlay{align-items:center}.sheet{border-radius:22px}
+}
+</style></head><body>
+<header class="hero" id="inicio">
+ <div class="band"><a class="logo" id="logo" href="#inicio">FÓLIO</a>
+  <nav><a href="#vendidos">Mais vendidos</a><a href="#estantes">Estantes</a><a href="#catalogo">Catálogo</a><a href="#encontros">Encontros</a><a href="#contacto">Contacto</a></nav>
+  <button class="cartbtn" onclick="openCart()">Cesto · <span id="cartCount">0</span></button></div>
+ <div class="spread">
+  <div class="spinepage"><small id="heroKick">Livraria premium</small>
+   <div class="letters" id="spineLetters"></div><small>Est. MMXXVI</small></div>
+  <div class="photopage" id="heroPhotos"><div class="curl"></div>
+   <svg class="stamp" viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+   <text fill="currentColor" font-size="10.5" letter-spacing="3"><textPath href="#circ">LIVRARIA · FÓLIO · LER É CHEGAR ·</textPath></text>
+   <text x="50" y="58" text-anchor="middle" font-size="22" fill="currentColor">✦</text></svg>
+   <div class="herotext"><div class="kick" id="heroKick2"></div><h1 id="heroTitle"></h1>
+   <a class="cta" href="#catalogo" id="heroCta">Abrir o catálogo</a></div>
+   <div class="pageno">pág. 01 —</div></div>
+ </div>
+ <div class="thumbtabs"><a href="#vendidos">Vendidos</a><a href="#catalogo">Catálogo</a><a href="#encontros">Encontros</a></div>
+ <div class="ticker"><div id="ticker"></div></div>
+</header>
+
+<section id="vendidos"><div class="chap turn"><small id="bestKicker"></small></div>
+ <h2 class="turn" id="bestTitle"></h2><p class="note turn" id="bestNote"></p>
+ <div class="shelfwrap"><div class="shelf" id="bestShelf"></div></div><div class="plank"></div></section>
+
+<section id="estantes"><div class="chap turn"><small id="catKicker"></small></div>
+ <h2 class="turn" id="catTitle"></h2><div class="cats" id="cats"></div></section>
+
+<section id="catalogo"><div class="chap turn"><small id="shopKicker"></small></div>
+ <h2 class="turn" id="shopTitle"></h2>
+ <div class="tools" id="chips"></div>
+ <div class="tools"><input class="search" id="search" placeholder="Procurar título ou autor…" oninput="renderGrid()"></div>
+ <div class="grid" id="grid"></div></section>
+
+<section id="casa"><div class="chap turn"><small id="spaceKicker"></small></div>
+ <h2 class="turn" id="spaceTitle"></h2><p class="note turn" id="spaceText"></p>
+ <div class="collage turn">
+  <img class="tall" src="asset:0" alt="Interior da livraria">
+  <img class="sm" src="asset:1" alt="Leitora">
+  <img class="sm" src="asset:2" alt="Páginas abertas">
+ </div>
+ <div class="stats turn"><div><b id="stBooks">0</b><small>Títulos</small></div>
+ <div><b>6</b><small>Estantes</small></div><div><b>3</b><small>Encontros / semana</small></div></div></section>
+
+<section id="encontros"><div class="chap turn"><small id="eventsKicker"></small></div>
+ <h2 class="turn" id="eventsTitle"></h2><div class="tickets" id="events"></div></section>
+
+<section id="contacto"><div class="chap turn"><small id="contactKicker"></small></div>
+ <h2 class="turn" id="contactTitle"></h2>
+ <div class="contact"><div class="cinfo turn" id="cinfo"></div>
+ <div class="chatbox turn"><h3>Chat da livraria</h3><div class="msgs" id="msgs"></div>
+  <div class="chatrow"><input id="chatInput" placeholder="Escreve a tua mensagem…" onkeydown="if(event.key==='Enter')sendChat()">
+  <button onclick="sendChat()">Enviar</button></div></div></div></section>
+
+<footer><div class="flogo" id="flogo">FÓLIO</div>
+ <nav><a href="#vendidos">Mais vendidos</a><a href="#catalogo">Catálogo</a><a href="#encontros">Encontros</a><a href="#contacto">Contacto</a><a href="admin.html">Admin</a></nav>
+ <small id="footNote"></small></footer>
+
+<div class="overlay" id="detailOv" onclick="if(event.target===this)closeOv('detailOv')"><div class="sheet" id="detailSheet"></div></div>
+<div class="overlay" id="cartOv" onclick="if(event.target===this)closeOv('cartOv')"><div class="sheet" id="cartSheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* FÓLIO — dados editáveis no admin (admin.html). Guardados no navegador. */
+const FOLIO_KEY='folioDataV1';
+const FOLIO_DEFAULT={
+brand:{name:'FÓLIO',tag:'Livraria',logo:''},
+hero:{kicker:'Livraria premium',title:'Ler é\nchegar.',sub:'',cta:'Abrir o catálogo',
+ images:['asset:3','asset:4','asset:5','asset:6']},
+sections:{
+ bestKicker:'Capítulo 01',bestTitle:'Mais vendidos',bestNote:'Preço de sócio em todos os títulos.',
+ catKicker:'Capítulo 02',catTitle:'Estantes',
+ shopKicker:'Capítulo 03',shopTitle:'Catálogo',
+ spaceKicker:'Capítulo 04',spaceTitle:'A casa',spaceText:'Estantes altas, luz quente e tempo para folhear sem pressa.',
+ eventsKicker:'Capítulo 05',eventsTitle:'Encontros',
+ contactKicker:'Capítulo 06',contactTitle:'Fala connosco',
+ ticker:'Novidades todas as semanas ✦ Encomendas especiais ✦ Preço de sócio ✦ Clube de leitura ✦ Hora do conto ✦ '},
+contact:{whats:'258840000000',phone:'+258 84 000 0000',email:'ola@folio.exemplo',address:'Av. Julius Nyerere, nº 000',hours:'Seg–Sáb · 08:30–20:00'},
+delivery:{fee:150,freeAbove:2500,note:'Entrega em 24–48h. Levantamento na loja sem custo.'},
+memberDiscount:10,
+categories:[
+ {id:'ficcao',name:'Ficção',img:'asset:7'},
+ {id:'infantil',name:'Infantil',img:'asset:8'},
+ {id:'negocios',name:'Negócios',img:'asset:9'},
+ {id:'poesia',name:'Poesia',img:'asset:10'},
+ {id:'bd',name:'BD & Manga',img:'asset:11'},
+ {id:'papelaria',name:'Papelaria',img:'asset:12'}],
+books:[
+ {id:1,title:'A Casa das Páginas',author:'Lúcia Tembe',cat:'ficcao',price:1450,img:'asset:13',desc:'Um romance de família, segredos e uma biblioteca que guarda tudo.',stock:14,badge:'Nº 1',spine:'#7a1f1f'},
+ {id:2,title:'Noite Aberta',author:'Mário Cossa',cat:'poesia',price:890,img:'asset:14',desc:'Poemas curtos para ler devagar, um por noite.',stock:22,badge:'',spine:'#14261e'},
+ {id:3,title:'O Rio e a Montanha',author:'Ana Sitoe',cat:'ficcao',price:1280,img:'asset:15',desc:'Uma viagem pelo interior do país contada a duas vozes.',stock:9,badge:'Novo',spine:'#274156'},
+ {id:4,title:'Negócio com Alma',author:'Jorge Mário',cat:'negocios',price:1750,img:'asset:16',desc:'Estratégia prática para marcas pequenas com ambição grande.',stock:17,badge:'',spine:'#8a5a12'},
+ {id:5,title:'Estante Infinita',author:'Rita Nhantumbo',cat:'bd',price:1150,img:'asset:17',desc:'Banda desenhada de aventura entre prateleiras que nunca acabam.',stock:26,badge:'Nº 2',spine:'#5b2a6e'},
+ {id:6,title:'Cores da Manhã',author:'Equipa Fólio',cat:'infantil',price:650,img:'asset:18',desc:'Histórias ilustradas para os primeiros leitores.',stock:40,badge:'',spine:'#b34724'},
+ {id:7,title:'Ler no Colo',author:'Sara Muchanga',cat:'ficcao',price:1190,img:'asset:19',desc:'Contos de domingo, chá quente e páginas sublinhadas.',stock:12,badge:'',spine:'#31572c'},
+ {id:8,title:'Alma & Rio',author:'Dina Fernando',cat:'poesia',price:820,img:'asset:20',desc:'Versos de amor e distância, edição de bolso.',stock:19,badge:'Novo',spine:'#7a1f1f'},
+ {id:9,title:'Manual do Leitor',author:'Paulo Guambe',cat:'negocios',price:990,img:'asset:21',desc:'Como ler mais, reter melhor e organizar a tua estante.',stock:15,badge:'',spine:'#14261e'},
+ {id:10,title:'Café e Capítulo',author:'Lúcia Tembe',cat:'ficcao',price:1320,img:'asset:22',desc:'Romance leve passado numa livraria com café ao fundo.',stock:11,badge:'Nº 3',spine:'#8a5a12'},
+ {id:11,title:'Folhas de Outono',author:'Ana Sitoe',cat:'infantil',price:720,img:'asset:23',desc:'Um álbum ilustrado sobre estações e recomeços.',stock:28,badge:'',spine:'#31572c'},
+ {id:12,title:'Papel & Tinta',author:'Equipa Fólio',cat:'papelaria',price:540,img:'asset:24',desc:'Caderno de capa dura, papel pautado e fita marcadora.',stock:50,badge:'',spine:'#274156'}],
+events:[
+ {title:'Clube de leitura',when:'Quintas · 18:00',img:'asset:25',text:'Um livro por mês, conversa sem pressa.'},
+ {title:'Lançamentos & autógrafos',when:'Sábados · 11:00',img:'asset:26',text:'Autores da casa, primeiras edições.'},
+ {title:'Hora do conto',when:'Domingos · 10:00',img:'asset:27',text:'Histórias lidas em voz alta para crianças.'}],
+orders:[],clients:[],
+chat:[{from:'loja',text:'Olá! Bem-vindo à FÓLIO. Procuras algum título?',at:''}]
+};
+function folioLoad(){try{const r=localStorage.getItem(FOLIO_KEY);if(r){const d=JSON.parse(r);return Object.assign(JSON.parse(JSON.stringify(FOLIO_DEFAULT)),d);}}catch(e){}return JSON.parse(JSON.stringify(FOLIO_DEFAULT));}
+function folioSave(d){try{localStorage.setItem(FOLIO_KEY,JSON.stringify(d));return true;}catch(e){return false;}}
+function mt(v){return Number(v||0).toLocaleString('pt-MZ')+' MT';}
+
+</script>
+<script>
+let D=folioLoad(),cart=[],filter='todas',curBook=null,curQty=1;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const member=b=>Math.round(b.price*(1-D.memberDiscount/100));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+function bookCard(b){return `<article class="book" style="--spine:${esc(b.spine||'#14261e')}">
+ <div class="cover" onclick="openBook(${b.id})"><img src="${esc(b.img)}" alt="${esc(b.title)}" loading="lazy">
+ ${b.badge?`<span class="badge">${esc(b.badge)}</span>`:''}<span class="ribbon">${mt(b.price)}</span></div>
+ <div class="meta"><h3>${esc(b.title)}</h3><div class="author">${esc(b.author)}</div>
+ <div class="member">Sócio: ${mt(member(b))}</div>
+ <button class="add" onclick="addCart(${b.id},1)">Pôr no cesto</button></div></article>`;}
+function render(){
+ D=folioLoad();
+ $('logo').innerHTML=D.brand.logo?`<img src="${esc(D.brand.logo)}" alt="${esc(D.brand.name)}">`:esc(D.brand.name);
+ $('flogo').textContent=D.brand.name;document.title=D.brand.name+' — '+D.brand.tag;
+ $('spineLetters').innerHTML=[...D.brand.name].map(c=>`<span>${esc(c)}</span>`).join('');
+ $('heroKick').textContent=D.hero.kicker;$('heroKick2').textContent=D.hero.kicker;
+ $('heroTitle').innerHTML=esc(D.hero.title).replace(/\n/g,'<br>');
+ $('heroCta').textContent=D.hero.cta;
+ const hp=$('heroPhotos');hp.querySelectorAll('img').forEach(i=>i.remove());
+ D.hero.images.filter(Boolean).forEach((src,i)=>{const im=document.createElement('img');im.src=src;im.alt='Livraria';if(i===0)im.className='on';hp.prepend(im);});
+ $('ticker').textContent=(D.sections.ticker||'').repeat(3);
+ ['best','cat','shop','space','events','contact'].forEach(k=>{
+   const kk=$(k+'Kicker'),tt=$(k+'Title');
+   if(kk)kk.textContent=D.sections[k+'Kicker']||'';
+   if(tt)tt.innerHTML=esc(D.sections[k+'Title']||'').replace(/(\S+)$/,'<em>$1</em>');});
+ $('bestNote').textContent=D.sections.bestNote;$('spaceText').textContent=D.sections.spaceText;
+ $('bestShelf').innerHTML=D.books.slice(0,8).map(bookCard).join('');
+ $('cats').innerHTML=D.categories.map(c=>`<div class="cat turn" onclick="setFilter('${esc(c.id)}');document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">
+   <img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy"><span>${esc(c.name)}</span></div>`).join('');
+ $('chips').innerHTML=[{id:'todas',name:'Todas'},...D.categories].map(c=>
+   `<button class="chip ${filter===c.id?'on':''}" onclick="setFilter('${esc(c.id)}')">${esc(c.name)}</button>`).join('');
+ renderGrid();
+ $('stBooks').textContent=D.books.length+'+';
+ $('events').innerHTML=D.events.map(e=>`<article class="ticket turn"><img src="${esc(e.img)}" alt="${esc(e.title)}" loading="lazy">
+   <div class="t"><h3>${esc(e.title)}</h3><div class="when">${esc(e.when)}</div><p>${esc(e.text)}</p></div></article>`).join('');
+ const c=D.contact;
+ $('cinfo').innerHTML=`<p><b>Morada</b><br>${esc(c.address)}</p><p><b>Horário</b><br>${esc(c.hours)}</p>
+  <p><b>Telefone</b><br>${esc(c.phone)}</p><p><b>Email</b><br>${esc(c.email)}</p>
+  <p>${esc(D.delivery.note)}</p>
+  <a class="whats" target="_blank" href="https://wa.me/${esc(c.whats)}?text=${encodeURIComponent('Olá '+D.brand.name+'! Quero saber mais sobre um livro.')}">Falar no WhatsApp</a>`;
+ $('footNote').textContent='© '+new Date().getFullYear()+' '+D.brand.name+' · '+c.address;
+ renderChat();observe();
+}
+function renderGrid(){const q=($('search').value||'').toLowerCase();
+ const list=D.books.filter(b=>(filter==='todas'||b.cat===filter)&&(b.title+' '+b.author).toLowerCase().includes(q));
+ $('grid').innerHTML=list.length?list.map(bookCard).join(''):'<p class="note">Nenhum livro nesta estante. Tenta outra procura.</p>';}
+function setFilter(f){filter=f;render();}
+function openBook(id){curBook=D.books.find(b=>b.id===id);curQty=1;if(!curBook)return;const b=curBook;
+ $('detailSheet').innerHTML=`<button class="x" onclick="closeOv('detailOv')">✕</button>
+ <div class="detail" style="--spine:${esc(b.spine||'#14261e')}"><img src="${esc(b.img)}" alt="${esc(b.title)}">
+ <div><h3>${esc(b.title)}</h3><div class="author" style="color:var(--mut)">${esc(b.author)}</div>
+ <p class="desc">${esc(b.desc)}</p><div class="price">${mt(b.price)}</div>
+ <div class="member" style="color:var(--ox);font-weight:700">Sócio: ${mt(member(b))} · ${b.stock>0?b.stock+' em stock':'Esgotado'}</div>
+ <div class="qty"><button onclick="chgQty(-1)">−</button><b id="qtyN">1</b><button onclick="chgQty(1)">+</button></div></div></div>
+ <button class="bigbtn" onclick="addCart(${b.id},curQty);closeOv('detailOv')">Pôr no cesto · <span id="qtyTotal">${mt(b.price)}</span></button>`;
+ $('detailOv').classList.add('open');}
+function chgQty(d){curQty=Math.max(1,curQty+d);$('qtyN').textContent=curQty;$('qtyTotal').textContent=mt(curBook.price*curQty);}
+function closeOv(id){$(id).classList.remove('open');}
+function addCart(id,q){const it=cart.find(i=>i.id===id);if(it)it.qty+=q;else cart.push({id,qty:q});
+ $('cartCount').textContent=cart.reduce((s,i)=>s+i.qty,0);toast('No cesto ✓');}
+function openCart(){const sub=cart.reduce((s,i)=>s+D.books.find(b=>b.id===i.id).price*i.qty,0);
+ const fee=!cart.length||sub>=D.delivery.freeAbove?0:D.delivery.fee;
+ $('cartSheet').innerHTML=`<button class="x" onclick="closeOv('cartOv')">✕</button><h3 class="serif" style="font-size:28px">O teu cesto</h3>
+ ${cart.length?cart.map(i=>{const b=D.books.find(x=>x.id===i.id);return `<div class="line"><span>${esc(b.title)} × ${i.qty}</span><b>${mt(b.price*i.qty)}</b></div>`;}).join('')
+  +`<div class="line"><span>Entrega ${fee===0?'(grátis)':''}</span><b>${mt(fee)}</b></div>
+   <div class="line"><span><b>Total</b></span><b>${mt(sub+fee)}</b></div>
+   <input class="field" id="ckName" placeholder="O teu nome"><input class="field" id="ckPhone" placeholder="Telefone / WhatsApp">
+   <input class="field" id="ckAddr" placeholder="Morada de entrega (ou «levantar na loja»)">
+   <button class="bigbtn" onclick="checkout(${sub+fee})">Confirmar encomenda</button>`
+ :'<p class="note" style="margin-top:14px">O cesto está vazio. Folheia o catálogo e escolhe um livro.</p>'}`;
+ $('cartOv').classList.add('open');}
+function checkout(total){const name=$('ckName').value.trim(),phone=$('ckPhone').value.trim(),addr=$('ckAddr').value.trim();
+ if(!name||!phone){toast('Escreve nome e telefone');return;}
+ const order={id:Date.now(),name,phone,addr,total,status:'Nova',
+  items:cart.map(i=>{const b=D.books.find(x=>x.id===i.id);return{title:b.title,qty:i.qty,price:b.price};}),
+  at:new Date().toLocaleString('pt-PT')};
+ D.orders.unshift(order);
+ if(!D.clients.find(c=>c.phone===phone))D.clients.unshift({name,phone,addr,at:order.at});
+ folioSave(D);cart=[];$('cartCount').textContent=0;
+ $('cartSheet').innerHTML=`<button class="x" onclick="closeOv('cartOv')">✕</button>
+  <h3 class="serif" style="font-size:28px">Encomenda registada ✦</h3>
+  <p class="note" style="margin-top:10px">Obrigado, ${esc(name)}. Total: <b>${mt(total)}</b>. Confirmamos por telefone.</p>
+  <a class="bigbtn" style="display:block;text-align:center" target="_blank"
+   href="https://wa.me/${esc(D.contact.whats)}?text=${encodeURIComponent('Olá! Sou '+name+', acabei de encomendar no site ('+mt(total)+').')}">Confirmar no WhatsApp</a>`;}
+function renderChat(){$('msgs').innerHTML=D.chat.map(m=>`<div class="msg ${m.from}">${esc(m.text)}</div>`).join('');
+ $('msgs').scrollTop=99999;}
+function sendChat(){const v=$('chatInput').value.trim();if(!v)return;
+ D.chat.push({from:'cliente',text:v,at:new Date().toLocaleString('pt-PT')});folioSave(D);
+ $('chatInput').value='';renderChat();toast('Mensagem enviada ✓');}
+let io;function observe(){if(io)io.disconnect();
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+ document.querySelectorAll('.turn').forEach(el=>io.observe(el));}
+/* movimento rápido: fotos do hero trocam de 2,4 em 2,4s */
+setInterval(()=>{const imgs=[...document.querySelectorAll('#heroPhotos img')];if(imgs.length<2)return;
+ const i=imgs.findIndex(x=>x.classList.contains('on'));imgs[i].classList.remove('on');
+ imgs[(i+1)%imgs.length].classList.add('on');},2400);
+render();
+</script><script src="a1.js"></script>
+<script src="a2.js"></script>
+<script src="a3.js"></script>
+<script>
+(function(){var A=window.__A||{};
+function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return A[k]||m})}
+function fixEl(el){if(!el||el.nodeType!==1)return;
+ ['src','poster','href'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('asset:')>-1)el.setAttribute(a,rep(v))});
+ var st=el.getAttribute&&el.getAttribute('style');if(st&&st.indexOf('asset:')>-1)el.setAttribute('style',rep(st));
+ if(el.tagName==='STYLE'&&el.textContent.indexOf('asset:')>-1)el.textContent=rep(el.textContent);
+ if(el.querySelectorAll)el.querySelectorAll('img,source,video,[style],style').forEach(fixEl);}
+function fix(){fixEl(document.documentElement)}
+fix();
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(fixEl)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','poster']});
+setInterval(fix,800);setTimeout(function(){},0);
+})();
+</script></body></html>
