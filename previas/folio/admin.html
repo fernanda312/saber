@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — FÓLIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101d17;--paper:#f4ecdc;--brass:#c19a3d;--ox:#7a1f1f;--mut:#6d6350}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Archivo,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--ink);color:var(--paper);padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{font-family:Fraunces,serif;letter-spacing:.3em;font-size:20px}
+header a{color:var(--brass);font-weight:700;font-size:13px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1.5px solid var(--ink);background:transparent;padding:10px 16px;border-radius:2px 12px 12px 2px;font-weight:700;font-size:12px;cursor:pointer}
+.tab.on{background:var(--ink);color:var(--paper)}
+main{max-width:860px;margin:auto;padding:6px 18px 90px}
+.card{background:#fffdf6;border:1.5px solid #101d1718;border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{font-family:Fraunces,serif;font-size:22px;margin-bottom:12px}
+label{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:12px 0 5px}
+input,textarea,select{width:100%;border:1.5px solid #101d1733;border-radius:10px;padding:12px;font-family:inherit;font-size:14px;background:#fff}
+textarea{min-height:70px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.thumb{width:84px;height:84px;object-fit:cover;border-radius:10px;margin:6px 0}
+.btn{background:var(--ox);color:#fff;border:0;padding:13px 22px;border-radius:2px 12px 12px 2px;font-weight:700;cursor:pointer;margin-top:14px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.small{padding:8px 14px;font-size:12px;margin-top:8px}
+.savebar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;color:var(--paper);z-index:20}
+.savebar button{background:var(--brass);color:var(--ink);border:0;padding:13px 26px;border-radius:99px;font-weight:700;cursor:pointer}
+.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed #101d1733;font-size:14px;flex-wrap:wrap}
+.msg{max-width:82%;padding:10px 14px;border-radius:14px;font-size:14px;margin:6px 0}
+.msg.loja{background:#eadfc8}.msg.cliente{background:var(--ink);color:var(--paper);margin-left:auto}
+.chatrow{display:flex;gap:8px;margin-top:10px}.chatrow input{flex:1}
+.chatrow button{background:var(--ox);color:#fff;border:0;border-radius:99px;padding:0 20px;font-weight:700;cursor:pointer}
+.note{color:var(--mut);font-size:13px;line-height:1.5}
+</style></head><body>
+<header><h1>FÓLIO · ADMIN</h1><a href="index.html">Ver a livraria →</a></header>
+<div class="tabs" id="tabs"></div>
+<main id="main"></main>
+<div class="savebar"><span id="savedMsg">Edita e guarda.</span><button onclick="save()">Guardar tudo</button></div>
+<script>
+/* FÓLIO — dados editáveis no admin (admin.html). Guardados no navegador. */
+const FOLIO_KEY='folioDataV1';
+const FOLIO_DEFAULT={
+brand:{name:'FÓLIO',tag:'Livraria',logo:''},
+hero:{kicker:'Livraria premium',title:'Ler é\nchegar.',sub:'',cta:'Abrir o catálogo',
+ images:['asset:27','asset:28','asset:29','asset:30']},
+sections:{
+ bestKicker:'Capítulo 01',bestTitle:'Mais vendidos',bestNote:'Preço de sócio em todos os títulos.',
+ catKicker:'Capítulo 02',catTitle:'Estantes',
+ shopKicker:'Capítulo 03',shopTitle:'Catálogo',
+ spaceKicker:'Capítulo 04',spaceTitle:'A casa',spaceText:'Estantes altas, luz quente e tempo para folhear sem pressa.',
+ eventsKicker:'Capítulo 05',eventsTitle:'Encontros',
+ contactKicker:'Capítulo 06',contactTitle:'Fala connosco',
+ ticker:'Novidades todas as semanas ✦ Encomendas especiais ✦ Preço de sócio ✦ Clube de leitura ✦ Hora do conto ✦ '},
+contact:{whats:'258840000000',phone:'+258 84 000 0000',email:'ola@folio.exemplo',address:'Av. Julius Nyerere, nº 000',hours:'Seg–Sáb · 08:30–20:00'},
+delivery:{fee:150,freeAbove:2500,note:'Entrega em 24–48h. Levantamento na loja sem custo.'},
+memberDiscount:10,
+categories:[
+ {id:'ficcao',name:'Ficção',img:'asset:15'},
+ {id:'infantil',name:'Infantil',img:'asset:16'},
+ {id:'negocios',name:'Negócios',img:'asset:17'},
+ {id:'poesia',name:'Poesia',img:'asset:19'},
+ {id:'bd',name:'BD & Manga',img:'asset:14'},
+ {id:'papelaria',name:'Papelaria',img:'asset:18'}],
+books:[
+ {id:1,title:'A Casa das Páginas',author:'Lúcia Tembe',cat:'ficcao',price:1450,img:'asset:2',desc:'Um romance de família, segredos e uma biblioteca que guarda tudo.',stock:14,badge:'Nº 1',spine:'#7a1f1f'},
+ {id:2,title:'Noite Aberta',author:'Mário Cossa',cat:'poesia',price:890,img:'asset:6',desc:'Poemas curtos para ler devagar, um por noite.',stock:22,badge:'',spine:'#14261e'},
+ {id:3,title:'O Rio e a Montanha',author:'Ana Sitoe',cat:'ficcao',price:1280,img:'asset:7',desc:'Uma viagem pelo interior do país contada a duas vozes.',stock:9,badge:'Novo',spine:'#274156'},
+ {id:4,title:'Negócio com Alma',author:'Jorge Mário',cat:'negocios',price:1750,img:'asset:8',desc:'Estratégia prática para marcas pequenas com ambição grande.',stock:17,badge:'',spine:'#8a5a12'},
+ {id:5,title:'Estante Infinita',author:'Rita Nhantumbo',cat:'bd',price:1150,img:'asset:9',desc:'Banda desenhada de aventura entre prateleiras que nunca acabam.',stock:26,badge:'Nº 2',spine:'#5b2a6e'},
+ {id:6,title:'Cores da Manhã',author:'Equipa Fólio',cat:'infantil',price:650,img:'asset:10',desc:'Histórias ilustradas para os primeiros leitores.',stock:40,badge:'',spine:'#b34724'},
+ {id:7,title:'Ler no Colo',author:'Sara Muchanga',cat:'ficcao',price:1190,img:'asset:11',desc:'Contos de domingo, chá quente e páginas sublinhadas.',stock:12,badge:'',spine:'#31572c'},
+ {id:8,title:'Alma & Rio',author:'Dina Fernando',cat:'poesia',price:820,img:'asset:12',desc:'Versos de amor e distância, edição de bolso.',stock:19,badge:'Novo',spine:'#7a1f1f'},
+ {id:9,title:'Manual do Leitor',author:'Paulo Guambe',cat:'negocios',price:990,img:'asset:13',desc:'Como ler mais, reter melhor e organizar a tua estante.',stock:15,badge:'',spine:'#14261e'},
+ {id:10,title:'Café e Capítulo',author:'Lúcia Tembe',cat:'ficcao',price:1320,img:'asset:3',desc:'Romance leve passado numa livraria com café ao fundo.',stock:11,badge:'Nº 3',spine:'#8a5a12'},
+ {id:11,title:'Folhas de Outono',author:'Ana Sitoe',cat:'infantil',price:720,img:'asset:4',desc:'Um álbum ilustrado sobre estações e recomeços.',stock:28,badge:'',spine:'#31572c'},
+ {id:12,title:'Papel & Tinta',author:'Equipa Fólio',cat:'papelaria',price:540,img:'asset:5',desc:'Caderno de capa dura, papel pautado e fita marcadora.',stock:50,badge:'',spine:'#274156'}],
+events:[
+ {title:'Clube de leitura',when:'Quintas · 18:00',img:'asset:24',text:'Um livro por mês, conversa sem pressa.'},
+ {title:'Lançamentos & autógrafos',when:'Sábados · 11:00',img:'asset:25',text:'Autores da casa, primeiras edições.'},
+ {title:'Hora do conto',when:'Domingos · 10:00',img:'asset:26',text:'Histórias lidas em voz alta para crianças.'}],
+spaceImages:['asset:32','asset:31','asset:33','asset:1','asset:21','asset:22','asset:20','asset:0','asset:23','asset:34'],
+orders:[],clients:[],
+chat:[{from:'loja',text:'Olá! Bem-vindo à FÓLIO. Procuras algum título?',at:''}]
+};
+function folioLoad(){try{const r=localStorage.getItem(FOLIO_KEY);if(r){const d=JSON.parse(r);const base=JSON.parse(JSON.stringify(FOLIO_DEFAULT));const m=Object.assign(base,d);if(!m.spaceImages)m.spaceImages=base.spaceImages;return m;}}catch(e){}return JSON.parse(JSON.stringify(FOLIO_DEFAULT));}
+function folioSave(d){try{localStorage.setItem(FOLIO_KEY,JSON.stringify(d));return true;}catch(e){return false;}}
+function mt(v){return Number(v||0).toLocaleString('pt-MZ')+' MT';}
+
+</script>
+<script>
+let D=folioLoad(),tab='marca';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TABS=[['marca','Logo & Marca'],['hero','Hero'],['seccoes','Secções & Textos'],['livros','Livros'],['categorias','Categorias'],['precos','Preços & Entrega'],['contactos','WhatsApp & Contactos'],['encomendas','Encomendas'],['clientes','Clientes'],['chat','Chat']];
+function fileTo(input,cb){const f=input.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');
+  const s=Math.min(1,900/im.width);c.width=im.width*s;c.height=im.height*s;
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82));};
+  im.src=r.result;};r.readAsDataURL(f);}
+function imgField(label,src,onchange){const id='f'+Math.random().toString(36).slice(2,8);
+ window[id]=input=>fileTo(input,v=>{onchange(v);render();});
+ return `<label>${label} (por ficheiro)</label>${src?`<img class="thumb" src="${esc(src)}">`:''}
+ <input type="file" accept="image/*" onchange="${id}(this)">`;}
+function fld(label,val,set,type='text'){const id='f'+Math.random().toString(36).slice(2,8);
+ window[id]=el=>set(type==='number'?Number(el.value):el.value);
+ return `<label>${label}</label><input type="${type}" value="${esc(val)}" oninput="${id}(this)">`;}
+function area(label,val,set){const id='f'+Math.random().toString(36).slice(2,8);
+ window[id]=el=>set(el.value);
+ return `<label>${label}</label><textarea oninput="${id}(this)">${esc(val)}</textarea>`;}
+function render(){
+ $('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab ${tab===k?'on':''}" onclick="tab='${k}';render()">${n}</button>`).join('');
+ let h='';
+ if(tab==='marca'){h=`<div class="card"><h2>Logo & marca</h2>
+  ${fld('Nome da livraria',D.brand.name,v=>D.brand.name=v)}
+  ${fld('Assinatura',D.brand.tag,v=>D.brand.tag=v)}
+  ${imgField('Logo (imagem)',D.brand.logo,v=>D.brand.logo=v)}
+  ${D.brand.logo?`<button class="btn ghost small" onclick="D.brand.logo='';render()">Remover logo (usar nome)</button>`:''}
+  <p class="note">Sem logo, o nome aparece em letras grandes na lombada do hero.</p></div>`;}
+ if(tab==='hero'){h=`<div class="card"><h2>Hero (ecrã inteiro)</h2>
+  ${fld('Texto pequeno',D.hero.kicker,v=>D.hero.kicker=v)}
+  ${area('Título grande (uma linha por linha)',D.hero.title,v=>D.hero.title=v)}
+  ${fld('Botão',D.hero.cta,v=>D.hero.cta=v)}
+  ${D.hero.images.map((src,i)=>imgField('Fotografia '+(i+1),src,v=>D.hero.images[i]=v)).join('')}
+  <p class="note">As fotografias trocam sozinhas de 2,4 em 2,4 segundos.</p></div>`;}
+ if(tab==='seccoes'){const s=D.sections;h=`<div class="card"><h2>Secções & textos</h2>
+  ${fld('Capítulo 01 — título',s.bestTitle,v=>s.bestTitle=v)}${fld('Capítulo 01 — nota',s.bestNote,v=>s.bestNote=v)}
+  ${fld('Capítulo 02 — título',s.catTitle,v=>s.catTitle=v)}
+  ${fld('Capítulo 03 — título',s.shopTitle,v=>s.shopTitle=v)}
+  ${fld('Capítulo 04 — título',s.spaceTitle,v=>s.spaceTitle=v)}${area('Capítulo 04 — texto',s.spaceText,v=>s.spaceText=v)}
+  ${fld('Capítulo 05 — título',s.eventsTitle,v=>s.eventsTitle=v)}
+  ${fld('Capítulo 06 — título',s.contactTitle,v=>s.contactTitle=v)}
+  ${area('Faixa a correr (ticker)',s.ticker,v=>s.ticker=v)}</div>
+  <div class="card"><h2>A casa — fotografias</h2>
+  ${(D.spaceImages||[]).map((src,i)=>imgField('Fotografia '+(i+1)+(i<3?' (colagem)':' (faixa)'),src,v=>D.spaceImages[i]=v)).join('')}</div>
+  <div class="card"><h2>Encontros</h2>${D.events.map((e,i)=>`
+   ${fld('Encontro '+(i+1)+' — título',e.title,v=>e.title=v)}
+   ${fld('Quando',e.when,v=>e.when=v)}${fld('Texto',e.text,v=>e.text=v)}
+   ${imgField('Fotografia',e.img,v=>e.img=v)}`).join('')}</div>`;}
+ if(tab==='livros'){h=`<button class="btn" onclick="addBook()">+ Novo livro</button>`+D.books.map((b,i)=>`
+  <div class="card"><h2>${esc(b.title)}</h2><div class="row"><div>
+  ${fld('Título',b.title,v=>b.title=v)}${fld('Autor',b.author,v=>b.author=v)}
+  <label>Categoria</label><select onchange="D.books[${i}].cat=this.value">
+   ${D.categories.map(c=>`<option value="${esc(c.id)}" ${b.cat===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
+  </div><div>${imgField('Capa',b.img,v=>b.img=v)}</div></div>
+  ${area('Descrição',b.desc,v=>b.desc=v)}
+  <div class="row"><div>${fld('Preço (MT)',b.price,v=>b.price=v,'number')}</div>
+  <div>${fld('Stock',b.stock,v=>b.stock=v,'number')}</div></div>
+  <div class="row"><div>${fld('Etiqueta (ex.: Novo, Nº 1)',b.badge,v=>b.badge=v)}</div>
+  <div>${fld('Cor da lombada',b.spine,v=>b.spine=v,'color')}</div></div>
+  <button class="btn ghost small" onclick="if(confirm('Apagar este livro?')){D.books.splice(${i},1);render();}">Apagar livro</button></div>`).join('');}
+ if(tab==='categorias'){h=`<div class="card"><h2>Categorias (estantes)</h2>`+D.categories.map((c,i)=>`
+  ${fld('Nome da estante',c.name,v=>c.name=v)}${imgField('Fotografia',c.img,v=>c.img=v)}
+  <button class="btn ghost small" onclick="if(confirm('Apagar esta estante?')){D.categories.splice(${i},1);render();}">Apagar</button><hr style="margin:16px 0;border:0;border-top:1px dashed #ccc">`).join('')
+  +`<button class="btn" onclick="addCat()">+ Nova estante</button></div>`;}
+ if(tab==='precos'){h=`<div class="card"><h2>Preços, taxa & entrega</h2>
+  ${fld('Desconto de sócio (%)',D.memberDiscount,v=>D.memberDiscount=v,'number')}
+  ${fld('Taxa de entrega (MT)',D.delivery.fee,v=>D.delivery.fee=v,'number')}
+  ${fld('Entrega grátis a partir de (MT)',D.delivery.freeAbove,v=>D.delivery.freeAbove=v,'number')}
+  ${area('Nota de entrega',D.delivery.note,v=>D.delivery.note=v)}
+  <p class="note">O preço de cada livro edita-se em Livros. O preço de sócio calcula-se sozinho.</p></div>`;}
+ if(tab==='contactos'){const c=D.contact;h=`<div class="card"><h2>WhatsApp & contactos</h2>
+  ${fld('WhatsApp (só números, com indicativo)',c.whats,v=>c.whats=v)}
+  ${fld('Telefone',c.phone,v=>c.phone=v)}${fld('Email',c.email,v=>c.email=v)}
+  ${fld('Morada',c.address,v=>c.address=v)}${fld('Horário',c.hours,v=>c.hours=v)}</div>`;}
+ if(tab==='encomendas'){h=`<div class="card"><h2>Encomendas (${D.orders.length})</h2>`+
+  (D.orders.length?D.orders.map((o,i)=>`<div class="line"><span><b>${esc(o.name)}</b> · ${esc(o.phone)}<br>
+   ${o.items.map(it=>esc(it.title)+' × '+it.qty).join(', ')}<br><small>${esc(o.addr||'')} · ${esc(o.at)}</small></span>
+   <span><b>${mt(o.total)}</b><br><select onchange="D.orders[${i}].status=this.value;save()">
+   ${['Nova','Confirmada','Entregue','Cancelada'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></span></div>`).join('')
+  :'<p class="note">Ainda sem encomendas. As do site aparecem aqui.</p>')+'</div>';}
+ if(tab==='clientes'){h=`<div class="card"><h2>Clientes (${D.clients.length})</h2>`+
+  (D.clients.length?D.clients.map(c=>`<div class="line"><span><b>${esc(c.name)}</b><br><small>${esc(c.addr||'')}</small></span><span>${esc(c.phone)}</span></div>`).join('')
+  :'<p class="note">Ainda sem clientes. Quem encomendar fica registado aqui.</p>')+'</div>';}
+ if(tab==='chat'){h=`<div class="card"><h2>Chat com clientes</h2>
+  ${D.chat.map(m=>`<div class="msg ${m.from}">${esc(m.text)}</div>`).join('')}
+  <div class="chatrow"><input id="reply" placeholder="Responder como a livraria…"
+   onkeydown="if(event.key==='Enter')reply()"><button onclick="reply()">Enviar</button></div></div>`;}
+ $('main').innerHTML=h;
+}
+function addBook(){D.books.unshift({id:Date.now(),title:'Novo livro',author:'Autor',cat:D.categories[0]?.id||'ficcao',
+ price:1000,img:'asset:2',desc:'',stock:10,badge:'Novo',spine:'#14261e'});render();}
+function addCat(){const name='Nova estante';D.categories.push({id:'cat'+Date.now(),name,img:'asset:15'});render();}
+function reply(){const v=$('reply').value.trim();if(!v)return;
+ D.chat.push({from:'loja',text:v,at:new Date().toLocaleString('pt-PT')});save();render();}
+function save(){const ok=folioSave(D);$('savedMsg').textContent=ok?'Guardado ✓ A livraria já mostra as alterações.':'Imagem demasiado grande — tenta uma mais leve.';}
+render();
+</script><script src="a1.js"></script>
+<script src="a2.js"></script>
+<script src="a3.js"></script>
+<script src="a4.js"></script>
+<script src="a5.js"></script>
+<script>
+(function(){var A=window.__A||{};
+function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){var v=A[k];if(v&&v.indexOf('alias:')===0)v=A[v.slice(6)];return v||m})}
+function fixEl(el){if(!el||el.nodeType!==1)return;
+ ['src','poster','href'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('asset:')>-1)el.setAttribute(a,rep(v))});
+ var st=el.getAttribute&&el.getAttribute('style');if(st&&st.indexOf('asset:')>-1)el.setAttribute('style',rep(st));
+ if(el.tagName==='STYLE'&&el.textContent.indexOf('asset:')>-1)el.textContent=rep(el.textContent);
+ if(el.querySelectorAll)el.querySelectorAll('img,source,video,[style],style').forEach(fixEl);}
+function fix(){fixEl(document.documentElement)}
+fix();
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(fixEl)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','style','poster']});
+setInterval(fix,800);
+})();
+</script></body></html>
