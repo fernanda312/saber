@@ -171,29 +171,29 @@ footer a{border-bottom:1px solid rgba(198,164,104,.5)}
 </main>
 <div class="veu" id="veu"><div class="folha" id="folha"></div></div>
 <script src="data.js"></script><script>
-let D=kuonaLoad(),saco=[],filtro='Tudo',slideAtual=0;
-const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=kuonaLoad(),saco=[],filtro='Tudo',slideAtual=0,ultimoJunto='';
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),enc=s=>encodeURIComponent(s).replace(/'/g,'%27');
 addEventListener('scroll',()=>$('topo-bar').classList.toggle('scrolled',scrollY>40),{passive:true});
 function render(){
  document.title=D.brand+' — '+D.tagline;
- $('marcaTopo').innerHTML=D.logo?'<img src="'+D.logo+'" alt="'+esc(D.brand)+'">':esc(D.brand);
- $('hero').innerHTML=D.heroImgs.map((s,i)=>'<div class="slide'+(i?'':' on')+'"><img src="'+s+'" alt="Retrato editorial com armação '+esc(D.brand)+'"></div>').join('')
+ $('marcaTopo').innerHTML=D.logo?'<img src="'+esc(D.logo)+'" alt="'+esc(D.brand)+'">':esc(D.brand);
+ $('hero').innerHTML=D.heroImgs.map((s,i)=>'<div class="slide'+(i?'':' on')+'"><img src="'+esc(s)+'" alt="Retrato editorial com armação '+esc(D.brand)+'"></div>').join('')
   +'<div class="hero-txt"><span class="kicker" style="color:var(--ouro2)">'+esc(D.brand)+' · '+esc(D.tagline)+'</span><div class="fio"></div><h1>'+esc(D.heroTitle)+'</h1><p>'+esc(D.heroSub)+'</p><a class="cta" href="#loja">'+esc(D.heroCta)+'</a></div>'
   +'<div class="hero-num"><b id="heroN">01</b>/ 0'+D.heroImgs.length+'<div class="pontos">'+D.heroImgs.map((_,i)=>'<button class="'+(i?'':'on')+'" onclick="slide('+i+')" aria-label="Foto '+(i+1)+'"></button>').join('')+'</div></div>';
  $('catTitle').textContent=D.catTitle;$('shopTitle').textContent=D.shopTitle;
- $('cats').innerHTML=D.cats.map(c=>'<a class="cat rev" href="#loja" onclick="filtrar(\''+esc(c.name)+'\')"><div class="foto"><img src="'+c.img+'" alt="'+esc(c.name)+'"></div><div class="leg"><b>'+esc(c.name)+'</b><span>'+esc(c.note)+'</span></div></a>').join('');
+ $('cats').innerHTML=D.cats.map(c=>'<a class="cat rev" href="#loja" onclick="filtrar(decodeURIComponent(\''+enc(c.name)+'\'))"><div class="foto"><img src="'+esc(c.img)+'" alt="'+esc(c.name)+'"></div><div class="leg"><b>'+esc(c.name)+'</b><span>'+esc(c.note)+'</span></div></a>').join('');
  const cats=['Tudo',...new Set(D.products.map(p=>p.cat))];
- $('filtros').innerHTML=cats.map(c=>'<button class="'+(c===filtro?'on':'')+'" onclick="filtrar(\''+esc(c)+'\')">'+esc(c)+'</button>').join('');
+ $('filtros').innerHTML=cats.map(c=>'<button class="'+(c===filtro?'on':'')+'" onclick="filtrar(decodeURIComponent(\''+enc(c)+'\'))">'+esc(c)+'</button>').join('');
  $('grelha').innerHTML=D.products.filter(p=>filtro==='Tudo'||p.cat===filtro).map((p,i)=>
-  '<article class="card rev"><div class="foto" onclick="detalhe(\''+p.id+'\')"><span class="num">Nº 0'+(i+1)+'</span><img src="'+p.img+'" alt="Armação '+esc(p.name)+'"></div><div class="corpo"><small>'+esc(p.cat)+'</small><div class="linha1"><h3>'+esc(p.name)+'</h3><span class="preco">'+mt(p.price)+'</span></div><button class="add" onclick="juntar(\''+p.id+'\')">Juntar ao saco</button></div></article>').join('');
+  '<article class="card rev"><div class="foto" onclick="detalhe(decodeURIComponent(\''+enc(p.id)+'\'))"><span class="num">Nº '+String(i+1).padStart(2,'0')+'</span><img src="'+esc(p.img)+'" alt="Armação '+esc(p.name)+'"></div><div class="corpo"><small>'+esc(p.cat)+'</small><div class="linha1"><h3>'+esc(p.name)+'</h3><span class="preco">'+mt(p.price)+'</span></div><button class="add" '+(p.stock<=0?'disabled style="opacity:.45"':'onclick="juntar(decodeURIComponent(\''+enc(p.id)+'\'))"')+'>'+(p.stock<=0?'Esgotado':(ultimoJunto===p.id?'No saco ✓':'Juntar ao saco'))+'</button></div></article>').join('');
  $('fitTitle').textContent=D.fitTitle;$('fitText').textContent=D.fitText;$('fitImg').src=D.fitImg;$('assinatura').textContent='— '+D.brand;
  $('lensTitle').textContent=D.lensTitle;
- $('lenses').innerHTML=D.lenses.map(l=>'<div class="lente rev"><div class="foto"><img src="'+l.img+'" alt="'+esc(l.name)+'"></div><h3>'+esc(l.name)+'</h3><b>desde '+mt(l.price)+'</b></div>').join('');
+ $('lenses').innerHTML=D.lenses.map((l,i)=>'<div class="lente rev" style="cursor:pointer" onclick="detalheLente('+i+')"><div class="foto"><img src="'+esc(l.img)+'" alt="'+esc(l.name)+'"></div><h3>'+esc(l.name)+'</h3><b>desde '+mt(l.price)+'</b></div>').join('');
  $('galleryTitle').textContent=D.galleryTitle;
- $('mosaico').innerHTML=D.gallery.map(g=>'<figure class="rev"><img src="'+g+'" alt="Retrato editorial com óculos"></figure>').join('');
+ $('mosaico').innerHTML=D.gallery.map((g,i)=>'<figure class="rev" style="cursor:pointer" onclick="verFoto('+i+')"><img src="'+esc(g)+'" alt="Retrato editorial com óculos"></figure>').join('');
  $('quote').textContent=D.quote.replace(/[«»]/g,'');$('quoteName').textContent=D.quoteName;
  $('bookTitle').textContent=D.bookTitle;$('bookText').textContent=D.bookText;
- const ct=esc(D.address)+'<br>'+esc(D.hours)+'<br><a href="tel:'+esc(D.phone)+'">'+esc(D.phone)+'</a><br><a href="mailto:'+esc(D.email)+'">'+esc(D.email)+'</a>';
+ const ct=esc(D.address)+'<br>'+esc(D.hours)+'<br><a href="tel:'+esc(String(D.phone).replace(/[^+\d]/g,''))+'">'+esc(D.phone)+'</a><br><a href="mailto:'+esc(D.email)+'">'+esc(D.email)+'</a>';
  $('contactos').innerHTML=ct;$('footContactos').innerHTML=ct;
  $('marca').textContent=D.brand;$('footNota').textContent='© '+new Date().getFullYear()+' '+D.brand.toUpperCase()+' · '+D.tagline.toUpperCase()+' · MOÇAMBIQUE';
  $('sacoN').textContent=saco.reduce((a,i)=>a+i.q,0);
@@ -207,24 +207,50 @@ function folha(html){$('folha').innerHTML='<button class="fechar" onclick="fecha
 function fechar(){$('veu').classList.remove('open')}
 $('veu').addEventListener('click',e=>{if(e.target.id==='veu')fechar()});
 function detalhe(id){const p=D.products.find(x=>x.id===id);
- folha('<div class="foto"><img src="'+p.img+'" alt="Armação '+esc(p.name)+'"></div><div class="corpo"><span class="kicker">'+esc(p.cat)+'</span><h2 style="margin:8px 0 12px">'+esc(p.name)+'</h2><p style="font-size:18px;line-height:1.65">'+esc(p.desc)+'</p><div class="medidas"><div>Lente<b>'+esc(p.lens)+'</b></div><div>Ponte<b>'+esc(p.bridge)+'</b></div><div>Haste<b>'+esc(p.temple)+'</b></div></div><p class="serif" style="font-size:36px;color:var(--ouro)">'+mt(p.price)+'</p><button class="enviar" style="margin-top:18px" onclick="juntar(\''+p.id+'\');abrirSaco()">Juntar ao saco</button><a class="enviar" style="display:block;text-align:center;margin-top:12px;background:transparent;color:var(--ebano);border:1px solid var(--ebano)" target="_blank" href="https://wa.me/'+D.whatsapp+'?text='+encodeURIComponent('Olá '+D.brand+'! Quero a armação '+p.name+' ('+mt(p.price)+').')+'">Pedir no WhatsApp</a></div>')}
-function juntar(id){const i=saco.find(x=>x.id===id);i?i.q++:saco.push({id,q:1});render()}
+ folha('<div class="foto"><img src="'+esc(p.img)+'" alt="Armação '+esc(p.name)+'"></div><div class="corpo"><span class="kicker">'+esc(p.cat)+'</span><h2 style="margin:8px 0 12px">'+esc(p.name)+'</h2><p style="font-size:18px;line-height:1.65">'+esc(p.desc)+'</p><div class="medidas"><div>Lente<b>'+esc(p.lens)+'</b></div><div>Ponte<b>'+esc(p.bridge)+'</b></div><div>Haste<b>'+esc(p.temple)+'</b></div></div><p class="serif" style="font-size:36px;color:var(--ouro)">'+mt(p.price)+'</p><p style="margin-top:6px;color:var(--taupe)">'+(p.stock>0?'Stock: '+p.stock:'Esgotado de momento')+'</p><button class="enviar" style="margin-top:18px" '+(p.stock<=0?'disabled style="margin-top:18px;opacity:.45"':'onclick="juntar(decodeURIComponent(\''+enc(p.id)+'\'));abrirSaco()"')+'>'+(p.stock<=0?'Esgotado':'Juntar ao saco')+'</button><a class="enviar" style="display:block;text-align:center;margin-top:12px;background:transparent;color:var(--ebano);border:1px solid var(--ebano)" target="_blank" href="https://wa.me/'+D.whatsapp+'?text='+encodeURIComponent('Olá '+D.brand+'! Quero a armação '+p.name+' ('+mt(p.price)+').')+'">Pedir no WhatsApp</a></div>')}
+function juntar(id){const p=D.products.find(x=>x.id===id);if(!p||p.stock<=0)return;
+ const i=saco.find(x=>x.id===id);if(i&&i.q>=p.stock){ultimoJunto=id;render();return}
+ i?i.q++:saco.push({id,q:1});ultimoJunto=id;render();
+ setTimeout(()=>{if(ultimoJunto===id){ultimoJunto='';render()}},1800)}
+function detalheLente(i){const l=D.lenses[i];if(!l)return;
+ folha('<div class="foto"><img src="'+esc(l.img)+'" alt="'+esc(l.name)+'" style="object-fit:contain;background:var(--marfim2)"></div><div class="corpo"><span class="kicker">Lentes</span><h2 style="margin:8px 0 12px">'+esc(l.name)+'</h2><p style="font-size:18px;line-height:1.65">Preço desde <b style="font-weight:500;color:var(--ouro)">'+mt(l.price)+'</b>, conforme a tua graduação. Traz a receita ou marca o exame connosco.</p><a class="enviar" style="display:block;text-align:center;margin-top:18px" target="_blank" href="https://wa.me/'+esc(D.whatsapp)+'?text='+encodeURIComponent('Olá '+D.brand+'! Quero lentes '+l.name+' (desde '+mt(l.price)+').')+'">Pedir no WhatsApp</a><a class="enviar" style="display:block;text-align:center;margin-top:12px;background:transparent;color:var(--ebano);border:1px solid var(--ebano)" href="#exame" onclick="fechar()">Marcar exame de vista</a></div>')}
+function verFoto(i){const g=D.gallery[i];if(!g)return;
+ folha('<div class="foto" style="height:78svh"><img src="'+esc(g)+'" alt="Retrato editorial com óculos" style="object-fit:contain;background:var(--ebano)"></div>')}
 function abrirSaco(){const sub=saco.reduce((a,i)=>a+D.products.find(p=>p.id===i.id).price*i.q,0);
- folha('<div class="corpo"><span class="kicker">Loja</span><h2 style="margin-bottom:18px">O teu saco</h2>'+(saco.length?saco.map(i=>{const p=D.products.find(x=>x.id===i.id);return '<div class="linha"><span><b style="font-weight:500">'+esc(p.name)+'</b> × '+i.q+'</span><span>'+mt(p.price*i.q)+' &nbsp;<button onclick="tirar(\''+p.id+'\')" aria-label="Remover">✕</button></span></div>'}).join('')
+ folha('<div class="corpo"><span class="kicker">Loja</span><h2 style="margin-bottom:18px">O teu saco</h2>'+(saco.length?saco.map(i=>{const p=D.products.find(x=>x.id===i.id);return '<div class="linha"><span><b style="font-weight:500">'+esc(p.name)+'</b> <button onclick="mudarQ(decodeURIComponent(\''+enc(p.id)+'\'),-1)" aria-label="Menos">−</button> '+i.q+' <button onclick="mudarQ(decodeURIComponent(\''+enc(p.id)+'\'),1)" aria-label="Mais">+</button></span><span>'+mt(p.price*i.q)+' &nbsp;<button onclick="tirar(decodeURIComponent(\''+enc(p.id)+'\'))" aria-label="Remover">✕</button></span></div>'}).join('')
  +'<div class="linha"><span>Entrega</span><span>'+mt(D.fee)+'</span></div><div class="linha" style="font-size:20px"><span>Total</span><b style="font-weight:500;color:var(--ouro)">'+mt(sub+D.fee)+'</b></div>'
  +'<form onsubmit="encomendar(event)" style="margin-top:22px"><label>Nome</label><input id="oNome" required><label>Telemóvel / WhatsApp</label><input id="oTel" required><label>Morada de entrega</label><input id="oMorada" required><button class="enviar">Confirmar encomenda</button></form>'
  :'<p style="font-size:18px">Ainda está vazio. Escolhe uma armação na coleção.</p>')+'</div>')}
 function tirar(id){saco=saco.filter(i=>i.id!==id);render();abrirSaco()}
+function mudarQ(id,d){const i=saco.find(x=>x.id===id),p=D.products.find(x=>x.id===id);if(!i||!p)return;
+ i.q=Math.min(p.stock,Math.max(0,i.q+d));if(i.q===0)saco=saco.filter(x=>x.id!==id);render();abrirSaco()}
 function registarCliente(nome,tel){if(!D.clients.some(c=>c.tel===tel))D.clients.push({nome,tel,desde:new Date().toISOString().slice(0,10)})}
-function encomendar(e){e.preventDefault();const sub=saco.reduce((a,i)=>a+D.products.find(p=>p.id===i.id).price*i.q,0);
+function encomendar(e){e.preventDefault();
+ if($('oTel').value.replace(/\D/g,'').length<9){alert('Confirma o número de telemóvel / WhatsApp (9 dígitos).');return}
+ const sub=saco.reduce((a,i)=>a+D.products.find(p=>p.id===i.id).price*i.q,0);
  const o={codigo:'KU-'+Date.now().toString().slice(-6),nome:$('oNome').value,tel:$('oTel').value,morada:$('oMorada').value,itens:saco.map(i=>D.products.find(p=>p.id===i.id).name+' ×'+i.q).join(', '),total:sub+D.fee,estado:'Nova',data:new Date().toISOString().slice(0,10)};
+ saco.forEach(i=>{const p=D.products.find(x=>x.id===i.id);if(p)p.stock=Math.max(0,p.stock-i.q)});
  D.orders.unshift(o);registarCliente(o.nome,o.tel);kuonaSave(D);saco=[];render();
  folha('<div class="corpo" style="text-align:center;padding:52px 30px"><span class="kicker">Encomenda</span><h2 style="margin-bottom:16px">Obrigado, '+esc(o.nome.split(' ')[0])+'.</h2><p style="font-size:18px;line-height:1.7">Encomenda <b style="font-weight:500">'+o.codigo+'</b> registada.<br>Total: <b style="font-weight:500;color:var(--ouro)">'+mt(o.total)+'</b>.<br>Confirmamos contigo no WhatsApp.</p><a class="cta" style="border-color:var(--ebano);color:var(--ebano)" target="_blank" href="https://wa.me/'+D.whatsapp+'?text='+encodeURIComponent('Olá! Sou '+o.nome+', encomenda '+o.codigo+' ('+mt(o.total)+').')+'">Confirmar no WhatsApp</a></div>')}
-function reservar(e){e.preventDefault();const b={nome:$('rNome').value,tel:$('rTel').value,dia:$('rDia').value,hora:$('rHora').value,estado:'Nova'};
+function reservar(e){e.preventDefault();
+ if($('rDia').value<new Date().toISOString().slice(0,10)){$('rOk').textContent='Esse dia já passou — escolhe um dia futuro.';return}
+ if($('rTel').value.replace(/\D/g,'').length<9){$('rOk').textContent='Confirma o número de telemóvel / WhatsApp (9 dígitos).';return}
+ const b={nome:$('rNome').value,tel:$('rTel').value,dia:$('rDia').value,hora:$('rHora').value,estado:'Nova'};
  D.bookings.unshift(b);registarCliente(b.nome,b.tel);kuonaSave(D);
  $('rOk').innerHTML='Reserva registada para '+esc(b.dia)+' às '+esc(b.hora)+'. <a style="border-bottom:1px solid var(--ouro)" target="_blank" href="https://wa.me/'+D.whatsapp+'?text='+encodeURIComponent('Olá '+D.brand+'! Sou '+b.nome+', reservei exame dia '+b.dia+' às '+b.hora+'.')+'">Confirmar no WhatsApp →</a>';e.target.reset()}
 function abrirChat(){folha('<div class="corpo"><span class="kicker">Atendimento</span><h2 style="margin-bottom:14px">Chat</h2><div class="chatbox" id="chatbox">'+D.chat.map(m=>'<div class="balao'+(m.from==='eu'?' eu':'')+'">'+esc(m.text)+'</div>').join('')+'</div><form onsubmit="enviarChat(event)" style="display:flex;gap:12px;align-items:end"><input id="chatTxt" placeholder="Escreve a tua mensagem…" required style="margin:0"><button class="enviar" style="width:auto;padding:15px 26px">Enviar</button></form><p style="margin-top:16px"><a style="border-bottom:1px solid var(--ouro)" target="_blank" href="https://wa.me/'+D.whatsapp+'">Ou fala no WhatsApp →</a></p></div>');
  const c=$('chatbox');c.scrollTop=c.scrollHeight}
-function enviarChat(e){e.preventDefault();D.chat.push({from:'eu',text:$('chatTxt').value});kuonaSave(D);abrirChat()}
+function respostaLoja(q){q=q.toLowerCase();
+ if(/lente|progressiv|fotocrom|gradua/.test(q))return 'Lentes: '+D.lenses.map(l=>l.name+' desde '+mt(l.price)).join(' · ')+'. Traz a receita ou marca o exame.';
+ if(/preç|preco|quanto|custa|armaç/.test(q))return 'As armações vão de '+mt(Math.min(...D.products.map(p=>p.price)))+' a '+mt(Math.max(...D.products.map(p=>p.price)))+'. Vê a coleção na loja ou diz-me o modelo que queres.';
+ if(/exame|vista|marcar|reserva/.test(q))return 'Podes marcar o exame no formulário «'+D.bookTitle+'» aqui no site, ou diz-me o dia e a hora.';
+ if(/entrega|prazo|onde|morada|horário|horario/.test(q))return 'Estamos em '+D.address+', '+D.hours+'. Entrega: '+mt(D.fee)+'.';
+ if(/pagar|mpesa|m-pesa|emola|e-mola/.test(q))return 'Confirmamos o pagamento contigo no WhatsApp '+D.phone+' ao fechar a encomenda.';
+ return 'Obrigado! Respondemos já aqui — para urgências, fala connosco no WhatsApp '+D.phone+'.'}
+function enviarChat(e){e.preventDefault();const v=$('chatTxt').value.trim();if(!v)return;
+ D.chat.push({from:'eu',text:v});kuonaSave(D);abrirChat();
+ setTimeout(()=>{D.chat.push({from:'loja',text:respostaLoja(v)});kuonaSave(D);
+  if($('chatbox'))abrirChat()},700)}
+$('rDia').min=new Date().toISOString().slice(0,10);
 render();
 </script></body></html>

@@ -92,7 +92,7 @@ em,i{font-style:normal;font-weight:500}
 .details-strip{display:flex;gap:14px;overflow-x:auto;padding:0 20px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .details-strip::-webkit-scrollbar{display:none}
 .details-strip figure{flex:0 0 68vw;scroll-snap-align:start;cursor:pointer}
-.details-strip img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(.55)}
+.details-strip img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#000;filter:grayscale(.55)}
 .details-strip figcaption{padding-top:9px;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 @media(min-width:760px){.details-strip figure{flex-basis:320px}}
 /* sobre */
@@ -117,7 +117,7 @@ em,i{font-style:normal;font-weight:500}
 .pack-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
 .pack.open .pack-body{grid-template-rows:1fr}
 .pack-body>div{overflow:hidden}
-.pack img{width:100%;aspect-ratio:16/9;object-fit:cover;margin:16px 0}
+.pack img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#0a0a0a;margin:16px 0}
 .pack ul{list-style:none}
 .pack li{padding:8px 0;border-top:1px dotted var(--line);font-size:.92rem;display:flex;gap:10px}
 .pack li::before{content:"—";color:var(--wine)}
@@ -204,7 +204,6 @@ footer{background:linear-gradient(180deg,#000,#160409);color:#fff;text-align:cen
 .badge{display:inline-block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;border:1px solid var(--wine);color:var(--wine);padding:3px 8px;margin-top:5px}
 
 #topbar.scrolled .tb-brand{opacity:1}
-
 </style></head><body>
 
 <header id="topbar">
@@ -288,7 +287,7 @@ footer{background:linear-gradient(180deg,#000,#160409);color:#fff;text-align:cen
    <label>Pacote<select name="pack" id="packSelect"></select></label>
   </div>
   <label>Local / zona<input name="place" placeholder="Ex.: Costa do Sol, salão à beira-mar"></label>
-  <label>WhatsApp<input name="phone" inputmode="tel" required placeholder="84 000 0000"></label>
+  <label>WhatsApp<input name="phone" type="tel" inputmode="tel" required placeholder="84 000 0000"></label>
   <label>Mensagem<textarea name="msg" rows="3" placeholder="Contem-me do vosso dia…"></textarea></label>
   <p class="book-total" id="bookTotal"></p>
   <p class="book-warn" id="bookWarn"></p>
@@ -299,7 +298,7 @@ footer{background:linear-gradient(180deg,#000,#160409);color:#fff;text-align:cen
 </section>
 
 <!-- CHAT + FAQ -->
-<section class="talk">
+<section class="talk" id="conversa">
  <p class="folio"><span>Conversa & dúvidas</span><span>p. 09</span></p>
  <div class="chat-box">
   <div id="chatMsgs"></div>
@@ -326,7 +325,7 @@ footer{background:linear-gradient(180deg,#000,#160409);color:#fff;text-align:cen
 <script>
 window.IRIS_DEFAULT={
 brand:"ÍRIS",tag:"Fotografia de Casamentos",logo:"",
-whatsapp:"258840000000",email:"ola@iris.co.mz",taxa:1500,
+whatsapp:"258840000000",email:"ola@iris.co.mz",taxa:1500,adminPass:"admin123",
 heroPhotos:["asset:2","asset:18","asset:11","asset:1"],
 manifesto:"Não enceno o vosso dia. *Espero* por ele — o olhar antes do sim, a mão que treme, a gargalhada que ninguém planeou. E entrego-vos uma revista que é só vossa.",
 stats:[["180+","casamentos"],["9","anos de câmara"],["14 dias","entrega da galeria"]],
@@ -362,12 +361,11 @@ faqs:[
 };
 window.IRIS_KEY="iris_editorial_v1";
 window.irisLoad=function(){try{const s=localStorage.getItem(window.IRIS_KEY);if(s)return Object.assign(JSON.parse(JSON.stringify(window.IRIS_DEFAULT)),JSON.parse(s));}catch(e){}return JSON.parse(JSON.stringify(window.IRIS_DEFAULT));};
-window.irisSave=function(d){localStorage.setItem(window.IRIS_KEY,JSON.stringify(d));};
+window.irisSave=function(d){try{localStorage.setItem(window.IRIS_KEY,JSON.stringify(d));return true;}catch(e){alert("Imagem demasiado grande para guardar neste aparelho. Usa uma imagem mais leve.");return false;}};
 window.irisList=function(k){try{return JSON.parse(localStorage.getItem("iris_"+k)||"[]");}catch(e){return[];}};
 window.irisSetList=function(k,v){localStorage.setItem("iris_"+k,JSON.stringify(v));};
 window.fmtMT=function(n){return Number(n||0).toLocaleString("pt-PT").replace(/,/g," ")+" MT";};
 window.esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));};
-
 </script><script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const D=irisLoad();
@@ -394,7 +392,7 @@ let tx=0;const cover=$(".cover");
 cover.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
 cover.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>46)coverGo(ci+(dx<0?1:-1));},{passive:true});
 /* índice */
-const MENU=[["Capa","#inicio","a fotografia"],["Casamentos","#casamentos","histórias reais"],["Detalhes","#detalhes","alianças & ramo"],["O fotógrafo","#sobre","por trás da câmara"],["Pacotes","#pacotes","preços claros"],["Marcação","#marcar","guardar a data"],["Conversa","#marcar","dúvidas & chat"]];
+const MENU=[["Capa","#inicio","a fotografia"],["Casamentos","#casamentos","histórias reais"],["Detalhes","#detalhes","alianças & ramo"],["O fotógrafo","#sobre","por trás da câmara"],["Pacotes","#pacotes","preços claros"],["Marcação","#marcar","guardar a data"],["Conversa","#conversa","dúvidas & chat"]];
 $("#imList").innerHTML=MENU.map((m,i)=>'<li><a class="im-item" href="'+m[1]+'" style="transition-delay:'+(i*55)+'ms"><small>'+String(i+1).padStart(2,"0")+'</small><b>'+m[0]+'</b><span>'+m[2]+'</span></a></li>').join("");
 const menu=$("#indexMenu");
 $("#menuBtn").onclick=()=>{menu.classList.add("open");menu.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";};
@@ -408,7 +406,11 @@ const widths=["w-full","w-inset","w-left","w-wide","w-inset","w-full","w-left","
 function renderSpreads(){
  curList=curCat==="Todos"?D.gallery:D.gallery.filter(g=>g.cat===curCat);
  $("#spreads").innerHTML=curList.map((g,i)=>'<figure class="spread '+widths[i%widths.length]+'" data-i="'+i+'"><div class="ph"><img loading="lazy" src="'+esc(g.img)+'" alt="'+esc(g.cap)+'"></div><figcaption><b>'+esc(g.cap)+'</b><span>'+esc(g.cat)+" · "+String(i+1).padStart(2,"0")+"</span></figcaption></figure>").join("");
- $$(".spread").forEach(el=>{io.observe(el);el.onclick=()=>openLB(curList,+el.dataset.i);});
+ $$(".spread").forEach(el=>{io.observe(el);el.onclick=()=>openLB(curList,+el.dataset.i);
+  const im=el.querySelector("img"),fit=()=>{if(!im.naturalWidth)return;const r=im.naturalWidth/im.naturalHeight;
+   if(r>1.15){el.classList.remove("w-full","w-inset","w-left");el.classList.add("w-wide");}
+   else if(r<0.9&&el.classList.contains("w-wide")){el.classList.remove("w-wide");el.classList.add("w-full");}};
+  if(im.complete)fit();else im.addEventListener("load",fit);});
 }
 $$("#filters button").forEach(b=>b.onclick=()=>{curCat=b.dataset.c;$$("#filters button").forEach(x=>x.classList.toggle("on",x===b));renderSpreads();});
 /* detalhes strip */
@@ -435,7 +437,7 @@ $("#qPrev").onclick=()=>{qi=(qi-1+D.testimonials.length)%D.testimonials.length;s
 $("#qNext").onclick=()=>{qi=(qi+1)%D.testimonials.length;showQ();};
 showQ();setInterval(()=>{qi=(qi+1)%D.testimonials.length;showQ();},6000);
 /* marcação */
-const form=$("#bookForm");
+const form=$("#bookForm");form.date.min=new Date().toISOString().slice(0,10);
 function selPack(){return D.packages.find(p=>p.id===$("#packSelect").value)||D.packages[0];}
 function updateTotal(){const p=selPack();$("#bookTotal").innerHTML="Total estimado: "+fmtMT(p.price+ +D.taxa)+"<small>"+esc(p.name)+" "+fmtMT(p.price)+" + deslocação "+fmtMT(D.taxa)+" · 40% guardam a data ("+fmtMT(Math.round((p.price+ +D.taxa)*.4))+")</small>";
  $("#waLink").href=waLink("Olá "+D.brand+"! Queremos orçamento do pacote "+p.name+" ("+fmtMT(p.price+ +D.taxa)+" com deslocação) para o nosso casamento.");}
@@ -443,6 +445,9 @@ $("#packSelect").onchange=updateTotal;updateTotal();
 form.date.onchange=()=>{const taken=irisList("bookings").some(b=>b.date===form.date.value&&b.status!=="Cancelada");
  $("#bookWarn").textContent=taken?"Atenção: já há uma marcação nesta data. Enviem na mesma — confirmo disponibilidade no WhatsApp.":"";};
 form.onsubmit=e=>{e.preventDefault();const p=selPack();
+ if(form.date.value<new Date().toISOString().slice(0,10)){$("#bookWarn").textContent="Essa data já passou — escolham uma data futura.";return;}
+ if(form.phone.value.replace(/\D/g,"").length<9){$("#bookWarn").textContent="Confirmem o número de WhatsApp (9 dígitos).";return;}
+ $("#bookWarn").textContent="";
  const b={id:Date.now(),names:form.names.value.trim(),date:form.date.value,pack:p.name,place:form.place.value.trim(),phone:form.phone.value.trim(),msg:form.msg.value.trim(),total:p.price+ +D.taxa,status:"Nova",at:new Date().toISOString()};
  const list=irisList("bookings");list.unshift(b);irisSetList("bookings",list);
  const clients=irisList("clients");if(!clients.some(c=>c.phone===b.phone)){clients.unshift({id:Date.now(),name:b.names,phone:b.phone,note:"Casamento "+b.date+" · "+b.pack});irisSetList("clients",clients);}
@@ -466,19 +471,19 @@ $("#chatForm").onsubmit=e=>{e.preventDefault();const v=$("#chatInput").value.tri
 /* faq */
 $("#faqList").innerHTML=D.faqs.map(f=>'<div class="faq"><button>'+esc(f.q)+"<span>+</span></button><p>"+esc(f.a)+"</p></div>").join("");
 $$(".faq button").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu();$("#lightbox").classList.remove("open");document.body.style.overflow="";}
+ if($("#lightbox").classList.contains("open")){if(e.key==="ArrowRight")$("#lbNext").click();if(e.key==="ArrowLeft")$("#lbPrev").click();}});
 /* scroll/reveal */
 addEventListener("scroll",()=>$("#topbar").classList.toggle("scrolled",scrollY>innerHeight*.82),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in");}),{threshold:.12});
 $$(".reveal").forEach(el=>io.observe(el));
 renderSpreads();
-
-</script>
-<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script>
-<script>(function(){var A=window.__A||{};
+</script><script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script>(function(){var A=window.__A||{};
 function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return A[k]||m})}
 function fixEl(el){if(!el||el.nodeType!==1)return;
  ['src','poster'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('asset:')>-1)el.setAttribute(a,rep(v))});
  if(el.querySelectorAll)el.querySelectorAll('img,source,video').forEach(fixEl);}
 function fix(){fixEl(document.documentElement)}fix();
 new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(fixEl)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','poster']});
-setInterval(fix,700);})();</script></body></html>
+setInterval(fix,700);})();</script>
+</body></html>

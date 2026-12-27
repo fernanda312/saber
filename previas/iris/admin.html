@@ -42,22 +42,11 @@ em,i{font-style:normal;font-weight:500}
 .cover{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#111;color:#fff}
 #coverImgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;opacity:0;transition:opacity 1.1s ease}
 #coverImgs img.on{opacity:1}
-@keyframes coverZoom{from{transform:scale(1.07)}to{transform:scale(1)}}
-.cover-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.42),transparent 34%,transparent 52%,rgba(10,8,6,.72))}
-.cover-kicker{position:absolute;top:64px;left:0;right:0;text-align:center;font-size:.64rem;letter-spacing:.42em;text-transform:uppercase;font-weight:600}
-.masthead{position:absolute;top:86px;left:0;right:0;text-align:center;font-size:clamp(4.6rem,23vw,9.5rem);line-height:.9;font-weight:700;letter-spacing:.14em;text-indent:.14em;text-shadow:0 2px 34px rgba(0,0,0,.35)}
-.cover-lines{position:absolute;left:20px;right:20px;bottom:74px}
-.cl-small{font-size:.64rem;letter-spacing:.4em;text-transform:uppercase;color:#f0d9a8;font-weight:700;margin-bottom:8px}
-.cover-lines h2{font-family:Prata,serif;font-size:clamp(2.3rem,11vw,3.6rem);line-height:1.02;font-weight:600;white-space:pre-line;max-width:9em}
-.cl-sub{margin-top:12px;font-size:.95rem;line-height:1.55;max-width:26em;color:rgba(255,255,255,.88)}
-.cl-ctas{display:flex;gap:26px;margin-top:20px;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.cover-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.38),transparent 26%,transparent 78%,rgba(10,8,6,.55))}
+.masthead{position:absolute;top:64px;left:0;right:0;text-align:center;font-size:clamp(4.6rem,23vw,9.5rem);line-height:.9;font-weight:700;letter-spacing:.14em;text-indent:.14em;text-shadow:0 2px 34px rgba(0,0,0,.35)}
+.cl-ctas{position:absolute;left:20px;right:20px;bottom:34px;display:flex;gap:26px;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
 .cl-ctas a{border-bottom:2px solid #fff;padding-bottom:5px}
 .cl-ctas a:first-child{border-color:#f0d9a8;color:#f0d9a8}
-.cover-meta{position:absolute;right:20px;bottom:20px;display:flex;align-items:center;gap:12px;font-size:.66rem;letter-spacing:.3em}
-.barcode{width:58px;height:26px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 5px,#fff 5px 6px,transparent 6px 10px,#fff 10px 13px,transparent 13px 16px)}
-.cover-dots{position:absolute;left:20px;bottom:26px;display:flex;gap:8px}
-.cover-dots button{width:30px;height:3px;background:rgba(255,255,255,.4);padding:0}
-.cover-dots button.on{background:#fff}
 /* faixa de fotos a passar */
 .photo-strip{overflow:hidden;border-bottom:1px solid var(--line);padding:14px 0;background:var(--paper)}
 #photoStrip{display:flex;gap:14px;width:max-content;animation:stripMove 38s linear infinite}
@@ -102,7 +91,7 @@ em,i{font-style:normal;font-weight:500}
 .details-strip{display:flex;gap:14px;overflow-x:auto;padding:0 20px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .details-strip::-webkit-scrollbar{display:none}
 .details-strip figure{flex:0 0 68vw;scroll-snap-align:start;cursor:pointer}
-.details-strip img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(.55)}
+.details-strip img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#000;filter:grayscale(.55)}
 .details-strip figcaption{padding-top:9px;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 @media(min-width:760px){.details-strip figure{flex-basis:320px}}
 /* sobre */
@@ -127,7 +116,7 @@ em,i{font-style:normal;font-weight:500}
 .pack-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
 .pack.open .pack-body{grid-template-rows:1fr}
 .pack-body>div{overflow:hidden}
-.pack img{width:100%;aspect-ratio:16/9;object-fit:cover;margin:16px 0}
+.pack img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#0a0a0a;margin:16px 0}
 .pack ul{list-style:none}
 .pack li{padding:8px 0;border-top:1px dotted var(--line);font-size:.92rem;display:flex;gap:10px}
 .pack li::before{content:"—";color:var(--wine)}
@@ -214,7 +203,6 @@ footer{background:linear-gradient(180deg,#000,#160409);color:#fff;text-align:cen
 .badge{display:inline-block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;border:1px solid var(--wine);color:var(--wine);padding:3px 8px;margin-top:5px}
 
 #topbar.scrolled .tb-brand{opacity:1}
-
 </style></head><body class="admin-body">
 <div class="admin-top"><h1>Admin · <span id="aBrand">ÍRIS</span></h1>
 <p>Edita tudo. Imagens e vídeos sempre por ficheiro. <a href="index.html" style="text-decoration:underline">Ver site →</a></p>
@@ -223,7 +211,7 @@ footer{background:linear-gradient(180deg,#000,#160409);color:#fff;text-align:cen
 <script>
 window.IRIS_DEFAULT={
 brand:"ÍRIS",tag:"Fotografia de Casamentos",logo:"",
-whatsapp:"258840000000",email:"ola@iris.co.mz",taxa:1500,
+whatsapp:"258840000000",email:"ola@iris.co.mz",taxa:1500,adminPass:"admin123",
 heroPhotos:["asset:2","asset:18","asset:11","asset:1"],
 manifesto:"Não enceno o vosso dia. *Espero* por ele — o olhar antes do sim, a mão que treme, a gargalhada que ninguém planeou. E entrego-vos uma revista que é só vossa.",
 stats:[["180+","casamentos"],["9","anos de câmara"],["14 dias","entrega da galeria"]],
@@ -259,12 +247,11 @@ faqs:[
 };
 window.IRIS_KEY="iris_editorial_v1";
 window.irisLoad=function(){try{const s=localStorage.getItem(window.IRIS_KEY);if(s)return Object.assign(JSON.parse(JSON.stringify(window.IRIS_DEFAULT)),JSON.parse(s));}catch(e){}return JSON.parse(JSON.stringify(window.IRIS_DEFAULT));};
-window.irisSave=function(d){localStorage.setItem(window.IRIS_KEY,JSON.stringify(d));};
+window.irisSave=function(d){try{localStorage.setItem(window.IRIS_KEY,JSON.stringify(d));return true;}catch(e){alert("Imagem demasiado grande para guardar neste aparelho. Usa uma imagem mais leve.");return false;}};
 window.irisList=function(k){try{return JSON.parse(localStorage.getItem("iris_"+k)||"[]");}catch(e){return[];}};
 window.irisSetList=function(k,v){localStorage.setItem("iris_"+k,JSON.stringify(v));};
 window.fmtMT=function(n){return Number(n||0).toLocaleString("pt-PT").replace(/,/g," ")+" MT";};
 window.esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));};
-
 </script><script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let D=irisLoad();$("#aBrand").textContent=D.brand;
@@ -272,7 +259,12 @@ const TABS=["Marca & Capa","Galeria","Pacotes","Textos","Marcações","Clientes"
 let tab=TABS[0];
 $("#tabs").innerHTML=TABS.map(t=>'<button data-t="'+t+'" class="'+(t===tab?"on":"")+'">'+t+"</button>").join("");
 $$("#tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;$$("#tabs button").forEach(x=>x.classList.toggle("on",x===b));render();});
-function fileToData(input,cb){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f);}
+function fileToData(input,cb){const f=input.files[0];if(!f)return;
+ if(f.type==="image/png"||f.type==="image/svg+xml"){const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f);return;}
+ const img=new Image();img.onload=()=>{const k=Math.min(1,1200/Math.max(img.width,img.height));
+  const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.85));};
+ img.onerror=()=>alert("Não consegui ler essa imagem.");img.src=URL.createObjectURL(f);}
 const fld=(label,id,val,type)=>'<label>'+label+'<input id="'+id+'" type="'+(type||"text")+'" value="'+esc(val)+'"></label>';
 const area=(label,id,val)=>'<label>'+label+'<textarea id="'+id+'" rows="4">'+esc(val)+"</textarea></label>";
 function save(msg){irisSave(D);const o=$("#ok");if(o)o.textContent=msg||"Guardado. Já está no site.";}
@@ -288,9 +280,13 @@ function render(){
   +'</div></div>'
   +'<div class="a-card"><h3>Capa (hero)</h3><div class="a-grid">'
   +D.heroPhotos.map((p,i)=>'<label>Foto da capa '+(i+1)+' (ficheiro)<input type="file" accept="image/*" data-hero="'+i+'"></label><img class="a-thumb" src="'+esc(p)+'" alt="">').join("")
-  +'</div><div class="a-row"><button class="a-btn wine" id="saveBtn">Guardar</button></div><p class="a-ok" id="ok"></p></div>';
+  +'</div><div class="a-row"><button class="a-btn ghost" id="heroAdd">+ Foto da capa</button>'
+  +(D.heroPhotos.length>1?'<button class="a-btn ghost" id="heroDel">− Última foto</button>':"")
+  +'<button class="a-btn wine" id="saveBtn">Guardar</button></div><p class="a-ok" id="ok"></p></div>';
   $("#f_logo").onchange=e=>fileToData(e.target,v=>{D.logo=v;save("Logo guardado.");render();});
   $$("[data-hero]").forEach(inp=>inp.onchange=()=>fileToData(inp,v=>{D.heroPhotos[+inp.dataset.hero]=v;save("Foto da capa guardada.");render();}));
+  $("#heroAdd").onclick=()=>{D.heroPhotos.push(D.heroPhotos[0]||D.aboutPhoto);save("Foto adicionada — troca o ficheiro dela.");render();};
+  const hd=$("#heroDel");if(hd)hd.onclick=()=>{D.heroPhotos.pop();save("Foto da capa removida.");render();};
   $("#saveBtn").onclick=()=>{D.brand=$("#f_brand").value;D.tag=$("#f_tag").value;D.whatsapp=$("#f_wa").value;D.email=$("#f_email").value;D.taxa=+$("#f_taxa").value||0;$("#aBrand").textContent=D.brand;save();};
  }
  if(tab==="Galeria"){m.innerHTML='<div class="a-card"><h3>Adicionar fotografia</h3><div class="a-grid">'
@@ -298,12 +294,18 @@ function render(){
   +fld("Legenda","g_cap","")+ '<label>Categoria<select id="g_cat"><option>Casamentos</option><option>Noiva</option><option>Noivo</option><option>Detalhes</option><option>Noivados</option></select></label>'
   +'</div><div class="a-row"><button class="a-btn wine" id="g_add">Adicionar</button></div><p class="a-ok" id="ok"></p></div>'
   +'<div class="a-card"><h3>Galeria ('+D.gallery.length+')</h3>'
-  +D.gallery.map((g,i)=>'<div class="a-item"><img src="'+esc(g.img)+'" alt=""><div><b>'+esc(g.cap)+'</b><small>'+esc(g.cat)+'</small><br><label style="font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--wine)">Trocar ficheiro <input type="file" accept="image/*" data-swap="'+i+'" style="display:block;margin-top:4px"></label></div><button data-del="'+i+'">Apagar</button></div>').join("")+"</div>";
+  +D.gallery.map((g,i)=>'<div class="a-item"><img src="'+esc(g.img)+'" alt=""><div>'
+   +'<input data-cap="'+i+'" value="'+esc(g.cap)+'" style="width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:8px;margin-bottom:6px">'
+   +'<select data-gcat="'+i+'" style="font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:8px">'
+   +["Casamentos","Noiva","Noivo","Detalhes","Noivados"].map(c=>'<option'+(c===g.cat?" selected":"")+'>'+c+"</option>").join("")+"</select>"
+   +'<br><label style="font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--wine)">Trocar ficheiro <input type="file" accept="image/*" data-swap="'+i+'" style="display:block;margin-top:4px"></label></div><button data-del="'+i+'">Apagar</button></div>').join("")+"</div>";
   let pending="";$("#g_file").onchange=e=>fileToData(e.target,v=>pending=v);
   $("#g_add").onclick=()=>{if(!pending){$("#ok").textContent="Escolhe primeiro o ficheiro da foto.";return;}
    D.gallery.unshift({id:"g"+Date.now(),img:pending,cap:$("#g_cap").value||"Sem legenda",cat:$("#g_cat").value});save("Foto adicionada à galeria.");render();};
   $$("[data-swap]").forEach(inp=>inp.onchange=()=>fileToData(inp,v=>{D.gallery[+inp.dataset.swap].img=v;save("Foto trocada.");render();}));
-  $$("[data-del]").forEach(b=>b.onclick=()=>{D.gallery.splice(+b.dataset.del,1);save("Foto apagada.");render();});
+  $$("[data-cap]").forEach(inp=>inp.onchange=()=>{D.gallery[+inp.dataset.cap].cap=inp.value;save("Legenda guardada.");});
+  $$("[data-gcat]").forEach(inp=>inp.onchange=()=>{D.gallery[+inp.dataset.gcat].cat=inp.value;save("Categoria guardada.");});
+  $$("[data-del]").forEach(b=>b.onclick=()=>{if(!confirm("Apagar esta fotografia da galeria?"))return;D.gallery.splice(+b.dataset.del,1);save("Foto apagada.");render();});
  }
  if(tab==="Pacotes"){m.innerHTML=D.packages.map((p,i)=>'<div class="a-card"><h3>'+esc(p.name)+" · "+fmtMT(p.price)+'</h3>'
   +(p.img?'<img class="a-thumb" src="'+esc(p.img)+'" alt="">':"")
@@ -316,7 +318,7 @@ function render(){
   $$("[data-psave]").forEach(b=>b.onclick=()=>{const i=+b.dataset.psave,p=D.packages[i];
    p.name=$("#p_name"+i).value;p.price=+$("#p_price"+i).value||0;p.desc=$("#p_desc"+i).value;
    p.items=$("#p_items"+i).value.split("\n").map(s=>s.trim()).filter(Boolean);save("Pacote guardado.");render();});
-  $$("[data-pdel]").forEach(b=>b.onclick=()=>{D.packages.splice(+b.dataset.pdel,1);save("Pacote apagado.");render();});
+  $$("[data-pdel]").forEach(b=>b.onclick=()=>{if(!confirm("Apagar este pacote?"))return;D.packages.splice(+b.dataset.pdel,1);save("Pacote apagado.");render();});
   $("#p_new").onclick=()=>{D.packages.push({id:"p"+Date.now(),name:"Novo pacote",price:20000,img:"",desc:"",items:["Item um"]});save();render();};
  }
  if(tab==="Textos"){m.innerHTML='<div class="a-card"><h3>Editorial & sobre</h3><div class="a-grid">'
@@ -326,10 +328,20 @@ function render(){
   +D.stats.map((s,i)=>fld("Número "+(i+1),"t_sv"+i,s[0])+fld("Legenda "+(i+1),"t_sl"+i,s[1])).join("")
   +'</div></div>'
   +'<div class="a-card"><h3>Depoimentos</h3><div class="a-grid">'
-  +D.testimonials.map((t,i)=>area("Depoimento "+(i+1),"t_q"+i,t.text)+fld("Quem disse","t_qw"+i,t.who)).join("")+"</div></div>"
+  +D.testimonials.map((t,i)=>area("Depoimento "+(i+1),"t_q"+i,t.text)+fld("Quem disse","t_qw"+i,t.who)).join("")
+  +'</div><div class="a-row"><button class="a-btn ghost" id="q_add">+ Depoimento</button>'
+  +(D.testimonials.length>1?'<button class="a-btn ghost" id="q_del">− Último depoimento</button>':"")+"</div></div>"
   +'<div class="a-card"><h3>Perguntas frequentes</h3><div class="a-grid">'
   +D.faqs.map((f,i)=>fld("Pergunta "+(i+1),"t_fq"+i,f.q)+area("Resposta "+(i+1),"t_fa"+i,f.a)).join("")
-  +'</div><div class="a-row"><button class="a-btn wine" id="t_save">Guardar textos</button></div><p class="a-ok" id="ok"></p></div>';
+  +'</div><div class="a-row"><button class="a-btn ghost" id="f_add">+ Pergunta</button>'
+  +(D.faqs.length>1?'<button class="a-btn ghost" id="f_del">− Última pergunta</button>':"")
+  +'<button class="a-btn wine" id="t_save">Guardar textos</button></div><p class="a-ok" id="ok"></p></div>';
+  const grabTextos=()=>{D.testimonials=D.testimonials.map((x,i)=>({text:$("#t_q"+i).value,who:$("#t_qw"+i).value}));
+   D.faqs=D.faqs.map((x,i)=>({q:$("#t_fq"+i).value,a:$("#t_fa"+i).value}));};
+  $("#q_add").onclick=()=>{grabTextos();D.testimonials.push({text:"",who:""});save();render();};
+  const qd=$("#q_del");if(qd)qd.onclick=()=>{grabTextos();D.testimonials.pop();save();render();};
+  $("#f_add").onclick=()=>{grabTextos();D.faqs.push({q:"",a:""});save();render();};
+  const fd=$("#f_del");if(fd)fd.onclick=()=>{grabTextos();D.faqs.pop();save();render();};
   $("#t_aphoto").onchange=e=>fileToData(e.target,v=>{D.aboutPhoto=v;save("Foto guardada.");render();});
   $("#t_save").onclick=()=>{D.manifesto=$("#t_man").value;D.aboutTitle=$("#t_atitle").value;D.aboutText=$("#t_atext").value;
    D.stats=D.stats.map((s,i)=>[$("#t_sv"+i).value,$("#t_sl"+i).value]);
@@ -363,21 +375,35 @@ function render(){
   +'<p style="color:var(--grey);line-height:1.6">Exporta todas as edições (marca, fotos, pacotes, textos) num ficheiro. Importa para restaurar.</p>'
   +'<div class="a-row"><button class="a-btn" id="exp">Exportar JSON</button>'
   +'<label class="a-btn ghost" style="cursor:pointer">Importar<input type="file" id="imp" accept="application/json" hidden></label>'
-  +'<button class="a-btn ghost" id="reset">Repor de fábrica</button></div><p class="a-ok" id="ok"></p></div>';
+  +'<button class="a-btn ghost" id="reset">Repor de fábrica</button></div><p class="a-ok" id="ok"></p></div>'
+  +'<div class="a-card"><h3>Acesso ao admin</h3><div class="a-grid">'
+  +'<label>Nova senha do admin<input id="newPass" type="password" autocomplete="new-password"></label></div>'
+  +'<div class="a-row"><button class="a-btn wine" id="passSave">Guardar senha</button>'
+  +'<button class="a-btn ghost" id="logout">Sair</button></div></div>';
   $("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:"application/json"}));a.download="iris-backup.json";a.click();};
   $("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{D=Object.assign(irisLoad(),JSON.parse(t));save("Importado e guardado.");render();}catch(err){$("#ok").textContent="Ficheiro inválido.";}});};
-  $("#reset").onclick=()=>{localStorage.removeItem(IRIS_KEY);D=irisLoad();save("Reposto. Site como novo.");render();};
+  $("#reset").onclick=()=>{if(!confirm("Repor tudo de fábrica? As edições guardadas neste aparelho perdem-se."))return;localStorage.removeItem(IRIS_KEY);D=irisLoad();save("Reposto. Site como novo.");render();};
+  $("#passSave").onclick=()=>{const v=$("#newPass").value.trim();if(v.length<4){$("#ok").textContent="Senha demasiado curta (mínimo 4).";return;}
+   D.adminPass=v;save("Senha do admin guardada.");$("#newPass").value="";};
+  $("#logout").onclick=()=>{sessionStorage.removeItem("iris_admin");location.reload();};
  }
 }
-render();
-
-</script>
-<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script>
-<script>(function(){var A=window.__A||{};
+function loginGate(){
+ const m=$("#main");$("#tabs").innerHTML="";
+ m.innerHTML='<div class="a-card" style="max-width:420px;margin:8vh auto 0"><h3>Entrar no admin</h3>'
+ +'<form id="loginForm" class="a-grid"><label>Senha<input id="loginPass" type="password" autocomplete="current-password" required></label>'
+ +'<button class="a-btn wine" type="submit">Entrar</button><p class="a-ok" id="loginErr"></p></form></div>';
+ $("#loginForm").onsubmit=e=>{e.preventDefault();
+  if($("#loginPass").value===(D.adminPass||"admin123")){sessionStorage.setItem("iris_admin","1");location.reload();}
+  else $("#loginErr").textContent="Senha errada. Tenta outra vez.";};
+}
+if(sessionStorage.getItem("iris_admin")==="1")render();else loginGate();
+</script><script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script>(function(){var A=window.__A||{};
 function rep(s){return s.replace(/asset:(\d+)/g,function(m,k){return A[k]||m})}
 function fixEl(el){if(!el||el.nodeType!==1)return;
  ['src','poster'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.indexOf('asset:')>-1)el.setAttribute(a,rep(v))});
  if(el.querySelectorAll)el.querySelectorAll('img,source,video').forEach(fixEl);}
 function fix(){fixEl(document.documentElement)}fix();
 new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fixEl(m.target);m.addedNodes&&m.addedNodes.forEach(fixEl)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','poster']});
-setInterval(fix,700);})();</script></body></html>
+setInterval(fix,700);})();</script>
+</body></html>
