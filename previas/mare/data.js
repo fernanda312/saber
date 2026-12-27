@@ -63,6 +63,7 @@ window.MARE_DEFAULT = {
     title: "Comer",
     text: "",
     img: __I[11],
+    video: "",
     img2: __I[3],
     img3: __I[19]
   },
@@ -87,7 +88,7 @@ window.MARE_DEFAULT = {
 };
 window.MARE_LOAD = function(){
   try{
-    var raw = localStorage.getItem("mare_data_v2");
+    var raw = localStorage.getItem("mare_data_v3");
     if(raw){ var d = JSON.parse(raw); if(d && d.brand) return d; }
   }catch(e){}
   return JSON.parse(JSON.stringify(window.MARE_DEFAULT));

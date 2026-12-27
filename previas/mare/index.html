@@ -112,9 +112,11 @@ section{padding:76px 0;background:var(--branco)}
 .exp::before{content:"";position:absolute;top:0;left:0;right:0;height:90px;background:linear-gradient(180deg,#ffffff,rgba(255,255,255,0));pointer-events:none}
 .exp::after{content:"";position:absolute;bottom:0;left:0;right:0;height:90px;background:linear-gradient(180deg,rgba(255,255,255,0),#ffffff);pointer-events:none}
 .exp .sec-head .num{color:rgba(255,255,255,.55)}
-.film{display:flex;gap:14px;overflow-x:auto;padding:6px 22px 10px;scroll-snap-type:x mandatory;scroll-padding-left:22px;scrollbar-width:none}
+.film{overflow:hidden;padding:6px 0 10px}
+.film-track{display:flex;gap:14px;width:max-content;padding-left:22px;animation:filmMove 30s linear infinite}
+@keyframes filmMove{to{transform:translateX(calc(-50% - 7px))}}
 .film::-webkit-scrollbar{display:none}
-.film-card{flex:0 0 74vw;max-width:340px;scroll-snap-align:start}
+.film-card{flex:0 0 74vw;max-width:340px}
 .film-card .ph{height:400px;overflow:hidden;position:relative}
 .film-card .n{position:absolute;top:14px;left:16px;font-family:'Marcellus',serif;font-size:30px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)}
 .film-card h3{font-family:'Marcellus',serif;font-size:26px;margin-top:16px}
@@ -122,12 +124,12 @@ section{padding:76px 0;background:var(--branco)}
 .film-card .pr b{font-size:18px}
 .film-card .line{height:1px;background:rgba(255,255,255,.3);margin-top:14px;position:relative}
 .film-card .line::after{content:"";position:absolute;left:0;top:0;height:1px;width:44px;background:#fff}
-@media(min-width:820px){.film{padding-left:8vw}.film-card{flex-basis:340px}}
+@media(min-width:820px){.film-track{padding-left:8vw}.film-card{flex-basis:340px}}
 /* restaurante */
-.rest-main{height:60svh;min-height:420px}
+.rest-main{height:68svh;min-height:460px;position:relative;overflow:hidden}
+.rest-main video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .rest-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 22px 0;max-width:1180px;margin:0 auto}
-.rest-pair .a{height:320px}
-.rest-pair .b{height:320px;margin-top:44px}
+.rest-pair .a,.rest-pair .b{height:340px}
 @media(min-width:820px){.rest-main{height:80svh}.rest-pair .a,.rest-pair .b{height:480px}}
 /* ---------- galeria: grelha de cantos vivos, legenda por baixo ---------- */
 .gal-grid{columns:2;column-gap:10px}
@@ -279,7 +281,7 @@ footer a.admin-link{text-decoration:underline}
     <h2 id="restTitle"></h2>
     <p id="restText"></p>
   </div>
-  <div class="rest-main fade-b rv-img"><img id="restImg" src="" alt="Jantar junto ao mar"></div>
+  <div class="rest-main fade-b rv-img"><img id="restImg" src="" alt="Jantar junto ao mar"><video id="restVideo" autoplay muted loop playsinline preload="auto" aria-label="Jantar junto ao mar"></video></div>
   <div class="rest-pair">
     <div class="a rv-img"><img id="restImg2" src="" alt="Camarão grelhado"></div>
     <div class="b rv-img"><img id="restImg3" src="" alt="Sala do restaurante"></div>
@@ -379,7 +381,7 @@ footer a.admin-link{text-decoration:underline}
 
 <div class="toast" id="toast"></div>
 
-<script src="hero-video-1.js"></script><script src="hero-video-2.js"></script><script src="hero-video-3.js"></script><script src="hero-video-4.js"></script><script>document.getElementById("heroVideo").src="data:video/mp4;base64,"+window.__V;</script><script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="imagens-5.js"></script><script src="imagens-6.js"></script><script src="imagens-7.js"></script><script src="imagens-8.js"></script><script src="imagens-9.js"></script><script src="data.js"></script>
+<script src="hero-video-1.js"></script><script src="hero-video-2.js"></script><script src="hero-video-3.js"></script><script src="hero-video-4.js"></script><script>document.getElementById("heroVideo").src="data:video/mp4;base64,"+window.__V;</script><script src="comer-video-1.js"></script><script src="comer-video-2.js"></script><script src="comer-video-3.js"></script><script>document.getElementById("restVideo").src="data:video/mp4;base64,"+window.__V2;</script><script src="imagens-1.js"></script><script src="imagens-2.js"></script><script src="imagens-3.js"></script><script src="imagens-4.js"></script><script src="imagens-5.js"></script><script src="imagens-6.js"></script><script src="imagens-7.js"></script><script src="imagens-8.js"></script><script src="imagens-9.js"></script><script src="data.js"></script>
 <script>
 var D = window.MARE_LOAD();
 var $ = function(id){ return document.getElementById(id); };
@@ -429,7 +431,7 @@ $("pausaImg").src = (D.pausa && D.pausa.img) || D.hero.img;
 $("suitesTitle").textContent = D.suitesTitulo.title;
 $("suiteList").innerHTML = D.suites.map(function(s){
   return '<article class="chapter rv-img" data-suite="'+esc(s.id)+'">'+
-    '<div class="ph"><img src="'+esc(s.img)+'" alt="'+esc(s.name)+'" loading="lazy"></div>'+
+    '<div class="ph"><img src="'+esc(s.img)+'" alt="'+esc(s.name)+'"></div>'+
     '<div class="shade"></div><div class="cap-num">'+esc(s.cap)+'</div>'+
     '<div class="meta"><h3>'+esc(s.name)+'</h3><p class="desc">'+esc(s.desc)+'</p>'+
     '<div class="row"><div class="price">'+fmt(s.price)+'<small>por noite · '+esc(s.guests)+' hóspedes · '+esc(s.size)+'</small></div>'+
@@ -437,15 +439,20 @@ $("suiteList").innerHTML = D.suites.map(function(s){
 }).join("");
 
 $("expTitle").textContent = D.expTitulo.title;
-$("expRow").innerHTML = D.experiencias.map(function(e,i){
+var expCards = D.experiencias.map(function(e,i){
   var n = ("0"+(i+1)).slice(-2);
-  return '<article class="film-card rv" data-exp="'+esc(e.id)+'"><div class="ph"><img src="'+esc(e.img)+'" alt="'+esc(e.name)+'" loading="lazy"><span class="n">'+n+'</span></div>'+
+  return '<article class="film-card" data-exp="'+esc(e.id)+'"><div class="ph"><img src="'+esc(e.img)+'" alt="'+esc(e.name)+'"><span class="n">'+n+'</span></div>'+
     '<h3>'+esc(e.name)+'</h3><p class="pr"><b>'+fmt(e.price)+'</b> '+esc(e.unit)+'</p><div class="line"></div></article>';
 }).join("");
+$("expRow").innerHTML = '<div class="film-track">' + expCards + expCards + '</div>';
 
 $("restTitle").textContent = D.restaurante.title;
 $("restText").textContent = D.restaurante.text; if(!D.restaurante.text) $("restText").style.display="none";
 $("restImg").src = D.restaurante.img; $("restImg2").src = D.restaurante.img2; $("restImg3").src = D.restaurante.img3;
+var rv = $("restVideo");
+if(D.restaurante.video && !rv.src){ rv.src = D.restaurante.video; }
+rv.poster = D.restaurante.img;
+if(!D.restaurante.video && !rv.src){ rv.style.display="none"; }
 
 $("galTitle").textContent = D.galeriaTitulo.title;
 $("galGrid").innerHTML = D.galeria.map(function(g,i){

@@ -133,6 +133,7 @@ td select{padding:8px;font-size:14px;width:auto}
         <div><label>Título</label><input data-path="restaurante.title"></div>
       </div>
       <div><label>Texto</label><textarea data-path="restaurante.text"></textarea></div>
+      <div><label>Vídeo grande (ficheiro)</label><div class="pick"><input type="file" accept="video/*" data-imgpath="restaurante.video"><p class="hint">Vídeo vertical de alta qualidade do restaurante.</p></div></div>
       <div><label>Imagem grande</label><div class="imgfield"><img data-prev="restaurante.img" alt=""><div class="pick"><input type="file" accept="image/*" data-imgpath="restaurante.img"></div></div></div>
       <div><label>Imagem pequena 1</label><div class="imgfield"><img data-prev="restaurante.img2" alt=""><div class="pick"><input type="file" accept="image/*" data-imgpath="restaurante.img2"></div></div></div>
       <div><label>Imagem pequena 2</label><div class="imgfield"><img data-prev="restaurante.img3" alt=""><div class="pick"><input type="file" accept="image/*" data-imgpath="restaurante.img3"></div></div></div>
@@ -466,13 +467,13 @@ document.querySelectorAll("#tabs button").forEach(function(b){
 
 /* guardar / exportar / importar / repor */
 $("saveBtn").onclick=function(){
-  try{ localStorage.setItem("mare_data_v2",JSON.stringify(D)); toast("Guardado! Abra o site para ver."); }
+  try{ localStorage.setItem("mare_data_v3",JSON.stringify(D)); toast("Guardado! Abra o site para ver."); }
   catch(e){ toast("Sem espaço no navegador — fotos muito grandes. Exporte o data.js."); }
 };
 $("exportBtn").onclick=function(){
   var head="/* MARÉ — dados exportados do admin em "+new Date().toISOString()+" */\n";
   var body=head+"window.MARE_DEFAULT = "+JSON.stringify(D,null,2)+";\n"+
-    "window.MARE_LOAD = function(){ try{ var raw=localStorage.getItem('mare_data_v2'); if(raw){ var d=JSON.parse(raw); if(d&&d.brand) return d; } }catch(e){} return JSON.parse(JSON.stringify(window.MARE_DEFAULT)); };\n"+
+    "window.MARE_LOAD = function(){ try{ var raw=localStorage.getItem('mare_data_v3'); if(raw){ var d=JSON.parse(raw); if(d&&d.brand) return d; } }catch(e){} return JSON.parse(JSON.stringify(window.MARE_DEFAULT)); };\n"+
     "window.MARE_FMT = function(v){ return Number(v||0).toLocaleString('pt-PT').replace(/,/g,'.') + ' MT'; };\n";
   var a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([body],{type:"text/javascript"}));
@@ -488,7 +489,7 @@ $("importFile").onchange=function(){
       var m=txt.match(/window\.MARE_DEFAULT\s*=\s*(\{[\s\S]*?\});\s*\nwindow\.MARE_LOAD/) || txt.match(/(\{[\s\S]*\})/);
       var obj=JSON.parse(m[1]);
       if(!obj.brand) throw new Error("formato");
-      D=obj; localStorage.setItem("mare_data_v2",JSON.stringify(D));
+      D=obj; localStorage.setItem("mare_data_v3",JSON.stringify(D));
       init(); toast("Importado e guardado.");
     }catch(e){ toast("Ficheiro não reconhecido. Use o data.js exportado aqui."); }
   };
@@ -496,7 +497,7 @@ $("importFile").onchange=function(){
 };
 $("resetBtn").onclick=function(){
   if(!confirm("Repor textos, preços e fotos de fábrica?")) return;
-  localStorage.removeItem("mare_data_v2");
+  localStorage.removeItem("mare_data_v3");
   D=JSON.parse(JSON.stringify(window.MARE_DEFAULT));
   init(); toast("Reposto de fábrica.");
 };
