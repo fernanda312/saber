@@ -29,9 +29,10 @@ header{position:fixed;inset:0 0 auto;z-index:70;mix-blend-mode:difference;color:
 #menu a small{font:400 10px Inter;letter-spacing:.3em}
 #menu .fim{margin-top:26px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.7;line-height:2}
 .hero{height:100svh;position:relative;background:#000;color:#fff;overflow:hidden}
-.hero .foto img{object-position:32% center}.hero .foto{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.hero .foto{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;background:linear-gradient(#000,#111 55%,#000)}
+.hero .foto img{object-fit:contain;object-position:center top}
 .hero .foto.on{opacity:1}
-.hero:after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(to top,#000 4%,transparent)}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(to top,#000 30%,transparent)}
 .hero .dentro{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 24px 42px;text-align:center}
 .hero h1{font-size:15px;letter-spacing:.55em;margin-bottom:14px;font-family:Inter}
 .hero .frase{font-family:Marcellus,serif;font-size:38px;line-height:1.15;max-width:320px;margin:0 auto 26px}
@@ -44,30 +45,31 @@ header{position:fixed;inset:0 0 auto;z-index:70;mix-blend-mode:difference;color:
 .sec{padding:70px 0 10px}
 .sec .cab{padding:0 24px 34px}
 .sec h2{font-size:32px;margin-top:10px}
-.cap{position:relative;height:56svh;min-height:380px;max-height:520px;margin:0 0 14px;overflow:hidden;cursor:pointer;background:#000}
+.cap{position:relative;height:54svh;min-height:400px;max-height:500px;margin:0 0 14px;overflow:hidden;cursor:pointer;background:#000}
+.cap>img,.cap>video{object-fit:contain;object-position:center top;background:#000}
 .cap .veu{position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.88),transparent);color:#fff;display:flex;flex-direction:column;justify-content:end;padding:24px}
 .cap .num{font-size:10px;letter-spacing:.34em}
-.cap h3{font-size:34px;margin:8px 0 6px}
+.cap h3{font-size:29px;margin:7px 0 5px}
 .cap .preco{font-size:13px;letter-spacing:.14em}
 .cap .mais{position:absolute;top:20px;right:20px;width:42px;height:42px;border:1px solid #fff;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:20px}
-.planos{background:#000;color:#fff;margin-top:70px;padding:76px 24px 120px;background-image:linear-gradient(#000 88%,#fff)}
-.planos h2{font-size:32px;margin:10px 0 8px}
-.planos .nota{font-size:13px;opacity:.75;margin-bottom:36px;line-height:1.6}
-.plano{border-top:1px solid #444;padding:24px 0;cursor:pointer}
+.planos{background:#000;color:#fff;margin-top:56px;padding:52px 22px 88px;background-image:linear-gradient(#000 88%,#fff)}
+.planos h2{font-size:23px;margin:8px 0 6px;line-height:1.3}
+.planos .nota{font-size:12px;opacity:.75;margin-bottom:20px;line-height:1.55}
+.plano{border-top:1px solid #444;padding:15px 0;cursor:pointer}
 .plano:last-of-type{border-bottom:1px solid #444}
 .plano .linha{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
-.plano h3{font-size:26px;letter-spacing:.08em}
-.plano .valor{font-family:Marcellus,serif;font-size:22px;white-space:nowrap}
+.plano h3{font-size:18px;letter-spacing:.1em}
+.plano .valor{font-family:Marcellus,serif;font-size:16px;white-space:nowrap}
 .plano .valor small{font:300 11px Inter;opacity:.7}
-.plano .acesso{font-size:10px;letter-spacing:.3em;text-transform:uppercase;opacity:.65;margin-top:6px}
+.plano .acesso{font-size:9px;letter-spacing:.26em;text-transform:uppercase;opacity:.65;margin-top:5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .plano .det{max-height:0;overflow:hidden;transition:max-height .55s ease}
 .plano.aberto .det{max-height:460px}
-.plano .det img{height:190px;margin:20px 0}
+.plano .det img{height:210px;margin:16px 0;object-fit:contain;background:#111}
 .plano .det p{font-size:14px;line-height:1.65;opacity:.85}
 .plano ul{list-style:none;margin:14px 0 20px}
 .plano li{font-size:13px;padding:7px 0;border-bottom:1px solid #2c2c2c}
 .plano li:before{content:"— "}
-.selo{white-space:nowrap;font-size:8px;letter-spacing:.18em;border:1px solid #fff;padding:4px 8px;vertical-align:middle;margin-left:10px;font-family:Inter}
+.selo{white-space:nowrap;font-size:8px;letter-spacing:.16em;border:1px solid #fff;padding:3px 7px;font-family:Inter;opacity:1}
 .prog{padding:76px 24px}
 .prog h2{font-size:32px;margin:10px 0 34px}
 .evento{display:flex;gap:20px;padding:22px 0;border-top:1px solid #000;cursor:pointer;align-items:center}
@@ -102,6 +104,7 @@ footer a{text-decoration:underline}
 .folha{background:#fff;width:100%;max-height:92svh;overflow:auto;animation:sobe .45s cubic-bezier(.22,1,.36,1)}
 @keyframes sobe{from{transform:translateY(60px);opacity:0}}
 .folha .topo{position:relative;height:38svh;background:#000}
+.folha .topo img,.folha .topo video{object-fit:contain;object-position:center top}
 .folha .topo:after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(to top,#fff,transparent)}
 .folha .x{position:absolute;top:16px;right:16px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid #fff;background:rgba(0,0,0,.35);color:#fff;font-size:18px;cursor:pointer}
 .folha .corpo{padding:6px 24px 40px}
@@ -131,7 +134,7 @@ footer a{text-decoration:underline}
 </main>
 <footer id="rodape"></footer>
 <div class="modal" id="modal" onclick="if(event.target===this)fechar()"><div class="folha" id="folha"></div></div>
-<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="v1.js"></script><script src="v2.js"></script><script src="v3.js"></script><script src="v4.js"></script><script>window.__VID="data:video/mp4;base64,"+window.__VB;</script><script src="data.js"></script>
+<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="data.js"></script>
 <script>
 const D=atrioDados(), $=id=>document.getElementById(id);
 const mt=n=>Number(n||0).toLocaleString('pt-PT')+' MT';
@@ -142,8 +145,8 @@ const links=[['A casa','#intro'],['Espaços','#espacos'],['Membros','#planos'],[
 $('menu').innerHTML=links.map((l,i)=>'<a href="'+l[1]+'" onclick="menu(false)" style="transition-delay:'+(i*70)+'ms"><small>0'+(i+1)+'</small>'+l[0]+'</a>').join('')
  +'<div class="fim">'+esc(D.morada)+'<br>'+esc(D.telefone)+'</div>';
 function menu(abrir){$('menu').classList.toggle('aberto',abrir);document.body.style.overflow=$('menu').classList.contains('aberto')?'hidden':''}
-const heroFotos=[0,9,2];
-const media=e=>e.video?'<video src="'+D.videoAtelier+'" poster="'+D.posterAtelier+'" autoplay muted loop playsinline preload="metadata"></video>':'<img src="'+D.fotos[e.foto]+'" alt="'+esc(e.nome)+'">';
+const heroFotos=[0];
+const media=e=>'<img src="'+D.fotos[e.foto]+'" alt="'+esc(e.nome)+'">';
 $('hero').innerHTML=heroFotos.map((f,i)=>'<div class="foto'+(i?'':' on')+'"><img src="'+D.fotos[f]+'" alt=""></div>').join('')
  +'<div class="dentro"><h1>'+esc(D.marca)+'</h1><div class="frase">'+esc(D.heroTitulo2)+'</div><a class="btn" href="#visita">'+esc(D.heroBotao)+'</a></div>';
 let hi=0;setInterval(()=>{const fs=document.querySelectorAll('.hero .foto');fs[hi].classList.remove('on');hi=(hi+1)%fs.length;fs[hi].classList.add('on')},5200);
@@ -151,7 +154,7 @@ $('intro').innerHTML='<div class="k">'+esc(D.manifestoKicker)+'</div><p>'+esc(D.
 $('espacos').innerHTML='<div class="cab rev"><div class="k">'+esc(D.espacosKicker)+'</div><h2>'+esc(D.espacosTitulo)+'</h2></div>'
  +D.espacos.map((e,i)=>'<article class="cap rev" onclick="detalhe(\'espaco\','+i+')">'+media(e)+'<span class="mais">+</span><div class="veu"><span class="num">0'+(i+1)+' — Espaço</span><h3>'+esc(e.nome)+'</h3><span class="preco">desde '+mt(e.preco)+' '+esc(e.unidade)+'</span></div></article>').join('');
 $('planos').innerHTML='<div class="k rev">'+esc(D.planosKicker)+'</div><h2 class="rev">'+esc(D.planosTitulo)+'</h2><p class="nota rev">'+esc(D.planosNota.replace('{inscricao}',Number(D.taxaInscricao).toLocaleString('pt-PT')))+'</p>'
- +D.planos.map((p,i)=>'<article class="plano rev" onclick="this.classList.toggle(\'aberto\')"><div class="linha"><h3>'+esc(p.nome)+(p.destaque?'<span class="selo">O mais escolhido</span>':'')+'</h3><span class="valor">'+mt(p.preco)+' <small>/ mês</small></span></div><div class="acesso">'+esc(p.acesso)+'</div><div class="det">'+(p.video?'<video src="'+D.videoAtelier+'" poster="'+D.posterAtelier+'" autoplay muted loop playsinline style="height:190px;margin:20px 0"></video>':'<img src="'+D.fotos[p.foto]+'" alt="'+esc(p.nome)+'">')+'<p>'+esc(p.texto)+'</p><ul>'+p.detalhes.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul><button class="btn" onclick="event.stopPropagation();pedir(\'Plano '+esc(p.nome)+'\')">Quero ser '+esc(p.nome.toLowerCase())+'</button></div></article>').join('');
+ +D.planos.map((p,i)=>'<article class="plano rev" onclick="this.classList.toggle(\'aberto\')"><div class="linha"><h3>'+esc(p.nome)+(p.destaque?'<span class="selo">O mais escolhido</span>':'')+'</h3><span class="valor">'+mt(p.preco)+' <small>/ mês</small></span></div><div class="acesso">'+esc(p.acesso)+'</div><div class="det">'+('<img src="'+D.fotos[p.foto]+'" alt="'+esc(p.nome)+'">')+'<p>'+esc(p.texto)+'</p><ul>'+p.detalhes.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul><button class="btn" onclick="event.stopPropagation();pedir(\'Plano '+esc(p.nome)+'\')">Quero ser '+esc(p.nome.toLowerCase())+'</button></div></article>').join('');
 $('programa').innerHTML='<div class="k rev">'+esc(D.programaKicker)+'</div><h2 class="rev">'+esc(D.programaTitulo)+'</h2>'
  +D.programa.map((e,i)=>'<article class="evento rev" onclick="detalhe(\'programa\','+i+')"><div class="dia"><b>'+esc(e.dia)+'</b><span>'+esc(e.hora)+'</span></div><div><h3>'+esc(e.nome)+'</h3><p>'+(e.preco?mt(e.preco)+' '+esc(e.unidade):'Membros')+'</p></div><span class="seta">→</span></article>').join('');
 let vi=0;function voz(){$('vozes').innerHTML='<blockquote>“'+esc(D.testemunhos[vi].texto)+'”</blockquote><cite>'+esc(D.testemunhos[vi].nome)+'</cite>';vi=(vi+1)%D.testemunhos.length}

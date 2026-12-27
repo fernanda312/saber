@@ -37,11 +37,10 @@ Em baixo: reservas/visitas, clientes/membros e chat. Carregue em <b>guardar tudo
 <div id="campos"></div>
 
 <h2>Fotos do site (por ficheiro)</h2>
-<p class="ajuda">Hero, espaços, planos, programa e arquivo usam estas fotos, nesta ordem (nº 1–12).</p>
+<p class="ajuda">Hero, espaços, planos, programa e arquivo usam estas fotos, nesta ordem (nº 1–14).</p>
 <div id="fotos"></div>
-<h2>Vídeo do Atelier (por ficheiro)</h2><p class="ajuda">Vídeo que aparece no espaço e no plano Atelier.</p><div id="videoBloco"></div><input type="file" accept="video/*" onchange="trocarVideo(this)">
 
-<h2>Espaços</h2><p class="ajuda">Um por linha: nome | texto | preço MT | unidade | nº da foto (1–12) | detalhe1; detalhe2</p>
+<h2>Espaços</h2><p class="ajuda">Um por linha: nome | texto | preço MT | unidade | nº da foto (1–14) | detalhe1; detalhe2</p>
 <textarea id="espacos" rows="6"></textarea>
 <h2>Planos e preços (MT / mês)</h2><p class="ajuda">Um por linha: nome | acesso | preço | texto | nº da foto | detalhe1; detalhe2 | destaque (sim/não)</p>
 <textarea id="planos" rows="5"></textarea>
@@ -49,7 +48,7 @@ Em baixo: reservas/visitas, clientes/membros e chat. Carregue em <b>guardar tudo
 <textarea id="programa" rows="5"></textarea>
 <h2>Testemunhos</h2><p class="ajuda">Um por linha: texto | nome</p>
 <textarea id="testemunhos" rows="4"></textarea>
-<h2>Legendas do hero</h2><p class="ajuda">Uma por linha (3 fotos do hero).</p>
+<h2>Legendas do hero</h2><p class="ajuda">Uma por linha (hero só com a foto nº 1).</p>
 <textarea id="legendas" rows="3"></textarea>
 
 <button onclick="guardar()">guardar tudo</button>
@@ -67,7 +66,7 @@ Em baixo: reservas/visitas, clientes/membros e chat. Carregue em <b>guardar tudo
 <input id="resposta" placeholder="Responder como a casa…">
 <button class="pequeno" onclick="responder()">enviar resposta</button>
 
-<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="v1.js"></script><script src="v2.js"></script><script src="v3.js"></script><script src="v4.js"></script><script>window.__VID="data:video/mp4;base64,"+window.__VB;</script><script src="data.js"></script>
+<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="data.js"></script>
 <script>
 const TEXTOS = [
  ["marca","nome da marca"],["marcaSub","subtítulo da marca"],
@@ -117,9 +116,6 @@ function mostrarFotos(){
 }
 mostrarFotos();
 function trocarFoto(i, input){ lerFicheiro(input, url => { D.fotos[i] = url; mostrarFotos(); }); }
-function mostrarVideo(){ $("videoBloco").innerHTML = D.videoAtelier ? `<video src="${D.videoAtelier}" poster="${D.posterAtelier||""}" muted loop playsinline controls style="width:180px;height:240px;object-fit:cover;border:1px solid #000"></video>` : "<p class='ajuda'>Sem vídeo.</p>"; }
-mostrarVideo();
-function trocarVideo(input){ const f=input.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{D.videoAtelier=r.result;mostrarVideo()}; r.readAsDataURL(f); }
 
 const linhaEspaco = e => [e.nome, e.texto, e.preco, e.unidade, e.foto+1, (e.detalhes||[]).join("; ")].join(" | ");
 const linhaPlano = p => [p.nome, p.acesso, p.preco, p.texto, p.foto+1, (p.detalhes||[]).join("; "), p.destaque?"sim":"não"].join(" | ");
@@ -137,22 +133,22 @@ function guardar(){
   D.taxaInscricao = Number(D.taxaInscricao)||0;
   D.taxaVisita = Number(D.taxaVisita)||0;
   D.espacos = $("espacos").value.split("\n").filter(l=>l.trim()).map(l => { const p=partes(l);
-    return {nome:p[0], texto:p[1]||"", preco:Number(p[2])||0, unidade:p[3]||"/ mês", foto:(Number(p[4])||1)-1, video:/atelier/i.test(p[0]||""), detalhes:dets(p[5])}; });
+    return {nome:p[0], texto:p[1]||"", preco:Number(p[2])||0, unidade:p[3]||"/ mês", foto:(Number(p[4])||1)-1,  detalhes:dets(p[5])}; });
   D.planos = $("planos").value.split("\n").filter(l=>l.trim()).map(l => { const p=partes(l);
-    return {nome:p[0], acesso:p[1]||"", preco:Number(p[2])||0, texto:p[3]||"", foto:(Number(p[4])||1)-1, video:/atelier/i.test(p[0]||""), detalhes:dets(p[5]), destaque:/sim/i.test(p[6]||"")}; });
+    return {nome:p[0], acesso:p[1]||"", preco:Number(p[2])||0, texto:p[3]||"", foto:(Number(p[4])||1)-1,  detalhes:dets(p[5]), destaque:/sim/i.test(p[6]||"")}; });
   D.programa = $("programa").value.split("\n").filter(l=>l.trim()).map(l => { const p=partes(l);
     return {dia:p[0], hora:p[1]||"", nome:p[2]||"", texto:p[3]||"", preco:Number(p[4])||0, unidade:p[5]||"", foto:(Number(p[6])||1)-1, detalhes:dets(p[7])}; });
   D.testemunhos = $("testemunhos").value.split("\n").filter(l=>l.trim()).map(l => { const p=partes(l);
     return {texto:p[0], nome:p[1]||""}; });
   D.legendas = $("legendas").value.split("\n").map(s=>s.trim()).filter(Boolean);
   try {
-    localStorage.setItem("atrio-site-v3", JSON.stringify(D));
+    localStorage.setItem("atrio-site-v4", JSON.stringify(D));
     $("ok").textContent = "Guardado ✓ Abra o site para ver.";
   } catch(e){ $("ok").textContent = "Não coube no aparelho — use fotos mais leves."; }
 }
 function repor(){
   if (!confirm("Repor o site original? Perde as suas edições.")) return;
-  localStorage.removeItem("atrio-site-v3"); location.reload();
+  localStorage.removeItem("atrio-site-v4"); location.reload();
 }
 
 /* reservas / clientes / chat */
