@@ -183,8 +183,9 @@ header.top{height:60px;padding:0 16px}
 .btn.red{background:#fff;color:#000}
 .heroLink{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:3px}
 .dots{display:flex;gap:7px;margin-top:20px}
-.dots i{width:22px;height:2px;background:rgba(255,255,255,.35);transition:.4s}
-.dots i.on{background:var(--red)}
+.dots i,.dots button{width:22px;height:2px;background:rgba(255,255,255,.35);transition:.4s;border:0;padding:0;cursor:pointer}
+.dots i.on,.dots button.on{background:var(--red)}
+.card h3{cursor:pointer}
 .progress{height:2px;background:transparent}
 section{scroll-margin-top:60px}
 .banner{min-height:82svh}
@@ -258,7 +259,7 @@ h1,h2,h3,.dept h2,.cardsSec h2,.pack h2,.insc h2,.hero h1,.sheet h3{text-transfo
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="light" id="light" onclick="this.classList.remove('open')"><img id="lightImg" alt="Dança em movimento" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
 <div class="admin" id="admin"></div>
-<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script>
+<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a9.js"></script>
 <script>
 const IMG=n=>(window.__IMG&&window.__IMG[n])||(String(n).startsWith('data:')?n:'assets-v4/'+n+'.jpg');
 const DEF={
@@ -288,15 +289,22 @@ aulas:[
 {nome:'Danças Africanas',horario:'Sábado — 10h00',nivel:'Todos os níveis',preco:1800,img:'aula-africanas',desc:'Ritmos da nossa terra, percussão ao vivo e energia de comunidade.'},
 {nome:'Hip Hop',horario:'Seg · Qua — 19h30',nivel:'Jovens e adultos',preco:2000,img:'aula-hiphop',desc:'Groove, freestyle e coreografia urbana com atitude.'},
 {nome:'Crianças em Movimento',horario:'Sábado — 09h00',nivel:'3 a 11 anos',preco:1500,img:'aula-criancas',desc:'Primeiros passos com jogo, música e muita alegria. Turmas por idade.'},
-{nome:'Alongamento e Corpo',horario:'Ter · Qui — 07h00',nivel:'Adultos',preco:1800,img:'aula-corpo',desc:'Força, flexibilidade e respiração para começar o dia leve.'}],
+{nome:'Alongamento e Corpo',horario:'Ter · Qui — 07h00',nivel:'Adultos',preco:1800,img:'aula-corpo',desc:'Força, flexibilidade e respiração para começar o dia leve.'},
+{nome:'Jazz',horario:'Ter · Qui — 19h00',nivel:'Jovens e adultos',preco:2200,img:'aula-jazz',desc:'Energia, precisão e presença de palco. Saltos, voltas e coreografias cheias de ritmo.'},
+{nome:'Afro Contemporâneo',horario:'Qua · Sex — 17h30',nivel:'Todos os níveis',preco:2000,img:'aula-afro',desc:'Raízes africanas com linguagem contemporânea: chão, tronco e muita expressão.'},
+{nome:'Dança Tradicional',horario:'Sábado — 11h30',nivel:'Todos os níveis',preco:1800,img:'aula-tradicional',desc:'Danças da nossa terra com percussão ao vivo, trajes e histórias para passar às novas gerações.'}],
 galeria:['gal-1','gal-2','gal-3','gal-4','gal-9','gal-6','gal-7','gal-8'],videos:['mv1','mv2','mv3','mv4','mv5'],
 pacotes:[
-{nome:'Aula Avulsa',desc:'Experimenta uma aula, sem compromisso.',preco:400},
-{nome:'Mensal',desc:'Uma modalidade, todas as aulas do mês.',preco:2500},
-{nome:'Livre',desc:'Todas as modalidades, horário livre. O preferido dos alunos.',preco:4500}],
+{nome:'Aula Avulsa',desc:'Experimenta uma aula, sem compromisso.',preco:400,per:'/aula'},
+{nome:'Mensal',desc:'Uma modalidade, todas as aulas do mês.',preco:2500,per:'/mês'},
+{nome:'Livre',desc:'Todas as modalidades, horário livre. O preferido dos alunos.',preco:4500,per:'/mês'},
+{nome:'Trimestral Livre',desc:'Três meses de todas as modalidades, com desconto. Para quem quer evoluir a sério.',preco:11500,per:'/trimestre'}],
 taxa:500,packImg:'extra-1',inscImg:'extra-2',whats:'258840000000',telefone:'+258 84 000 0000',email:'ola@ritma.exemplo',morada:'Avenida Exemplo, nº 00',
-inscricoes:[],newsletter:[],chat:[{de:'escola',txt:'Olá! Bem-vindo à RITMA. Pergunta o que quiseres sobre aulas e horários.'}]};
-let D;try{D=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem('ritma4')||'{}'))}catch(e){D=structuredClone(DEF)} if(D.comImg==='forma-2')D.comImg='com-1';
+v8:1,inscricoes:[],newsletter:[],chat:[{de:'escola',txt:'Olá! Bem-vindo à RITMA. Pergunta o que quiseres sobre aulas e horários.'}]};
+let D,_stored=null;try{_stored=JSON.parse(localStorage.getItem('ritma4')||'null');D=Object.assign(structuredClone(DEF),_stored||{})}catch(e){D=structuredClone(DEF)}
+if(_stored&&!_stored.v8){DEF.aulas.forEach(a=>{if(!D.aulas.some(x=>x.nome===a.nome))D.aulas.push(structuredClone(a))});
+DEF.pacotes.forEach(a=>{if(!D.pacotes.some(x=>x.nome===a.nome))D.pacotes.push(structuredClone(a))});
+D.pacotes.forEach(p=>{if(!p.per)p.per=p.nome==='Aula Avulsa'?'/aula':'/mês'});D.v8=1;try{localStorage.setItem('ritma4',JSON.stringify(D))}catch(e){}} if(D.comImg==='forma-2')D.comImg='com-1';
 const MIG={'palco-1':'espet-1','palco-2':'espet-2','gal-5':'espet-3'};D.espetaculos.forEach(x=>{if(MIG[x.img])x.img=MIG[x.img]});
 const MIGP={'forma-1':'prog-1','gal-4':'prog-2','forma-2':'prog-3','gal-7':'prog-4'};D.programas.forEach(x=>{if(MIGP[x.img])x.img=MIGP[x.img]});
 if(D.repTabs&&D.repTabs[1]&&D.repTabs[1].img==='gal-6')D.repTabs[1].img='rep-alunos';
@@ -333,13 +341,13 @@ document.getElementById('site').innerHTML=`
   <p class="heroKicker">Escola de dança</p>
   <h1>${D.heroTit}</h1>
   <div class="ctas"><a class="btn white" href="#inscricao">${esc(D.cta1)}</a><a class="heroLink" href="#aulas">${esc(D.cta2)} →</a></div>
-  <div class="dots">${D.hero.map((h,i)=>`<i class="${i==slide?'on':''}"></i>`).join('')}</div>
+  <div class="dots">${D.hero.map((h,i)=>`<button class="${i==slide?'on':''}" onclick="goSlide(${i})" aria-label="Foto ${i+1} do hero"></button>`).join('')}</div>
  </div>
  <div class="progress"><i id="prog" class="run"></i></div>
 </section>
 <section class="banner" id="historia">
  <div class="bg"><img src="${IMG(D.histImg)}" alt="Companhia em palco"></div><div class="scrim"></div>
- <button class="play" onclick="light('${D.histImg}')" aria-label="Ver fotografia">▶</button>
+ <button class="play" onclick="lightKey('histImg')" aria-label="Ver fotografia">▶</button>
  <div class="bannerInner">
   <p class="eyebrow rv">${esc(D.histEyebrow)}</p>
   <p class="lead rv">${esc(D.histTxt)}</p>
@@ -348,7 +356,7 @@ document.getElementById('site').innerHTML=`
 </section>
 <section class="banner" id="palco">
  <div class="bg"><img src="${IMG(D.palcoImg)}" alt="Espetáculo de dança"></div><div class="scrim"></div>
- <button class="play" onclick="light('${D.palcoImg}')" aria-label="Ver fotografia">▶</button>
+ <button class="play" onclick="lightKey('palcoImg')" aria-label="Ver fotografia">▶</button>
  <div class="bannerInner">
   <p class="eyebrow rv">${esc(D.palcoEyebrow)}</p>
   <a class="btn dark rv" href="#espetaculos">${esc(D.palcoBtn)}</a>
@@ -361,7 +369,7 @@ document.getElementById('site').innerHTML=`
    <figure onclick="openShow(${i})"><img src="${IMG(s.img)}" alt="${esc(s.nome)}">
     <div class="date">${esc(s.data.split(' ')[0])} ${esc(s.data.split(' ')[1]||'')}<small>${esc(s.hora)}</small></div></figure>
    <p class="city">${esc(s.cidade)}</p>
-   <h3>${esc(s.nome)}</h3>
+   <h3 onclick="openShow(${i})">${esc(s.nome)}</h3>
    <div class="pills"><span class="pill">${esc(s.tag)}</span><span class="pill line">${mt(s.preco)}</span></div>
    <div class="rowBtns">
     <a class="btn red" target="_blank" href="https://wa.me/${D.whats}?text=${encodeURIComponent('Olá! Quero bilhetes para '+s.nome+' ('+s.data+', '+s.hora+').')}">Comprar bilhetes</a>
@@ -380,7 +388,7 @@ ${dept('aulas-dept',false,D.aulasEyebrow,D.aulasTit,D.aulasTxt,D.aulasImg,D.aula
   <div class="tabs">${D.repTabs.map((t,i)=>`<button class="${i==repTab?'on':''}" onclick="setRep(${i})">${esc(t.nome)}</button>`).join('')}</div>
  </div>
  <div class="repBottom">
-  <div class="repTitles">${D.repTabs[repTab].titulos.map((t,i)=>`<button class="${i==repTit?'on':''}" onclick="repTit=${i};render()">${esc(t)}</button>`).join('')}</div>
+  <div class="repTitles">${D.repTabs[repTab].titulos.map((t,i)=>`<button class="${i==repTit?'on':''}" onclick="setRepTit(${i})">${esc(t)}</button>`).join('')}</div>
   <a class="btn dark" href="#espetaculos">${esc(D.repBtn)}</a>
  </div>
 </section>
@@ -397,7 +405,7 @@ ${dept('aulas-dept',false,D.aulasEyebrow,D.aulasTit,D.aulasTxt,D.aulasImg,D.aula
  <div class="rail auto">${D.programas.map((p,i)=>`
   <article class="card">
    <figure style="height:330px" onclick="openProg(${i})"><img src="${IMG(p.img)}" alt="${esc(p.nome)}"></figure>
-   <h3 style="margin-top:16px">${esc(p.nome)}</h3>
+   <h3 style="margin-top:16px" onclick="openProg(${i})">${esc(p.nome)}</h3>
    <div class="pills"><span class="pill red">${esc(p.tag)}</span></div>
   </article>`).join('')}</div>
 </section>
@@ -406,7 +414,7 @@ ${dept('aulas-dept',false,D.aulasEyebrow,D.aulasTit,D.aulasTxt,D.aulasImg,D.aula
  <div class="rail auto">${D.aulas.map((a,i)=>`
   <article class="card">
    <figure style="height:360px" onclick="openAula(${i})"><img src="${IMG(a.img)}" alt="${esc(a.nome)}"></figure>
-   <h3 style="margin-top:16px">${esc(a.nome)}</h3>
+   <h3 style="margin-top:16px" onclick="openAula(${i})">${esc(a.nome)}</h3>
    <p class="meta">${esc(a.horario)}<br>${esc(a.nivel)}</p>
    <p class="price">${mt(a.preco)}<small style="font-size:14px;color:#fff"> /mês</small></p>
    <div class="rowBtns" style="margin-top:14px"><button class="btn red" onclick="pickAula(${i})">Inscrever-me</button></div>
@@ -417,14 +425,14 @@ ${dept('aulas-dept',false,D.aulasEyebrow,D.aulasTit,D.aulasTxt,D.aulasImg,D.aula
  <div class="rail auto" id="vidRail">${D.videos.map(v=>`
   <article class="card" style="flex-basis:72%"><figure style="height:350px"><video class="mvVid" data-v="${esc(v)}" muted loop playsinline preload="none" style="width:100%;height:100%;object-fit:contain;background:#000;display:block"></video></figure></article>`).join('')}</div>
  <div class="rail auto">${D.galeria.map(g=>`
-  <article class="card" style="flex-basis:68%"><figure style="height:380px" onclick="light('${g}')"><img src="${IMG(g)}" alt="Dança em movimento" loading="lazy"></figure></article>`).join('')}</div>
+  <article class="card" style="flex-basis:68%"><figure style="height:380px" onclick="lightGal(${D.galeria.indexOf(g)})"><img src="${IMG(g)}" alt="Dança em movimento" loading="lazy"></figure></article>`).join('')}</div>
 </section>
 <section class="pack" id="pacotes">
  <figure class="secImg rv"><img src="${IMG(D.packImg||'extra-1')}" alt="Bailarina em salto"></figure>
  <p class="eyebrow rv">Pacotes</p><h2 class="rv">Preços claros</h2>
  <p class="rv packNote">Toca num pacote para o escolheres. Taxa única: <b>${mt(D.taxa)}</b>.</p>
  <div class="packList">${D.pacotes.map((p,i)=>`<div class="packCard rv${i==selPacote?' sel':''}" onclick="pickPacote(${i})">
-  <div class="packTop"><h3>${esc(p.nome)}</h3><p class="pp">${mt(p.preco)}<small>${i==0?' /aula':' /mês'}</small></p></div><p class="packDesc">${esc(p.desc)}</p></div>`).join('')}</div>
+  <div class="packTop"><h3>${esc(p.nome)}</h3><p class="pp">${mt(p.preco)}<small> ${esc(p.per||'/mês')}</small></p></div><p class="packDesc">${esc(p.desc)}</p></div>`).join('')}</div>
 </section>
 <section class="insc" id="inscricao">
  <figure class="secImg rv"><img src="${IMG(D.inscImg||'extra-2')}" alt="Bailarino em salto"></figure>
@@ -434,7 +442,7 @@ ${dept('aulas-dept',false,D.aulasEyebrow,D.aulasTit,D.aulasTxt,D.aulasImg,D.aula
   <div><label>Telefone / WhatsApp</label><input id="fTel" required placeholder="+258 8X XXX XXXX"></div>
   <div><label>Aula</label><select id="fAula">${D.aulas.map(a=>`<option>${esc(a.nome)}</option>`).join('')}</select></div>
   <div><label>Pacote</label><select id="fPacote">${D.pacotes.map((p,i)=>`<option value="${i}"${i==selPacote?' selected':''}>${esc(p.nome)} — ${mt(p.preco)}</option>`).join('')}</select></div>
-  <div><label>Data para começar</label><input id="fData" type="date"></div>
+  <div><label>Data para começar</label><input id="fData" type="date" min="${new Date().toISOString().slice(0,10)}"></div>
   <button class="btn red" style="padding:17px;font-size:14px">Enviar inscrição</button>
   <div class="ok" id="okBox"></div>
  </form>
@@ -473,9 +481,10 @@ function loadVids(){const sec=document.getElementById('galeria');if(!sec)return;
  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();let n=0;['a7.js?v=7','a8.js?v=7'].forEach(f=>{const sc=document.createElement('script');sc.src=f;sc.onload=()=>{if(++n==2)fill()};document.head.appendChild(sc)})}},{rootMargin:'600px 0px'});io.observe(sec)}
 function startSlides(){clearInterval(slideTimer);
 slideTimer=setInterval(()=>moveSlide(1,true),4600)}
+function goSlide(i){const s=document.querySelectorAll('.slide');if(!s.length)return;s[slide].classList.remove('on');slide=i;s[slide].classList.add('on');document.querySelectorAll('.dots button').forEach((d,j)=>d.classList.toggle('on',j==slide));startSlides()}
 function moveSlide(d,auto){const s=document.querySelectorAll('.slide');if(!s.length)return;
 s[slide].classList.remove('on');slide=(slide+d+s.length)%s.length;s[slide].classList.add('on');
-document.querySelectorAll('.dots i').forEach((d,i)=>d.classList.toggle('on',i==slide));const p=document.getElementById('prog');if(p){p.classList.remove('run');void p.offsetWidth;p.classList.add('run')}
+document.querySelectorAll('.dots button').forEach((d,i)=>d.classList.toggle('on',i==slide));const p=document.getElementById('prog');if(p){p.classList.remove('run');void p.offsetWidth;p.classList.add('run')}
 if(!auto)startSlides()}
 let autoRails=[];
 function startAuto(){autoRails=[...document.querySelectorAll('.rail.auto')].map(r=>{if(!r.dataset.dup){r.innerHTML+=r.innerHTML;r.dataset.dup=1}return r});
@@ -484,8 +493,11 @@ function observe(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isI
 document.querySelectorAll('.rv,.clip').forEach(el=>io.observe(el))}
 function openMenu(){document.getElementById('menu').classList.add('open')}
 function closeMenu(){document.getElementById('menu').classList.remove('open')}
+function setRepTit(i){repTit=i;const y=scrollY;render();scrollTo(0,y)}
 function setRep(i){repTab=i;repTit=0;render();document.getElementById('repertorio').scrollIntoView()}
 function light(g){document.getElementById('lightImg').src=IMG(g);document.getElementById('light').classList.add('open')}
+function lightKey(k){light(D[k])}
+function lightGal(i){light(D.galeria[i])}
 function sheet(html){document.getElementById('sheet').innerHTML=html;document.getElementById('modal').classList.add('open')}
 function openShow(i){const s=D.espetaculos[i];
 sheet(`<button class="x" onclick="closeModal()">✕</button><figure><img src="${IMG(s.img)}" alt="${esc(s.nome)}"></figure>
@@ -530,8 +542,18 @@ function setP(path,v){const p=path.split('.');let o=D;for(let i=0;i<p.length-1;i
 function imgP(path,input){fileTo(input,url=>{const p=path.split('.');let o=D;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p.at(-1)]=url;save();render();renderAdmin()})}
 function delItem(path,i){D[path].splice(i,1);save();render();renderAdmin()}
 function addItem(path,obj){D[path].push(obj);save();render();renderAdmin()}
+function entrarAdminR(){if(document.getElementById('admSenha').value!=='admin123'){document.getElementById('admErro').style.display='block';return}
+sessionStorage.setItem('ritmaAdm','1');renderAdmin()}
 function renderAdmin(){
+if(sessionStorage.getItem('ritmaAdm')!=='1'){
 document.getElementById('admin').innerHTML=`<button class="add" onclick="location.hash=''">← Voltar ao site</button>
+<h2 style="margin-top:18px">Administração ${esc(D.logo)}</h2>
+<div class="cardA" style="margin-top:18px;max-width:420px"><p style="color:#e8e8e8;margin-bottom:12px">Senha de prévia: admin123</p>
+<label>Senha</label><input type="password" id="admSenha" placeholder="Senha" onkeydown="if(event.key=='Enter')entrarAdminR()">
+<p id="admErro" style="display:none;color:#ff8a80;margin-top:10px">Senha errada. Tenta outra vez.</p>
+<button class="save" style="margin-top:16px" onclick="entrarAdminR()">Entrar</button></div>`;return}
+document.getElementById('admin').innerHTML=`<button class="add" onclick="location.hash=''">← Voltar ao site</button>
+<button class="add" style="margin-left:8px" onclick="sessionStorage.removeItem('ritmaAdm');renderAdmin()">Sair</button>
 <h2 style="margin-top:18px">Administração ${esc(D.logo)}</h2>
 <p style="color:#e8e8e8;margin-top:8px">Edita tudo e guarda automaticamente. Imagens sempre por ficheiro.</p>
 <h3>Marca e hero</h3><div class="cardA"><div class="grid2">${F('Nome / logo (texto)',D.logo,'logo')}${F('Botão principal',D.cta1,'cta1')}${F('Botão secundário',D.cta2,'cta2')}</div>
@@ -557,7 +579,7 @@ ${TA('Descrição',s.desc,'espetaculos.'+i+'.desc')}${IMGF('Foto',s.img,'espetac
 ${D.programas.map((p,i)=>`<div class="cardA">${F('Nome',p.nome,'programas.'+i+'.nome')}${F('Etiqueta',p.tag,'programas.'+i+'.tag')}
 ${TA('Descrição',p.desc,'programas.'+i+'.desc')}${IMGF('Foto',p.img,'programas.'+i+'.img')}
 <button class="del" onclick="delItem('programas',${i})">Apagar programa</button></div>`).join('')}
-<button class="add" onclick="addItem('programas',{nome:'Novo programa',tag:'Ritma',img:'forma-1',desc:''})">+ Novo programa</button>
+<button class="add" onclick="addItem('programas',{nome:'Novo programa',tag:'Ritma',img:'forma-2',desc:''})">+ Novo programa</button>
 <h3>Aulas</h3>
 ${D.aulas.map((x,i)=>`<div class="cardA"><div class="grid2">${F('Nome',x.nome,'aulas.'+i+'.nome')}${F('Preço MT/mês',x.preco,'aulas.'+i+'.preco','number')}${F('Horário',x.horario,'aulas.'+i+'.horario')}${F('Nível',x.nivel,'aulas.'+i+'.nivel')}</div>
 ${TA('Descrição',x.desc,'aulas.'+i+'.desc')}${IMGF('Foto',x.img,'aulas.'+i+'.img')}
@@ -565,8 +587,8 @@ ${TA('Descrição',x.desc,'aulas.'+i+'.desc')}${IMGF('Foto',x.img,'aulas.'+i+'.i
 <button class="add" onclick="addItem('aulas',{nome:'Nova aula',horario:'Seg — 18h00',nivel:'Todos os níveis',preco:2000,img:'aula-contemp',desc:''})">+ Nova aula</button>
 <h3>Pacotes e taxa</h3>
 ${D.pacotes.map((p,i)=>`<div class="cardA"><div class="grid2">${F('Nome',p.nome,'pacotes.'+i+'.nome')}${F('Preço MT',p.preco,'pacotes.'+i+'.preco','number')}</div>
-${TA('Descrição',p.desc,'pacotes.'+i+'.desc')}<button class="del" onclick="delItem('pacotes',${i})">Apagar pacote</button></div>`).join('')}
-<button class="add" onclick="addItem('pacotes',{nome:'Novo pacote',desc:'',preco:3000})">+ Novo pacote</button>
+${TA('Descrição',p.desc,'pacotes.'+i+'.desc')}${F('Período (ex. /mês)',p.per||'/mês','pacotes.'+i+'.per')}<button class="del" onclick="delItem('pacotes',${i})">Apagar pacote</button></div>`).join('')}
+<button class="add" onclick="addItem('pacotes',{nome:'Novo pacote',desc:'',preco:3000,per:'/mês'})">+ Novo pacote</button>
 <div class="cardA" style="margin-top:14px">${F('Taxa de inscrição (MT)',D.taxa,'taxa','number')}</div>
 <h3>Vídeos — Em movimento</h3><div class="cardA"><div class="grid2">
 ${D.videos.map((v,i)=>`<div><p style="margin:4px 0">Vídeo ${i+1}</p><input type="file" accept="video/*" onchange="imgP('videos.${i}',this)"><button class="del" onclick="delItem('videos',${i})">Apagar</button></div>`).join('')}
