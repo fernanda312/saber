@@ -426,10 +426,16 @@ section:before{-webkit-text-stroke:1px rgba(255,255,255,.11)!important}
 .msg{background:rgba(255,255,255,.1)!important;color:#fff!important}
 .msg.eu{background:#fff!important;color:#000!important}
 .toast{background:#fff!important;color:#000!important;border:0!important}
+/* v10 — auditoria: imagens inteiras sem corte/zoom, mesmas caixas */
+.menu img{object-fit:contain;background:#000}
+.cat img{object-fit:contain;background:#000}
+.event-img img{object-fit:contain;background:#000}
+.space-video{object-fit:contain}
+.event{cursor:pointer}
 </style></head>
 <body>
 <header class="hero" id="inicio">
- <img class="poster-bg" id="heroPosterBg" alt=""><img class="poster" id="heroPoster" alt="">
+ <img class="poster" id="heroPoster" alt="">
  <video id="heroVideo" autoplay muted loop playsinline></video>
  <div class="veil"></div>
  <div class="hero-center"><div class="hero-word" id="heroWord" aria-label="FÓLIO"><span>F</span><span>Ó</span><span>L</span><span>I</span><span>O</span></div><div class="hero-line"></div><div class="hero-tag" id="heroTag">Livraria</div></div>
@@ -474,7 +480,7 @@ section:before{-webkit-text-stroke:1px rgba(255,255,255,.11)!important}
  <input class="field" id="chatInput" placeholder="Escreve a tua mensagem…" onkeydown="if(event.key==='Enter')sendChat()">
  <button class="bigbtn" onclick="sendChat()">Enviar</button>
 </div></div>
-<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script><script src="data.js"></script>
+<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script><script src="a10.js"></script><script src="a11.js"></script><script src="a12.js"></script><script src="a13.js"></script><script src="a14.js"></script><script src="data.js"></script>
 <script>
 let D=folioLoad(),cart={},filter='todos',detailQty=1;
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -488,9 +494,9 @@ function bookCard(b,i=0){const v=i%4;return `<article class="card v${v}" style="
 function render(){
  document.title=D.brand.name+' — '+D.brand.tag;
  $('heroWord').innerHTML=[...D.brand.name].map(c=>`<span>${esc(c)}</span>`).join('');$('heroTag').textContent=D.brand.tag||'';$('menuImg').src=D.menuImg||'';
- $('footBrand').textContent=D.brand.name;$('footHours').textContent=D.contact.hours||'';
- $('heroPoster').src=D.hero.poster||(D.hero.images||[])[0]||'';$('heroPosterBg').src=$('heroPoster').src;
- const v=$('heroVideo');if(D.hero.video){v.src=D.hero.video;v.poster=D.hero.poster||'';v.play().catch(()=>{})}else v.remove();
+ $('footBrand').innerHTML=D.brand.logo?'<img src="'+esc(D.brand.logo)+'" alt="'+esc(D.brand.name)+'" style="height:52px;width:auto;object-fit:contain;margin:auto">':esc(D.brand.name);$('footHours').textContent=D.contact.hours||'';
+ $('heroPoster').src=D.hero.poster||(D.hero.images||[])[0]||'';
+ const v=$('heroVideo');if(v){if(D.hero.video){v.src=D.hero.video;v.poster=D.hero.poster||'';v.play().catch(()=>{})}else v.remove();}
  const books=D.books.filter(b=>b.stock>0);
  const novos=[...books].sort((a,b)=>((b.badge==='Novo')-(a.badge==='Novo'))||b.id-a.id);const m=novos.map(b=>`<button class="mbook" onclick="openDetail(${b.id})"><img src="${esc(b.img)}" alt="${esc(b.title)}"><div class="t">${esc(b.title)}</div><div class="p">${mt(b.price)}</div></button>`).join('');
  $('marquee').innerHTML=m+m;
@@ -502,13 +508,13 @@ function render(){
  $('chips').innerHTML=[{id:'todos',name:'Todos'},...D.categories].map(c=>`<button class="chip ${filter===c.id?'on':''}" onclick="setFilter('${c.id}',true)">${esc(c.name)}</button>`).join('');
  renderShop();
  $('spaceTitle').textContent=D.sections.spaceTitle;$('spaceText').textContent=D.sections.spaceText;
- const sv=$('spaceVideo');sv.poster=D.spacePoster||'';if(D.spaceVideo)sv.src=D.spaceVideo;
+ const sv=$('spaceVideo');if(!sv.dataset.ligado){sv.dataset.ligado='1';sv.poster=D.spacePoster||'';if(D.spaceVideo)sv.src=D.spaceVideo;
  let casaLoading=false;async function loadCasa(){if(sv.src||casaLoading)return;casaLoading=true;
   for(let i=1;i<=5;i++){await new Promise(r=>{const s=document.createElement('script');s.src='v'+i+'.js';s.onload=r;s.onerror=r;document.head.appendChild(s)})}
   if(window.A&&A.casa_mp4)sv.src=A.casa_mp4}
- new IntersectionObserver(es=>es.forEach(async e=>{if(e.isIntersecting){loadCasa().then(()=>sv.play().catch(()=>{}))}else sv.pause()}),{threshold:.05,rootMargin:'900px 0px'}).observe(sv);
+ new IntersectionObserver(es=>es.forEach(async e=>{if(e.isIntersecting){loadCasa().then(()=>sv.play().catch(()=>{}))}else sv.pause()}),{threshold:.05,rootMargin:'900px 0px'}).observe(sv);}
  $('eventsTitle').textContent=D.sections.eventsTitle;
- $('events').innerHTML=D.events.map((e,i)=>`<article class="event e${i}"><div class="event-img"><img src="${esc(e.img)}" alt="${esc(e.title)}" loading="lazy"><span class="when">${esc(e.when)}</span></div><div class="body"><span class="event-num">0${i+1}</span><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div></article>`).join('');
+ $('events').innerHTML=D.events.map((e,i)=>`<article class="event e${i}" onclick="perguntarEncontro(${i})" title="Perguntar sobre este encontro"><div class="event-img"><img src="${esc(e.img)}" alt="${esc(e.title)}" loading="lazy"><span class="when">${esc(e.when)}</span></div><div class="body"><span class="event-num">0${i+1}</span><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div></article>`).join('');
  $('contactTitle').textContent=D.sections.contactTitle;
  $('contactCard').innerHTML=`<p><b>Morada</b><br>${esc(D.contact.address)}</p><p><b>Horário</b><br>${esc(D.contact.hours)}</p><p><b>Telefone</b><br>${esc(D.contact.phone)}</p><p><b>Email</b><br>${esc(D.contact.email)}</p><p>${esc(D.delivery.note)}</p><a class="wa" target="_blank" href="https://wa.me/${esc(D.contact.whats)}?text=${encodeURIComponent('Olá '+D.brand.name+'! Quero saber mais sobre um livro.')}">Falar no WhatsApp</a>`;
  updateCartCount();
@@ -516,24 +522,29 @@ function render(){
  document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 }
 function setFilter(id,stay){filter=id;render();if(!stay)document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})}
-function renderShop(){const q=($('search').value||'').toLowerCase();const list=D.books.filter(b=>(filter==='todos'||b.cat===filter)&&(b.title+' '+b.author).toLowerCase().includes(q));$('shop').innerHTML=list.length?list.map((b,i)=>bookCard(b,i)).join(''):'<p class="note">Nenhum livro encontrado.</p>'}
-function openDetail(id){const b=D.books.find(x=>x.id===id);if(!b)return;detailQty=1;
+const semAcento=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function renderShop(){const q=semAcento($('search').value);const list=D.books.filter(b=>(filter==='todos'||b.cat===filter)&&semAcento(b.title+' '+b.author).includes(q));$('shop').innerHTML=list.length?list.map((b,i)=>bookCard(b,i)).join(''):'<p class="note">Nenhum livro encontrado.</p>'}
+function openDetail(id){const b=D.books.find(x=>x.id===id);if(!b)return;detailQty=1;detailId=id;
  $('detailBox').innerHTML=`<button class="x" onclick="closeSheets()">✕</button><img class="heroimg" src="${esc(b.img)}" alt="${esc(b.title)}"><h3>${esc(b.title)}</h3><p class="author">${esc(b.author)} · ${b.stock>0?b.stock+' em stock':'Esgotado'}</p><p>${esc(b.desc)}</p><div class="prices" style="margin-top:14px"><span class="price">${mt(b.price)}</span><span class="member">Sócio ${mt(memberPrice(b))}</span></div><div class="qty"><button onclick="chgQty(-1)">−</button><b id="dq">1</b><button onclick="chgQty(1)">+</button></div><button class="bigbtn" onclick="addCart(${b.id},detailQty);closeSheets()">Adicionar ao cesto</button>`;
  openSheet('detailSheet');}
-function chgQty(d){detailQty=Math.max(1,detailQty+d);$('dq').textContent=detailQty}
-function addCart(id,q){cart[id]=(cart[id]||0)+q;updateCartCount();toast('Adicionado ao cesto')}
+let detailId=null;
+function chgQty(d){const b=D.books.find(x=>x.id===detailId);const max=b?Math.max(1,b.stock):99;detailQty=Math.min(max,Math.max(1,detailQty+d));$('dq').textContent=detailQty}
+function addCart(id,q){const b=D.books.find(x=>x.id===id);const max=b?b.stock:99;cart[id]=Math.min(max,(cart[id]||0)+q);if(cart[id]<=0)delete cart[id];updateCartCount();toast('Adicionado ao cesto')}
 function updateCartCount(){$('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
 function cartItems(){return Object.entries(cart).map(([id,q])=>({b:D.books.find(x=>x.id==id),q})).filter(x=>x.b)}
 function openCart(){const items=cartItems(),sub=items.reduce((s,x)=>s+x.b.price*x.q,0);const fee=sub===0||sub>=(D.delivery.freeAbove||Infinity)?0:(D.delivery.fee||0);
- $('cartBox').innerHTML=`<button class="x" onclick="closeSheets()">✕</button><h3>O teu cesto</h3>`+(items.length?items.map(x=>`<div class="rowline"><span>${esc(x.b.title)} × ${x.q}</span><b>${mt(x.b.price*x.q)}</b></div>`).join('')+`<div class="rowline"><span>Entrega</span><b>${fee?mt(fee):'Grátis'}</b></div><div class="rowline"><span>Total</span><b>${mt(sub+fee)}</b></div><input class="field" id="ordName" placeholder="O teu nome"><input class="field" id="ordPhone" placeholder="Telefone / WhatsApp"><input class="field" id="ordAddr" placeholder="Morada de entrega"><button class="bigbtn" onclick="placeOrder(${sub+fee})">Encomendar</button>`:'<p style="margin:16px 0">O cesto está vazio.</p>');
+ $('cartBox').innerHTML=`<button class="x" onclick="closeSheets()">✕</button><h3>O teu cesto</h3>`+(items.length?items.map(x=>`<div class="rowline"><span>${esc(x.b.title)} <button class="chip" onclick="mudaQtd(${x.b.id},-1)" aria-label="Menos">−</button> ${x.q} <button class="chip" onclick="mudaQtd(${x.b.id},1)" aria-label="Mais">+</button> <button class="chip" onclick="mudaQtd(${x.b.id},-9999)">remover</button></span><b>${mt(x.b.price*x.q)}</b></div>`).join('')+`<div class="rowline"><span>Entrega</span><b>${fee?mt(fee):'Grátis'}</b></div><div class="rowline"><span>Total</span><b>${mt(sub+fee)}</b></div><input class="field" id="ordName" placeholder="O teu nome"><input class="field" id="ordPhone" placeholder="Telefone / WhatsApp"><input class="field" id="ordAddr" placeholder="Morada de entrega"><button class="bigbtn" onclick="placeOrder(${sub+fee})">Encomendar</button>`:'<p style="margin:16px 0">O cesto está vazio.</p>');
  openSheet('cartSheet');}
+function mudaQtd(id,d){const b=D.books.find(x=>x.id===id);cart[id]=Math.min(b?b.stock:99,(cart[id]||0)+d);if(cart[id]<=0)delete cart[id];updateCartCount();openCart()}
 function placeOrder(total){const name=$('ordName').value.trim(),phone=$('ordPhone').value.trim(),addr=$('ordAddr').value.trim();
  if(!name||!phone){toast('Escreve nome e telefone');return}
  D.orders.push({id:Date.now(),name,phone,address:addr,items:cartItems().map(x=>({title:x.b.title,qty:x.q,price:x.b.price})),total,status:'Nova',at:new Date().toLocaleString('pt-MZ')});
  if(!D.clients.some(c=>c.phone===phone))D.clients.push({name,phone,address:addr});
  folioSave(D);cart={};updateCartCount();closeSheets();toast('Encomenda recebida. Obrigado!');}
+function perguntarEncontro(i){const e=D.events[i];openSheet('chatSheet');renderChat();$('chatInput').value='Olá! Quero saber mais do encontro «'+e.title+'» ('+e.when+').';$('chatInput').focus()}
 function renderChat(){$('chatLog').innerHTML=D.chat.map(m=>`<div class="msg ${m.from==='eu'?'eu':''}">${esc(m.text)}</div>`).join('')}
 function sendChat(){const t=$('chatInput').value.trim();if(!t)return;D.chat.push({from:'eu',text:t,at:new Date().toLocaleString('pt-MZ')});folioSave(D);$('chatInput').value='';renderChat();toast('Mensagem enviada')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheets();toggleMenu(false)}});
 addEventListener('scroll',()=>{document.querySelector('.chatbtn').classList.toggle('show',scrollY>innerHeight*.62)},{passive:true});
 render();
 </script></body></html>

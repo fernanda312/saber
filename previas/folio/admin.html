@@ -16,7 +16,7 @@ textarea{min-height:70px}
 .btn.dark{background:#000}.btn.ghost{background:#eee;color:#111}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .item{border:1px solid #eee;border-radius:16px;padding:14px;margin-top:12px}
-.item img{width:74px;height:74px;object-fit:cover;border-radius:12px}
+.item img{width:74px;height:74px;object-fit:contain;background:#000;border-radius:12px}
 .thumbrow{display:flex;gap:12px;align-items:center}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#fff;color:#000;font-weight:800;padding:13px 22px;border-radius:999px;opacity:0;transition:.3s;z-index:9}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -46,6 +46,7 @@ h1{border-bottom:2px solid #c96f4a;padding-bottom:10px}
 <div class="card"><h2>Marca e hero</h2>
  <label>Nome</label><input id="bName">
  <label>Subtítulo</label><input id="bTag">
+ <label>Logo (ficheiro, aparece no rodapé)</label><input type="file" accept="image/*" onchange="fileTo(this,v=>{D.brand.logo=v;toast('Logo carregado — guarda no fim')})">
  <label>Vídeo do hero (ficheiro)</label><input type="file" accept="video/*" onchange="fileTo(this,v=>D.hero.video=v)">
  <label>Imagem do hero (ficheiro)</label><input type="file" accept="image/*" onchange="fileTo(this,v=>{D.hero.poster=v;D.hero.images=[v]})">
  <label>Imagem do menu (ficheiro)</label><input type="file" accept="image/*" onchange="fileTo(this,v=>D.menuImg=v)">
@@ -96,14 +97,20 @@ h1{border-bottom:2px solid #c96f4a;padding-bottom:10px}
 </div>
 
 <button class="btn" style="width:100%;padding:18px" onclick="saveAll()">Guardar tudo</button>
+<button class="btn ghost" style="width:100%;padding:14px;margin-top:12px" onclick="adminSair()">Sair do admin</button>
 <div class="toast" id="toast"></div>
 
-<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script><script src="data.js"></script>
+<script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script><script src="a10.js"></script><script src="a11.js"></script><script src="a12.js"></script><script src="a13.js"></script><script src="a14.js"></script><script src="data.js"></script>
 <script>
 let D=folioLoad();const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
-function fileTo(input,cb){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{cb(r.result);toast('Ficheiro carregado — guarda no fim')};r.readAsDataURL(f)}
+function fileTo(input,cb){const f=input.files[0];if(!f)return;
+ if(f.type.startsWith('image/')){const img=new Image();img.onload=()=>{const c=document.createElement('canvas');
+  const s=Math.min(1,1200/Math.max(img.width,img.height));c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82));toast('Imagem carregada — guarda no fim')};
+  img.src=URL.createObjectURL(f);return}
+ const r=new FileReader();r.onload=()=>{cb(r.result);toast('Ficheiro carregado — guarda no fim')};r.readAsDataURL(f)}
 function filesTo(input,cb){const fs=[...input.files];if(!fs.length)return;let out=[],n=0;fs.forEach((f,i)=>{const r=new FileReader();r.onload=()=>{out[i]=r.result;if(++n===fs.length){cb(out);toast('Imagens carregadas — guarda no fim')}};r.readAsDataURL(f)})}
 function render(){
  $('brand').textContent=D.brand.name;
@@ -159,4 +166,49 @@ function saveAll(){
  if(folioSave(D)){toast('Guardado');render()}else toast('Não coube no navegador — ficheiros grandes demais');
 }
 render();
-</script></body></html>
+</script>
+<!-- login do admin: primeiro acesso cria a palavra-passe do dono -->
+<div id="loginGate" style="position:fixed;inset:0;z-index:99;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px">
+ <div style="width:100%;max-width:340px">
+  <p style="font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.7">FÓLIO — admin</p>
+  <h2 id="loginTitulo" style="border:0;padding:0;margin:10px 0 6px;font-size:26px">Entrar</h2>
+  <p id="loginNota" style="font-size:14px;line-height:1.6;opacity:.8"></p>
+  <label>Palavra-passe</label>
+  <input id="loginPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')loginEntrar()">
+  <div id="loginConfWrap" style="display:none"><label>Confirmar palavra-passe</label>
+  <input id="loginConf" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')loginEntrar()"></div>
+  <p id="loginErro" style="color:#c0392b;font-size:14px;min-height:20px;margin-top:10px"></p>
+  <button id="loginBtn" onclick="loginEntrar()" style="width:100%;background:#fff;color:#000;border:1px solid #fff;padding:15px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;margin-top:6px">Entrar</button>
+  <p style="margin-top:18px"><a href="index.html" style="font-size:13px">← ver o site</a>
+  <a href="#" id="loginEsqueci" onclick="loginRepor(event)" style="font-size:13px;float:right">esqueci a palavra-passe</a></p>
+ </div>
+</div>
+<script>
+(function(){
+ const HK='folio-admin-hash', SK='folio-admin-ok';
+ const gate=document.getElementById('loginGate');
+ window.adminSair=function(){sessionStorage.removeItem('folio-admin-ok');location.reload();};
+ if(sessionStorage.getItem(SK)==='1'){gate.remove();return}
+ const novo=!localStorage.getItem(HK);
+ if(novo){document.getElementById('loginTitulo').textContent='Criar palavra-passe';
+  document.getElementById('loginNota').textContent='Primeiro acesso: crie a palavra-passe do admin. Guarde-a bem — é pedida sempre que entrar.';
+  document.getElementById('loginConfWrap').style.display='block';
+  document.getElementById('loginBtn').textContent='Criar e entrar';
+  document.getElementById('loginEsqueci').style.display='none';}
+ else document.getElementById('loginNota').textContent='Escreva a palavra-passe do admin para entrar.';
+ async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+   return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){
+   let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return 'h'+h}}
+ window.loginEntrar=async function(){
+  const p=document.getElementById('loginPass').value, erro=document.getElementById('loginErro');
+  if(p.length<4){erro.textContent='Use pelo menos 4 caracteres.';return}
+  if(novo){if(p!==document.getElementById('loginConf').value){erro.textContent='As duas palavras-passe não são iguais.';return}
+   localStorage.setItem(HK,await hash(p));}
+  else if(await hash(p)!==localStorage.getItem(HK)){erro.textContent='Palavra-passe errada. Tente outra vez.';return}
+  sessionStorage.setItem(SK,'1');gate.remove();};
+ window.loginRepor=function(e){e.preventDefault();
+  if(!confirm('Repor o acesso apaga a palavra-passe E os dados guardados neste aparelho (edições, encomendas/reservas e chat). Continuar?'))return;
+  localStorage.removeItem(FOLIO_KEY); localStorage.removeItem(HK);sessionStorage.removeItem(SK);location.reload();};
+})();
+</script>
+</body></html>
