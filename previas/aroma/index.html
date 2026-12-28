@@ -172,6 +172,43 @@ footer h5{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;opacity:
 .cardImg img{aspect-ratio:4/5;object-position:center 62%}
 .voice{border:1px solid var(--line)}
 #menu img{object-position:center 40%}
+/* ===== Fundo degradê único — branco quente → café/caramelo (minimalista) =====
+   Uma só tela contínua atrás de tudo: as secções não têm fundo próprio,
+   dissolvem-se umas nas outras do creme da manhã ao café do fim do dia. */
+body{background:
+  radial-gradient(115% 14% at 90% 20%,rgba(255,255,255,.55),transparent 62%),
+  radial-gradient(100% 12% at 4% 40%,rgba(232,196,150,.38),transparent 64%),
+  radial-gradient(110% 13% at 94% 60%,rgba(255,243,222,.34),transparent 62%),
+  radial-gradient(105% 13% at 8% 79%,rgba(222,170,108,.30),transparent 64%),
+  radial-gradient(130% 16% at 50% 101%,rgba(196,132,66,.34),transparent 66%),
+  linear-gradient(180deg,#fffaf1 0%,#fdf3e3 15%,#f7e8d2 29%,#efd8b7 43%,#e2bf93 56%,#d0a26a 68%,#ad7c47 80%,#6f4525 91%,#2e1c10 100%)}
+/* hero e faixa dissolvem para o café, e o café dissolve para o creme no manifesto */
+.heroShade{background:linear-gradient(180deg,rgba(10,14,12,.34),transparent 30%,transparent 46%,rgba(36,21,9,.94) 96%)}
+.ticker{background:linear-gradient(90deg,#241509,#5a3a1e 45%,#8a5a2b 72%,#241509);color:#f7ead6}
+.manifesto{max-width:none;padding-top:118px;background:linear-gradient(180deg,#3a2413 0,#8a5a2b 52px,#d9b98c 108px,rgba(247,232,210,0) 196px)}
+/* fotografia integrada: sombra quente e suave sobre o degradê */
+.secMedia{box-shadow:0 26px 52px rgba(96,58,24,.20)}
+.cardImg{box-shadow:0 18px 38px rgba(96,58,24,.18)}
+.galTrack img{box-shadow:0 18px 38px rgba(80,46,18,.22)}
+/* cards como vidro de creme sobre o caramelo */
+.card{background:linear-gradient(165deg,rgba(255,252,246,.90),rgba(250,238,220,.74));border:1px solid rgba(255,255,255,.65);border-radius:14px;padding:10px 10px 14px;box-shadow:0 20px 44px rgba(96,58,24,.16),inset 0 1px 0 rgba(255,255,255,.8)}
+.voice{background:linear-gradient(165deg,rgba(255,252,246,.92),rgba(248,233,212,.80));border:1px solid rgba(255,255,255,.65);box-shadow:0 20px 44px rgba(80,46,18,.20)}
+.chip{background:rgba(255,250,240,.74);border:1px solid rgba(122,79,43,.20)}
+.chip.on{background:linear-gradient(120deg,#3a2415,#6f4525);color:#faf3e6;border-color:transparent}
+/* leitura afinada à medida que o fundo aquece */
+.catalog,.gallery,.voices{--mut:#5c4936;--acc:#8a3d12}
+.voices{--acc:#6e2f0b}
+.stats{border-top-color:rgba(122,79,43,.28)}
+/* reserva: cartão de creme a flutuar sobre o café; rodapé continua o degradê */
+.bookCard{background:linear-gradient(165deg,#fffdf8,#f7ead6);border:1px solid rgba(255,255,255,.7);box-shadow:0 34px 70px rgba(24,13,5,.42),inset 0 1px 0 #fff}
+.bookCard input,.bookCard select,.bookCard textarea{background:rgba(255,255,255,.78)}
+.bookSummary span{background:rgba(239,216,183,.75)}
+footer{background:radial-gradient(115% 95% at 50% 110%,rgba(214,154,86,.26),transparent 68%)}
+/* topo e painéis na mesma matéria quente */
+body.scrolled #topbar{background:linear-gradient(180deg,rgba(255,250,241,.95),rgba(250,238,220,.89));box-shadow:0 1px 0 rgba(122,79,43,.14)}
+.sheet,.drawerSheet{background:linear-gradient(180deg,#fffaf1,#f3e3cb)}
+#menu{background:linear-gradient(180deg,#2e1c10,#59371c)}
+.chatHead{background:linear-gradient(120deg,#2e1c10,#6f4525)}
 </style><script>
 window.__A=window.__A||{};
 (function(){
