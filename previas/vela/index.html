@@ -5,7 +5,7 @@
 <title>VELA</title>
 <meta name="description" content="VELA — loja em Moçambique.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="__A0__">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -342,6 +342,19 @@ footer{background:radial-gradient(90% 360px at 92% 230px,rgba(233,61,130,.28),tr
  .foot-brand.writing.in::after{display:none}
  .reveal{transition:none}
 }
+
+/* ===== VELA 2026-12-28m: precos pequenos em serifada sofisticada (Fraunces,
+   diferente da Archivo do resto) e descricao desenhada nos cards/modal.
+   Resto intocado: animacao, loja preto absoluto sem rosa, imagens sem zoom. */
+#loja .card-info h3{margin-bottom:5px}
+#loja .card-desc{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:340;font-size:13px;line-height:1.5;letter-spacing:.01em;color:rgba(255,255,255,.58);margin:0 0 11px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:58.5px}
+#loja .price{font-family:"Fraunces",Georgia,serif;font-size:13.5px;font-weight:400;letter-spacing:.05em;color:rgba(255,255,255,.94);display:flex;align-items:baseline;gap:6px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14)}
+#loja .price .p-unit{font-size:8.5px;font-weight:500;letter-spacing:.26em;color:rgba(255,255,255,.48)}
+#loja .price s{font-size:11px;font-weight:340;letter-spacing:.03em;color:rgba(255,255,255,.42);margin-left:auto}
+.pm-price{font-family:"Fraunces",Georgia,serif;font-size:16.5px;font-weight:400;letter-spacing:.05em;color:#171014;display:flex;align-items:baseline;gap:7px}
+.pm-price .p-unit{font-size:9px;font-weight:500;letter-spacing:.26em;color:#9a8f86}
+.pm-price s{font-size:12.5px;font-weight:340;letter-spacing:.03em;color:#a89d94;margin-left:4px}
+.pm-desc{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:340;font-size:18px;line-height:1.62;letter-spacing:.01em;color:#4a423c;margin:17px 0 19px;padding:2px 0 2px 16px;border-left:1px solid #171014;max-width:34ch}
 </style>
 <script>
 window.__A=window.__A||{};
@@ -489,6 +502,7 @@ function $(q,r){return (r||document).querySelector(q);}
 function $$(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q));}
 function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function mt(n){return String(Math.round(Number(n||0))).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" MT";}
+function priceHTML(n,old){return '<span class="p-num">'+mt(n).replace(" MT","")+'</span><span class="p-unit">MT</span>'+(old?'<s>'+mt(old)+'</s>':"");}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function read(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 var cart=read(KEY+"_cart",[]),favs=read(KEY+"_favs",[]);
@@ -567,7 +581,8 @@ function cardHTML(p,i){var fav=favs.indexOf(p.id)>-1;
  var heart='<button class="fav'+(fav?" on":"")+'" data-fav="'+esc(p.id)+'" aria-label="Guardar nos favoritos">'+window.HEART+'</button>';
  if(CARD==="vela")return '<article class="card"><div class="card-media" data-open="'+esc(p.id)+'"><img loading="lazy" src="'+esc(p.img)+'" alt="'+esc(p.name)+'">'+badge+heart+'<span class="card-idx">'+("0"+(i+1)).slice(-2)+'</span></div>'
   +'<div class="card-info"><span class="card-cat">'+esc(catName(p.cat))+'</span><h3 data-open="'+esc(p.id)+'">'+esc(p.name)+'</h3>'
-  +'<p class="price">'+mt(p.price)+' '+old+'</p></div></article>';
+  +(p.desc?'<p class="card-desc">'+esc(p.desc)+'</p>':"")
+  +'<p class="price">'+priceHTML(p.price,p.oldPrice)+'</p></div></article>';
  return '<article class="card"><div class="card-frame"><div class="card-media" data-open="'+esc(p.id)+'"><img loading="lazy" src="'+esc(p.img)+'" alt="'+esc(p.name)+'">'+heart+'</div></div>'
   +'<div class="card-info">'+badge+'<span class="card-cat">'+esc(catName(p.cat))+'</span><h3 data-open="'+esc(p.id)+'">'+esc(p.name)+'</h3>'
   +'<p class="price">'+mt(p.price)+' '+old+'</p><button class="card-link" data-open="'+esc(p.id)+'">Ver modelo</button></div></article>';}
@@ -591,7 +606,7 @@ function openProduct(id){cur=D.products.filter(function(p){return p.id===id;})[0
  $("#pmImg").src=cur.img;$("#pmImg").alt=cur.name;
  setText("pmCat",catName(cur.cat));setText("pmName",cur.name);setText("pmDesc",cur.desc);
  setText("pmColors",cur.colors||"");setText("pmQty","1");
- $("#pmPrice").innerHTML=mt(cur.price)+(cur.oldPrice?' <s>'+mt(cur.oldPrice)+'</s>':"");
+ $("#pmPrice").innerHTML=priceHTML(cur.price,cur.oldPrice);
  var gal=[cur.img].concat(cur.gallery||[]);
  $("#pmThumbs").innerHTML=gal.length>1?gal.map(function(g,i){return '<button class="thumb'+(i===0?" on":"")+'" data-g="'+esc(g)+'"><img src="'+esc(g)+'" alt=""></button>';}).join(""):"";
  $$("#pmThumbs .thumb").forEach(function(t){t.addEventListener("click",function(){

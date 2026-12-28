@@ -75,7 +75,7 @@ window.SITE_DEFAULT={
       "oldPrice": 8200,
       "badge": "Últimas peças",
       "colors": "Preto",
-      "desc": "Couro macio, corte curto e presença máxima. Veste por cima de tudo.",
+      "desc": "Couro macio e corte curto — presença serena sobre qualquer look.",
       "img": "__A6__",
       "gallery": [
         "__A7__"
@@ -96,7 +96,7 @@ window.SITE_DEFAULT={
       "oldPrice": 0,
       "badge": "Novo",
       "colors": "Branco e preto",
-      "desc": "Camisola gráfica e calça larga a combinar. O uniforme da nova rua.",
+      "desc": "Gráfico e calça larga em harmonia. O uniforme da nova rua.",
       "img": "__A8__",
       "gallery": [],
       "sizes": [
@@ -115,7 +115,7 @@ window.SITE_DEFAULT={
       "oldPrice": 3900,
       "badge": "",
       "colors": "Preto",
-      "desc": "Capuz fundo, algodão pesado e bolso canguru. O teu abrigo diário.",
+      "desc": "Capuz fundo e algodão pesado. Um abrigo para todos os dias.",
       "img": "__A9__",
       "gallery": [],
       "sizes": [
@@ -134,7 +134,7 @@ window.SITE_DEFAULT={
       "oldPrice": 0,
       "badge": "",
       "colors": "Preto",
-      "desc": "Estampa grande, corte relaxado. Feita para ser vista.",
+      "desc": "Estampa marcante, corte relaxado. Feita para ser vista.",
       "img": "__A10__",
       "gallery": [],
       "sizes": [
@@ -153,7 +153,7 @@ window.SITE_DEFAULT={
       "oldPrice": 0,
       "badge": "Novo",
       "colors": "Castanho",
-      "desc": "Couro leve com movimento, do dia para a noite sem trocar de roupa.",
+      "desc": "Couro leve com movimento, do dia à noite sem esforço.",
       "img": "__A11__",
       "gallery": [],
       "sizes": [
@@ -172,7 +172,7 @@ window.SITE_DEFAULT={
       "oldPrice": 0,
       "badge": "",
       "colors": "Branco e verde",
-      "desc": "T-shirt branca essencial com calção camuflado largo.",
+      "desc": "Branco essencial e camuflado largo, em equilíbrio perfeito.",
       "img": "__A12__",
       "gallery": [],
       "sizes": [
@@ -191,7 +191,7 @@ window.SITE_DEFAULT={
       "oldPrice": 7300,
       "badge": "",
       "colors": "Ganga azul",
-      "desc": "Casaco e calça de ganga escura, costuras marcadas.",
+      "desc": "Ganga escura de costuras marcadas, em conjunto completo.",
       "img": "__A13__",
       "gallery": [],
       "sizes": [
@@ -210,7 +210,7 @@ window.SITE_DEFAULT={
       "oldPrice": 0,
       "badge": "",
       "colors": "Mostarda",
-      "desc": "Camisola estampada e calça amarela larga. Energia pura.",
+      "desc": "Estampa e amarelo largo — energia vestida com leveza.",
       "img": "__A14__",
       "gallery": [],
       "sizes": [
@@ -229,7 +229,7 @@ window.SITE_DEFAULT={
       "oldPrice": 0,
       "badge": "",
       "colors": "Castanho",
-      "desc": "Malha quente de gola alta, para noites frescas.",
+      "desc": "Malha quente de gola alta, para noites que pedem calma.",
       "img": "__A15__",
       "gallery": [],
       "sizes": [
@@ -248,7 +248,7 @@ window.SITE_DEFAULT={
       "oldPrice": 0,
       "badge": "Destaque",
       "colors": "Rosa forte",
-      "desc": "Comprido, dramático e impossível de ignorar. A peça da estação.",
+      "desc": "Comprido e dramático, impossível de ignorar. A peça da estação.",
       "img": "__A16__",
       "gallery": [],
       "sizes": [
@@ -267,7 +267,7 @@ window.SITE_DEFAULT={
       "oldPrice": 6400,
       "badge": "",
       "colors": "Preto e branco",
-      "desc": "Espírito colegial com atitude de rua. Combina com calção de ganga.",
+      "desc": "Espírito colegial com atitude de rua, sem perder a elegância.",
       "img": "__A17__",
       "gallery": [],
       "sizes": [
@@ -286,7 +286,7 @@ window.SITE_DEFAULT={
       "oldPrice": 0,
       "badge": "Novo",
       "colors": "Vermelho e mostarda",
-      "desc": "Camisola vermelha de gola alta com calça mostarda larga.",
+      "desc": "Gola alta vermelha e mostarda larga — cor em estado puro.",
       "img": "__A18__",
       "gallery": [],
       "sizes": [
@@ -305,7 +305,7 @@ window.SITE_DEFAULT={
       "oldPrice": 0,
       "badge": "",
       "colors": "Amarelo e laranja",
-      "desc": "Cintura alta e perna larga que anda contigo.",
+      "desc": "Cintura alta e perna larga que acompanha o teu passo.",
       "img": "__A19__",
       "gallery": [],
       "sizes": [
@@ -324,7 +324,7 @@ window.SITE_DEFAULT={
       "oldPrice": 3600,
       "badge": "",
       "colors": "Mostarda e estampa",
-      "desc": "Tecido fluido com kimono estampado e cinto de laço. Elegância sem esforço.",
+      "desc": "Fluido e estampado, com cinto de laço. Elegância sem esforço.",
       "img": "__A20__",
       "gallery": [],
       "sizes": [
@@ -343,7 +343,7 @@ window.SITE_DEFAULT={
       "oldPrice": 0,
       "badge": "",
       "colors": "Leopardo",
-      "desc": "Estampa felina, comprimento midi e muita atitude.",
+      "desc": "Estampa felina em comprimento midi, atitude em cada passo.",
       "img": "__A21__",
       "gallery": [],
       "sizes": [
@@ -362,7 +362,7 @@ window.SITE_DEFAULT={
       "oldPrice": 0,
       "badge": "",
       "colors": "Amarelo",
-      "desc": "Manga ampla e cor que levanta qualquer dia.",
+      "desc": "Manga ampla e um amarelo que levanta qualquer dia.",
       "img": "__A22__",
       "gallery": [],
       "sizes": [
@@ -381,7 +381,7 @@ window.SITE_DEFAULT={
       "oldPrice": 0,
       "badge": "",
       "colors": "Preto",
-      "desc": "Corte direito, tecido com estrutura. Minimalista e forte.",
+      "desc": "Corte direito e estrutura limpa. Minimalista, forte, intemporal.",
       "img": "__A23__",
       "gallery": [],
       "sizes": [
