@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin</title><style>:root{--grad:linear-gradient(135deg,#171310,#8f6d2f)}*{margin:0;padding:0;box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#f4f5f4;color:#17211b}
+header{background:var(--grad);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+header b{letter-spacing:.3em;font-size:20px}header small{display:block;letter-spacing:.2em;font-size:10px;opacity:.75;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--grad);color:#fff;border:0;padding:13px 24px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:#17211b;border:1.5px solid #cfd8d1}.btn.small{padding:9px 16px;font-size:13.5px}.btn.danger{background:#b3402e}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1.5px solid #cfd8d1;background:#fff;padding:10px 18px;border-radius:99px;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--grad);color:#fff;border-color:transparent}
+main{max-width:900px;margin:0 auto;padding:4px 16px 90px}.panel{display:none;background:#fff;border-radius:16px;padding:22px}
+.panel h2{margin:22px 0 14px;font-size:21px}.panel h2:first-child{margin-top:0}.panel h3{margin-bottom:12px}
+.grid{display:grid;gap:14px}.fld{display:grid;gap:6px;font-weight:600;font-size:13.5px}
+.fld input,.fld select,.fld textarea{padding:12px;border:1.5px solid #d8dfd9;border-radius:9px;font-size:16px;font-family:inherit;width:100%;background:#fff}
+.fld small{color:#77847b;font-weight:400;word-break:break-all}
+.fileRow{display:flex;gap:12px;align-items:center}.fileRow img{width:74px;height:56px;object-fit:cover;border-radius:8px}
+.rowCard{border:1px solid #e2e8e3;border-radius:13px;padding:18px;margin-bottom:16px}.rowCard .btn{margin-top:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+#login{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--grad)}
+#login form{background:#fff;border-radius:18px;padding:32px 26px;width:min(380px,100%);display:grid;gap:14px;text-align:center}
+#login h1{letter-spacing:.3em}#login input{padding:14px;border:1.5px solid #d8dfd9;border-radius:10px;font-size:16px;text-align:center}
+#loginErr{color:#b3402e;min-height:18px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#17211b;color:#fff;padding:13px 22px;border-radius:99px;transition:.35s;z-index:99;max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.chatAdmin{display:flex;flex-direction:column;gap:9px;margin-bottom:16px;max-height:420px;overflow-y:auto}
+.msg{max-width:82%;padding:10px 14px;border-radius:16px;line-height:1.45}.msg.user{align-self:flex-start;background:#eef1ee}.msg.admin{align-self:flex-end;background:#d9f2e4}
+.chatForm{display:flex;gap:8px}.chatForm input{flex:1;padding:13px 16px;border:1.5px solid #d8dfd9;border-radius:99px;font-size:15px;min-width:0}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}</style><script>
+window.__A=window.__A||{};
+(function(){
+function fix(el){
+  ['src','poster','data-src'].forEach(function(at){
+    var v=el.getAttribute&&el.getAttribute(at);
+    if(v){var m=v.match(/__A(\d+)__/);if(m&&window.__A[m[1]]){el.setAttribute(at,window.__A[m[1]]);if(el.tagName==='VIDEO')el.load&&el.load();}}
+  });
+  var st=el.getAttribute&&el.getAttribute('style');
+  if(st&&st.indexOf('__A')>-1){var m2=st.match(/__A(\d+)__/);if(m2&&window.__A[m2[1]])el.setAttribute('style',st.split('__A'+m2[1]+'__').join(window.__A[m2[1]]));}
+}
+window.__fixA=function(){document.querySelectorAll('img,video,source,[style]').forEach(fix);};
+new MutationObserver(function(){window.__fixA();}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','poster','style']});
+document.addEventListener('DOMContentLoaded',window.__fixA);
+setInterval(window.__fixA,800);
+})();
+</script>
+<script src="a1.js" defer></script>
+<script src="a2.js" defer></script>
+<script src="a3.js" defer></script>
+<script src="a4.js" defer></script>
+<script src="a5.js" defer></script>
+</head><body>
+<div id="login"><form id="loginForm"><h1 id="admBrand"></h1><p>Área do administrador</p><input id="pass" type="password" placeholder="Senha" autocomplete="current-password"><div id="loginErr"></div><button class="btn">Entrar</button></form></div>
+<div id="app" style="display:none"><header><div><b>ADMIN</b><small>Painel de gestão</small></div><button class="btn ghost small" id="logout">Sair</button></header>
+<nav class="tabs"><button data-tab="geral" class="on">Geral</button><button data-tab="categorias" class="">Categorias</button><button data-tab="itens" class="">Serviços/Pacotes</button><button data-tab="galeria" class="">Galeria</button><button data-tab="equipa" class="">Equipa</button><button data-tab="extra" class="">Cursos/Vagas</button><button data-tab="faq" class="">FAQ</button><button data-tab="pedidos" class="">Pedidos</button><button data-tab="chat" class="">Chat</button></nav>
+<main><section class="panel" id="panel-geral" style="display:block"></section><section class="panel" id="panel-categorias" style="display:none"></section><section class="panel" id="panel-itens" style="display:none"></section><section class="panel" id="panel-galeria" style="display:none"></section><section class="panel" id="panel-equipa" style="display:none"></section><section class="panel" id="panel-extra" style="display:none"></section><section class="panel" id="panel-faq" style="display:none"></section><section class="panel" id="panel-pedidos" style="display:none"></section><section class="panel" id="panel-chat" style="display:none"></section></main></div>
+<div id="toast"></div><script src="data.js"></script><script>const KEY=window.SITE_DEFAULT.key;
+let D; try{D=JSON.parse(localStorage.getItem(KEY+'_data'))||structuredClone(window.SITE_DEFAULT)}catch(e){D=structuredClone(window.SITE_DEFAULT)}
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.title=D.brand.name+' — Admin'; $('#admBrand').textContent=D.brand.name;
+function save(){localStorage.setItem(KEY+'_data',JSON.stringify(D));toast('Guardado. O site já reflete as alterações.')}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
+// login
+if(sessionStorage.getItem(KEY+'_adm')==='1')enter();
+$('#loginForm').onsubmit=e=>{e.preventDefault();if($('#pass').value===(D.adminPass||'admin123')){sessionStorage.setItem(KEY+'_adm','1');enter()}else $('#loginErr').textContent='Senha incorreta.'};
+function enter(){$('#login').style.display='none';$('#app').style.display='block';renderAll()}
+$('#logout').onclick=()=>{sessionStorage.removeItem(KEY+'_adm');location.reload()};
+// tabs
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$$('.panel').forEach(p=>p.style.display='none');$('#panel-'+b.dataset.tab).style.display='block';if(b.dataset.tab==='pedidos')renderOrders();if(b.dataset.tab==='chat')renderChat()});
+function field(label,val,path,type='text'){return `<label class="fld"><span>${label}</span><input type="${type}" value="${esc(val)}" data-path="${path}"></label>`}
+function area(label,val,path){return `<label class="fld"><span>${label}</span><textarea rows="3" data-path="${path}">${esc(val)}</textarea></label>`}
+function fileField(label,val,path){return `<label class="fld"><span>${label} (ficheiro)</span><div class="fileRow">${val?`<img src="${val}">`:''}<input type="file" accept="image/*,video/mp4" data-file="${path}"></div><small>${esc(val||'sem ficheiro')}</small></label>`}
+function bind(scope){
+ scope.querySelectorAll('[data-path]').forEach(inp=>inp.onchange=()=>{const p=inp.dataset.path.split('.');let o=D;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p.at(-1)]=inp.type==='number'?Number(inp.value):inp.value;save()});
+ scope.querySelectorAll('[data-file]').forEach(inp=>inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const p=inp.dataset.file.split('.');let o=D;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p.at(-1)]=r.result;save();renderAll()};r.readAsDataURL(f)});
+}
+function renderAll(){
+ // geral
+ $('#panel-geral').innerHTML=`<h2>Marca e contactos</h2><div class="grid">
+ ${field('Nome da marca',D.brand.name,'brand.name')}${field('Texto do logo',D.brand.logoText,'brand.logoText')}
+ ${fileField('Imagem do logo',D.brand.logoImg,'brand.logoImg')}${field('Frase da marca',D.brand.tagline,'brand.tagline')}
+ ${field('WhatsApp',D.brand.whatsapp,'brand.whatsapp')}${field('Telefone',D.brand.phone,'brand.phone')}
+ ${field('Email',D.brand.email,'brand.email')}${field('Morada',D.brand.address,'brand.address')}
+ ${field('Horários',D.brand.hours,'brand.hours')}${field('Taxa %',D.brand.taxa,'brand.taxa','number')}
+ ${field('Senha do admin',D.adminPass,'adminPass')}</div>
+ <h2>Hero</h2><div class="grid">
+ ${field('Texto pequeno',D.hero.kicker,'hero.kicker')}${field('Título',D.hero.title,'hero.title')}
+ ${field('Subtítulo',D.hero.sub,'hero.sub')}${field('Texto do botão',D.hero.cta,'hero.cta')}
+ ${field('Link do botão',D.hero.ctaLink,'hero.ctaLink')}
+ ${fileField('Imagem do hero',D.hero.img,'hero.img')}${fileField('Vídeo do hero',D.hero.video,'hero.video')}
+ ${fileField('Poster do vídeo',D.hero.poster,'hero.poster')}</div>
+ <h2>Secções e textos</h2><div class="grid">
+ ${field('Intro — texto pequeno',D.intro.kicker,'intro.kicker')}${field('Intro — título',D.intro.title,'intro.title')}
+ ${area('Intro — texto',D.intro.text,'intro.text')}
+ ${fileField('Intro — imagem 1',D.intro.img,'intro.img')}${fileField('Intro — imagem 2',D.intro.img2,'intro.img2')}
+ ${field('Serviços — título',D.catsTitle.title,'catsTitle.title')}${field('Galeria — título',D.galleryTitle.title,'galleryTitle.title')}
+ ${field('Equipa — título',D.teamTitle.title,'teamTitle.title')}${field('Extra — título',D.extraTitle.title,'extraTitle.title')}
+ ${field('FAQ — título',D.faqTitle.title,'faqTitle.title')}${field('Formulário — título',D.formTitle.title,'formTitle.title')}
+ ${area('Citação',D.quote.text,'quote.text')}${field('Autor da citação',D.quote.author,'quote.author')}
+ ${area('Texto do rodapé',D.footerText,'footerText')}</div>
+ <h2>Números</h2>${D.stats.map((s,i)=>`<div class="rowCard"><div class="grid">${field('Número',s.n,'stats.'+i+'.n')}${field('Legenda',s.l,'stats.'+i+'.l')}</div></div>`).join('')}
+ <div class="actions"><button class="btn" onclick="exportData()">Exportar data.js</button><button class="btn danger" onclick="resetData()">Repor original</button><a class="btn ghost" href="index.html" target="_blank">Ver site</a></div>`;
+ bind($('#panel-geral'));
+ renderCats();renderItems();renderGallery();renderTeam();renderExtra();renderFaq();renderOrders();renderChat();
+}
+window.exportData=()=>{const blob=new Blob(['window.SITE_DEFAULT = '+JSON.stringify(D,null,1)+';'],{type:'text/javascript'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='data.js';a.click()};
+window.resetData=()=>{if(confirm('Repor todos os conteúdos originais?')){localStorage.removeItem(KEY+'_data');location.reload()}};
+// categorias
+function renderCats(){
+ const el=$('#panel-categorias');
+ el.innerHTML=`<h2>Categorias</h2>`+D.categories.map((c,i)=>`<div class="rowCard"><div class="grid">${field('Nome',c.name,'categories.'+i+'.name')}${field('Código (id)',c.id,'categories.'+i+'.id')}</div><button class="btn small danger" data-delcat="${i}">Apagar categoria</button></div>`).join('')
+ +`<div class="rowCard"><h3>Nova categoria</h3><div class="grid"><label class="fld"><span>Nome</span><input id="newCatName" placeholder="Ex.: Festas privadas"></label></div><button class="btn" id="addCat">Adicionar categoria</button></div>`;
+ bind(el);
+ el.querySelectorAll('[data-delcat]').forEach(b=>b.onclick=()=>{const c=D.categories[b.dataset.delcat];if(D.items.some(i=>i.cat===c.id)){alert('Esta categoria tem itens. Mude os itens de categoria primeiro.');return}D.categories.splice(b.dataset.delcat,1);save();renderAll()});
+ $('#addCat').onclick=()=>{const n=$('#newCatName').value.trim();if(!n)return alert('Escreva o nome da categoria.');const id=n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-');D.categories.push({id,name:n});save();renderAll();toast('Categoria "'+n+'" adicionada.')};
+}
+// itens
+function catOptions(sel){return D.categories.map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>${esc(c.name)}</option>`).join('')}
+function renderItems(){
+ const el=$('#panel-itens');
+ el.innerHTML=`<h2>Serviços / pacotes</h2>`+D.items.map((it,i)=>`<div class="rowCard"><h3>${esc(it.name)}</h3><div class="grid">
+ ${field('Nome',it.name,'items.'+i+'.name')}
+ <label class="fld"><span>Categoria</span><select data-path="items.${i}.cat">${catOptions(it.cat)}</select></label>
+ ${field('Preço (MT)',it.price,'items.'+i+'.price','number')}${field('Unidade',it.unit,'items.'+i+'.unit')}
+ ${field('Etiqueta',it.tag,'items.'+i+'.tag')}${area('Descrição',it.desc,'items.'+i+'.desc')}
+ <label class="fld"><span>Inclui (uma linha cada)</span><textarea rows="4" data-feat="${i}">${esc((it.features||[]).join('\n'))}</textarea></label>
+ ${fileField('Imagem',it.img,'items.'+i+'.img')}</div>
+ <button class="btn small danger" data-delitem="${i}">Apagar</button></div>`).join('')
+ +`<button class="btn" id="addItem">+ Novo serviço/pacote</button>`;
+ bind(el);
+ el.querySelectorAll('[data-feat]').forEach(t=>t.onchange=()=>{D.items[t.dataset.feat].features=t.value.split('\n').filter(Boolean);save()});
+ el.querySelectorAll('[data-delitem]').forEach(b=>b.onclick=()=>{D.items.splice(b.dataset.delitem,1);save();renderAll()});
+ $('#addItem').onclick=()=>{D.items.push({id:'i'+Date.now(),cat:D.categories[0]?.id||'',name:'Novo item',price:0,unit:'desde',tag:'',desc:'',img:'',features:[]});save();renderAll()};
+}
+function renderGallery(){
+ const el=$('#panel-galeria');
+ el.innerHTML=`<h2>Galeria</h2>`+D.gallery.map((g,i)=>`<div class="rowCard"><div class="grid">${field('Legenda',g.cap,'gallery.'+i+'.cap')}${fileField('Imagem',g.img,'gallery.'+i+'.img')}</div><button class="btn small danger" data-delgal="${i}">Apagar</button></div>`).join('')
+ +`<button class="btn" id="addGal">+ Nova imagem</button>`;
+ bind(el);
+ el.querySelectorAll('[data-delgal]').forEach(b=>b.onclick=()=>{D.gallery.splice(b.dataset.delgal,1);save();renderAll()});
+ $('#addGal').onclick=()=>{D.gallery.push({img:'',cap:'Nova imagem'});save();renderAll()};
+}
+function renderTeam(){
+ const el=$('#panel-equipa');
+ el.innerHTML=`<h2>Equipa / perfis</h2>`+D.team.map((t,i)=>`<div class="rowCard"><h3>${esc(t.name)}</h3><div class="grid">
+ ${field('Nome',t.name,'team.'+i+'.name')}${field('Função',t.role,'team.'+i+'.role')}
+ ${area('Descrição',t.desc,'team.'+i+'.desc')}${field('Especialidades',t.skills,'team.'+i+'.skills')}
+ ${fileField('Foto',t.img,'team.'+i+'.img')}</div><button class="btn small danger" data-delteam="${i}">Apagar</button></div>`).join('')
+ +`<button class="btn" id="addTeam">+ Nova pessoa</button>`;
+ bind(el);
+ el.querySelectorAll('[data-delteam]').forEach(b=>b.onclick=()=>{D.team.splice(b.dataset.delteam,1);save();renderAll()});
+ $('#addTeam').onclick=()=>{D.team.push({name:'Nova pessoa',role:'',desc:'',skills:'',img:''});save();renderAll()};
+}
+function renderExtra(){
+ const el=$('#panel-extra');
+ el.innerHTML=`<h2>Cursos / vagas / processo</h2>`+D.extra.map((x,i)=>`<div class="rowCard"><h3>${esc(x.name)}</h3><div class="grid">
+ ${field('Nome',x.name,'extra.'+i+'.name')}${field('Detalhe',x.meta,'extra.'+i+'.meta')}
+ ${field('Preço (MT, 0 = sem preço)',x.price,'extra.'+i+'.price','number')}${area('Descrição',x.desc,'extra.'+i+'.desc')}
+ ${fileField('Imagem',x.img,'extra.'+i+'.img')}</div><button class="btn small danger" data-delextra="${i}">Apagar</button></div>`).join('')
+ +`<button class="btn" id="addExtra">+ Novo</button>`;
+ bind(el);
+ el.querySelectorAll('[data-delextra]').forEach(b=>b.onclick=()=>{D.extra.splice(b.dataset.delextra,1);save();renderAll()});
+ $('#addExtra').onclick=()=>{D.extra.push({id:'x'+Date.now(),name:'Novo',meta:'',price:0,desc:'',img:''});save();renderAll()};
+}
+function renderFaq(){
+ const el=$('#panel-faq');
+ el.innerHTML=`<h2>Perguntas frequentes</h2>`+D.faq.map((f,i)=>`<div class="rowCard"><div class="grid">${field('Pergunta',f.q,'faq.'+i+'.q')}${area('Resposta',f.a,'faq.'+i+'.a')}</div><button class="btn small danger" data-delfaq="${i}">Apagar</button></div>`).join('')
+ +`<button class="btn" id="addFaq">+ Nova pergunta</button>`;
+ bind(el);
+ el.querySelectorAll('[data-delfaq]').forEach(b=>b.onclick=()=>{D.faq.splice(b.dataset.delfaq,1);save();renderAll()});
+ $('#addFaq').onclick=()=>{D.faq.push({q:'Nova pergunta?',a:''});save();renderAll()};
+}
+function renderOrders(){
+ const arr=JSON.parse(localStorage.getItem(KEY+'_orders')||'[]');
+ $('#panel-pedidos').innerHTML=`<h2>Pedidos / clientes (${arr.length})</h2>`+(arr.length?arr.map((o,i)=>`<div class="rowCard"><h3>${esc(o.name)} — ${esc(o.item||'Pedido geral')}</h3><p>${esc(o.contact)} · ${esc(o.when||'')} · ${esc(o.people||'')}</p><p>${esc(o.msg||'')}</p><small>${new Date(o.date).toLocaleString('pt-PT')}</small><div class="grid"><label class="fld"><span>Estado</span><select data-ord="${i}">${['Novo','Contactado','Confirmado','Concluído','Cancelado'].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></label></div><button class="btn small danger" data-delord="${i}">Apagar</button></div>`).join(''):'<p>Ainda sem pedidos. Os pedidos do formulário do site aparecem aqui.</p>');
+ $$('[data-ord]').forEach(s=>s.onchange=()=>{arr[s.dataset.ord].status=s.value;localStorage.setItem(KEY+'_orders',JSON.stringify(arr));toast('Estado atualizado.')});
+ $$('[data-delord]').forEach(b=>b.onclick=()=>{arr.splice(b.dataset.delord,1);localStorage.setItem(KEY+'_orders',JSON.stringify(arr));renderOrders()});
+}
+function renderChat(){
+ const m=JSON.parse(localStorage.getItem(KEY+'_chat')||'[]');
+ $('#panel-chat').innerHTML=`<h2>Chat com clientes</h2><div class="chatAdmin">${m.length?m.map(x=>`<div class="msg ${x.from}">${esc(x.text)}</div>`).join(''):'<p>Sem mensagens ainda.</p>'}</div>
+ <form id="chatReply" class="chatForm"><input id="chatReplyInput" placeholder="Responder ao cliente…"><button class="btn">Enviar</button></form>`;
+ $('#chatReply').onsubmit=e=>{e.preventDefault();const t=$('#chatReplyInput').value.trim();if(!t)return;m.push({from:'admin',text:t,date:new Date().toISOString()});localStorage.setItem(KEY+'_chat',JSON.stringify(m));renderChat()};
+}
+</script></body></html>
