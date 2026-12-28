@@ -282,6 +282,34 @@ footer{background:radial-gradient(90% 360px at 92% 230px,rgba(233,61,130,.28),tr
 .ed-media .main{height:auto;aspect-ratio:2/3}
 .ed-media .small{height:auto;aspect-ratio:3/4}
 .look-item img{height:auto;aspect-ratio:3/4}
+
+/* ===== VELA ajustes 2026-12-28i: bastidores autoplay, catálogo branco, categorias rosé ===== */
+/* 1) Bastidores: vídeo sai sozinho, sem botão play */
+#videoBtn{display:none!important}
+/* 3) Categorias: rosé do manifesto (parte final) + índice criativo */
+#categorias{position:relative;overflow:hidden;background:radial-gradient(90% 320px at 8% 170px,rgba(255,255,255,.55),transparent 62%),linear-gradient(180deg,#f6b8d0 0,#ffe3ee 34%,#fff6f9 72%,#ffffff 100%)}
+#categorias::before{content:"";position:absolute;width:300px;height:300px;border:1.5px solid rgba(194,38,104,.20);border-radius:50%;right:-130px;top:84px;box-shadow:0 0 0 34px rgba(255,255,255,.14),0 0 0 35.5px rgba(194,38,104,.10);pointer-events:none}
+#categorias::after{content:"VELA";position:absolute;left:-8px;bottom:6px;font-size:92px;font-weight:900;letter-spacing:.08em;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(194,38,104,.16);pointer-events:none}
+#categorias .sec-head,#catIndex{position:relative;z-index:1}
+#catIndex{display:flex;flex-direction:column}
+.cat-row{display:grid;grid-template-columns:36px 1fr 58px 32px;grid-template-areas:"n name img arrow" "n count img arrow";column-gap:12px;row-gap:7px;align-items:center;min-height:100px;margin:0 22px 12px 0;padding:12px 14px;border:1px solid rgba(194,38,104,.16);border-radius:26px 26px 26px 6px;background:linear-gradient(120deg,rgba(255,255,255,.94),rgba(255,240,246,.68));box-shadow:0 16px 34px rgba(150,45,92,.14),inset 0 1px 0 #fff;transition:transform .25s ease,background .25s ease}
+.cat-row:nth-child(even){margin:0 0 12px 22px;border-radius:26px 26px 6px 26px;background:linear-gradient(240deg,rgba(255,255,255,.94),rgba(255,227,238,.72))}
+.cat-row:last-child{margin-bottom:0}
+.cat-row:active{background:#fff;transform:scale(.985)}
+.cat-n{grid-area:n;font-size:27px;font-weight:900;letter-spacing:0;color:transparent;-webkit-text-stroke:1.4px #c22668}
+.cat-name{grid-area:name;font-size:clamp(20px,5.8vw,24px);line-height:1.05}
+.cat-count{grid-area:count;justify-self:start;padding:5px 9px;border-radius:999px;background:#ffe3ee;color:#a12a5e;font-size:11px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.cat-row img{grid-area:img;width:58px;height:76px;border-radius:999px 999px 12px 12px;background:#fff;border:1px solid rgba(194,38,104,.14)}
+.cat-arrow{grid-area:arrow;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#c22668,#e93d82);color:#fff;font-size:16px;box-shadow:0 10px 20px rgba(194,38,104,.32)}
+/* 2) Catálogo/loja: branco puro, sem rosa nem bege no fundo */
+#loja{background:linear-gradient(180deg,#ffffff,#ffffff 55%,#ffffff)}
+#loja .sec-head p{color:#6f6a63}
+#loja .shop-tools input,#loja .shop-tools select{border-color:#e8e8e8;background:#ffffff;box-shadow:none}
+#loja .chip{background:#ffffff;border-color:#d9d9d9}
+#loja .chip.on{background:linear-gradient(135deg,#1c1116,#571f3a 60%,#a12a5e);border-color:transparent;color:#fff}
+#loja .card{background:#ffffff;box-shadow:0 18px 38px rgba(18,16,14,.08),inset 0 0 0 1px rgba(18,16,14,.06)}
+#loja .card-media{background:#ffffff}
+#loja .price s{color:#8a8580}
 </style>
 <script>
 window.__A=window.__A||{};
@@ -309,6 +337,12 @@ setInterval(window.__fixA,800);
 <script src="a7.js" defer></script>
 <script src="a8.js" defer></script>
 <script src="a9.js" defer></script>
+<script src="a10.js" defer></script>
+<script src="a11.js" defer></script>
+<script src="a12.js" defer></script>
+<script src="a13.js" defer></script>
+<script src="a14.js" defer></script>
+<script src="a15.js" defer></script>
 </head>
 <body>
 
@@ -341,7 +375,6 @@ setInterval(window.__fixA,800);
 </section>
 <section class="video-sec" id="atelier">
  <div id="craftVideo"></div>
- <button id="videoBtn" aria-label="Ver vídeo"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg></button>
  <div class="video-content"><span class="kicker" id="craftKicker" style="color:#ffb9d2"></span>
  <h2 id="craftTitle"></h2><p id="craftText"></p></div>
 </section>
@@ -482,10 +515,11 @@ setText("year",new Date().getFullYear());
 var waNum=(D.brand.whatsapp||"").replace(/\D/g,"");
 $$("[data-wa]").forEach(function(a){a.href="https://wa.me/"+waNum+"?text="+encodeURIComponent("Olá "+D.brand.name+"! Quero saber mais.");});
 var cv=$("#craftVideo");
-if(cv&&D.sections.craftVideo){cv.innerHTML='<video muted loop playsinline preload="none" poster="'+esc(D.sections.craftPoster||"")+'" src="'+esc(D.sections.craftVideo)+'"></video>';
- var vb=$("#videoBtn");if(vb)vb.addEventListener("click",function(){var v=$("video",cv);
-   if(v.paused){v.play();vb.classList.add("playing");vb.setAttribute("aria-label","Pausar vídeo");}
-   else{v.pause();vb.classList.remove("playing");vb.setAttribute("aria-label","Ver vídeo");}});}
+if(cv&&D.sections.craftVideo){cv.innerHTML='<video autoplay muted loop playsinline preload="auto" poster="'+esc(D.sections.craftPoster||"")+'" src="'+esc(D.sections.craftVideo)+'"></video>';
+ var bv=$("video",cv);bv.muted=true;
+ var tryPlay=function(){var pr=bv.play();if(pr&&pr.catch)pr.catch(function(){});};
+ bv.addEventListener("canplay",tryPlay);tryPlay();
+ if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)tryPlay();else bv.pause();});},{threshold:.2}).observe(bv);}}
 else if(cv){var vs=$("#videoSec");if(vs)vs.style.display="none";}
 var look=$("#lookTrack");
 if(look){var looks=(D.lookbook||[]).slice(0);
