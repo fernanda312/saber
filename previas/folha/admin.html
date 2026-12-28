@@ -84,6 +84,8 @@ setInterval(window.__fixA,800);
 <script src="a6.js" defer></script>
 <script src="a7.js" defer></script>
 <script src="a8.js" defer></script>
+<script src="a9.js" defer></script>
+<script src="a10.js" defer></script>
 </head>
 <body>
 <div id="login">
@@ -150,8 +152,8 @@ var COLS={
   blank:function(){return{id:"p"+Date.now(),name:"Novo nome",role:"",desc:"",img:""}}},
  articles:{label:D.texts.articlesLabel,fields:[["name","Título","text"],["role","Categoria · tempo","text"],["desc","Resumo","area"],["detail","Texto completo","area"],["img","Imagem","img"]],
   blank:function(){return{id:"r"+Date.now(),name:"Novo artigo",role:"",desc:"",detail:"",img:""}}},
- packs:{label:"Pacotes",fields:[["name","Nome","text"],["price","Preço (MT)","number"],["unit","Unidade","text"],["desc","Descrição","area"],["features","Inclui (um por linha)","features"]],
-  blank:function(){return{id:"k"+Date.now(),name:"Novo pacote",price:5000,unit:"desde",desc:"",features:[]}}}
+ packs:{label:"Pacotes",fields:[["name","Nome","text"],["price","Preço (MT)","number"],["unit","Unidade","text"],["desc","Descrição","area"],["features","Inclui (um por linha)","features"],["img","Imagem do pacote","img"]],
+  blank:function(){return{id:"k"+Date.now(),name:"Novo pacote",price:5000,unit:"desde",desc:"",features:[],img:""}}}
 };
 function colEditor(key){
  var cfg=COLS[key];
