@@ -155,7 +155,7 @@ function mediaField(label,path,isVideo){
     ?(val?'<video src="'+esc(val)+'" muted loop autoplay playsinline></video>':'<img alt="">')
     :(val?'<img src="'+esc(val)+'" alt="">':'<img alt="">');
   return '<div><label>'+label+'</label><div class="media-row">'+prev
-    +'<label class="file-btn" style="margin:0">📁 Escolher ficheiro<input type="file" accept="'+(isVideo?"video/*":"image/*")+'" data-media="'+path+'"></label>'
+    +'<label class="file-btn" style="margin:0">Escolher ficheiro<input type="file" accept="'+(isVideo?"video/*":"image/*")+'" data-media="'+path+'"></label>'
     +(val?'<button class="btn ghost small" data-clearmedia="'+path+'">Remover</button>':"")
     +"</div></div>";
 }
@@ -211,7 +211,7 @@ function build(){
   if(activeTab==="painel"){
     var orders=read(KEY+"_orders",[]),news=read(KEY+"_news",[]);
     var receita=orders.reduce(function(s,o){return s+(o.total||0);},0);
-    html='<div class="panel on"><h2>Olá! 👋</h2><p class="sub">Aqui controlas tudo da tua loja: textos, imagens, categorias, produtos, pedidos e chat. Depois de editar, carrega em <b>Guardar alterações</b> e as mudanças aparecem logo na loja.</p>'
+    html='<div class="panel on"><h2>Olá! </h2><p class="sub">Aqui controlas tudo da tua loja: textos, imagens, categorias, produtos, pedidos e chat. Depois de editar, carrega em <b>Guardar alterações</b> e as mudanças aparecem logo na loja.</p>'
       +'<div class="stats">'
       +'<div class="stat"><b>'+D.products.length+'</b><span>Produtos</span></div>'
       +'<div class="stat"><b>'+D.categories.length+'</b><span>Categorias</span></div>'
@@ -257,7 +257,7 @@ function build(){
       +(D.lookbook||[]).map(function(src,i){
           return '<div class="media-row" style="margin-bottom:10px"><img src="'+esc(src)+'" alt="">'
             +'<button class="btn danger small" data-dellook="'+i+'">Apagar</button></div>';}).join("")
-      +'</div><label class="file-btn">📁 Adicionar foto ao lookbook<input type="file" accept="image/*" id="addLook"></label>'
+      +'</div><label class="file-btn">Adicionar foto ao lookbook<input type="file" accept="image/*" id="addLook"></label>'
       +"</div>";
   }
   if(activeTab==="categorias"){
@@ -287,12 +287,12 @@ function build(){
           +'<div><label>Tamanhos (separa com vírgulas)</label><input data-pf="'+i+':sizes" value="'+esc((p.sizes||[]).join(", "))+'"></div></div>'
           +'<label>Descrição</label><textarea rows="2" data-pf="'+i+':desc">'+esc(p.desc||"")+"</textarea>"
           +'<label>Foto principal</label><div class="media-row"><img src="'+esc(p.img)+'" alt="">'
-          +'<label class="file-btn" style="margin:0">📁 Trocar foto<input type="file" accept="image/*" data-pimg="'+i+'"></label></div>'
+          +'<label class="file-btn" style="margin:0">Trocar foto<input type="file" accept="image/*" data-pimg="'+i+'"></label></div>'
           +'<label>Fotos extra (galeria)</label><div>'
           +(p.gallery||[]).map(function(g,gi){
               return '<span class="media-row" style="display:inline-flex;margin:0 8px 8px 0"><img src="'+esc(g)+'" alt="">'
                 +'<button class="btn danger small" data-delgal="'+i+":"+gi+'">✕</button></span>';}).join("")
-          +'<label class="file-btn">📁 Adicionar foto<input type="file" accept="image/*" data-addgal="'+i+'"></label></div>'
+          +'<label class="file-btn">Adicionar foto<input type="file" accept="image/*" data-addgal="'+i+'"></label></div>'
           +"</div>";}).join("")
       +"</div>";
   }
@@ -328,7 +328,7 @@ function build(){
   if(activeTab==="definicoes"){
     html='<div class="panel on"><h2>Definições</h2><p class="sub">Senha, cópia de segurança e reposição.</p>'
       +'<label>Nova senha do admin</label><input id="newPass" type="text" value="'+esc(D.adminPass)+'">'
-      +'<div class="row-acts"><button class="btn ghost" id="exportBtn">⬇ Exportar dados (data.js)</button>'
+      +'<div class="row-acts"><button class="btn ghost" id="exportBtn">Exportar dados (data.js)</button>'
       +'<button class="btn danger" id="resetBtn">Repor tudo de fábrica</button></div>'
       +'<p class="sub" style="margin-top:16px">As alterações ficam guardadas neste navegador. Para as tornar definitivas para todos os visitantes, exporta o data.js e substitui o ficheiro da loja.</p></div>';
   }

@@ -178,7 +178,6 @@ table.sizes th,table.sizes td{padding:11px;border-bottom:1px solid var(--line);t
 #mobileMenu nav a{font-size:34px;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;padding:6px 0}
 #mobileMenu .menu-foot{margin-top:auto;color:#aaa;font-size:13px;line-height:1.8}
 #menuClose{align-self:flex-end;font-size:22px}
-#chatFab{position:fixed;right:16px;bottom:16px;z-index:65;width:58px;height:58px;border-radius:50%;background:var(--ink);color:#fff;font-size:24px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 #chatBox{position:fixed;right:14px;bottom:86px;z-index:85;width:min(360px,calc(100vw - 28px));height:min(480px,70svh);background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden}
 #chatBox.open{display:flex}
 .chat-head{background:var(--ink);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:800}
@@ -208,6 +207,47 @@ table.sizes th,table.sizes td{padding:11px;border-bottom:1px solid var(--line);t
  .hero-content{left:5vw;right:5vw}
 }
 
+
+/* ícones SVG discretos + cards editoriais desfasados (identidade VELA) */
+.icon-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;transition:.2s}
+.icon-btn:hover{background:rgba(127,127,127,.14)}
+#menuBtn{display:grid;place-items:center;width:40px;height:40px}
+#chatBox{bottom:16px}
+.grid{gap:30px 14px}
+.card:nth-child(even){margin-top:26px}
+.card-media{border-radius:24px 7px 24px 7px;box-shadow:0 14px 30px rgba(10,10,10,.10)}
+.card:nth-child(even) .card-media{border-radius:7px 24px 7px 24px}
+.card-media img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.card:hover .card-media img{transform:scale(1.06) rotate(.4deg)}
+.badge{transform:rotate(-3deg);box-shadow:0 6px 16px rgba(255,61,138,.35)}
+.fav{color:var(--ink);backdrop-filter:blur(6px);transition:.2s}
+.fav.on{color:#fff;background:var(--pink)}
+.fav.on svg{fill:currentColor}
+.card-num{position:absolute;right:12px;bottom:6px;font-size:30px;font-weight:900;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.85);line-height:1}
+.card-info{padding:13px 4px 0}
+.price{white-space:nowrap;font-size:13px;display:inline-block;background:#f4f4f6;border-radius:999px;padding:4px 10px;margin-top:7px}
+.add-btn{border-radius:999px;padding:9px 15px;background:var(--ink);color:#fff}
+.add-btn:hover{background:var(--pink);border-color:var(--pink)}
+@media(prefers-reduced-motion:reduce){.card-media img,.reveal{transition:none}}
+
+
+/* fonte contida + hero inteiro sem zoom (padrao FOCINHO, identidade VELA) */
+.logo{font-size:25px}
+.hero{height:calc(100svh - 0px);min-height:540px}
+#heroMedia img,#heroMedia video{object-position:center 16%}
+.hero-content h1{font-size:clamp(52px,15vw,118px)}
+.hero-row p{font-size:14.5px}
+.sec-head h2{font-size:clamp(30px,8.4vw,54px)}
+.editorial h2,.craft h2{font-size:clamp(28px,7.6vw,48px)}
+.news h2{font-size:clamp(27px,7.2vw,44px)}
+.foot-logo{font-size:clamp(44px,13vw,88px)}
+section{padding:52px 18px}
+.card-media{aspect-ratio:3/3.85}
+.card-media img{object-position:center 14%}
+.look-item img{aspect-ratio:3/3.85;object-position:center 14%}
+.reveal{transform:translateY(18px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
 html,body{overflow-x:clip}
 
 </style>
@@ -236,19 +276,19 @@ setInterval(window.__fixA,800);
 </head>
 <body>
 <header id="header">
-  <button id="menuBtn" aria-label="Menu">☰</button>
+  <button id="menuBtn" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h12M3 17h18"/></svg></button>
   <nav class="nav">
     <a href="#loja">Loja</a><a href="#colecao">Coleção</a><a href="#atelier">Atelier</a><a href="#contactos">Contactos</a>
   </nav>
   <a class="logo" href="#"><img id="logoImg" alt="" style="display:none" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><span data-brand></span></a>
   <div class="head-actions">
-    <a class="icon-btn" data-wa target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
-    <button class="icon-btn" data-cart-open aria-label="Carrinho">👜<span class="cart-count">0</span></button>
+    <button class="icon-btn" id="chatHeadBtn" aria-label="Conversar"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg></button>
+    <button class="icon-btn" data-cart-open aria-label="Carrinho"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span class="cart-count">0</span></button>
   </div>
 </header>
 
 <div id="mobileMenu">
-  <button id="menuClose" aria-label="Fechar">✕</button>
+  <button id="menuClose" aria-label="Fechar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <nav>
     <a href="#loja">Loja</a><a href="#colecao">Coleção</a><a href="#atelier">Atelier</a><a href="#lookbook">Lookbook</a><a href="#contactos">Contactos</a>
   </nav>
@@ -273,7 +313,7 @@ setInterval(window.__fixA,800);
   <div class="tools">
     <div class="chips" id="chips"></div>
     <div class="tool-row">
-      <label class="search-box">⌕<input id="search" type="search" placeholder="Pesquisar peças…"></label>
+      <label class="search-box"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="search" type="search" placeholder="Pesquisar peças…"></label>
       <select id="sort" aria-label="Ordenar">
         <option value="destaque">Destaques</option>
         <option value="menor">Preço: menor</option>
@@ -345,7 +385,7 @@ setInterval(window.__fixA,800);
 <div id="scrim"></div>
 
 <aside id="cartDrawer" aria-label="Carrinho">
-  <div class="drawer-head"><h3>O teu carrinho</h3><button id="cartClose" class="icon-btn" aria-label="Fechar">✕</button></div>
+  <div class="drawer-head"><h3>O teu carrinho</h3><button id="cartClose" class="icon-btn" aria-label="Fechar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
   <div id="cartItems"></div>
   <div class="drawer-foot">
     <div class="tot-row"><span>Subtotal</span><span id="ctSub">0 MT</span></div>
@@ -358,7 +398,7 @@ setInterval(window.__fixA,800);
 
 <div class="modal" id="productModal">
   <div class="modal-card">
-    <button class="modal-x" data-close="#productModal" aria-label="Fechar">✕</button>
+    <button class="modal-x" data-close="#productModal" aria-label="Fechar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     <div class="pm-grid">
       <div class="pm-media"><img class="main" id="pmImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><div id="pmThumbs"></div></div>
       <div class="pm-info">
@@ -378,7 +418,7 @@ setInterval(window.__fixA,800);
 
 <div class="modal" id="sizeModal">
   <div class="modal-card form-card">
-    <button class="modal-x" data-close="#sizeModal" aria-label="Fechar">✕</button>
+    <button class="modal-x" data-close="#sizeModal" aria-label="Fechar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     <h3>Guia de tamanhos</h3>
     <table class="sizes">
       <tr><th>Tamanho</th><th>Peito (cm)</th><th>Cintura (cm)</th><th>Pé (cm)</th></tr>
@@ -394,7 +434,7 @@ setInterval(window.__fixA,800);
 
 <div class="modal" id="checkoutModal">
   <div class="modal-card form-card">
-    <button class="modal-x" data-close="#checkoutModal" aria-label="Fechar">✕</button>
+    <button class="modal-x" data-close="#checkoutModal" aria-label="Fechar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     <h3>Finalizar encomenda</h3>
     <form id="orderForm">
       <div class="field"><label>Nome completo</label><input id="ofName" required placeholder="O teu nome"></div>
@@ -422,11 +462,10 @@ setInterval(window.__fixA,800);
   </div>
 </div>
 
-<button id="chatFab" aria-label="Chat">💬</button>
 <div id="chatBox">
-  <div class="chat-head"><span data-brand></span><button id="chatClose" aria-label="Fechar chat">✕</button></div>
+  <div class="chat-head"><span data-brand></span><button id="chatClose" aria-label="Fechar chat"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
   <div id="chatMsgs"></div>
-  <form id="chatForm"><input id="chatInput" placeholder="Escreve a tua mensagem…" autocomplete="off"><button type="submit" aria-label="Enviar">➤</button></form>
+  <form id="chatForm"><input id="chatInput" placeholder="Escreve a tua mensagem…" autocomplete="off"><button type="submit" aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-6.5 18-3.5-7L4 10.5 21 3Z"/></svg></button></form>
 </div>
 
 <div id="toast"></div>
@@ -517,8 +556,8 @@ function renderGrid(){
       +'<div class="card-media" data-open="'+esc(p.id)+'" role="button" aria-label="Ver '+esc(p.name)+'">'
       +'<img loading="lazy" src="'+esc(p.img)+'" alt="'+esc(p.name)+'">'
       +(p.badge?'<span class="badge">'+esc(p.badge)+"</span>":"")
-      +'<button class="fav'+(fav?" on":"")+'" data-fav="'+esc(p.id)+'" aria-label="Favorito">'+(fav?"♥":"♡")+"</button>"
-      +'<span class="card-cat">'+esc(catName(p.cat))+"</span></div>"
+      +'<button class="fav'+(fav?" on":"")+'" data-fav="'+esc(p.id)+'" aria-label="Favorito"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 15.5 3.5 9.3A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.3c0 6.2-8.5 11.2-8.5 11.2Z"/></svg></button>'
+      +'<span class="card-cat">'+esc(catName(p.cat))+'</span><span class="card-num">'+String(i+1).padStart(2,"0")+'</span></div>'
       +'<div class="card-info"><div><h3>'+esc(p.name)+'</h3><p class="price">'
       +(p.oldPrice?'<s>'+mt(p.oldPrice)+"</s> ":"")+mt(p.price)+'</p></div>'
       +'<button class="add-btn" data-open="'+esc(p.id)+'">Ver</button></div></article>';
@@ -527,7 +566,7 @@ function renderGrid(){
     if(e.target.closest("[data-fav]"))return;openProduct(el.dataset.open);});});
   $$("[data-fav]",grid).forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();
     var i=favs.indexOf(b.dataset.fav);
-    if(i>=0){favs.splice(i,1);toast("Removido dos favoritos.");}else{favs.push(b.dataset.fav);toast("Guardado nos favoritos ♥");}
+    if(i>=0){favs.splice(i,1);toast("Removido dos favoritos.");}else{favs.push(b.dataset.fav);toast("Guardado nos favoritos.");}
     store(KEY+"_favs",favs);renderGrid();});});
   observeReveals();
 }
@@ -650,7 +689,7 @@ function renderChat(){
     :'<div class="msg loja">'+esc(D.chatGreeting||"Olá! Como podemos ajudar?")+"</div>";
   box.scrollTop=box.scrollHeight;
 }
-$("#chatFab").addEventListener("click",function(){$("#chatBox").classList.toggle("open");renderChat();});
+$("#chatHeadBtn").addEventListener("click",function(){$("#chatBox").classList.toggle("open");renderChat();});
 $("#chatClose").addEventListener("click",function(){$("#chatBox").classList.remove("open");});
 $("#chatForm").addEventListener("submit",function(e){e.preventDefault();
   var txt=$("#chatInput").value.trim();if(!txt)return;
