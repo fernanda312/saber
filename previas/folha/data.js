@@ -1,6 +1,6 @@
 /* FOLHA — dados do site. O admin.html guarda alterações no navegador (localStorage). */
 window.SITE_DEFAULT = {
-  key: "folha", version: "20261228i",
+  key: "folha", version: "20261228j",
   adminPass: "admin123",
   brand: {
     name: "FOLHA", logoText: "FOLHA", logoImg: "",
