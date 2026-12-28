@@ -84,13 +84,13 @@ window.SITE_DEFAULT = {
   people: [
     { id: "s1", name: "1 · Escolha", role: "Produto e modelo", img: "__A18__", desc: "Escolha o produto e o modelo que mais gosta. Não encontra? Desenhamos de raiz." },
     { id: "s2", name: "2 · Personalize", role: "Nome, cores e texto", img: "__A19__", desc: "Escreva o nome, a frase ou envie o logótipo. Recebe a prova para aprovar." },
-    { id: "s3", name: "3 · Receba", role: "Produção em 3–5 dias", img: "__A2__", desc: "Imprimimos, acabamos à mão e entregamos. Encomendas grandes têm prazo combinado." }
+    { id: "s3", name: "3 · Receba", role: "Produção em 3–5 dias", img: "__A20__", desc: "Imprimimos, acabamos à mão e entregamos. Encomendas grandes têm prazo combinado." }
   ],
   articles: [
-    { id: "t1", name: "Papel que se sente", role: "O atelier", img: "__A3__",
+    { id: "t1", name: "Papel que se sente", role: "O atelier", img: "__A21__",
       desc: "Trabalhamos com papéis texturados e prensas clássicas para peças com presença.",
       detail: "Cada encomenda passa pelas mãos da nossa equipa: corte, impressão, dobra e acabamento. É esse cuidado que faz a diferença entre um papel qualquer e uma peça que as pessoas guardam." },
-    { id: "t2", name: "Prova antes de imprimir", role: "Sem surpresas", img: "__A20__",
+    { id: "t2", name: "Prova antes de imprimir", role: "Sem surpresas", img: "__A22__",
       desc: "Vê exatamente como fica — e só imprimimos depois do seu sim.",
       detail: "Enviamos a prova digital de cada peça personalizada. Pode pedir ajustes de texto, cor e posição até ficar perfeito. Só depois entra em produção." }
   ],
@@ -105,7 +105,7 @@ window.SITE_DEFAULT = {
       desc: "Identidade impressa de ponta a ponta para o seu negócio.",
       features: ["Cartões de visita premium", "Caixas e sacos com a sua marca", "Rótulos, calendários e cadernos"] }
   ],
-  gallery: ["__A18__", "__A21__", "__A22__", "__A20__", "__A23__", "__A24__"],
+  gallery: ["__A23__", "__A24__", "__A25__", "__A26__", "__A27__", "__A28__"],
   links: [
     { label: "Produtos", href: "#produtos" }, { label: "Personalização", href: "#personalizar" },
     { label: "Como funciona", href: "#passos" }, { label: "Empresas", href: "#pacotes" },

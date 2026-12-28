@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin</title>
 <style>
-:root{--ink:#1c2430;--paper:#f6f4ef;--acc:#b08d57;--line:#ddd6c9;--mut:#66707e;--ok:#2e7d4f;--bad:#b3402e}
+:root{--ink:#1c2430;--paper:#ffffff;--acc:#6f7f4a;--line:#d7e6cb;--mut:#66707e;--ok:#2e7d4f;--bad:#b3402e}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.5}
 button{font:inherit;cursor:pointer}
@@ -47,10 +47,10 @@ main{padding:20px;max-width:920px;margin:0 auto 70px}
 .row .grow{flex:1;min-width:0}
 .row-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .hint{color:var(--mut);font-size:13.5px}
-.badge{display:inline-block;padding:3px 11px;border-radius:99px;background:#efe6d4;font-size:12px;font-weight:700}
+.badge{display:inline-block;padding:3px 11px;border-radius:99px;background:#e6efe0;font-size:12px;font-weight:700}
 .order-meta{color:var(--mut);font-size:13.5px}
 .msg{padding:10px 14px;border-radius:14px;max-width:85%}
-.msg-user{background:#efe9db;justify-self:start}
+.msg-user{background:#eef4e8;justify-self:start}
 .msg-admin{background:var(--ink);color:#fff;justify-self:end}
 #chatList{display:grid;gap:9px;max-height:420px;overflow-y:auto}
 .empty{color:var(--mut);padding:10px 0}
@@ -65,10 +65,10 @@ window.__A=window.__A||{};
 function fix(el){
   ['src','poster','data-src'].forEach(function(at){
     var v=el.getAttribute&&el.getAttribute(at);
-    if(v){var m=v.match(/__A(\d+)__/);if(m&&window.__A[m[1]]){el.setAttribute(at,window.__A[m[1]]);if(el.tagName==='VIDEO')el.load&&el.load();}}
+    if(v){var m=v.match(/__A(\\d+)__/);if(m&&window.__A[m[1]]){el.setAttribute(at,window.__A[m[1]]);if(el.tagName==='VIDEO')el.load&&el.load();}}
   });
   var st=el.getAttribute&&el.getAttribute('style');
-  if(st&&st.indexOf('__A')>-1){var m2=st.match(/__A(\d+)__/);if(m2&&window.__A[m2[1]])el.setAttribute('style',st.split('__A'+m2[1]+'__').join(window.__A[m2[1]]));}
+  if(st&&st.indexOf('__A')>-1){var m2=st.match(/__A(\\d+)__/);if(m2&&window.__A[m2[1]])el.setAttribute('style',st.split('__A'+m2[1]+'__').join(window.__A[m2[1]]));}
 }
 window.__fixA=function(){document.querySelectorAll('img,video,source,[style]').forEach(fix);};
 new MutationObserver(function(){window.__fixA();}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','poster','style']});
@@ -80,6 +80,9 @@ setInterval(window.__fixA,800);
 <script src="a2.js" defer></script>
 <script src="a3.js" defer></script>
 <script src="a4.js" defer></script>
+<script src="a5.js" defer></script>
+<script src="a6.js" defer></script>
+<script src="a7.js" defer></script>
 </head>
 <body>
 <div id="login">
