@@ -222,6 +222,10 @@ body{background:linear-gradient(180deg,#ffffff 0%,#f7faf3 18%,#edf3e5 38%,#dde9d
 footer{background:radial-gradient(90% 65% at 88% -8%,rgba(111,127,74,.30),transparent 60%),linear-gradient(180deg,#232a1e,#1a2015 55%,#12160e)}
 .modal-card{background:linear-gradient(180deg,#ffffff,#e4eedb 60%,#d9e7cd)}
 
+/* 20261228i cards retos sofisticados */
+.card-img,.card:nth-child(even) .card-img,.person-img,.article-img,.article:nth-child(even) .article-img,.marquee-track img,.marquee-track img:nth-child(even),.intro-img,.perso-photo,.consulta-img,.pack,.prova{border-radius:2px}
+.card-body{border-radius:0 0 2px 2px}
+.hero-media img{object-position:center 38%}
 </style>
 <script>
 window.__A=window.__A||{};
@@ -229,10 +233,10 @@ window.__A=window.__A||{};
 function fix(el){
   ['src','poster','data-src'].forEach(function(at){
     var v=el.getAttribute&&el.getAttribute(at);
-    if(v){var m=v.match(/__A(\\d+)__/);if(m&&window.__A[m[1]]){el.setAttribute(at,window.__A[m[1]]);if(el.tagName==='VIDEO')el.load&&el.load();}}
+    if(v){var m=v.match(/__A(\d+)__/);if(m&&window.__A[m[1]]){el.setAttribute(at,window.__A[m[1]]);if(el.tagName==='VIDEO')el.load&&el.load();}}
   });
   var st=el.getAttribute&&el.getAttribute('style');
-  if(st&&st.indexOf('__A')>-1){var m2=st.match(/__A(\\d+)__/);if(m2&&window.__A[m2[1]])el.setAttribute('style',st.split('__A'+m2[1]+'__').join(window.__A[m2[1]]));}
+  if(st&&st.indexOf('__A')>-1){var m2=st.match(/__A(\d+)__/);if(m2&&window.__A[m2[1]])el.setAttribute('style',st.split('__A'+m2[1]+'__').join(window.__A[m2[1]]));}
 }
 window.__fixA=function(){document.querySelectorAll('img,video,source,[style]').forEach(fix);};
 new MutationObserver(function(){window.__fixA();}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','poster','style']});
@@ -240,13 +244,14 @@ document.addEventListener('DOMContentLoaded',window.__fixA);
 setInterval(window.__fixA,800);
 })();
 </script>
-<script src="a1.js" defer></script>
-<script src="a2.js" defer></script>
-<script src="a3.js" defer></script>
-<script src="a4.js" defer></script>
-<script src="a5.js" defer></script>
-<script src="a6.js" defer></script>
-<script src="a7.js" defer></script>
+<script src="a1.js?v=20261228i" defer></script>
+<script src="a2.js?v=20261228i" defer></script>
+<script src="a3.js?v=20261228i" defer></script>
+<script src="a4.js?v=20261228i" defer></script>
+<script src="a5.js?v=20261228i" defer></script>
+<script src="a6.js?v=20261228i" defer></script>
+<script src="a7.js?v=20261228i" defer></script>
+<script src="a8.js?v=20261228i" defer></script>
 </head>
 <body>
 <header id="header">
@@ -324,12 +329,12 @@ setInterval(window.__fixA,800);
 <div id="modal" role="dialog" aria-modal="true"><div class="modal-card"><button id="modalClose" aria-label="Fechar">×</button><div id="modalBody"></div></div></div>
 <div id="chatPanel"><div class="chat-head"><strong class="brand-name">FOLHA</strong><button id="chatClose" aria-label="Fechar chat">×</button></div>
  <div id="chatMsgs"></div><form id="chatForm"><input id="chatInput" type="text" placeholder="Escreva a sua mensagem…" autocomplete="off"><button type="submit">Enviar</button></form></div>
-<script src="data.js"></script>
+<script src="data.js?v=20261228i"></script>
 <script>
 (function(){
 "use strict";
 var D=window.SITE_DEFAULT,KEY=D.key;
-try{var saved=localStorage.getItem(KEY+"_data");if(saved){var p=JSON.parse(saved);if(p&&p.brand)D=p;}}catch(e){}
+try{var saved=localStorage.getItem(KEY+"_data");if(saved){var p=JSON.parse(saved);if(p&&p.brand&&p.version===D.version)D=p;else localStorage.removeItem(KEY+"_data");}}catch(e){}
 var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function money(n){return String(Math.round(Number(n||0))).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" MT"}

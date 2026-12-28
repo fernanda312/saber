@@ -65,10 +65,10 @@ window.__A=window.__A||{};
 function fix(el){
   ['src','poster','data-src'].forEach(function(at){
     var v=el.getAttribute&&el.getAttribute(at);
-    if(v){var m=v.match(/__A(\\d+)__/);if(m&&window.__A[m[1]]){el.setAttribute(at,window.__A[m[1]]);if(el.tagName==='VIDEO')el.load&&el.load();}}
+    if(v){var m=v.match(/__A(\d+)__/);if(m&&window.__A[m[1]]){el.setAttribute(at,window.__A[m[1]]);if(el.tagName==='VIDEO')el.load&&el.load();}}
   });
   var st=el.getAttribute&&el.getAttribute('style');
-  if(st&&st.indexOf('__A')>-1){var m2=st.match(/__A(\\d+)__/);if(m2&&window.__A[m2[1]])el.setAttribute('style',st.split('__A'+m2[1]+'__').join(window.__A[m2[1]]));}
+  if(st&&st.indexOf('__A')>-1){var m2=st.match(/__A(\d+)__/);if(m2&&window.__A[m2[1]])el.setAttribute('style',st.split('__A'+m2[1]+'__').join(window.__A[m2[1]]));}
 }
 window.__fixA=function(){document.querySelectorAll('img,video,source,[style]').forEach(fix);};
 new MutationObserver(function(){window.__fixA();}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','poster','style']});
@@ -76,13 +76,14 @@ document.addEventListener('DOMContentLoaded',window.__fixA);
 setInterval(window.__fixA,800);
 })();
 </script>
-<script src="a1.js" defer></script>
-<script src="a2.js" defer></script>
-<script src="a3.js" defer></script>
-<script src="a4.js" defer></script>
-<script src="a5.js" defer></script>
-<script src="a6.js" defer></script>
-<script src="a7.js" defer></script>
+<script src="a1.js?v=20261228i" defer></script>
+<script src="a2.js?v=20261228i" defer></script>
+<script src="a3.js?v=20261228i" defer></script>
+<script src="a4.js?v=20261228i" defer></script>
+<script src="a5.js?v=20261228i" defer></script>
+<script src="a6.js?v=20261228i" defer></script>
+<script src="a7.js?v=20261228i" defer></script>
+<script src="a8.js?v=20261228i" defer></script>
 </head>
 <body>
 <div id="login">
@@ -106,12 +107,12 @@ setInterval(window.__fixA,800);
   <main id="main"></main>
 </div>
 
-<script src="data.js"></script>
+<script src="data.js?v=20261228i"></script>
 <script>
 (function(){
 "use strict";
 var DEF=window.SITE_DEFAULT, KEY=DEF.key, D;
-try{var s=localStorage.getItem(KEY+"_data"); D=s?JSON.parse(s):JSON.parse(JSON.stringify(DEF)); if(!D.brand)D=JSON.parse(JSON.stringify(DEF))}catch(e){D=JSON.parse(JSON.stringify(DEF))}
+try{var s=localStorage.getItem(KEY+"_data"); D=s?JSON.parse(s):JSON.parse(JSON.stringify(DEF)); if(!D.brand||D.version!==DEF.version){D=JSON.parse(JSON.stringify(DEF));localStorage.removeItem(KEY+"_data")}}catch(e){D=JSON.parse(JSON.stringify(DEF))}
 var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function get(o,path){return path.split(".").reduce(function(x,k){return x?x[k]:undefined},o)}
