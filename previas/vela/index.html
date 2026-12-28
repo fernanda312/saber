@@ -252,6 +252,36 @@ body{background:linear-gradient(180deg,#0d070a,#fff0f5 18%,#ffe3ee 42%,#140a10 6
 #newsForm input{border-color:rgba(233,61,130,.25);background:rgba(255,255,255,.82);box-shadow:0 10px 26px rgba(150,45,92,.12)}
 footer{background:radial-gradient(90% 360px at 92% 230px,rgba(233,61,130,.28),transparent 62%),linear-gradient(180deg,#f6b8d0 0,#c97a9c 46px,#6e2749 112px,#24101c 205px,#120a0e 300px,#0d070a);padding-top:86px}
 #mobileMenu{background:radial-gradient(100% 55% at 100% 0,rgba(233,61,130,.38),transparent 58%),linear-gradient(180deg,#1c0d15,#120a0e 55%,#2a1120)}
+
+/* ===== VELA limpa 2026-12-28h: hero só foto+nome, zero zoom, ordem nova ===== */
+.hero{background:linear-gradient(180deg,#cf8aa4,#e3b3c2 22%,#e9c8cf 55%,#caa0ae 82%,#2a1120)}
+.hero::after{background:linear-gradient(180deg,rgba(20,8,15,.18),transparent 26%,transparent 58%,rgba(42,17,32,.55) 88%,#2a1120)}
+.slide img,.slide video{object-fit:contain;object-position:50% 50%}
+.slide.on img{animation:none}
+.hero-content{left:0;right:0;top:58%;display:grid;place-items:center;padding:0;pointer-events:none}
+#heroTitle{font-size:clamp(52px,15vw,78px);letter-spacing:.14em;margin:0;text-indent:.14em;text-shadow:0 18px 50px rgba(42,17,32,.55),0 2px 18px rgba(0,0,0,.35)}
+.hl{animation:velaIn .55s cubic-bezier(.16,1,.3,1) both}
+@keyframes velaIn{from{transform:translateY(46px) scale(.92);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
+/* zero zoom em todas as fotos: inteiras, sem corte nem scale */
+.card-media img,.cat-row img,.ed-media .main,.ed-media .small,.look-item img,.pm-media>img,.thumb img{object-fit:contain!important;object-position:50% 50%}
+.card-media:active img{transform:none}
+.card-media{background:linear-gradient(165deg,#fff7fa,#f6d3e1)}
+.ed-media .main,.ed-media .small{background:linear-gradient(160deg,#2a1120,#571f3a)}
+.look-item img{background:linear-gradient(165deg,#ffe9f1,#f3c3d5)}
+.pm-media>img{background:linear-gradient(165deg,#fff0f5,#f0bfd2)}
+#craftVideo video{object-fit:contain;background:#120a0e}
+/* transições rápidas */
+.slide{transition:opacity .35s ease}
+.reveal{transition:opacity .4s ease,transform .4s cubic-bezier(.16,1,.3,1)!important}
+#mobileMenu{transition:transform .35s cubic-bezier(.16,1,.3,1)}
+/* degradê contínuo na ordem nova: hero ameixa -> editorial -> vídeo -> rosa -> catálogo */
+.editorial{background:radial-gradient(95% 460px at 100% 320px,rgba(233,61,130,.30),transparent 62%),linear-gradient(180deg,#2a1120,#1c0d15 180px,#140a10 62%,#0d070a)}
+.video-sec::after{background:linear-gradient(180deg,#0d070a,transparent 16%,transparent 44%,rgba(20,8,15,.60) 80%,rgba(92,35,64,.90) 94%,#e9aec6)}
+
+.ed-media{height:auto;min-height:520px}
+.ed-media .main{height:auto;aspect-ratio:2/3}
+.ed-media .small{height:auto;aspect-ratio:3/4}
+.look-item img{height:auto;aspect-ratio:3/4}
 </style>
 <script>
 window.__A=window.__A||{};
@@ -275,6 +305,10 @@ setInterval(window.__fixA,800);
 <script src="a3.js" defer></script>
 <script src="a4.js" defer></script>
 <script src="a5.js" defer></script>
+<script src="a6.js" defer></script>
+<script src="a7.js" defer></script>
+<script src="a8.js" defer></script>
+<script src="a9.js" defer></script>
 </head>
 <body>
 
@@ -287,31 +321,13 @@ setInterval(window.__fixA,800);
 <nav id="mobileMenu" aria-label="Menu">
  <div class="menu-top"><span class="logo" data-brand></span>
  <button class="icon-btn" id="menuClose" aria-label="Fechar menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
- <div class="menu-links"><a href="#loja">Loja<span>01</span></a><a href="#colecao">Coleção<span>02</span></a><a href="#atelier">Bastidores<span>03</span></a><a href="#lookbook">Na rua<span>04</span></a></div>
+ <div class="menu-links"><a href="#colecao">Coleção<span>01</span></a><a href="#atelier">Bastidores<span>02</span></a><a href="#lookbook">Na rua<span>03</span></a><a href="#loja">Loja<span>04</span></a></div>
  <div class="menu-foot"><span id="contactHours2"></span><br>
  <a data-wa target="_blank" rel="noopener">WhatsApp</a> · <button data-chat-open style="text-decoration:underline">Chat da loja</button></div></nav>
 <main>
 <section class="hero" style="padding:0">
  <div id="heroSlides"></div>
- <span class="hero-side">Para toda a gente — Coleção 01</span><span id="heroCount"></span>
- <div class="hero-content">
-  <span class="kicker">Moda sem género</span>
-  <h1 id="heroTitle"></h1><p id="heroSub"></p>
-  <div class="hero-ctas"><a class="btn" id="heroCta" href="#loja"></a><a class="hero-link" href="#colecao">Ver editorial</a></div>
- </div><div id="heroBars"></div>
-</section>
-<div class="marquee"><div id="marqueeTrack"></div></div>
-<section id="categorias">
- <div class="sec-head reveal"><div><h2>Por onde<br>começar</h2></div><span class="sec-index">ÍNDICE — 01</span></div>
- <div id="catIndex" class="reveal"></div>
-</section>
-
-<section id="loja">
- <div class="sec-head reveal"><div><h2 id="shopTitle"></h2><p id="shopSub"></p></div><span class="sec-index" id="shopCount"></span></div>
- <div class="shop-tools"><input id="search" type="search" placeholder="Procurar peça, cor…" aria-label="Procurar">
- <select id="sort" aria-label="Ordenar"><option value="destaque">Destaque</option><option value="menor">Preço: menor</option><option value="maior">Preço: maior</option><option value="nome">Nome A–Z</option></select></div>
- <div id="chips"></div><div id="grid"></div>
- <p id="emptyGrid">Nada por aqui com esse nome.<br>Experimenta outra palavra ou categoria.</p>
+ <div class="hero-content"><h1 id="heroTitle" aria-label="VELA"></h1></div>
 </section>
 <section class="editorial" id="colecao">
  <div class="ghost-word" aria-hidden="true">VELA VELA VELA</div>
@@ -332,6 +348,19 @@ setInterval(window.__fixA,800);
 <section class="lookbook" id="lookbook">
  <div class="sec-head reveal"><div><h2 id="lookTitle"></h2><p>Looks reais, fotografados na rua. Desliza com os olhos.</p></div><span class="sec-index">LOOKBOOK</span></div>
  <div class="look-viewport"><div id="lookTrack"></div></div>
+</section>
+<div class="marquee"><div id="marqueeTrack"></div></div>
+<section id="categorias">
+ <div class="sec-head reveal"><div><h2>Por onde<br>começar</h2></div><span class="sec-index">ÍNDICE — 01</span></div>
+ <div id="catIndex" class="reveal"></div>
+</section>
+
+<section id="loja">
+ <div class="sec-head reveal"><div><h2 id="shopTitle"></h2><p id="shopSub"></p></div><span class="sec-index" id="shopCount"></span></div>
+ <div class="shop-tools"><input id="search" type="search" placeholder="Procurar peça, cor…" aria-label="Procurar">
+ <select id="sort" aria-label="Ordenar"><option value="destaque">Destaque</option><option value="menor">Preço: menor</option><option value="maior">Preço: maior</option><option value="nome">Nome A–Z</option></select></div>
+ <div id="chips"></div><div id="grid"></div>
+ <p id="emptyGrid">Nada por aqui com esse nome.<br>Experimenta outra palavra ou categoria.</p>
 </section>
 <section class="manifesto">
  <h2 class="reveal" id="newsTitle"></h2><p class="reveal" id="newsText"></p>
@@ -414,11 +443,9 @@ var logoImg=$("#logoImg");
 if(D.brand.logoImg&&logoImg){logoImg.src=D.brand.logoImg;logoImg.style.display="block";$$(".brand-text").forEach(function(el){el.style.display="none";});}
 /* hero: nome letra a letra */
 var ht=$("#heroTitle");ht.innerHTML=String(D.hero.title||D.brand.name).split("").map(function(c,i){
- return '<span class="hl" style="animation-delay:'+(0.15+i*0.09)+'s">'+esc(c===" "?"\u00a0":c)+'</span>';}).join("");
-$("#heroSub").textContent=D.hero.sub;
-var cta=$("#heroCta");cta.textContent=D.hero.cta;cta.href=D.hero.ctaLink||"#loja";
-/* slides do hero (hero + editorial + 1 look, sem repetir no resto) */
-var slides=[D.hero.img,D.sections.edImg,(D.lookbook||[])[0]].filter(Boolean);
+ return '<span class="hl" style="animation-delay:'+(0.08+i*0.06)+'s">'+esc(c===" "?"\u00a0":c)+'</span>';}).join("");
+/* hero limpo: uma só foto inteira, só o nome animado */
+var slides=[D.hero.img].filter(Boolean);
 if(D.hero.video)slides=[D.hero.img];
 var hs=$("#heroSlides");
 hs.innerHTML=(D.hero.video
@@ -461,7 +488,7 @@ if(cv&&D.sections.craftVideo){cv.innerHTML='<video muted loop playsinline preloa
    else{v.pause();vb.classList.remove("playing");vb.setAttribute("aria-label","Ver vídeo");}});}
 else if(cv){var vs=$("#videoSec");if(vs)vs.style.display="none";}
 var look=$("#lookTrack");
-if(look){var looks=(D.lookbook||[]).slice(1);
+if(look){var looks=(D.lookbook||[]).slice(0);
  var lh=looks.map(function(src,i){return '<figure class="look-item"><img loading="lazy" src="'+esc(src)+'" alt="Look '+(i+1)+'"><figcaption>'+("0"+(i+1))+'</figcaption></figure>';}).join("");
  look.innerHTML=(CARD==="vela")?lh+lh:lh;}
 
