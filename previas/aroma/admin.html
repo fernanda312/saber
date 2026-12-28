@@ -56,6 +56,9 @@ setInterval(window.__fixA,800);
 <script src="a1.js" defer></script>
 <script src="a2.js" defer></script>
 <script src="a3.js" defer></script>
+<script src="a4.js" defer></script>
+<script src="a5.js" defer></script>
+<script src="a6.js" defer></script>
 </head><body>
 <div id="app"></div><div class="toast" id="toast"></div>
 <script src="data.js"></script>
@@ -100,7 +103,7 @@ function IMG(label,path,val,isVideo){
  +'<input data-p="'+path+'" value="'+esc(val)+'" readonly style="margin-top:8px;color:#8a8274;font-size:12.5px"></div>';
 }
 var curTab="geral";
-function setPath(path,val){var ks=path.split("."),o=D;for(var i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=val}
+function setPath(path,val){var ks=path.split("."),o=D;for(var i=0;i<ks.length-1;i++){o=o[ks[i]];if(o==null)return}o[ks[ks.length-1]]=val}
 function getPath(path){return path.split(".").reduce(function(o,k){return o==null?o:o[k]},D)}
 function pickFile(inp,path){
  var f=inp.files[0];if(!f)return;
@@ -112,7 +115,7 @@ function pickFile(inp,path){
   var max=1100,sc=Math.min(1,max/Math.max(img.width,img.height));
   var c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
   c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-  setPath(path,c.toDataURL("image/jpeg",.82));saveAll(true);renderAdmin(curTab);toast("Imagem atualizada ✓");
+  setPath(path,c.toDataURL("image/jpeg",.82));saveAll(true);renderAdmin(curTab);toast("Imagem atualizada");
  };img.src=URL.createObjectURL(f);
 }
 function collect(){
@@ -121,7 +124,7 @@ function collect(){
   setPath(el.getAttribute("data-p"),v);
  });
 }
-function saveAll(silent){collect();try{window.AROMA_SAVE(D);if(!silent)toast("Guardado ✓ Já se vê no site.")}
+function saveAll(silent){collect();try{window.AROMA_SAVE(D);if(!silent)toast("Guardado Já se vê no site.")}
  catch(e){toast("Espaço do navegador cheio — remova imagens/vídeos pesados.")}}
 function exportData(){collect();var blob=new Blob(["window.AROMA_DEFAULT = "+JSON.stringify(D,null,1)+";"],{type:"text/javascript"});
  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="data.js";a.click();toast("data.js exportado")}
@@ -220,7 +223,7 @@ function vPedidos(){curTab="pedidos";var list=ls("pedidos",[]);
   +'<button class="mini danger" onclick="delPedido('+i+')">Apagar</button></div></div>'}).join("")
   :'<div class="empty">Ainda sem registos. Aparecem aqui assim que alguém enviar pelo site.</div>')+'</div>';
 }
-function setEstado(i,v){var l=ls("pedidos",[]);l[i].estado=v;lss("pedidos",l);toast("Estado atualizado ✓")}
+function setEstado(i,v){var l=ls("pedidos",[]);l[i].estado=v;lss("pedidos",l);toast("Estado atualizado")}
 function delPedido(i){var l=ls("pedidos",[]);l.splice(i,1);lss("pedidos",l);renderAdmin("pedidos")}
 function vClientes(){curTab="clientes";var list=ls("clientes",[]);
  $("main").innerHTML='<div class="card"><h3>Clientes ('+list.length+')</h3>'
@@ -240,6 +243,6 @@ function vChat(){curTab="chat";var list=ls("chat",[]);
  +'<button class="mini danger" onclick="if(confirm(\'Apagar a conversa?\')){lss(\'chat\',[]);renderAdmin(\'chat\')}">Limpar conversa</button></div></div>';
 }
 function sendReply(){var v=$("reply").value.trim();if(!v)return;var l=ls("chat",[]);
- l.push({de:"loja",texto:v,quando:new Date().toLocaleString("pt-PT")});lss("chat",l);renderAdmin("chat");toast("Resposta enviada ✓")}
+ l.push({de:"loja",texto:v,quando:new Date().toLocaleString("pt-PT")});lss("chat",l);renderAdmin("chat");toast("Resposta enviada")}
 if(sessionStorage.getItem(P+"admin")!=="1"){renderLogin()}else{renderAdmin("geral")}
 </script></body></html>
