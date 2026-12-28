@@ -10,23 +10,23 @@ window.SITE_DEFAULT = {
     instagram: "https://instagram.com"
   },
   hero: {
-    img: "__A0__", video: "", poster: "__A0__",
+    img: "__A1__", video: "", poster: "__A1__",
     title: "HORA", sub: "", cta: "", ctaLink: "#colecao"
   },
   intro: {
     kicker: "Edições limitadas",
     title: "Nada herdado.\nTudo construído.",
     text: "Cada cápsula nasce de uma ideia e morre quando esgota. Sem reposições, sem pressa, sem barulho — só o relógio certo, no pulso certo.",
-    img: "__A1__", img2: "__A2__",
+    img: "__A2__", img2: "__A3__",
     cta: "Conhecer as cápsulas", ctaLink: "#capsulas"
   },
   sections: {
     capsTitle: "Cápsulas", capsSub: "Séries curtas. Quando acabam, acabam.",
     shopTitle: "A coleção", shopSub: "Dezasseis modelos em permanência, sempre com garantia de dois anos.",
     craftTitle: "Por dentro", craftText: "Movimento automático de 24 rubis, caixa em aço 316L, vidro de safira. Montado e afinado à mão, peça a peça, antes de sair da oficina.",
-    craftImg: "__A3__", craftImg2: "__A4__",
-    craftVideo: "", craftPoster: "__A5__",
-    galleryTitle: "No pulso", visitTitle: "A loja", visitImg: "__A6__",
+    craftImg: "__A4__", craftImg2: "__A5__",
+    craftVideo: "", craftPoster: "__A6__",
+    galleryTitle: "No pulso", visitTitle: "A loja", visitImg: "__A0__",
     visitText: "Passe, experimente, sinta o peso. Café por nossa conta.",
     footerText: "HORA — relógios de edição curta, feitos para durar mais do que a moda."
   },
@@ -79,7 +79,7 @@ window.SITE_DEFAULT = {
     { img:"__A34__", legenda:"Rubis" },
     { img:"__A35__", legenda:"Fato" },
     { img:"__A36__", legenda:"Oficina" },
-    { img:"__A6__", legenda:"A mesa" },
+    { img:"__A0__", legenda:"A mesa" },
     { img:"__A37__", legenda:"Movimento" }
   ]
 };
