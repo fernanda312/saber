@@ -90,6 +90,9 @@ setInterval(window.__fixA,800);
 <script src="a4.js" defer></script>
 <script src="a5.js" defer></script>
 <script src="a6.js" defer></script>
+<script src="a7.js" defer></script>
+<script src="a8.js" defer></script>
+<script src="a9.js" defer></script>
 </head>
 <body>
 <div id="login">
@@ -213,8 +216,7 @@ function panelHero(){
   return '<h2>Hero</h2><p class="sub">O primeiro ecrã, inteiro no telemóvel. Pouco texto, imagem forte.</p><div class="grid">'+
     imgField('Imagem principal','hero.img')+imgField('Vídeo de fundo (opcional)','hero.video',true)+
     '</div><div class="grid two" style="margin-top:15px">'+
-    field('Título grande','hero.title')+field('Frase curta','hero.sub')+
-    field('Texto do botão','hero.cta')+field('Destino do botão (ex.: #menu)','hero.ctaLink')+
+    field('Nome grande no hero','hero.title')+
     '</div>';
 }
 function panelSeccoes(){
@@ -294,7 +296,6 @@ function panelContactos(){
     field('WhatsApp (ex.: 84 000 0000)','brand.whatsapp')+field('Email','brand.email')+
     field('Morada','brand.address')+field('Zona / cidade','brand.city')+
     field('Horários','brand.hours')+field('Link do Instagram','brand.instagram')+
-    field('Botão do hero — texto','hero.cta')+field('Botão do hero — destino','hero.ctaLink')+
     field('Botão da abertura — texto','intro.cta')+field('Botão da abertura — destino','intro.ctaLink')+
     '</div><p class="hint" style="margin-top:12px">O WhatsApp recebe as encomendas e abre a partir do botão de conversa do site.</p>';
 }

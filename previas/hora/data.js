@@ -10,30 +10,29 @@ window.SITE_DEFAULT = {
     instagram: "https://instagram.com"
   },
   hero: {
-    img: "__A1__", video: "", poster: "__A1__",
-    title: "O tempo,\nbem usado.", sub: "Relógios de edição curta, montados e afinados à mão. Quando uma cápsula esgota, não volta.",
-    cta: "Ver a coleção", ctaLink: "#colecao"
+    img: "__A0__", video: "", poster: "__A0__",
+    title: "HORA", sub: "", cta: "", ctaLink: "#colecao"
   },
   intro: {
     kicker: "Edições limitadas",
     title: "Nada herdado.\nTudo construído.",
     text: "Cada cápsula nasce de uma ideia e morre quando esgota. Sem reposições, sem pressa, sem barulho — só o relógio certo, no pulso certo.",
-    img: "__A2__", img2: "__A3__",
+    img: "__A1__", img2: "__A2__",
     cta: "Conhecer as cápsulas", ctaLink: "#capsulas"
   },
   sections: {
     capsTitle: "Cápsulas", capsSub: "Séries curtas. Quando acabam, acabam.",
     shopTitle: "A coleção", shopSub: "Dezasseis modelos em permanência, sempre com garantia de dois anos.",
     craftTitle: "Por dentro", craftText: "Movimento automático de 24 rubis, caixa em aço 316L, vidro de safira. Montado e afinado à mão, peça a peça, antes de sair da oficina.",
-    craftImg: "__A4__", craftImg2: "__A5__",
-    craftVideo: "", craftPoster: "__A6__",
-    galleryTitle: "No pulso", visitTitle: "A loja", visitImg: "__A0__",
+    craftImg: "__A3__", craftImg2: "__A4__",
+    craftVideo: "", craftPoster: "__A5__",
+    galleryTitle: "No pulso", visitTitle: "A loja", visitImg: "__A6__",
     visitText: "Passe, experimente, sinta o peso. Café por nossa conta.",
     footerText: "HORA — relógios de edição curta, feitos para durar mais do que a moda."
   },
   capsulas: [
     { id:"c1", name:"Ouro Negro", sub:"Cápsula 01", cat:"automaticos", img:"__A7__",
-      text:"Ouro sobre pedra negra. Para quem entra na sala e não precisa de anunciar nada — o pulso faz isso por si." },
+      text:"Ouro sobre tecido claro, sem esforço. Para quem entra na sala e não precisa de anunciar nada — o pulso faz isso por si." },
     { id:"c2", name:"Maré Alta", sub:"Cápsula 02", cat:"mergulho", img:"__A8__",
       text:"Duzentos metros de profundidade e a mesma calma à superfície. Feito para o mar, pensado para todos os dias." },
     { id:"c3", name:"Pedra Negra", sub:"Cápsula 03", cat:"cronografos", img:"__A9__",
@@ -62,7 +61,7 @@ window.SITE_DEFAULT = {
     { id:"p6", name:"Quadrante", cat:"femininos", price:14900, oldPrice:0, badge:"Novo", stock:12, img:"__A18__", desc:"Caixa quadrada dourada, pulseira fina e o tamanho exato de um gesto elegante." },
     { id:"p7", name:"Oval", cat:"femininos", price:13600, oldPrice:15200, badge:"", stock:7, img:"__A19__", desc:"Malha dourada e mostrador marfim. Um oval que dispensa qualquer outro adorno." },
     { id:"p8", name:"Cabedal", cat:"cronografos", price:17300, oldPrice:0, badge:"", stock:10, img:"__A20__", desc:"Preto total, números grandes, atitude de mota clássica. Sem meias medidas." },
-    { id:"p9", name:"Reflexo", cat:"classicos", price:19800, oldPrice:0, badge:"", stock:6, img:"__A21__", desc:"Ouro e branco em equilíbrio perfeito. Brilha sem fazer esforço nenhum." },
+    { id:"p9", name:"Reflexo", cat:"classicos", price:19800, oldPrice:0, badge:"", stock:6, img:"__A21__", desc:"Ouro sobre pedra negra, em equilíbrio perfeito. Brilha sem fazer esforço nenhum." },
     { id:"p10", name:"Azul Fundo", cat:"couro", price:11900, oldPrice:13400, badge:"", stock:16, img:"__A22__", desc:"Mostrador azul profundo com couro caramelo. A combinação que nunca falha." },
     { id:"p11", name:"Pulseiras", cat:"femininos", price:15800, oldPrice:0, badge:"", stock:9, img:"__A23__", desc:"Dourado para usar com tudo o resto que já tem no pulso. Nasceu para companhia." },
     { id:"p12", name:"Papel Rasgado", cat:"femininos", price:14200, oldPrice:0, badge:"Edição curta", stock:5, img:"__A24__", desc:"Oval dourado de linhas limpas. Simples como deve ser, raro como convém." },
@@ -80,11 +79,11 @@ window.SITE_DEFAULT = {
     { img:"__A34__", legenda:"Rubis" },
     { img:"__A35__", legenda:"Fato" },
     { img:"__A36__", legenda:"Oficina" },
-    { img:"__A0__", legenda:"A mesa" },
+    { img:"__A6__", legenda:"A mesa" },
     { img:"__A37__", legenda:"Movimento" }
   ]
 };
-window.SITE_KEY = "hora_data_v2";
+window.SITE_KEY = "hora_data_v3";
 window.SITE_ORDERS_KEY = "hora_orders_v1";
 window.SITE_CHAT_KEY = "hora_chat_v1";
 function siteDiff(v, def){
