@@ -10,9 +10,9 @@ window.SITE_DEFAULT = {
   },
   hero: {
     img: "__A0__", video: "", poster: "",
-    kicker: "Pronto para a sua marca",
-    title: "Papel bonito,\ncom o seu nome.",
-    sub: "Cadernos, convites e caixas personalizados — desenhados e impressos cá.",
+    kicker: "Papelaria personalizada",
+    title: "Papel bonito, com o seu nome.",
+    sub: "",
     cta: "Ver produtos", ctaLink: "#produtos"
   },
   sections: {
