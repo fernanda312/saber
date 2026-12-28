@@ -79,7 +79,7 @@ window.SITE_DEFAULT = {
     { img:"__A32__", legenda:"Fornada nova" },
     { img:"__A33__", legenda:"Ao balcão" },
     { img:"__A34__", legenda:"A loja antiga" },
-    { img:"__A35__", legenda:"A fatiar" },
+    { img:"__A35__", legenda:"A partir" },
     { img:"__A36__", legenda:"Tábuas" },
     { img:"__A37__", legenda:"A montra" }
   ]

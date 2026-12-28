@@ -258,6 +258,67 @@ form input:focus,form textarea:focus,form select:focus{outline:2px solid var(--o
 .toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,18px);background:var(--noite);color:var(--creme);padding:13px 25px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:130;max-width:92vw;text-align:center;box-shadow:0 16px 40px rgba(23,16,10,.4)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== TRIGO v2 unico: branco puro, hero video ecra inteiro so nome, cards arco ===== */
+body{background:#fff}
+header{background:transparent;backdrop-filter:none;border-bottom:1px solid transparent;color:#fff;transition:background .35s,color .35s,border-color .35s}
+header.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);color:var(--tinta);border-bottom-color:var(--linha)}
+header .logo em{color:var(--ouro)}
+header .logo{opacity:0;transition:opacity .35s}header.scrolled .logo{opacity:1}
+#menuOverlay{background:#fff;color:var(--tinta)}
+#menuOverlay a{border-bottom-color:var(--linha)}
+.hero{height:100svh;min-height:560px;padding:0;background:#fff;color:#fff}
+.hero::before,.farinha,.lado,.hero .tag,.hero .sub,.hero-acoes,.hero-meta,.onda,.faixa-txt,.selo{display:none!important}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 30%,transparent 55%,rgba(0,0,0,.42) 82%,#fff 100%)}
+.hero-nome{position:absolute;left:0;right:0;bottom:12svh;z-index:3;text-align:center;font-family:'Italiana',serif;font-size:clamp(40px,11vw,76px);letter-spacing:.34em;padding-left:.34em;text-transform:uppercase;line-height:1;text-shadow:0 10px 36px rgba(0,0,0,.45)}
+.hero-nome span{display:inline-block;opacity:0;transform:translateY(.35em);animation:letra 1s cubic-bezier(.16,.84,.24,1) forwards}
+.hero-linha{position:absolute;left:50%;bottom:7svh;width:1px;height:44px;background:linear-gradient(180deg,rgba(255,255,255,.9),transparent);z-index:3;animation:desce 2.2s ease-in-out infinite}
+@keyframes desce{0%,100%{transform:scaleY(.55);transform-origin:top;opacity:.5}50%{transform:scaleY(1);opacity:1}}
+.abertura{padding:38px 20px 8px;background:#fff}
+.abertura h2{font-size:clamp(26px,7vw,42px)}
+.abertura p{font-size:15px}
+.abertura .fotos{margin-top:28px}
+.abertura .fotos .pequena{border-color:#fff}
+#destaques{padding:56px 0 4px;background:#fff}
+.sec-head h2{font-size:clamp(25px,6.6vw,40px)}
+.dest{background:#fff;color:var(--tinta);border:1px solid var(--linha);box-shadow:0 18px 40px rgba(44,28,14,.08);border-radius:999px 999px 20px 20px}
+.dest img{aspect-ratio:3/3.1}
+.dest .veu{display:none}
+.dest .num{color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.5);font-size:17px}
+.dest .txt{position:static;padding:18px 20px 20px}
+.dest h3{font-size:21px}
+.dest p{color:#6d5b44;font-size:13.5px}
+.dest .ver{background:transparent;border-color:rgba(44,28,14,.35);color:var(--tinta);backdrop-filter:none}
+#menu{padding:56px 20px 8px;background:#fff}
+.card-item{background:#fff;box-shadow:none;border-radius:999px 999px 18px 18px}
+.card-item .foto{margin:8px 8px 0;border-radius:999px 999px 14px 14px}
+.card-item.largo{border-radius:22px}.card-item.largo .foto{border-radius:16px}
+.card-item .foto img{aspect-ratio:3/3.1}
+.card-item h4{font-size:16.5px}
+.nota{background:#fff}
+.maos{margin-top:56px;background:#fff;color:var(--tinta);padding:0 0 48px}
+.maos .kick{color:var(--ouro2)}
+.maos .sec-head p{color:var(--suave)}
+.maos .video{box-shadow:0 24px 50px rgba(44,28,14,.16)}
+.maos video{aspect-ratio:3/3.2}
+.maos .cols img{aspect-ratio:3/3.3}
+.passos{border-top-color:var(--linha);border-bottom-color:var(--linha)}
+.passos div+div{border-left-color:var(--linha)}
+.passos span{color:var(--suave)}
+.faixa{padding:52px 0 2px;background:#fff}
+.visita{padding:52px 20px 0;background:#fff}
+.visita .box{background:#fff;color:var(--tinta);box-shadow:none;border:1px solid var(--linha)}
+.visita .box::before{border-color:rgba(160,111,42,.35)}
+.visita p{color:#6d5b44}
+.horarios div{border-bottom-color:var(--linha)}
+.horarios div span:last-child{color:var(--ouro2)}
+.visita .dados{color:#5b4a35}
+footer{background:#fff;padding:44px 0 44px}
+.drawer,.modal .folha,#chatBox{background:#fff}
+#chatBox .cab{background:#fff;color:var(--tinta);border-bottom:1px solid var(--linha)}
+.msg.visitor{background:var(--noite)}
+.rev{transform:translateY(14px) scale(.988);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
 </style>
 <script>
 window.__A=window.__A||{};
@@ -284,6 +345,8 @@ setInterval(window.__fixA,800);
 <script src="a6.js" defer></script>
 <script src="a7.js" defer></script>
 <script src="a8.js" defer></script>
+<script src="a9.js" defer></script>
+<script src="a10.js" defer></script>
 </head>
 <body>
 <header>
@@ -376,24 +439,15 @@ for(var fi=0;fi<16;fi++){
   farinha+='<i style="left:'+(4+Math.random()*92).toFixed(1)+'%;bottom:'+(6+Math.random()*30).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;animation-duration:'+(7+Math.random()*8).toFixed(1)+'s;animation-delay:'+(-Math.random()*9).toFixed(1)+'s"></i>';
 }
 $('#hero').innerHTML =
-  '<div class="farinha" aria-hidden="true">'+farinha+'</div>'+
-  '<div class="hero-in"><div class="tag">'+esc(D.brand.tagline)+'</div>'+
-  '<div class="lado esq">Fermentação lenta · 18 horas</div><div class="lado dir">Forno de pedra · desde a madrugada</div>'+
-  '<div class="arco">'+
-    (D.hero.video
-      ? '<video src="'+esc(D.hero.video)+'" poster="'+esc(D.hero.poster||D.hero.img)+'" autoplay muted loop playsinline></video>'
-      : '<img src="'+esc(D.hero.img)+'" alt="'+esc(D.brand.name)+'" fetchpriority="high">')+
-  '</div>'+
-  '<h1 class="nome" aria-label="'+esc(nome)+'">'+letras+'</h1>'+
-  '<p class="sub">'+esc(D.hero.sub)+'</p>'+
-  '<div class="hero-acoes"><a class="btn" href="'+esc(D.hero.ctaLink||'#menu')+'">'+esc(D.hero.cta)+
-    ' <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>'+
-  '<a class="btn fantasma" href="#destaques">Do forno</a></div>'+
-  '<div class="hero-meta"><div><b>04:30</b><span>Primeira fornada</span></div>'+
-  '<div><b>18 h</b><span>De fermentação</span></div>'+
-  '<div><b>'+esc(String(D.brand.hours).split('·').pop().split('–')[0].trim())+'</b><span>Abertura</span></div></div>'+
-  '</div>'+
-  '<svg class="onda" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 C240,8 480,2 720,22 C960,42 1200,38 1440,10 L1440,60 Z" fill="#f2e8d5"/></svg>';
+  (D.hero.video
+    ? '<video class="hero-video" src="'+esc(D.hero.video)+'" poster="'+esc(D.hero.poster||D.hero.img)+'" autoplay muted loop playsinline></video>'
+    : '<img class="hero-video" src="'+esc(D.hero.img)+'" alt="'+esc(D.brand.name)+'" fetchpriority="high">')+
+  '<div class="hero-veu"></div>'+
+  '<h1 class="hero-nome" aria-label="'+esc(nome)+'">'+letras+'</h1>'+
+  '<div class="hero-linha" aria-hidden="true"></div>';
+window.addEventListener('scroll',function(){
+  document.querySelector('header').classList.toggle('scrolled',window.scrollY>window.innerHeight*0.72);
+},{passive:true});
 
 var palavras=['Pão de massa-mãe','Croissant','Caracol de canela','Bolo de chocolate','Baguete rústica','Café da manhã'];
 var faixa=palavras.map(function(p){return '<span>'+esc(p)+' <b>·</b></span>';}).join('');
