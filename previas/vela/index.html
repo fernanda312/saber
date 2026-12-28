@@ -250,6 +250,69 @@ section{padding:52px 18px}
 
 html,body{overflow-x:clip}
 
+
+/* === VELA unica: poster streetwear diagonal rosa/preto, cantos vivos === */
+body{background:#fff}
+#header{padding:14px 18px}
+.logo{font-size:24px;letter-spacing:.08em}
+.hero{height:100svh;min-height:600px;background:linear-gradient(115deg,#0a0a0a 0 34%,#ff3d8a 34.2% 52%,#ffd7e8 100%)}
+#heroMedia{inset:0 0 0 24%;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
+#heroMedia img,#heroMedia video{object-position:center 18%;animation:velapan 18s ease-in-out infinite alternate}
+@keyframes velapan{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.08) translateX(-1.6%)}}
+.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 34%,transparent 62%,rgba(0,0,0,.38))}
+.hero-content{left:14px;right:14px;bottom:22px;display:flex;align-items:flex-end;gap:16px}
+.hero-content h1{writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(46px,13vw,72px);letter-spacing:.02em;line-height:.9;text-shadow:4px 4px 0 #ff3d8a}
+.hero-row{margin:0 0 4px;background:#fff;color:#0a0a0a;padding:16px;box-shadow:8px 8px 0 #0a0a0a;max-width:250px}
+.hero-row p{font-size:14px}
+.btn{border-radius:0;background:#0a0a0a;border-color:#0a0a0a;box-shadow:5px 5px 0 #ff3d8a}
+.btn.light{background:#ff3d8a;border-color:#ff3d8a;color:#fff;box-shadow:5px 5px 0 #0a0a0a}
+.marquee{background:#ff3d8a}
+.marquee-track{animation-direction:reverse;animation-duration:20s}
+.marquee-track i{color:#0a0a0a}
+section{padding:62px 18px}
+.sec-head h2{font-size:clamp(30px,8.5vw,48px);text-transform:uppercase}
+.kicker{color:#ff3d8a}
+.chips{gap:0;border:2px solid #0a0a0a;width:max-content;max-width:100%}
+.chip{border:0;border-right:2px solid #0a0a0a;border-radius:0;padding:10px 14px;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+.chip:last-child{border-right:0}
+.chip.on{background:#ff3d8a;color:#fff}
+.search-box,select{border:2px solid #0a0a0a;border-radius:0;background:#fff}
+.grid{gap:30px 16px}
+.card:nth-child(even){transform:translateY(20px)}
+.grid{padding-bottom:20px}
+.card-media,.card:nth-child(odd) .card-media,.card:nth-child(even) .card-media{border-radius:0;border:2px solid #0a0a0a;box-shadow:7px 7px 0 #ffd7e8;aspect-ratio:3/3.9}
+.card:nth-child(even) .card-media{box-shadow:7px 7px 0 #0a0a0a}
+.card-media img{transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s}
+.card:hover .card-media img{transform:scale(1.06) rotate(-.6deg)}
+.badge{border-radius:0;background:#0a0a0a;top:0;left:0}
+.fav{border-radius:0;border:2px solid #0a0a0a;top:0;right:0}
+.card-cat{border-radius:0;left:0;bottom:0;background:#ff3d8a;color:#fff}
+.card-num{font-size:26px;font-weight:900;color:transparent;-webkit-text-stroke:1.5px #ff3d8a}
+.card-info{padding-top:14px}.price{background:none!important;padding:0!important;border-radius:0!important}
+.card-info h3{font-weight:800;text-transform:uppercase;font-size:14px}
+.add-btn{border-radius:0;border:2px solid #0a0a0a;box-shadow:4px 4px 0 #ff3d8a}
+.add-btn:hover{background:#ff3d8a;border-color:#ff3d8a;color:#fff}
+.editorial{background:linear-gradient(125deg,#0a0a0a 55%,#4a0f2b 82%,#ff3d8a 130%);border-radius:0;margin:0;padding:56px 20px;clip-path:polygon(0 0,100% 2.5%,100% 100%,0 97.5%)}
+.editorial h2,.craft h2{font-size:clamp(28px,8vw,44px);text-transform:uppercase}
+.ed-imgs img{border-radius:0;border:2px solid #fff}
+.craft-media{border-radius:0;border:2px solid #0a0a0a;box-shadow:10px 10px 0 #ff3d8a}
+.look-item{border-radius:0;border:2px solid #0a0a0a}
+.news{background:linear-gradient(120deg,#ff3d8a,#2438ff);border-radius:0;margin:0;text-align:left}
+.news h2{font-size:clamp(27px,7.5vw,42px);text-transform:uppercase}
+.news form{border-radius:0;margin-left:0}
+.news button{border-radius:0}
+footer{background:#0a0a0a}
+.foot-logo{font-size:clamp(40px,11vw,72px);text-shadow:4px 4px 0 #ff3d8a}
+#mobileMenu{inset:0;width:100%;background:linear-gradient(140deg,#ff3d8a 0,#c2185b 52%,#0a0a0a 115%);transform:translateY(-105%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
+#mobileMenu.open{transform:none}
+#mobileMenu nav{margin-top:64px;gap:0}
+#mobileMenu nav a{font-size:clamp(34px,10vw,52px);line-height:1.08;padding:8px 0;border-bottom:2px solid rgba(255,255,255,.35);transform:skewX(-6deg)}
+#mobileMenu nav a:hover{color:#0a0a0a}
+.modal-card{border-radius:0;border-top:6px solid #ff3d8a}
+.reveal{opacity:0;transform:translateX(-34px) skewX(-4deg);transition:opacity .55s ease,transform .65s cubic-bezier(.2,.9,.25,1.15)}
+.reveal.in{opacity:1;transform:none}
+.card.reveal.in:nth-child(even){transform:translateY(20px)}
+@media(prefers-reduced-motion:reduce){#heroMedia img{animation:none}.reveal{transform:none}}
 </style>
 <script>
 window.__A=window.__A||{};
