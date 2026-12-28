@@ -230,6 +230,132 @@ footer{background:#090f1d;color:#aab3c5;padding:56px 0 34px}
 #chatPanel{bottom:18px;border-radius:4px}
 .foot-word{font-size:clamp(52px,15vw,120px)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .lt,.hero-line,.hero .btn,.reveal{opacity:1;transform:none;filter:none}.hero-rule{width:96px}}
+/* ===== JUSTA reconstrucao 2026-12-28: hero intocado, resto novo =====
+   Identidade: preto + azul-marinho/dourado do hero, editorial juridico,
+   cantos vivos, paineis sobrepostos desencontrados. (FOLHA: marfim/oliveira, arcos) */
+:root{--ink:#0d1526;--gold:#b08d57;--gold2:#e8cf9f;--mut:#a7adba;--line:rgba(176,141,87,.32);--panel:rgba(16,24,43,.86)}
+body{background:linear-gradient(180deg,#05070d 0,#0d1526 18%,#0a0f1c 42%,#171106 68%,#05070d 100%);color:#ece7da;font-size:15.5px}
+.sec{padding:84px 0;position:relative}
+.sec h2{font-size:clamp(27px,6.4vw,40px);max-width:13em}
+.sec .lead,.intro-grid p,.card p,.article p,.pack p{color:var(--mut)}
+.kicker{display:flex;align-items:center;gap:12px}
+.kicker::after{content:"";height:1px;width:44px;background:linear-gradient(90deg,var(--gold),transparent)}
+.areas,.articles{background:transparent;border:0}
+.areas::before,.equipa-glow{content:"";position:absolute;inset:0;background:radial-gradient(560px 380px at 88% 0,rgba(176,141,87,.14),transparent 65%);pointer-events:none}
+.btn{background:linear-gradient(120deg,#8f6f3f,var(--gold) 55%,#c9a76a);border-color:transparent;color:#0d1526;border-radius:0}
+.btn:hover{background:linear-gradient(120deg,var(--gold2),#fff0d2);color:#0d1526}
+.btn-light{background:transparent;border-color:#fff;color:#fff}
+.link-btn{color:var(--gold2);border-bottom-color:var(--gold)}
+/* header/menu proprios: vidro escuro + painel lateral numerado */
+#header.scrolled{background:rgba(5,7,13,.88);color:#ece7da;backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+#menu{left:auto;width:min(86vw,380px);background:linear-gradient(200deg,#101a30,#05070d 70%);border-left:1px solid var(--line);clip-path:inset(0 0 0 100%);transition:clip-path .6s cubic-bezier(.76,0,.24,1);padding:96px 30px 36px}
+#menu.open{clip-path:inset(0 0 0 0)}
+#menu .nav-links{counter-reset:nav}
+#menu .nav-links a{counter-increment:nav;font-size:27px;display:flex;align-items:baseline;gap:14px;border-bottom:1px solid rgba(176,141,87,.22)}
+#menu .nav-links a::before{content:counter(nav,decimal-leading-zero);font-family:Inter;font-size:11px;letter-spacing:.2em;color:var(--gold)}
+/* intro: foto deslocada + painel sobreposto */
+.intro-grid{gap:0}
+.intro-img{width:84%;margin-left:auto;aspect-ratio:4/4.7;box-shadow:-16px 16px 0 -2px #0a0f1c,-16px 16px 0 0 var(--gold)}
+.intro-grid>div{background:var(--panel);border:1px solid var(--line);padding:30px 26px;margin:-64px 12% 0 0;position:relative;backdrop-filter:blur(8px)}
+.sig{color:var(--gold2)}
+/* chips rectangulares */
+.chips{gap:0;border:1px solid var(--line);width:max-content;max-width:100%}
+.chip{border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;color:var(--mut);text-transform:uppercase;letter-spacing:.14em;font-size:11px;padding:12px 16px}
+.chip:last-child{border-right:0}
+.chip.on{background:var(--gold);color:#0d1526}
+/* areas: cards desencontrados, painel sobre a foto */
+#itemsGrid{gap:56px;margin-top:38px}
+#itemsGrid .card{width:92%}
+#itemsGrid .card:nth-child(even){margin-left:auto}
+#itemsGrid .card-img img{aspect-ratio:4/3.1}
+#itemsGrid .card:nth-child(3n) .card-img img{aspect-ratio:4/4.4}
+#itemsGrid .card:nth-child(4n) .card-img img{aspect-ratio:4/2.7}
+.card-img::after{inset:14px -14px -14px 14px;border-color:rgba(176,141,87,.5)}
+#itemsGrid .card:nth-child(even) .card-img::after{inset:14px 14px -14px -14px}
+.card-body{background:var(--panel);border:1px solid var(--line);padding:22px 22px 20px;margin:-42px 18px 0 -6px;position:relative;backdrop-filter:blur(8px)}
+#itemsGrid .card:nth-child(even) .card-body{margin:-42px -6px 0 18px}
+.card h3,.article h3{font-size:22px;color:#f4efe2}
+.card .idx,.article .idx{font-size:30px;color:var(--gold2);text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.price{color:var(--gold2)}
+.price small{color:var(--mut)}
+/* somos: faixa foto + stats vidro */
+.somos{background:transparent}
+.somos-img{aspect-ratio:4/3.4;box-shadow:16px 16px 0 -2px #0a0f1c,16px 16px 0 0 var(--gold)}
+.stats{background:transparent;border:0;gap:0;border-top:1px solid var(--line);margin-top:38px}
+.stat{background:transparent;padding:22px 16px 6px;border-left:1px solid var(--line)}
+.stat:nth-child(odd){border-left:0;padding-left:0}
+.stat strong{font-size:34px;color:var(--gold2)}
+.stat span{color:var(--mut)}
+/* equipa: retratos vivos desencontrados em altura */
+.people{gap:20px;padding-top:40px;padding-bottom:26px}
+.person{flex-basis:60%}
+.person:nth-child(even){margin-top:38px}
+.person-img{box-shadow:12px 12px 0 -2px #0a0f1c,12px 12px 0 0 rgba(176,141,87,.65)}
+.person-img img{aspect-ratio:3/3.8;filter:none}
+.person h3{font-size:18px;color:#f4efe2}
+.person span{color:var(--gold);font-size:10.5px}
+/* artigos: linhas editoriais alternadas */
+#articlesGrid{gap:0;margin-top:38px;border-top:1px solid var(--line)}
+#articlesGrid .article{display:grid;grid-template-columns:42% 1fr;gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+#articlesGrid .article:nth-child(even){grid-template-columns:1fr 42%}
+#articlesGrid .article:nth-child(even) .article-img{order:2}
+#articlesGrid .article-img{margin:0}
+#articlesGrid .article-img img{aspect-ratio:3/3.6}
+#articlesGrid .article-img::after{display:none}
+#articlesGrid .idx{display:none}
+.article h3{font-size:20px}
+/* pacotes: tiras horizontais deslocadas */
+.packs{gap:0;margin-top:38px}
+.pack{background:var(--panel);border:1px solid var(--line);padding:28px 24px;margin-bottom:18px;width:94%}
+.pack:nth-child(even){margin-left:auto}
+.pack:hover{transform:translateX(6px);box-shadow:none;border-color:var(--gold)}
+.pack-featured{background:linear-gradient(140deg,#1a2440,#0d1526 60%,#241a0c);border-color:var(--gold)}
+.pack-price{color:var(--gold2);font-size:32px}
+.pack li{border-top-color:rgba(176,141,87,.2)}
+/* galeria: marquee cantos vivos, alturas desencontradas */
+.galeria h2{font-size:clamp(27px,6.4vw,40px)!important}
+.marquee-track{gap:18px;animation-duration:52s}
+.marquee-track img{height:300px;width:220px;border-radius:0}
+.marquee-track img:nth-child(even){height:248px;width:190px;margin-top:44px}
+.marquee-track img:nth-child(3n){height:332px;width:238px}
+/* consulta: vidro dourado */
+.consulta{background:radial-gradient(620px 420px at 12% 0,rgba(176,141,87,.16),transparent 62%);margin-top:84px}
+.consulta-img{aspect-ratio:4/3.2;box-shadow:-14px 14px 0 -2px #0a0f1c,-14px 14px 0 0 var(--gold)}
+#orderForm{background:var(--panel);border:1px solid var(--line);padding:28px 24px;backdrop-filter:blur(8px)}
+.field{color:var(--mut)}
+.field input,.field select,.field textarea{background:rgba(255,255,255,.04);border-color:rgba(176,141,87,.35);color:#ece7da}
+.field select option{color:#0d1526}
+.contact-lines{color:var(--mut)}
+/* footer: palavra vazada */
+footer{background:linear-gradient(180deg,transparent,#03050a);color:var(--mut)}
+.foot-word{color:transparent;-webkit-text-stroke:1px rgba(232,207,159,.55);font-size:clamp(48px,14vw,110px)}
+.foot-grid h4{color:var(--gold2)}
+/* modal/chat escuros, cantos vivos */
+#modal{background:rgba(3,5,10,.78);backdrop-filter:blur(6px)}
+.modal-card{background:linear-gradient(180deg,#111a2e,#0a0f1c);color:#ece7da;border-top:2px solid var(--gold)}
+.m-body p{color:var(--mut)}
+.m-price{color:var(--gold2)}
+.m-body .field{color:var(--mut)}
+.m-body .field input{background:rgba(255,255,255,.05);border-color:rgba(176,141,87,.35);color:#ece7da}
+#chatPanel{bottom:16px;background:#0d1526;border:1px solid var(--line);border-radius:0;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.chat-head{background:linear-gradient(120deg,#16223c,#0d1526);border-bottom:1px solid var(--line)}
+#chatMsgs{background:#0a0f1c}
+.msg-admin{background:#16223c;border:1px solid var(--line);color:#ece7da;border-radius:2px 12px 12px 12px}
+.msg-user{background:var(--gold);color:#0d1526;border-radius:12px 2px 12px 12px}
+#chatForm{border-top-color:var(--line);background:#0d1526}
+#chatInput{background:transparent;color:#ece7da}
+#chatForm button{background:var(--gold);color:#0d1526}
+/* transicoes encaixadas: cascata */
+.reveal{transition:opacity .85s cubic-bezier(.2,.8,.2,1),transform .85s cubic-bezier(.2,.8,.2,1),filter .85s}
+#itemsGrid .card:nth-child(2),#articlesGrid .article:nth-child(2),.person:nth-child(2){transition-delay:.08s}
+#itemsGrid .card:nth-child(3),#articlesGrid .article:nth-child(3),.person:nth-child(3){transition-delay:.16s}
+#itemsGrid .card:nth-child(4),#articlesGrid .article:nth-child(4),.person:nth-child(4){transition-delay:.24s}
+@media(min-width:820px){
+ #itemsGrid .card{width:100%}#itemsGrid .card:nth-child(even){transform:translateY(44px)}
+ .intro-grid>div{margin:0 0 0 -70px}
+ .person{flex-basis:23%}
+ .pack{width:100%}
+}
 </style>
 <script>
 window.__A=window.__A||{};
@@ -252,6 +378,7 @@ setInterval(window.__fixA,800);
 <script src="a2.js" defer></script>
 <script src="a3.js" defer></script>
 <script src="a4.js" defer></script>
+<script src="a5.js" defer></script>
 </head>
 <body>
 <header id="header">
