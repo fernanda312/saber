@@ -218,6 +218,47 @@ footer{margin-top:76px;border-top:1px solid var(--line);padding:52px 22px 40px;t
   #modal{left:50%;right:auto;width:min(520px,94vw);transform:translate(-50%,103%)}
   #modal.open{transform:translate(-50%,0)}
 }
+/* ===== Fundo degradê único — escuro → dourado quente (luxo) =====
+   Uma só tela contínua atrás de tudo: as secções não têm fundo próprio,
+   dissolvem-se umas nas outras à medida que a página desce e aquece. */
+body{background:
+  radial-gradient(120% 16% at 88% 17%,rgba(198,161,91,.20),transparent 62%),
+  radial-gradient(95% 13% at 6% 36%,rgba(170,118,52,.16),transparent 64%),
+  radial-gradient(115% 15% at 92% 57%,rgba(214,166,92,.18),transparent 62%),
+  radial-gradient(105% 14% at 10% 77%,rgba(196,138,60,.22),transparent 64%),
+  radial-gradient(135% 18% at 50% 101%,rgba(235,186,102,.30),transparent 66%),
+  linear-gradient(180deg,#070605 0%,#070605 12%,#0c0a07 24%,#14100a 38%,#1e160d 52%,#2b1f11 66%,#392814 80%,#463116 92%,#51391b 100%)}
+/* hero dissolve para o início do degradê, sem corte */
+.hero-veil{background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 30%,transparent 52%,rgba(7,6,5,.72) 84%,#070605 100%)}
+/* faixa: véu dourado translúcido sobre o degradê */
+.faixa{background:linear-gradient(90deg,transparent,rgba(198,161,91,.08) 30%,rgba(198,161,91,.13) 50%,rgba(198,161,91,.08) 70%,transparent);border-top-color:rgba(198,161,91,.20);border-bottom-color:rgba(198,161,91,.20)}
+/* linhas de secção em fio de ouro que se apaga */
+.sec-top::after{background:linear-gradient(90deg,rgba(198,161,91,.45),rgba(198,161,91,.07))}
+/* fotografia integrada: sombra quente, moldura translúcida que deixa ver o fundo */
+.intro-a,.craft-media,#craftImg2,.visit-img{box-shadow:0 26px 54px rgba(0,0,0,.48)}
+.intro-b{border-color:rgba(198,161,91,.22);box-shadow:0 26px 54px rgba(0,0,0,.55)}
+.gal-item img{box-shadow:0 18px 38px rgba(0,0,0,.42)}
+/* cards como vidro fumado dourado sobre o degradê */
+.cap,.card{background:linear-gradient(160deg,rgba(255,236,201,.075),rgba(0,0,0,.26) 55%,rgba(198,161,91,.11));border:1px solid rgba(198,161,91,.17);box-shadow:0 20px 44px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,241,214,.09)}
+.cap{padding:10px 10px 16px}
+.card{padding:10px 8px 14px}
+.preco{white-space:nowrap;font-size:12.5px}
+.preco s{margin-left:5px;font-size:10.5px}
+.card-row{gap:6px}
+.add{width:30px;height:30px;flex:none}
+.card-img{background:rgba(0,0,0,.30)}
+.add{border-color:rgba(220,190,140,.42)}
+/* oficina sem banda sólida: só um brilho quente centrado que nasce e morre dentro da secção */
+.craft{background:radial-gradient(92% 54% at 50% 48%,rgba(214,166,92,.13),transparent 72%);--line:rgba(220,190,140,.20);--mut:#bfb198}
+.galeria{--mut:#c7b79d}
+.visita,footer{--mut:#dbc9ab;--line:rgba(236,214,170,.25)}
+footer{background:radial-gradient(110% 90% at 50% 108%,rgba(240,196,112,.22),transparent 68%);border-top-color:rgba(236,214,170,.25)}
+/* topo e painéis na mesma matéria quente */
+#topo.solid{background:linear-gradient(180deg,rgba(16,13,9,.92),rgba(26,19,11,.88));border-bottom-color:rgba(198,161,91,.22)}
+#menuOverlay{background:linear-gradient(180deg,#070605,#1d150c 55%,#37260f)}
+#drawer,#chatBox,#modal{background:linear-gradient(180deg,#12100c,#21180e)}
+#checkout input,#checkout select,#checkout textarea,#chatForm input{background:rgba(255,240,214,.055)}
+.msg.loja{background:rgba(255,240,214,.09)}
 </style>
 <script>
 window.__A=window.__A||{};
