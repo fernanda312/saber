@@ -218,6 +218,58 @@ footer .foot-text{color:rgba(233,220,203,.72);line-height:1.7;margin:16px auto 3
  #grid{grid-template-columns:repeat(4,1fr);gap:48px 22px}.card:nth-child(even){margin-top:48px}
  .ed-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
  .pm-media{margin:0}.pm-media>img{height:560px;border-radius:16px}}
+
+/* ===== Degradê COURO — branco puro ao castanho escuro, editorial =====
+   Uma descida lenta e contínua: branco puro no hero, marfim, areia e
+   tan na loja/editorial, até ao castanho profundo do atelier, lookbook,
+   cartas e rodapé. Cada secção começa na cor onde a anterior terminou. */
+html{background:#fff}
+body{background:linear-gradient(180deg,#fff,#f6ead9 30%,#e2c9a8 55%,#2b1a12 78%,#170d07)}
+#header{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,250,243,.82));border-bottom-color:rgba(232,221,209,.55)}
+#header.scrolled{box-shadow:0 14px 36px rgba(61,36,23,.10)}
+.hero{background:radial-gradient(90% 52% at 50% 0,#fff,transparent 70%),linear-gradient(180deg,#fff 0,#fffaf3 62%,#fbf3e8)}
+.btn{background:linear-gradient(135deg,#54301c,#3d2417 55%,#2b1a12);box-shadow:0 12px 28px rgba(61,36,23,.24)}
+.hero-stage{border:0;border-radius:999px 999px 24px 24px;overflow:hidden;background:linear-gradient(180deg,#fff,#f7ecdc 72%,#efdfc9);box-shadow:0 30px 60px rgba(61,36,23,.14),inset 0 0 0 1px rgba(160,92,44,.14)}
+#heroCount{background:rgba(255,250,243,.88);backdrop-filter:blur(6px)}
+.marquee{background:linear-gradient(180deg,#fbf3e8,#f8efe1);border-top-color:rgba(232,221,209,.6);border-bottom-color:rgba(232,221,209,.6)}
+#categorias{background:radial-gradient(85% 340px at 50% 210px,rgba(255,255,255,.6),transparent 65%),linear-gradient(180deg,#f8efe1,#f6ead9 55%,#f3e4cf)}
+.cat-arch{border:0;background:linear-gradient(180deg,#fff,#fbf1e2);box-shadow:0 18px 38px rgba(61,36,23,.13),inset 0 0 0 1px rgba(160,92,44,.12)}
+#loja{background:radial-gradient(80% 420px at 100% 270px,rgba(255,255,255,.5),transparent 65%),linear-gradient(180deg,#f3e4cf,#efdfc9 46%,#e9d3b4)}
+#loja .sec-head p{color:#6f5942}
+.shop-tools input,.shop-tools select{border-color:rgba(160,92,44,.22);background:rgba(255,252,247,.82);box-shadow:0 8px 22px rgba(61,36,23,.07)}
+#chips{border-bottom-color:rgba(160,92,44,.20)}
+.chip{color:#7c6650}
+.card-frame{border:0;border-radius:18px;background:linear-gradient(165deg,#fff,#fff8ee 58%,#f7ead6);box-shadow:0 22px 44px rgba(61,36,23,.16),inset 0 1px 0 #fff}
+.card-media{border-radius:12px;background:linear-gradient(160deg,#faf3e8,#f0e0c8)}
+.fav{background:rgba(255,250,243,.9);box-shadow:0 8px 20px rgba(61,36,23,.16)}
+.card-cat{color:#7c6650}
+.price s{color:#7c6650}
+.editorial{background:radial-gradient(85% 420px at 0 230px,rgba(255,248,238,.45),transparent 65%),linear-gradient(180deg,#e9d3b4,#e2c9a8 48%,#d9ba8f)}
+.ed-media img{border-radius:18px;box-shadow:0 28px 56px rgba(61,36,23,.28)}
+.ed-media::after{border-color:rgba(160,92,44,.45);border-radius:18px}
+.ed-media .ed-cap{background:rgba(255,250,243,.92);backdrop-filter:blur(6px);border-radius:999px}
+.stats{border-top-color:rgba(61,36,23,.16)}
+.craft{background:radial-gradient(90% 420px at 100% 280px,rgba(217,160,107,.24),transparent 62%),linear-gradient(180deg,#d9ba8f 0,#8a5f3d 46px,#3d2417 120px,#2b1a12 240px,#241509);padding-top:92px}
+.craft .kicker{color:#e8b57e}
+.craft-media{border-radius:18px;box-shadow:0 28px 56px rgba(0,0,0,.42)}
+.steps{border-top-color:rgba(243,233,221,.16)}
+.step{border-bottom-color:rgba(243,233,221,.16)}
+.lookbook{background:radial-gradient(85% 340px at 0 230px,rgba(217,160,107,.18),transparent 62%),linear-gradient(180deg,#241509,#33200f 55%,#3a2413)}
+.lookbook .sec-head h2{color:#f7ecdc}
+.lookbook .kicker{color:#d9a06b}
+.lookbook .ornament::before,.lookbook .ornament::after{background:rgba(243,233,221,.28)}
+.look-item img{border-radius:16px;box-shadow:0 24px 48px rgba(0,0,0,.45)}
+.look-item figcaption{color:#e9dccb}
+.manifesto{border-top:0;background:radial-gradient(85% 320px at 50% 210px,rgba(217,160,107,.16),transparent 62%),linear-gradient(180deg,#3a2413,#2f1c0e 55%,#2b1a12)}
+.manifesto .kicker{color:#d9a06b}
+.manifesto h2{color:#f7ecdc}
+.manifesto h2 em{color:#d9a06b}
+.manifesto p{color:rgba(243,233,221,.74)}
+#newsForm input{border-color:rgba(243,233,221,.28);background:rgba(255,248,238,.08);color:#f7ecdc;box-shadow:inset 0 1px 0 rgba(255,248,238,.12)}
+#newsForm input::placeholder{color:rgba(243,233,221,.55)}
+.manifesto .btn{background:linear-gradient(135deg,#b06a34,#8a5226 58%,#6e3f1c);box-shadow:0 14px 32px rgba(0,0,0,.35)}
+footer{background:radial-gradient(90% 340px at 50% 230px,rgba(217,160,107,.15),transparent 62%),linear-gradient(180deg,#2b1a12,#201207 52%,#170d07)}
+#mobileMenu{background:linear-gradient(180deg,#fff,#fbf3e8 55%,#f3e4cf)}
 </style>
 <script>
 window.__A=window.__A||{};
