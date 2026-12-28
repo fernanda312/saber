@@ -14,9 +14,9 @@ window.AROMA_DEFAULT = {
   "taxa": 0
  },
  "hero": {
-  "img": "__A0__",
-  "video": "__A1__",
-  "poster": "__A0__",
+  "img": "__A1__",
+  "video": "",
+  "poster": "__A1__",
   "kick": "Café de especialidade",
   "title": "AROMA",
   "sub": "Ver o mundo através do café.",
@@ -28,7 +28,7 @@ window.AROMA_DEFAULT = {
    "kick": "A nossa história",
    "title": "Começou numa chávena.",
    "text": "Torrámos o primeiro lote numa cozinha pequena, com a mesma ideia de hoje: provar muito, escolher pouco e preparar cada chávena uma a uma, sem pressa. O grão chega de produtores que conhecemos pelo nome e é torrado aqui, em lotes pequenos, todas as semanas.",
-   "img": "__A2__",
+   "img": "__A0__",
    "video": "",
    "cta": "Conhecer os grãos",
    "ctaLink": "#catalogo",
@@ -51,7 +51,7 @@ window.AROMA_DEFAULT = {
    "kick": "O espaço",
    "title": "Branco, luz e silêncio.",
    "text": "Um balcão comprido, mesas de madeira clara e janelas do chão ao teto. Sem música alta, sem pressa: um lugar para trabalhar, conversar ou simplesmente olhar a rua com um espresso na mão.",
-   "img": "__A3__",
+   "img": "__A2__",
    "video": "",
    "cta": "Encomendar",
    "ctaLink": "#marcar",
@@ -61,7 +61,7 @@ window.AROMA_DEFAULT = {
    "kick": "O ritual",
    "title": "Leite, vapor, gesto.",
    "text": "A textura do leite faz-se à mão, chávena a chávena. Veja o gesto que repetimos centenas de vezes por dia — é nele que mora o sabor.",
-   "img": "__A4__",
+   "img": "__A3__",
    "video": "",
    "cta": "Provar",
    "ctaLink": "#catalogo",
@@ -109,7 +109,7 @@ window.AROMA_DEFAULT = {
    "price": 120,
    "unit": "",
    "tag": "",
-   "img": "__A5__"
+   "img": "__A4__"
   },
   {
    "id": "i2",
@@ -120,7 +120,7 @@ window.AROMA_DEFAULT = {
    "price": 180,
    "unit": "",
    "tag": "",
-   "img": "__A6__"
+   "img": "__A5__"
   },
   {
    "id": "i3",
@@ -131,7 +131,7 @@ window.AROMA_DEFAULT = {
    "price": 220,
    "unit": "",
    "tag": "Favorito",
-   "img": "__A7__"
+   "img": "__A6__"
   },
   {
    "id": "i4",
@@ -142,7 +142,7 @@ window.AROMA_DEFAULT = {
    "price": 240,
    "unit": "",
    "tag": "",
-   "img": "__A8__"
+   "img": "__A7__"
   },
   {
    "id": "i5",
@@ -153,7 +153,7 @@ window.AROMA_DEFAULT = {
    "price": 260,
    "unit": "",
    "tag": "Origem da semana",
-   "img": "__A9__"
+   "img": "__A8__"
   },
   {
    "id": "i6",
@@ -164,7 +164,7 @@ window.AROMA_DEFAULT = {
    "price": 380,
    "unit": "/2 chávenas",
    "tag": "",
-   "img": "__A10__"
+   "img": "__A9__"
   },
   {
    "id": "i7",
@@ -175,7 +175,7 @@ window.AROMA_DEFAULT = {
    "price": 170,
    "unit": "",
    "tag": "",
-   "img": "__A11__"
+   "img": "__A10__"
   },
   {
    "id": "i8",
@@ -186,7 +186,7 @@ window.AROMA_DEFAULT = {
    "price": 250,
    "unit": "",
    "tag": "",
-   "img": "__A12__"
+   "img": "__A11__"
   },
   {
    "id": "i9",
@@ -197,7 +197,7 @@ window.AROMA_DEFAULT = {
    "price": 270,
    "unit": "",
    "tag": "18 horas",
-   "img": "__A13__"
+   "img": "__A12__"
   },
   {
    "id": "i10",
@@ -208,7 +208,7 @@ window.AROMA_DEFAULT = {
    "price": 290,
    "unit": "",
    "tag": "",
-   "img": "__A14__"
+   "img": "__A13__"
   },
   {
    "id": "i11",
@@ -219,7 +219,7 @@ window.AROMA_DEFAULT = {
    "price": 300,
    "unit": "",
    "tag": "Novo",
-   "img": "__A15__"
+   "img": "__A14__"
   },
   {
    "id": "i12",
@@ -230,7 +230,7 @@ window.AROMA_DEFAULT = {
    "price": 160,
    "unit": "",
    "tag": "",
-   "img": "__A16__"
+   "img": "__A15__"
   },
   {
    "id": "i13",
@@ -241,7 +241,7 @@ window.AROMA_DEFAULT = {
    "price": 420,
    "unit": "",
    "tag": "Até 11:30",
-   "img": "__A17__"
+   "img": "__A16__"
   },
   {
    "id": "g1",
@@ -252,7 +252,7 @@ window.AROMA_DEFAULT = {
    "price": 650,
    "unit": "/250 g",
    "tag": "Mais vendido",
-   "img": "__A18__"
+   "img": "__A17__"
   },
   {
    "id": "g2",
@@ -263,7 +263,7 @@ window.AROMA_DEFAULT = {
    "price": 780,
    "unit": "/250 g",
    "tag": "Moçambique",
-   "img": "__A19__"
+   "img": "__A18__"
   },
   {
    "id": "g3",
@@ -274,7 +274,7 @@ window.AROMA_DEFAULT = {
    "price": 720,
    "unit": "/250 g",
    "tag": "",
-   "img": "__A20__"
+   "img": "__A19__"
   },
   {
    "id": "g4",
@@ -285,7 +285,7 @@ window.AROMA_DEFAULT = {
    "price": 680,
    "unit": "/250 g",
    "tag": "",
-   "img": "__A21__"
+   "img": "__A20__"
   },
   {
    "id": "g5",
@@ -296,7 +296,7 @@ window.AROMA_DEFAULT = {
    "price": 690,
    "unit": "/250 g",
    "tag": "",
-   "img": "__A22__"
+   "img": "__A21__"
   },
   {
    "id": "g6",
@@ -307,7 +307,7 @@ window.AROMA_DEFAULT = {
    "price": 590,
    "unit": "/250 g",
    "tag": "Lote da semana",
-   "img": "__A23__"
+   "img": "__A22__"
   }
  ],
  "gallery": {
@@ -315,27 +315,27 @@ window.AROMA_DEFAULT = {
   "title": "Luz da manhã.",
   "items": [
    {
-    "img": "__A24__",
+    "img": "__A23__",
     "leg": "A primeira chávena"
    },
    {
-    "img": "__A25__",
+    "img": "__A24__",
     "leg": "Mesas junto à janela"
    },
    {
-    "img": "__A26__",
+    "img": "__A25__",
     "leg": "Torra da semana"
    },
    {
-    "img": "__A27__",
+    "img": "__A26__",
     "leg": "Gelado ao fim da tarde"
    },
    {
-    "img": "__A28__",
+    "img": "__A27__",
     "leg": "Pausa com croissant"
    },
    {
-    "img": "__A29__",
+    "img": "__A28__",
     "leg": "Filtrado sem pressa"
    }
   ]
@@ -346,19 +346,19 @@ window.AROMA_DEFAULT = {
    "nome": "Lúcia M.",
    "sub": "Cliente de todas as manhãs",
    "texto": "O cappuccino mais consistente que já provei. E o espaço é um descanso para os olhos.",
-   "img": "__A30__"
+   "img": "__A29__"
   },
   {
    "nome": "Délcia R.",
    "sub": "Trabalha a partir da AROMA",
    "texto": "Venho pelo V60 e fico pela luz. É o meu escritório favorito.",
-   "img": "__A31__"
+   "img": "__A30__"
   },
   {
    "nome": "Nádia S.",
    "sub": "Leva grãos para casa",
    "texto": "O blend da casa mudou o meu café de domingo. Torra fresca nota-se.",
-   "img": "__A32__"
+   "img": "__A31__"
   }
  ],
  "book": {
