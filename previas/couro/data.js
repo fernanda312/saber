@@ -1,6 +1,6 @@
 /* COURO — dados da loja. O admin.html guarda alterações no navegador (localStorage).
    Para publicar de forma definitiva, exportar no admin e substituir este ficheiro. */
-window.SITE_KEY="couro_data_v1";
+window.SITE_KEY="couro_data_v2";
 window.SITE_DEFAULT={
   "adminPass": "admin123",
   "brand": {
@@ -258,7 +258,7 @@ window.SITE_DEFAULT={
     },
     {
       "id": "c10",
-      "name": "Mule Bota Caramelo",
+      "name": "Bota Caramelo Curta",
       "cat": "sapatos",
       "price": 9600,
       "oldPrice": 0,
@@ -384,7 +384,7 @@ window.SITE_DEFAULT={
     },
     {
       "id": "c16",
-      "name": "Mule Salto Fino Preto",
+      "name": "Mule Salto Agulha",
       "cat": "saltos",
       "price": 8100,
       "oldPrice": 0,
@@ -451,8 +451,7 @@ window.SITE_DEFAULT={
     "__A23__",
     "__A24__",
     "__A25__",
-    "__A26__",
-    "__A27__"
+    "__A26__"
   ],
   "chatGreeting": "Olá! Bem-vinda à COURO. Queres ajuda com tamanhos ou modelos?"
 };
