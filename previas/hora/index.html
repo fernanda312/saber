@@ -174,7 +174,6 @@ form input:focus,form textarea:focus{outline:2px solid var(--ouro);border-color:
 .sucesso{text-align:center;padding:34px 8px}
 .sucesso .selo{width:74px;height:74px;border:2px solid var(--ouro);border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;font-size:30px;color:var(--ouro)}
 /* chat */
-#chatBtn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:75;background:var(--ouro);color:#141005;border:0;border-radius:999px;padding:12px 18px;font-weight:700;font-size:13px;letter-spacing:.08em;box-shadow:0 14px 34px rgba(0,0,0,.5);display:flex;gap:8px;align-items:center}
 #chatBox{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:96;width:min(380px,calc(100vw - 28px));height:min(540px,82svh);background:#101010;border:1px solid var(--linha);display:none;flex-direction:column;box-shadow:0 30px 70px rgba(0,0,0,.6)}
 #chatBox.open{display:flex;animation:sobe .4s cubic-bezier(.2,.8,.2,1)}
 #chatBox .cab{padding:17px 19px;border-bottom:1px solid var(--linha);display:flex;justify-content:space-between;align-items:center}
@@ -189,6 +188,71 @@ form input:focus,form textarea:focus{outline:2px solid var(--ouro);border-color:
 #chatForm button{background:var(--ouro);border:0;color:#141005;font-weight:700;border-radius:999px;padding:0 20px}
 .toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,18px);background:var(--branco);color:#0a0a0a;padding:13px 24px;border-radius:999px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.3s;z-index:120;max-width:92vw;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.45)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* HORA contido/sophisticado: fonte menor, cards e secções compactos, movimento leve */
+.aviso{font-size:10.5px;padding:7px 12px}
+.hbar{height:56px}.logo{font-size:21px}
+#menuOverlay a{font-size:25px;padding:11px 0}
+.hero{height:calc(92svh - 92px);min-height:500px}
+.hero .bg{animation:heroZoom 14s ease-out both;object-position:center 32%}
+@keyframes heroZoom{from{transform:scale(1.045)}to{transform:scale(1)}}
+.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 36%,transparent 58%,rgba(10,10,10,.88) 97%)}
+.hero-in{padding:0 22px calc(26px + env(safe-area-inset-bottom))}
+.hero .kick{font-size:10.5px;margin-bottom:8px}
+.hero .kick::after{content:'';display:block;width:34px;height:1px;background:var(--ouro);margin-top:10px}
+.hero h1{font-size:clamp(38px,10.5vw,72px);letter-spacing:.22em;font-weight:500}
+.hero p{font-size:15px;margin:10px 0 18px;max-width:320px;line-height:1.6}
+.btn{padding:12px 24px;font-size:11.5px}
+.manifesto{padding:58px 0 48px}
+.manifesto h2{font-size:clamp(27px,7.2vw,44px);line-height:1.12;margin:13px 0 16px}
+.manifesto p{font-size:15.5px;line-height:1.7}
+.manifesto .fotos{margin-top:30px;gap:10px}
+.manifesto .fotos img{aspect-ratio:3/3.7}
+.manifesto .fotos img:last-child{margin-top:30px}
+.sec-head{padding:18px 0 6px}
+.sec-head h2{font-size:clamp(25px,6.4vw,40px);letter-spacing:.06em}
+.sec-head p{font-size:14.5px;margin-top:6px}
+.capsula{margin-top:26px}
+.capsula img{aspect-ratio:4/4.35}
+.capsula .txt{padding:18px 2px 4px}
+.capsula h3{font-size:clamp(22px,5.6vw,32px);margin:7px 0 8px}
+.capsula p{font-size:15px;line-height:1.68}
+.loja{padding:58px 20px 24px}
+.filtros{padding:16px 2px 4px;gap:7px}
+.filtros button{padding:8px 16px;font-size:11px}
+.grid{gap:11px;margin-top:16px}
+.card{border-color:#222;animation-duration:.8s}
+.card::before{content:'';position:absolute;top:0;left:0;height:2px;width:0;background:var(--ouro);transition:width .7s cubic-bezier(.2,.7,.2,1);z-index:3}
+.card:hover::before,.card:active::before{width:100%}
+.card img{aspect-ratio:4/4.25;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.035)}
+.badge{top:8px;left:8px;font-size:9px;padding:4px 8px;letter-spacing:.12em}
+.card .info{padding:12px 13px 14px}
+.card .cat{letter-spacing:.18em}.catrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card .num{white-space:nowrap;font-size:9.5px;letter-spacing:.18em;color:#6d675d}
+.card h3{font-size:14.5px;margin:5px 0 6px}
+.preco b{font-size:14.5px}.preco s{font-size:12.5px}
+.add{margin-top:11px;padding:10px;font-size:10.5px;border-width:1px}
+.oficio{padding:58px 20px 0}
+.oficio .video{margin-top:24px}
+.oficio video{aspect-ratio:4/4.4}
+.oficio .cols{gap:11px;margin-top:11px}
+.oficio .cols img{aspect-ratio:4/4.3}
+.specs{margin-top:30px}.specs div{padding:18px 10px}.specs b{font-size:22px}
+.faixa{padding:58px 0 6px}
+.trilho{gap:10px;margin-top:22px;animation-duration:64s}
+.trilho figure{width:178px}.trilho img{width:178px;height:232px}
+.trilho figcaption{font-size:10px;padding:9px 2px}
+.visita{padding:58px 20px}
+.visita .box{padding:34px 24px}
+.visita h2{font-size:clamp(25px,6.4vw,38px)}
+footer{padding:42px 0 96px}footer .logo{font-size:23px}
+.rev{transform:translateY(16px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+.prod-img{aspect-ratio:4/4.1}.prod-info{padding:22px 22px calc(24px + env(safe-area-inset-bottom))}
+.prod-info h3{font-size:24px}
+#chatBox{bottom:calc(14px + env(safe-area-inset-bottom))}
+.iconbtn{display:grid;place-items:center}
+@media(prefers-reduced-motion:reduce){.hero .bg,.trilho,.card{animation:none}.rev{transition:none;opacity:1;transform:none}}
 </style>
 <script>
 window.__A=window.__A||{};
@@ -213,6 +277,7 @@ setInterval(window.__fixA,800);
 <script src="a4.js" defer></script>
 <script src="a5.js" defer></script>
 <script src="a6.js" defer></script>
+<script src="a7.js" defer></script>
 </head>
 <body>
 <div class="aviso" id="aviso"></div>
@@ -231,12 +296,12 @@ setInterval(window.__fixA,800);
 </header>
 
 <div id="menuOverlay">
-  <button class="iconbtn" id="menuClose" aria-label="Fechar">✕</button>
-  <a href="#capsulas">Cápsulas <span>→</span></a>
-  <a href="#colecao">Coleção <span>→</span></a>
-  <a href="#oficio">Ofício <span>→</span></a>
-  <a href="#visita">A loja <span>→</span></a>
-  <a href="#" id="menuChat">Conversar <span>→</span></a>
+  <button class="iconbtn" id="menuClose" aria-label="Fechar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <a href="#capsulas">Cápsulas <span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a>
+  <a href="#colecao">Coleção <span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a>
+  <a href="#oficio">Ofício <span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a>
+  <a href="#visita">A loja <span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a>
+  <a href="#" id="menuChat">Conversar <span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg></span></a>
 </div>
 
 <main id="topo">
@@ -262,17 +327,16 @@ setInterval(window.__fixA,800);
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Carrinho">
-  <header><h3>O seu carrinho</h3><button class="iconbtn" id="drawerClose" aria-label="Fechar">✕</button></header>
+  <header><h3>O seu carrinho</h3><button class="iconbtn" id="drawerClose" aria-label="Fechar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>
   <div class="corpo" id="cartBody"></div>
   <div class="pe" id="cartFoot"></div>
 </aside>
 
 <div class="modal" id="modal"><div class="folha" id="modalFolha"></div></div>
 
-<button id="chatBtn">Conversar</button>
 <div id="chatBox">
   <div class="cab"><div><b id="chatNome"></b><small>Respondemos em horário de loja</small></div>
-  <button class="iconbtn" id="chatClose" aria-label="Fechar">✕</button></div>
+  <button class="iconbtn" id="chatClose" aria-label="Fechar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
   <div id="chatMsgs"></div>
   <form id="chatForm"><input id="chatInput" placeholder="Escreva a sua mensagem…" autocomplete="off"><button type="submit">Enviar</button></form>
 </div>
@@ -300,7 +364,7 @@ $('#hero').innerHTML =
     ? '<video class="bg" src="'+esc(D.hero.video)+'" poster="'+esc(D.hero.poster||D.hero.img)+'" autoplay muted loop playsinline></video>'
     : '<img class="bg" src="'+esc(D.hero.img)+'" alt="'+esc(D.brand.name)+'" fetchpriority="high">')+
   '<div class="hero-in"><div class="kick">'+esc(D.brand.tagline)+'</div><h1>'+esc(D.hero.title)+'</h1>'+
-  '<p>'+esc(D.hero.sub)+'</p><a class="btn" href="'+esc(D.hero.ctaLink||'#colecao')+'">'+esc(D.hero.cta)+' <span>↓</span></a></div>'+
+  '<p>'+esc(D.hero.sub)+'</p><a class="btn" href="'+esc(D.hero.ctaLink||'#colecao')+'">'+esc(D.hero.cta)+'</a></div>'+
   '<div class="scrollhint">Deslize</div>';
 
 /* manifesto */
@@ -338,7 +402,7 @@ function renderGrid(){
     return '<article class="card" style="animation-delay:'+(i%8*60)+'ms">'+
       (p.badge?'<span class="badge">'+esc(p.badge)+'</span>':'')+
       '<div class="ph" data-abrir="'+esc(p.id)+'" role="button" aria-label="'+esc(p.name)+'"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy"></div>'+
-      '<div class="info"><div class="cat">'+esc(catName(p.cat))+'</div><h3 data-abrir="'+esc(p.id)+'">'+esc(p.name)+'</h3>'+
+      '<div class="info"><div class="catrow"><span class="cat">'+esc(catName(p.cat))+'</span><span class="num">Nº '+String(i+1).padStart(2,"0")+'</span></div><h3 data-abrir="'+esc(p.id)+'">'+esc(p.name)+'</h3>'+
       '<div class="preco"><b>'+money(p.price)+'</b>'+(p.oldPrice?'<s>'+money(p.oldPrice)+'</s>':'')+'</div>'+
       '<button class="add" data-add="'+esc(p.id)+'" '+(esgotado?'disabled':'')+'>'+(esgotado?'Esgotado':'Adicionar')+'</button></div></article>';
   }).join('') : '<div class="vazio">Sem modelos nesta categoria, por agora.</div>';
@@ -447,7 +511,7 @@ $('#drawerClose').onclick=fecharDrawer;
 $('#scrim').onclick=function(){fecharDrawer();fecharModal();};
 
 /* modal produto + checkout */
-function abrirModal(html){$('#modalFolha').innerHTML='<button class="fechar" id="modalFechar" aria-label="Fechar">✕</button>'+html;$('#modal').classList.add('open');$('#scrim').classList.add('open');document.body.style.overflow='hidden';$('#modalFechar').onclick=fecharModal;}
+function abrirModal(html){$('#modalFolha').innerHTML='<button class="fechar" id="modalFechar" aria-label="Fechar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'+html;$('#modal').classList.add('open');$('#scrim').classList.add('open');document.body.style.overflow='hidden';$('#modalFechar').onclick=fecharModal;}
 function fecharModal(){$('#modal').classList.remove('open');if(!$('#drawer').classList.contains('open')){$('#scrim').classList.remove('open');document.body.style.overflow='';}}
 $('#modal').addEventListener('click',function(e){if(e.target===this)fecharModal();});
 function abrirProduto(id){
@@ -511,9 +575,8 @@ function renderChat(){
   }).join('') : '<div class="msg admin">Olá! Procura um relógio para si ou para oferta? Diga-nos o estilo e tratamos do resto.</div>';
   var box=$('#chatMsgs'); box.scrollTop=box.scrollHeight;
 }
-function abrirChat(){$('#chatBox').classList.add('open');$('#chatBtn').style.display='none';renderChat();setTimeout(function(){$('#chatInput').focus();},250);}
-function fecharChat(){$('#chatBox').classList.remove('open');$('#chatBtn').style.display='flex';}
-$('#chatBtn').onclick=abrirChat;
+function abrirChat(){$('#chatBox').classList.add('open');renderChat();setTimeout(function(){$('#chatInput').focus();},250);}
+function fecharChat(){$('#chatBox').classList.remove('open');}
 $('#chatClose').onclick=fecharChat;
 $('#chatForm').onsubmit=function(e){
   e.preventDefault();

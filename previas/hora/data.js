@@ -23,7 +23,7 @@ window.SITE_DEFAULT = {
   },
   sections: {
     capsTitle: "Cápsulas", capsSub: "Séries curtas. Quando acabam, acabam.",
-    shopTitle: "A coleção", shopSub: "Doze modelos em permanência, sempre com garantia de dois anos.",
+    shopTitle: "A coleção", shopSub: "Dezasseis modelos em permanência, sempre com garantia de dois anos.",
     craftTitle: "Por dentro", craftText: "Movimento automático de 24 rubis, caixa em aço 316L, vidro de safira. Montado e afinado à mão, peça a peça, antes de sair da oficina.",
     craftImg: "__A3__", craftImg2: "__A4__",
     craftVideo: "__A5__", craftPoster: "__A6__",
