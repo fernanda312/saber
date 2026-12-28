@@ -14,7 +14,7 @@ window.FOCINHO_DEFAULT = {
   "taxa": 0
  },
  "hero": {
-  "img": "__A1__",
+  "img": "__A0__",
   "video": "",
   "poster": "",
   "kick": "Clínica veterinária",
@@ -28,7 +28,7 @@ window.FOCINHO_DEFAULT = {
    "kick": "Bem-vindo",
    "title": "Pensado para si e para ele.",
    "text": "Salas calmas, sem cheiro a hospital, e tempo para explicar cada passo. Aqui o seu animal é tratado pelo nome — e você sai sempre a perceber o que foi feito e porquê.",
-   "img": "__A2__",
+   "img": "__A1__",
    "video": "",
    "cta": "Ver serviços",
    "ctaLink": "#catalogo",
@@ -51,7 +51,7 @@ window.FOCINHO_DEFAULT = {
    "kick": "A equipa",
    "title": "Mãos que eles reconhecem.",
    "text": "Médicos veterinários e enfermeiros que conhecem cada paciente. Consultas sem pressa, festas incluídas e um plano de saúde feito à medida de cada focinho.",
-   "img": "__A0__",
+   "img": "__A2__",
    "video": "",
    "cta": "Marcar",
    "ctaLink": "#marcar",
