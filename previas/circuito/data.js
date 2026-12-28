@@ -250,11 +250,11 @@ window.SITE_DEFAULT = {
    "skills": "Flutter · Android"
   },
   {
-   "name": "Rui Mondlane",
-   "role": "Segurança informática",
+   "name": "Lúcia Tembe",
+   "role": "Programadora web",
    "img": "__A14__",
-   "desc": "Encontra as falhas antes dos atacantes.",
-   "skills": "Auditoria · Redes"
+   "desc": "Sites e sistemas rápidos, do primeiro ecrã à entrega.",
+   "skills": "Web · JavaScript"
   }
  ],
  "extraTitle": {
