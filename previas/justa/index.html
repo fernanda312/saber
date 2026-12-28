@@ -371,6 +371,20 @@ footer{background:linear-gradient(180deg,transparent,#03050a);color:var(--mut)}
 .btn,.chip,.icobtn,.pack,#header{transition-duration:.2s}
 .marquee-track{animation-duration:34s}
 #burger:focus{outline:none}
+/* ===== JUSTA ?v=20261228i: entrada nome hero + cards/seccoes rapidos (resto intocado) ===== */
+.hero h1 .lt{animation-duration:.45s}
+.hero .kicker{opacity:0;animation:fadeUp .4s .05s ease forwards}
+.hero-rule{animation-duration:.5s;animation-delay:.4s}
+.hero-line{animation-duration:.45s;animation-delay:.5s}
+.hero .btn{animation-duration:.45s;animation-delay:.62s}
+.reveal{transform:translateY(18px);filter:blur(3px);transition:opacity .4s cubic-bezier(.2,.8,.2,1),transform .4s cubic-bezier(.2,.8,.2,1),filter .4s}
+#itemsGrid .card:nth-child(2),#articlesGrid .article:nth-child(2),.person:nth-child(2){transition-delay:.05s}
+#itemsGrid .card:nth-child(3),#articlesGrid .article:nth-child(3),.person:nth-child(3){transition-delay:.1s}
+#itemsGrid .card:nth-child(4),#articlesGrid .article:nth-child(4),.person:nth-child(4){transition-delay:.15s}
+.card,.article,.person,.pack{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.card:hover,.article:hover,.person:hover{transform:translateY(-4px)}
+.card-img img,.article-img img,.person-img img{transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .25s}
+@media(prefers-reduced-motion:reduce){.hero .kicker{opacity:1}}
 </style>
 <script>
 window.__A=window.__A||{};
@@ -539,7 +553,7 @@ document.title=D.brand.name+" — "+D.brand.tagline;
 /* hero */
 var hv=$("#heroVideo");
 if(D.hero.video&&hv){hv.src=D.hero.video;if(D.hero.poster)hv.poster=D.hero.poster;hv.style.display="block";var hi=$("#heroImg");if(hi)hi.style.display="none"}
-var ht=$("#heroTitle"); if(ht) ht.textContent=String(D.hero.title||"").replace(/\n/g," ");var hn=$("#heroName"); if(hn){var nm=D.brand.name||"JUSTA";hn.setAttribute("aria-label",nm);hn.innerHTML=esc(nm).split("").map(function(c,i){return '<span class="lt" style="animation-delay:'+(0.2+i*0.13)+'s">'+(c===" "?"&nbsp;":c)+"</span>"}).join("")}
+var ht=$("#heroTitle"); if(ht) ht.textContent=String(D.hero.title||"").replace(/\n/g," ");var hn=$("#heroName"); if(hn){var nm=D.brand.name||"JUSTA";hn.setAttribute("aria-label",nm);hn.innerHTML=esc(nm).split("").map(function(c,i){return '<span class="lt" style="animation-delay:'+(0.05+i*0.07)+'s">'+(c===" "?"&nbsp;":c)+"</span>"}).join("")}
 var cta=$("#heroCta"); if(cta){cta.textContent=D.hero.cta;cta.href=D.hero.ctaLink||"#consulta"}
 /* nav */
 var navHtml=D.links.map(function(l){return '<a href="'+esc(l.href)+'">'+esc(l.label)+'</a>'}).join("");
