@@ -1,6 +1,6 @@
 /* VELA — dados da loja. O admin.html guarda alterações no navegador (localStorage).
    Para publicar de forma definitiva, exportar no admin e substituir este ficheiro. */
-window.SITE_KEY="vela_data_v1";
+window.SITE_KEY="vela_data_v2";
 window.SITE_DEFAULT={
   "adminPass": "admin123",
   "brand": {
@@ -18,7 +18,7 @@ window.SITE_DEFAULT={
   "hero": {
     "img": "__A0__",
     "video": "",
-    "poster": "__A1__",
+    "poster": "__A0__",
     "title": "VELA",
     "sub": "Para toda a gente.",
     "cta": "Comprar agora",
@@ -36,9 +36,9 @@ window.SITE_DEFAULT={
     "craftKicker": "Nos bastidores",
     "craftTitle": "Feito para\nser usado.",
     "craftText": "Cada peça é cortada e cosida em pequenas séries, com acabamentos reforçados e tecidos escolhidos a dedo. Sem estações descartáveis: roupa para viver dentro dela.",
-    "craftImg": "",
+    "craftImg": "__A1__",
     "craftVideo": "__A4__",
-    "craftPoster": "__A1__",
+    "craftPoster": "__A5__",
     "lookTitle": "Na rua",
     "newsTitle": "Entra primeiro.",
     "newsText": "Novidades e reposições antes de toda a gente. Sem spam.",
@@ -76,9 +76,9 @@ window.SITE_DEFAULT={
       "badge": "Últimas peças",
       "colors": "Preto",
       "desc": "Couro macio, corte curto e presença máxima. Veste por cima de tudo.",
-      "img": "__A5__",
+      "img": "__A6__",
       "gallery": [
-        "__A6__"
+        "__A7__"
       ],
       "sizes": [
         "XS",
@@ -97,7 +97,7 @@ window.SITE_DEFAULT={
       "badge": "Novo",
       "colors": "Branco e preto",
       "desc": "Camisola gráfica e calça larga a combinar. O uniforme da nova rua.",
-      "img": "__A7__",
+      "img": "__A8__",
       "gallery": [],
       "sizes": [
         "XS",
@@ -116,7 +116,7 @@ window.SITE_DEFAULT={
       "badge": "",
       "colors": "Preto",
       "desc": "Capuz fundo, algodão pesado e bolso canguru. O teu abrigo diário.",
-      "img": "__A8__",
+      "img": "__A9__",
       "gallery": [],
       "sizes": [
         "XS",
@@ -135,7 +135,7 @@ window.SITE_DEFAULT={
       "badge": "",
       "colors": "Preto",
       "desc": "Estampa grande, corte relaxado. Feita para ser vista.",
-      "img": "__A9__",
+      "img": "__A10__",
       "gallery": [],
       "sizes": [
         "XS",
@@ -154,7 +154,7 @@ window.SITE_DEFAULT={
       "badge": "Novo",
       "colors": "Castanho",
       "desc": "Couro leve com movimento, do dia para a noite sem trocar de roupa.",
-      "img": "__A10__",
+      "img": "__A11__",
       "gallery": [],
       "sizes": [
         "XS",
@@ -173,7 +173,7 @@ window.SITE_DEFAULT={
       "badge": "",
       "colors": "Branco e verde",
       "desc": "T-shirt branca essencial com calção camuflado largo.",
-      "img": "__A11__",
+      "img": "__A12__",
       "gallery": [],
       "sizes": [
         "XS",
@@ -192,7 +192,7 @@ window.SITE_DEFAULT={
       "badge": "",
       "colors": "Ganga azul",
       "desc": "Casaco e calça de ganga escura, costuras marcadas.",
-      "img": "__A12__",
+      "img": "__A13__",
       "gallery": [],
       "sizes": [
         "XS",
@@ -204,14 +204,14 @@ window.SITE_DEFAULT={
     },
     {
       "id": "v08",
-      "name": "Conjunto Sol",
+      "name": "Conjunto Sol Estampado",
       "cat": "conjuntos",
       "price": 4800,
       "oldPrice": 0,
       "badge": "",
       "colors": "Mostarda",
       "desc": "Camisola estampada e calça amarela larga. Energia pura.",
-      "img": "__A13__",
+      "img": "__A14__",
       "gallery": [],
       "sizes": [
         "XS",
@@ -230,7 +230,7 @@ window.SITE_DEFAULT={
       "badge": "",
       "colors": "Castanho",
       "desc": "Malha quente de gola alta, para noites frescas.",
-      "img": "__A14__",
+      "img": "__A15__",
       "gallery": [],
       "sizes": [
         "XS",
@@ -249,7 +249,7 @@ window.SITE_DEFAULT={
       "badge": "Destaque",
       "colors": "Rosa forte",
       "desc": "Comprido, dramático e impossível de ignorar. A peça da estação.",
-      "img": "__A15__",
+      "img": "__A16__",
       "gallery": [],
       "sizes": [
         "XS",
@@ -268,25 +268,6 @@ window.SITE_DEFAULT={
       "badge": "",
       "colors": "Preto e branco",
       "desc": "Espírito colegial com atitude de rua. Combina com calção de ganga.",
-      "img": "__A16__",
-      "gallery": [],
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL"
-      ]
-    },
-    {
-      "id": "v12",
-      "name": "Conjunto Arco-Íris",
-      "cat": "conjuntos",
-      "price": 5100,
-      "oldPrice": 0,
-      "badge": "Novo",
-      "colors": "Vermelho e mostarda",
-      "desc": "Camisola vermelha de gola alta com calça mostarda larga.",
       "img": "__A17__",
       "gallery": [],
       "sizes": [
@@ -298,14 +279,14 @@ window.SITE_DEFAULT={
       ]
     },
     {
-      "id": "v13",
-      "name": "Calça Amarela Larga",
-      "cat": "calcas",
-      "price": 2950,
+      "id": "v12",
+      "name": "Conjunto Laranja Largo",
+      "cat": "conjuntos",
+      "price": 5100,
       "oldPrice": 0,
-      "badge": "",
-      "colors": "Amarelo e laranja",
-      "desc": "Cintura alta e perna larga que anda contigo.",
+      "badge": "Novo",
+      "colors": "Vermelho e mostarda",
+      "desc": "Camisola vermelha de gola alta com calça mostarda larga.",
       "img": "__A18__",
       "gallery": [],
       "sizes": [
@@ -317,15 +298,34 @@ window.SITE_DEFAULT={
       ]
     },
     {
+      "id": "v13",
+      "name": "Fato Amarelo e Rosa",
+      "cat": "calcas",
+      "price": 2950,
+      "oldPrice": 0,
+      "badge": "",
+      "colors": "Amarelo e laranja",
+      "desc": "Cintura alta e perna larga que anda contigo.",
+      "img": "__A19__",
+      "gallery": [],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
       "id": "v14",
-      "name": "Calça Mostarda Fluida",
+      "name": "Quimono Mostarda",
       "cat": "calcas",
       "price": 3100,
       "oldPrice": 3600,
       "badge": "",
       "colors": "Mostarda e estampa",
       "desc": "Tecido fluido com kimono estampado e cinto de laço. Elegância sem esforço.",
-      "img": "__A19__",
+      "img": "__A20__",
       "gallery": [],
       "sizes": [
         "XS",
@@ -344,7 +344,7 @@ window.SITE_DEFAULT={
       "badge": "",
       "colors": "Leopardo",
       "desc": "Estampa felina, comprimento midi e muita atitude.",
-      "img": "__A20__",
+      "img": "__A21__",
       "gallery": [],
       "sizes": [
         "XS",
@@ -363,7 +363,7 @@ window.SITE_DEFAULT={
       "badge": "",
       "colors": "Amarelo",
       "desc": "Manga ampla e cor que levanta qualquer dia.",
-      "img": "__A21__",
+      "img": "__A22__",
       "gallery": [],
       "sizes": [
         "XS",
@@ -382,7 +382,7 @@ window.SITE_DEFAULT={
       "badge": "",
       "colors": "Preto",
       "desc": "Corte direito, tecido com estrutura. Minimalista e forte.",
-      "img": "__A22__",
+      "img": "__A23__",
       "gallery": [],
       "sizes": [
         "XS",
@@ -394,12 +394,11 @@ window.SITE_DEFAULT={
     }
   ],
   "lookbook": [
-    "__A23__",
     "__A24__",
-    "__A6__",
     "__A25__",
     "__A26__",
-    "__A27__"
+    "__A7__",
+    "__A5__"
   ],
   "chatGreeting": "Olá! Bem-vinda(o) à VELA. Procuras alguma peça ou tamanho específico?"
 };
