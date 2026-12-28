@@ -1,6 +1,6 @@
 /* COURO — dados da loja. O admin.html guarda alterações no navegador (localStorage).
    Para publicar de forma definitiva, exportar no admin e substituir este ficheiro. */
-window.SITE_KEY="couro_data_v2";
+window.SITE_KEY="couro_data_v3";
 window.SITE_DEFAULT={
   "adminPass": "admin123",
   "brand": {
@@ -24,7 +24,7 @@ window.SITE_DEFAULT={
     "cta": "Ver a coleção",
     "ctaLink": "#loja"
   },
-  "marquee": "Feito à mão • Couro verdadeiro • Entrega grátis • Pagamento M-Pesa • Troca em 7 dias",
+  "marquee": "",
   "sections": {
     "shopTitle": "A coleção",
     "shopSub": "Cada par é cortado, cosido e acabado à mão, um de cada vez.",

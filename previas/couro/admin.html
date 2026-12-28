@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin — COURO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#ffffff;--card:#fff;--ink:#141414;--mut:#71717a;--acc:#a3542c;--line:#e4e4e7;--r:16px}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Jost",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+body{font-family:"Cormorant Garamond",Georgia,serif;font-size:17.5px;background:var(--bg);color:var(--ink)}
 button{font:inherit;cursor:pointer}
 input,textarea,select{font:inherit;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fafafa;outline:none}
 input:focus,textarea:focus,select:focus{border-color:var(--acc)}
@@ -89,6 +89,7 @@ setInterval(window.__fixA,800);
 <script src="a4.js" defer></script>
 <script src="a5.js" defer></script>
 <script src="a6.js" defer></script>
+<script src="a7.js" defer></script>
 </head>
 <body>
 
@@ -239,7 +240,6 @@ function build(){
       +mediaField("Imagem de espera do vídeo (poster)","hero.poster")
       +'<div class="grid2">'+field("Título grande","hero.title")+field("Frase curta","hero.sub")
       +field("Texto do botão","hero.cta")+field("Destino do botão (ex.: #loja)","hero.ctaLink")+"</div>"
-      +field("Faixa em movimento (separa com •)","marquee")
       +'<h2 style="margin-top:28px">Loja</h2><div class="grid2">'
       +field("Título da loja","sections.shopTitle")+field("Texto ao lado","sections.shopSub")+"</div>"
       +'<h2 style="margin-top:28px">Coleção / editorial</h2>'
