@@ -385,6 +385,64 @@ footer{background:linear-gradient(180deg,transparent,#03050a);color:var(--mut)}
 .card:hover,.article:hover,.person:hover{transform:translateY(-4px)}
 .card-img img,.article-img img,.person-img img{transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .25s}
 @media(prefers-reduced-motion:reduce){.hero .kicker{opacity:1}}
+
+/* ===== JUSTA ?v=20261228j: alta animacao rapida, digitado hero/titulos, imagens SEM zoom (resto intocado) ===== */
+img{image-rendering:auto}
+.hero-media img,.card:hover .card-img img,.article:hover .article-img img,.person:hover .person-img img{transform:none!important;animation:none!important}
+.card-img img,.article-img img,.person-img img,.intro-img,.somos-img,.consulta-img,.marquee-track img{transition:filter .3s ease,opacity .3s ease}
+.card:hover .card-img img,.article:hover .article-img img{filter:brightness(1.07) saturate(1.05)}
+.person:hover .person-img img{filter:brightness(1.06)}
+/* hero digitado: letras surgem como teclas, com cursor dourado a piscar */
+.hero h1 .lt{animation:ltType .26s cubic-bezier(.2,.9,.2,1) both}
+@keyframes ltType{0%{opacity:0;transform:translateY(16px) scale(.92);filter:blur(4px);color:#e8cf9f}60%{opacity:1;filter:none}100%{opacity:1;transform:none;filter:none;color:#fff}}
+.hero h1::after{content:"";display:inline-block;width:3px;height:.72em;margin-left:.08em;vertical-align:-.06em;background:#e8cf9f;opacity:0;animation:caret 1s steps(1) .55s 4}
+@keyframes caret{0%,55%{opacity:1}56%,100%{opacity:0}}
+.hero .kicker{animation-duration:.32s}
+.hero-rule{animation-duration:.42s;animation-delay:.34s}
+.hero-line{animation:none;opacity:1;min-height:1.35em}
+.hero-line .caret{display:inline-block;width:2px;height:1em;margin-left:3px;vertical-align:-.12em;background:#e8cf9f;animation:caret .8s steps(1) infinite}
+.hero .btn{animation-duration:.38s;animation-delay:.95s}
+.hero-scroll{animation:scrollHint 1.6s ease-in-out infinite}
+@keyframes scrollHint{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(8px);opacity:1}}
+/* titulos digitados palavra a palavra ao entrar */
+h2 .tw{display:inline-block;opacity:0;transform:translateY(16px);filter:blur(3px);transition:opacity .34s cubic-bezier(.2,.9,.2,1),transform .34s cubic-bezier(.2,.9,.2,1),filter .34s}
+h2.typed .tw{opacity:1;transform:none;filter:none}
+.kicker{transition:letter-spacing .4s ease,opacity .3s ease}
+/* movimento rapido robusto: so transform/opacity/clip, cascatas curtas */
+.reveal{transform:translateY(20px);filter:blur(2px);transition:opacity .36s cubic-bezier(.2,.9,.2,1),transform .36s cubic-bezier(.2,.9,.2,1),filter .36s}
+#itemsGrid .card:nth-child(odd):not(.in),#articlesGrid .article:nth-child(odd):not(.in){transform:translateX(-26px)}
+#itemsGrid .card:nth-child(even):not(.in),#articlesGrid .article:nth-child(even):not(.in){transform:translateX(26px)}
+#itemsGrid .card.in,#articlesGrid .article.in{transform:none}
+#itemsGrid .card.in:hover,#articlesGrid .article.in:hover{transform:translateY(-5px)}
+.person:not(.in){transform:translateY(24px)}
+.pack:not(.in){transform:translateY(20px) }
+.card,.article,.person,.pack,.chip,.btn,.icobtn,.link-btn{transition:transform .22s cubic-bezier(.2,.9,.2,1),box-shadow .22s,background-color .22s,color .22s,border-color .22s,opacity .3s}
+.card:hover,.article:hover,.person:hover{transform:translateY(-5px)}
+.pack:hover{transform:translateX(6px) translateY(-3px)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.38) 50%,transparent 68%);transform:translateX(-130%);transition:transform .45s ease;pointer-events:none}
+.btn:hover::after,.btn:active::after{transform:translateX(130%)}
+.btn:active,.chip:active,.icobtn:active{transform:scale(.96)}
+.chip{transition:transform .18s,background-color .18s,color .18s}
+.chip.on{transform:translateY(-2px)}
+#menu{transition:clip-path .32s cubic-bezier(.76,0,.24,1)}
+#menu.open .nav-links a{animation:menuIn .34s cubic-bezier(.2,.9,.2,1) both}
+#menu.open .nav-links a:nth-child(2){animation-delay:.04s}#menu.open .nav-links a:nth-child(3){animation-delay:.08s}
+#menu.open .nav-links a:nth-child(4){animation-delay:.12s}#menu.open .nav-links a:nth-child(5){animation-delay:.16s}
+#menu.open .nav-links a:nth-child(6){animation-delay:.2s}#menu.open .nav-links a:nth-child(7){animation-delay:.24s}
+@keyframes menuIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.modal-card{animation:up .26s cubic-bezier(.2,.9,.2,1)}
+#chatPanel.open{animation:chatIn .26s cubic-bezier(.2,.9,.2,1)}
+@keyframes chatIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.msg{animation:chatIn .24s ease both}
+.marquee-track{animation-duration:24s}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.stat strong{transition:color .25s}
+.stat:hover strong{color:#fff}
+.foot-word{background:linear-gradient(100deg,transparent 40%,rgba(232,207,159,.16) 50%,transparent 60%);background-size:220% 100%;animation:footShine 3.2s ease-in-out infinite}
+@keyframes footShine{0%{background-position:120% 0}100%{background-position:-120% 0}}
+#scrollBar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#8f6f3f,#e8cf9f);z-index:90;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.hero h1 .lt,h2 .tw,.reveal{opacity:1!important;transform:none!important;filter:none!important}.hero h1::after,.hero-line .caret{display:none}.marquee-track,.foot-word,.hero-scroll{animation:none!important}}
 </style>
 <script>
 window.__A=window.__A||{};
@@ -655,6 +713,41 @@ observe();
 /* header shadow */
 var header=$("#header");
 window.addEventListener("scroll",function(){if(header)header.classList.toggle("scrolled",window.scrollY>10)},{passive:true});
+})();
+</script>
+
+<script>
+/* JUSTA ?v=20261228j digitado + barra de progresso (so animacao) */
+(function(){
+"use strict";
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* hero-line digitada letra a letra */
+var hl=document.getElementById("heroTitle");
+if(hl&&!reduced&&hl.textContent.trim()){
+  var txt=hl.textContent.trim();hl.setAttribute("aria-label",txt);hl.textContent="";
+  var caret=document.createElement("span");caret.className="caret";caret.setAttribute("aria-hidden","true");hl.appendChild(caret);
+  var i=0;setTimeout(function tick(){
+    if(i<txt.length){hl.insertBefore(document.createTextNode(txt.charAt(i)),caret);i++;setTimeout(tick,txt.charAt(i-1)===" "?34:20);}
+    else{setTimeout(function(){caret.remove()},1600);}
+  },620);
+}
+/* titulos: palavras surgem em cascata rapida ao entrar no ecra */
+var titles=Array.prototype.slice.call(document.querySelectorAll(".sec h2,.galeria h2"));
+titles.forEach(function(h){
+  if(reduced||!h.textContent.trim())return;
+  var words=h.textContent.trim().split(/\s+/);
+  h.setAttribute("aria-label",h.textContent.trim());
+  h.innerHTML=words.map(function(w,idx){return '<span class="tw" style="transition-delay:'+(idx*45)+'ms" aria-hidden="true">'+w.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</span>"}).join(" ");
+});
+if("IntersectionObserver" in window&&!reduced){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("typed");io.unobserve(en.target)}})},{threshold:.35});
+  titles.forEach(function(h){io.observe(h)});
+}else{titles.forEach(function(h){h.classList.add("typed")})}
+/* barra de progresso de leitura */
+var bar=document.createElement("div");bar.id="scrollBar";document.body.appendChild(bar);
+var ticking=false;
+function upd(){var d=document.documentElement;var max=d.scrollHeight-innerHeight;bar.style.width=(max>0?(scrollY/max*100):0)+"%";ticking=false}
+addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});upd();
 })();
 </script>
 </body>
