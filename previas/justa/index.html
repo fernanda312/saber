@@ -356,6 +356,21 @@ footer{background:linear-gradient(180deg,transparent,#03050a);color:var(--mut)}
  .person{flex-basis:23%}
  .pack{width:100%}
 }
+
+/* ===== JUSTA rapido 2026-12-28: hero sem zoom + transicoes rapidas (resto intocado) ===== */
+.hero-media img{animation:none!important;transform:none!important}
+.hero h1 .lt{animation-duration:.5s}
+.hero-rule{animation-duration:.6s;animation-delay:.35s}
+.hero-line{animation-duration:.5s;animation-delay:.45s}
+.hero .btn{animation-duration:.5s;animation-delay:.6s}
+.reveal{transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1),filter .45s}
+.card-img img,.article-img img,.person-img img{transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .35s}
+.card-img::after,.article-img::after{transition:.3s}
+#menu{transition:clip-path .38s cubic-bezier(.76,0,.24,1)}
+.modal-card{animation-duration:.3s}
+.btn,.chip,.icobtn,.pack,#header{transition-duration:.2s}
+.marquee-track{animation-duration:34s}
+#burger:focus{outline:none}
 </style>
 <script>
 window.__A=window.__A||{};
@@ -379,6 +394,7 @@ setInterval(window.__fixA,800);
 <script src="a3.js" defer></script>
 <script src="a4.js" defer></script>
 <script src="a5.js" defer></script>
+<script src="a6.js" defer></script>
 </head>
 <body>
 <header id="header">
