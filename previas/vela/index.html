@@ -296,6 +296,52 @@ footer{background:radial-gradient(90% 360px at 92% 230px,rgba(233,61,130,.28),tr
 #videoBtn{background:#fff;color:#2a1120;border:1px solid rgba(194,38,104,.30);box-shadow:0 14px 30px rgba(23,16,20,.28)}
 /* faixa entre Na Rua e o catálogo: dissolve para o branco puro, sem bloco rosa */
 .marquee{background:linear-gradient(180deg,#120a0e 0,#2a1120 58%,#ffffff 100%);box-shadow:inset 0 1px 0 rgba(255,185,210,.22)}
+
+/* ===== VELA 2026-12-28l: loja preto absoluto, botoes branco/preto so na loja;
+   nome hero/seccoes rapido e robusto; nome final/footer a escrever; zero zoom ===== */
+/* transicao para o preto da loja (faixa anterior dissolve para preto) */
+.marquee{background:linear-gradient(180deg,#120a0e 0,#000000 72%,#000000 100%)}
+/* LOJA/CATALOGO: preto absoluto, sem rosa nesta parte, botoes branco/preto */
+#loja{background:#000;color:#fff}
+#loja .sec-head h2{color:#fff}
+#loja .sec-head p{color:rgba(255,255,255,.72)}
+#loja .sec-index{color:#fff}
+#loja .shop-tools input,#loja .shop-tools select{background:#000;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none}
+#loja .shop-tools input::placeholder{color:rgba(255,255,255,.55)}
+#loja .shop-tools input:focus{border-color:#fff}
+#loja .chip{background:#000;color:#fff;border:1.5px solid rgba(255,255,255,.65);box-shadow:none}
+#loja .chip.on{background:#fff;color:#000;border-color:#fff;box-shadow:none}
+#loja .card{background:#000;box-shadow:none;outline:1px solid rgba(255,255,255,.16)}
+#loja .card-media{background:#000}
+#loja .card-cat{color:rgba(255,255,255,.62)}
+#loja .card-info h3,#loja .price{color:#fff}
+#loja .price s{color:rgba(255,255,255,.5)}
+#loja .badge{background:#fff;color:#000}
+#loja .fav{background:#fff;color:#000;border:1px solid #fff;box-shadow:none}
+#loja .fav.on{background:#000;color:#fff;border-color:#fff}
+#loja .fav.on svg{fill:#fff}
+#loja #emptyGrid{color:rgba(255,255,255,.7)}
+/* saida da loja: manifesto abre do preto para o rose ja aprovado */
+.manifesto{background:radial-gradient(90% 320px at 8% 220px,rgba(255,255,255,.55),transparent 62%),linear-gradient(180deg,#000 0,#4a2236 26px,#c97a9c 46px,#fff6f9 72px,#ffe3ee 46%,#f6b8d0)}
+/* zero zoom tambem no saco: foto inteira */
+.cart-item img{object-fit:contain;background:#f3efe9}
+/* nome do hero: rapido, termina sempre visivel */
+.hl{animation:velaIn .5s cubic-bezier(.16,1,.3,1) both;will-change:transform,opacity}
+/* titulos das seccoes: entrada rapida */
+.reveal{transition:opacity .38s ease,transform .38s cubic-bezier(.16,1,.3,1)!important}
+/* nome final/footer a escrever, letra a letra com cursor */
+.foot-brand .fl{display:inline-block}
+.foot-brand.writing .fl{opacity:0;transform:translateY(.18em);clip-path:inset(0 100% 0 0)}
+.foot-brand.writing.in .fl{animation:velaWrite .42s cubic-bezier(.16,1,.3,1) both}
+.foot-brand.writing{position:relative}
+.foot-brand.writing.in::after{content:"";position:absolute;top:.08em;bottom:.08em;width:3px;margin-left:10px;background:#fff;animation:velaCaret .55s steps(1) 6 both}
+@keyframes velaWrite{from{opacity:0;transform:translateY(.18em);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+@keyframes velaCaret{0%,100%{opacity:0}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .hl,.foot-brand.writing.in .fl{animation:none;opacity:1;transform:none;clip-path:none}
+ .foot-brand.writing.in::after{display:none}
+ .reveal{transition:none}
+}
 </style>
 <script>
 window.__A=window.__A||{};
@@ -344,7 +390,7 @@ setInterval(window.__fixA,800);
 <main>
 <section class="hero" style="padding:0">
  <div id="heroSlides"></div>
- <div class="hero-content"><h1 id="heroTitle" aria-label="VELA"></h1></div>
+ <div class="hero-content"><h1 id="heroTitle" aria-label="VELA">VELA</h1></div>
 </section>
 <section class="editorial" id="colecao">
  <div class="ghost-word" aria-hidden="true">VELA VELA VELA</div>
@@ -646,6 +692,40 @@ var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
  es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});},{threshold:.12}):null;
 $$(".reveal").forEach(function(el){if(io)io.observe(el);else el.classList.add("in");});
 updateBadge();
+})();
+</script>
+
+<script>
+/* VELA 2026-12-28l: robustez das animacoes + nome do footer a escrever */
+(function(){
+"use strict";
+function inView(el,pad){var r=el.getBoundingClientRect();return r.bottom>-(pad||0)&&r.top<innerHeight+(pad||0);}
+function sweep(){document.querySelectorAll(".reveal:not(.in)").forEach(function(el){
+ if(inView(el,60))el.classList.add("in");});}
+var ticking=false;
+function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;sweep();});}
+window.addEventListener("scroll",onScroll,{passive:true});
+window.addEventListener("resize",onScroll,{passive:true});
+sweep();setTimeout(sweep,350);setTimeout(sweep,1200);
+/* footer: escreve o nome quando entra no ecra (com reserva temporizada) */
+var fb=document.querySelector(".foot-brand");
+if(fb&&fb.textContent.trim()){
+ var name=fb.textContent.trim();
+ fb.setAttribute("aria-label",name);
+ fb.innerHTML=name.split("").map(function(c,i){
+  return '<span class="fl" aria-hidden="true" style="animation-delay:'+(i*0.11)+'s">'
+   +(c===" "?"\u00a0":c.replace(/&/g,"&amp;").replace(/</g,"&lt;"))+"</span>";}).join("");
+ fb.classList.add("writing");
+ var done=false;
+ function write(){if(done)return;done=true;fb.classList.add("in");}
+ if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+   if(en.isIntersecting){write();io.disconnect();}});},{threshold:.25});
+  io.observe(fb);
+ }
+ var check=setInterval(function(){if(inView(fb,40)){write();clearInterval(check);}},400);
+ setTimeout(function(){clearInterval(check);if(inView(fb,200))write();},6000);
+}
 })();
 </script>
 </body></html>
