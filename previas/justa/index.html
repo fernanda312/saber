@@ -36,7 +36,7 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand-logo{display:none;height:34px;width:auto}
 .brand-name{font-family:"Libre Caslon Text",serif;font-size:26px;letter-spacing:.34em}
-.logo small{display:block;font-family:Inter;font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;opacity:.75}
+.logo small{display:none;font-family:Inter;font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;opacity:.75}
 .nav-links{display:none;gap:30px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .nav-links a{text-decoration:none}
 .nav-links a:hover{color:var(--gold)}
@@ -160,7 +160,6 @@ footer{background:#090f1d;color:#aab3c5;padding:56px 0 34px}
 .m-body .field{color:var(--mut);margin-bottom:14px}
 .m-body .field input{background:#fff;border-color:var(--line);color:var(--ink)}
 /* chat */
-#chatBtn{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--ink);color:#fff;padding:14px 22px;border-radius:99px;font-size:13px;font-weight:600;letter-spacing:.08em;box-shadow:0 12px 30px rgba(13,21,38,.35)}
 #chatPanel{position:fixed;right:14px;bottom:76px;z-index:60;width:min(360px,calc(100vw - 28px));background:#fff;border:1px solid var(--line);box-shadow:0 24px 60px rgba(13,21,38,.28);display:none;flex-direction:column;overflow:hidden}
 #chatPanel.open{display:flex}
 .chat-head{background:var(--ink);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
@@ -188,6 +187,49 @@ footer{background:#090f1d;color:#aab3c5;padding:56px 0 34px}
  .modal-card{max-width:640px;margin-bottom:4vh}
  #modal{align-items:center}
 }
+
+/* ===== JUSTA luxo editorial ===== */
+:root{--gold:#b08d57;--paper:#f6f3ec}
+.hero-media img{object-position:center 16%;animation:heroZoom 10s ease-out both}
+@keyframes heroZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+.hero-media::after{background:linear-gradient(180deg,rgba(9,15,29,.5),transparent 30%,transparent 44%,rgba(9,15,29,.9) 94%)}
+.hero-in{padding-bottom:64px}
+.hero h1{font-size:clamp(58px,17vw,124px);letter-spacing:.3em;line-height:1;margin:16px 0 10px;font-weight:400}
+.hero h1 .lt{display:inline-block;opacity:0;transform:translateY(38px);filter:blur(6px);animation:ltIn 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ltIn{to{opacity:1;transform:none;filter:none}}
+.hero-rule{width:0;height:1px;background:var(--gold);margin:20px 0;animation:rule 1.2s .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rule{to{width:96px}}
+.hero-line{font-family:"Libre Caslon Text",serif;font-style:italic;font-size:clamp(17px,4.6vw,22px);color:#e8e2d4;margin-bottom:28px;opacity:0;animation:fadeUp 1s .9s ease forwards}
+.hero .btn{opacity:0;animation:fadeUp 1s 1.15s ease forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.logo svg{width:25px;height:25px;color:var(--gold);flex:none}
+.head-acts{display:flex;align-items:center;gap:8px}
+.icobtn{width:42px;height:42px;border:1px solid color-mix(in srgb,currentColor 40%,transparent);border-radius:50%;display:grid;place-items:center;color:inherit;transition:.25s;background:rgba(255,255,255,.06)}
+.icobtn:hover{border-color:var(--gold);color:var(--gold)}
+.icobtn svg{width:18px;height:18px}
+.sec{padding:78px 0}
+.sec h2{font-size:clamp(28px,6.8vw,42px)}
+.reveal{transform:translateY(28px);filter:blur(4px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s}
+.reveal.in{filter:none}
+.intro-img,.somos-img,.consulta-img{box-shadow:18px 18px 0 -2px var(--paper),18px 18px 0 0 var(--gold)}
+.somos-img{box-shadow:18px 18px 0 -2px var(--ink),18px 18px 0 0 var(--gold)}
+.grid{gap:44px 36px}
+.card,.article{position:relative}
+.card-img,.article-img{position:relative;display:block}
+.card-img::after,.article-img::after{content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid var(--gold);opacity:.55;pointer-events:none;transition:.5s}
+.card:hover .card-img::after,.article:hover .article-img::after{inset:7px -7px -7px 7px;opacity:1}
+.card-img img{aspect-ratio:4/4.2}
+.card-body{border-top:0;padding-top:26px}
+.card .idx,.article .idx{position:absolute;top:12px;right:12px;background:rgba(246,243,236,.92);padding:2px 10px;z-index:2;font-family:"Libre Caslon Text",serif;font-style:italic;font-size:34px;color:var(--gold);background:transparent;line-height:1}
+.card h3,.article h3{font-size:24px}
+@media(min-width:820px){.grid .card:nth-child(even),.grid .article:nth-child(even){transform:translateY(40px)}.grid{padding-bottom:48px}}
+.person-img img{filter:grayscale(35%) contrast(1.03)}
+.person h3{font-size:19px}
+.pack{transition:.4s}.pack:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(13,21,38,.12)}
+.marquee-track img{height:340px;width:255px}
+#chatPanel{bottom:18px;border-radius:4px}
+.foot-word{font-size:clamp(52px,15vw,120px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .lt,.hero-line,.hero .btn,.reveal{opacity:1;transform:none;filter:none}.hero-rule{width:96px}}
 </style>
 <script>
 window.__A=window.__A||{};
@@ -209,12 +251,13 @@ setInterval(window.__fixA,800);
 <script src="a1.js" defer></script>
 <script src="a2.js" defer></script>
 <script src="a3.js" defer></script>
+<script src="a4.js" defer></script>
 </head>
 <body>
 <header id="header">
-  <a class="logo" href="#topo"><img class="brand-logo" alt=""><span><span class="brand-name">JUSTA</span><small data-bind="brand.tagline"></small></span></a>
+  <a class="logo" href="#topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 21h8M12 6H5m7 0h7"/><path d="M5 6l-2.4 5.2a3.4 3.4 0 0 0 4.8 0L5 6Zm14 0l-2.4 5.2a3.4 3.4 0 0 0 4.8 0L19 6Z"/><circle cx="12" cy="4.4" r="1.1"/></svg><img class="brand-logo" alt=""><span><span class="brand-name">JUSTA</span><small data-bind="brand.tagline"></small></span></a>
   <nav class="nav-links"></nav>
-  <button id="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  <div class="head-acts"><a class="icobtn wa-link" href="#" target="_blank" rel="noopener" aria-label="Ligar / WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/></svg></a><button class="icobtn" id="chatBtn" aria-label="Conversar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg></button><button id="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button></div>
 </header>
 <div id="menu">
   <nav class="nav-links"></nav>
@@ -225,7 +268,7 @@ setInterval(window.__fixA,800);
   <div class="hero-media"><img id="heroImg" data-img="hero.img" alt="Advogado da JUSTA na biblioteca do escritório" fetchpriority="high"><video id="heroVideo" autoplay muted loop playsinline style="display:none"></video></div>
   <div class="hero-in">
     <span class="kicker" data-bind="hero.kicker"></span>
-    <h1 id="heroTitle"></h1>
+    <h1 id="heroName" aria-label="JUSTA"></h1><div class="hero-rule"></div><p class="hero-line" id="heroTitle"></p>
     <a class="btn btn-light" id="heroCta" href="#consulta">Pedir consulta</a>
   </div>
   <span class="hero-scroll">Deslize</span>
@@ -328,7 +371,6 @@ setInterval(window.__fixA,800);
 </div></footer>
 
 <div id="modal" role="dialog" aria-modal="true"><div class="modal-card"><button id="modalClose" aria-label="Fechar">×</button><div id="modalBody"></div></div></div>
-<button id="chatBtn">Falar connosco</button>
 <div id="chatPanel">
   <div class="chat-head"><strong class="brand-name"></strong><button id="chatClose" aria-label="Fechar chat">×</button></div>
   <div id="chatMsgs"></div>
@@ -351,7 +393,7 @@ document.title=D.brand.name+" — "+D.brand.tagline;
 /* hero */
 var hv=$("#heroVideo");
 if(D.hero.video&&hv){hv.src=D.hero.video;if(D.hero.poster)hv.poster=D.hero.poster;hv.style.display="block";var hi=$("#heroImg");if(hi)hi.style.display="none"}
-var ht=$("#heroTitle"); if(ht) ht.innerHTML=esc(D.hero.title).replace(/\n/g,"<br>");
+var ht=$("#heroTitle"); if(ht) ht.textContent=String(D.hero.title||"").replace(/\n/g," ");var hn=$("#heroName"); if(hn){var nm=D.brand.name||"JUSTA";hn.setAttribute("aria-label",nm);hn.innerHTML=esc(nm).split("").map(function(c,i){return '<span class="lt" style="animation-delay:'+(0.2+i*0.13)+'s">'+(c===" "?"&nbsp;":c)+"</span>"}).join("")}
 var cta=$("#heroCta"); if(cta){cta.textContent=D.hero.cta;cta.href=D.hero.ctaLink||"#consulta"}
 /* nav */
 var navHtml=D.links.map(function(l){return '<a href="'+esc(l.href)+'">'+esc(l.label)+'</a>'}).join("");
@@ -369,7 +411,7 @@ var sr=$("#statsRow"); if(sr)sr.innerHTML=D.stats.map(function(s){return '<div c
 /* items */
 var grid=$("#itemsGrid"), chips=$("#filterChips"), showAll=false, activeCat="all";
 function catName(id){var c=D.categories.filter(function(x){return x.id===id})[0];return c?c.name:""}
-function itemCard(it,i){return '<article class="card reveal" data-cat="'+esc(it.cat)+'"><button class="card-img" data-open="item:'+esc(it.id)+'" aria-label="'+esc(it.name)+'"><img src="'+esc(it.img)+'" alt="'+esc(it.name)+'" loading="lazy"></button><div class="card-body"><span class="card-cat">'+esc(catName(it.cat))+'</span><h3>'+esc(it.name)+'</h3><p>'+esc(it.desc)+'</p><div class="card-foot"><span class="price"><small>'+esc(it.unit)+'</small> '+money(it.price)+'</span><button class="link-btn" data-open="item:'+esc(it.id)+'">Ver mais →</button></div></div></article>'}
+function itemCard(it,i){return '<article class="card reveal" data-cat="'+esc(it.cat)+'"><button class="card-img" data-open="item:'+esc(it.id)+'" aria-label="'+esc(it.name)+'"><img src="'+esc(it.img)+'" alt="'+esc(it.name)+'" loading="lazy"></button><div class="card-body"><span class="idx">'+String(i+1).padStart(2,"0")+'</span><span class="card-cat">'+esc(catName(it.cat))+'</span><h3>'+esc(it.name)+'</h3><p>'+esc(it.desc)+'</p><div class="card-foot"><span class="price"><small>'+esc(it.unit)+'</small> '+money(it.price)+'</span><button class="link-btn" data-open="item:'+esc(it.id)+'">Ver mais →</button></div></div></article>'}
 function renderItems(){
  if(!grid)return;
  var list=D.items.filter(function(it){return activeCat==="all"||it.cat===activeCat});
@@ -388,7 +430,7 @@ var pr=$("#peopleRow");
 if(pr)pr.innerHTML=D.people.map(function(p){return '<article class="person reveal"><button class="person-img" data-open="person:'+esc(p.id)+'"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+'" loading="lazy"></button><div><h3>'+esc(p.name)+'</h3><span>'+esc(p.role)+'</span>'+(p.desc?'<p>'+esc(p.desc)+'</p>':'')+'</div></article>'}).join("");
 /* articles */
 var ag=$("#articlesGrid");
-if(ag)ag.innerHTML=D.articles.map(function(a){return '<article class="article reveal"><button class="article-img" data-open="article:'+esc(a.id)+'"><img src="'+esc(a.img)+'" alt="'+esc(a.name)+'" loading="lazy"></button><span class="card-cat">'+esc(a.role)+'</span><h3>'+esc(a.name)+'</h3><p>'+esc(a.desc)+'</p><button class="link-btn" data-open="article:'+esc(a.id)+'">Ler artigo →</button></article>'}).join("");
+if(ag)ag.innerHTML=D.articles.map(function(a,ai){return '<article class="article reveal"><button class="article-img" data-open="article:'+esc(a.id)+'"><img src="'+esc(a.img)+'" alt="'+esc(a.name)+'" loading="lazy"></button><span class="idx">'+String(ai+1).padStart(2,"0")+'</span><span class="card-cat">'+esc(a.role)+'</span><h3>'+esc(a.name)+'</h3><p>'+esc(a.desc)+'</p><button class="link-btn" data-open="article:'+esc(a.id)+'">Ler artigo →</button></article>'}).join("");
 /* packs */
 var pg=$("#packsGrid");
 if(pg)pg.innerHTML=D.packs.map(function(k,i){return '<article class="pack reveal'+(i===1?" pack-featured":"")+'"><h3>'+esc(k.name)+'</h3><p>'+esc(k.desc)+'</p><div class="pack-price">'+money(k.price)+'<small>'+esc(k.unit)+'</small></div><ul>'+(k.features||[]).map(function(f){return "<li>"+esc(f)+"</li>"}).join("")+'</ul><button class="btn pack-btn" data-order="'+esc(k.name)+'">Escolher</button></article>'}).join("");
