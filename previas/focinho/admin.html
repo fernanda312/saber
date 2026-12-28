@@ -56,6 +56,8 @@ setInterval(window.__fixA,800);
 <script src="a1.js" defer></script>
 <script src="a2.js" defer></script>
 <script src="a3.js" defer></script>
+<script src="a4.js" defer></script>
+<script src="a5.js" defer></script>
 </head><body>
 <div id="app"></div><div class="toast" id="toast"></div>
 <script src="data.js"></script>
@@ -121,7 +123,7 @@ function collect(){
   setPath(el.getAttribute("data-p"),v);
  });
 }
-function saveAll(silent){collect();try{window.FOCINHO_SAVE(D);if(!silent)toast("Guardado ✓ Já se vê no site.")}
+function saveAll(silent,skipCollect){if(!skipCollect)collect();try{window.FOCINHO_SAVE(D);if(!silent)toast("Guardado ✓ Já se vê no site.")}
  catch(e){toast("Espaço do navegador cheio — remova imagens/vídeos pesados.")}}
 function exportData(){collect();var blob=new Blob(["window.FOCINHO_DEFAULT = "+JSON.stringify(D,null,1)+";"],{type:"text/javascript"});
  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="data.js";a.click();toast("data.js exportado")}
@@ -161,7 +163,7 @@ function vHero(){curTab="hero";var h=D.hero;
  +'<button class="mini dark" onclick="addSection()">+ Nova secção</button>';
 }
 function addSection(){collect();D.sections.push({kick:"Nova",title:"Título",text:"Texto…",img:"",video:"",cta:"",ctaLink:"#catalogo",stats:[]});saveAll(true);renderAdmin("hero")}
-function delSection(i){collect();D.sections.splice(i,1);saveAll(true);renderAdmin("hero")}
+function delSection(i){collect();D.sections.splice(i,1);saveAll(true,true);renderAdmin("hero")}
 function vCats(){curTab="cats";
  $("main").innerHTML='<div class="card"><h3>Categorias</h3><p class="sub">Adicione, edite ou apague. Ao apagar, os itens dessa categoria passam para a primeira categoria.</p>'
  +D.cats.map(function(c,i){
@@ -174,7 +176,7 @@ function addCat(){collect();var id="c"+Date.now();D.cats.push({id:id,name:"Nova 
 function delCat(i){collect();if(D.cats.length<2){toast("Tem de ficar pelo menos uma categoria.");return}
  var gone=D.cats[i].id;D.cats.splice(i,1);
  D.items.forEach(function(x){if(x.cat===gone)x.cat=D.cats[0].id});
- saveAll(true);renderAdmin("cats")}
+ saveAll(true,true);renderAdmin("cats")}
 function vItems(){curTab="items";
  $("main").innerHTML=D.items.map(function(it,i){
   return '<div class="card"><h3>'+esc(it.name)+'</h3>'
@@ -188,7 +190,7 @@ function vItems(){curTab="items";
  +'<button class="mini dark" onclick="addItem()">+ Novo item</button>';
 }
 function addItem(){collect();D.items.push({id:"i"+Date.now(),cat:D.cats[0].id,name:"Novo item",desc:"Descrição…",details:"",price:100,unit:"",tag:"Novo",img:""});saveAll(true);renderAdmin("items")}
-function delItem(i){collect();D.items.splice(i,1);saveAll(true);renderAdmin("items")}
+function delItem(i){collect();D.items.splice(i,1);saveAll(true,true);renderAdmin("items")}
 function vGal(){curTab="gal";
  $("main").innerHTML='<div class="card"><h3>Galeria</h3>'
  +D.gallery.items.map(function(g,i){return IMG("Foto "+(i+1),"gallery.items."+i+".img",g.img)
@@ -203,9 +205,9 @@ function vGal(){curTab="gal";
  +'<div class="bar"><button class="mini dark" onclick="addTesti()">+ Novo testemunho</button></div></div>';
 }
 function addGal(){collect();D.gallery.items.push({img:"",leg:"Nova foto"});saveAll(true);renderAdmin("gal")}
-function delGal(i){collect();D.gallery.items.splice(i,1);saveAll(true);renderAdmin("gal")}
+function delGal(i){collect();D.gallery.items.splice(i,1);saveAll(true,true);renderAdmin("gal")}
 function addTesti(){collect();D.testi.push({nome:"Nome",sub:"",texto:"Texto…",img:""});saveAll(true);renderAdmin("gal")}
-function delTesti(i){collect();D.testi.splice(i,1);saveAll(true);renderAdmin("gal")}
+function delTesti(i){collect();D.testi.splice(i,1);saveAll(true,true);renderAdmin("gal")}
 function vPedidos(){curTab="pedidos";var list=ls("pedidos",[]);
  $("main").innerHTML='<div class="card"><h3>Marcações ('+list.length+')</h3>'
  +(list.length?list.map(function(o,i){

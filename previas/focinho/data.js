@@ -4,7 +4,7 @@ window.FOCINHO_DEFAULT = {
  "adminPass": "admin123",
  "brand": {
   "name": "FOCINHO",
-  "logoText": "FOCINHO 🐾",
+  "logoText": "FOCINHO",
   "logoImg": "",
   "tagline": "Cuidado amigo para o seu melhor amigo.",
   "addr": "Av. Kenneth Kaunda, Sommerschield",
@@ -327,7 +327,7 @@ window.FOCINHO_DEFAULT = {
   "field1ph": "Ex.: Simba",
   "notesph": "Ex.: tem medo de cães grandes, alergia conhecida…"
  },
- "chatWelcome": "Olá! Bem-vindo à FOCINHO 🐾 Como podemos ajudar o seu focinho hoje?",
+ "chatWelcome": "Olá! Bem-vindo à FOCINHO. Como podemos ajudar o seu focinho hoje?",
  "footer": {
   "text": "Clínica veterinária amiga: consultas calmas, preços claros e urgências 24 horas.",
   "nota": "© FOCINHO — Clínica Veterinária. Cuidado amigo, todos os dias."

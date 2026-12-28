@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title id="ttl"></title><meta name="description" id="mdsc">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}body{font-family:'Nunito',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;overflow-x:hidden}
@@ -92,9 +92,6 @@ footer .cols{max-width:1180px;margin:0 auto;display:grid;gap:30px}
 footer .flogo{font-size:40px;font-weight:var(--herow);letter-spacing:var(--herols)}
 footer p,footer a{color:var(--mut);font-size:15px;display:block;margin-top:7px}
 footer h4{letter-spacing:.2em;font-size:12px;text-transform:uppercase;margin-bottom:8px}
-.fab{position:fixed;right:18px;bottom:20px;z-index:65;display:flex;flex-direction:column;gap:10px}
-.fab button{width:58px;height:58px;border-radius:50%;background:var(--acc);color:var(--onacc);font-size:24px;box-shadow:0 12px 30px rgba(0,0,0,.28);position:relative}
-.fab .n{position:absolute;top:-4px;right:-4px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:800;min-width:23px;height:23px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
 .drawer{position:fixed;inset:0;z-index:80;display:none}
 .drawer.on{display:block}.drawer .bk{position:absolute;inset:0;background:rgba(10,10,10,.55);backdrop-filter:blur(3px)}
 .drawer .pn{position:absolute;right:0;top:0;bottom:0;width:min(430px,94vw);background:var(--bg);overflow-y:auto;padding:24px 20px 40px;animation:sl .32s cubic-bezier(.2,.9,.25,1)}
@@ -135,6 +132,58 @@ body{--bg:#fff8f0;--ink:#0e4f4a;--mut:#5f7a76;--card:#ffffff;--line:#f0e2d2;--ac
 .tcard{box-shadow:0 10px 30px rgba(14,79,74,.07)}
 h2{color:#0e4f4a}
 
+
+/* ===== FOCINHO luxo editorial ===== */
+body{--bg:#fbf6ee;--ink:#0b3b38;--mut:#5d7268;--card:#fffdf8;--line:#e7dbc6;--acc:#c96f4a;--acc2:#b07d4f;--rad:28px;--headbg:rgba(251,246,238,.92)}
+h1,h2,.flogo,.price{font-family:'Fraunces',Georgia,serif;font-weight:600}
+.hero{background:#0b3b38}.hero .bg{object-position:center 18%;animation:heroZoom 9s ease-out both}
+@keyframes heroZoom{from{transform:scale(1.07)}to{transform:scale(1)}}
+.hero .shade{background:linear-gradient(180deg,rgba(6,32,30,.42),transparent 32%,transparent 48%,rgba(6,32,30,.78) 92%)}
+.hero h1{font-size:clamp(46px,13.5vw,104px);letter-spacing:.14em;line-height:1}
+.hero h1 .lt{display:inline-block;opacity:0;transform:translateY(34px) rotate(2deg);animation:ltIn .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ltIn{to{opacity:1;transform:none}}
+.hero .kick{color:#f0c9a8}.hero p{font-family:'Fraunces',serif;font-style:italic;font-size:19px}
+.hero .cta{background:#fbf6ee;color:#0b3b38;letter-spacing:.04em;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.hero .meta{border-top:1px solid rgba(255,255,255,.35);padding-top:14px}
+.logo{font-family:'Fraunces',serif;letter-spacing:.22em;font-size:17px}
+.logo svg{width:26px;height:26px;flex:none}
+.icobtn{width:42px;height:42px;border-radius:50%;border:1px solid color-mix(in srgb,currentColor 45%,transparent);display:grid;place-items:center;color:var(--headink);position:relative;transition:.25s;background:rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+header.sc .icobtn{color:var(--ink)}
+.icobtn svg{width:19px;height:19px}
+.icobtn .n{position:absolute;top:-5px;right:-5px;background:var(--acc);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
+.ghost{display:none}@media(min-width:640px){.ghost{display:block}}
+.ticker{overflow:hidden;background:#0b3b38;color:#e9d9bd;padding:13px 0;border-block:1px solid #c9a86a55}
+.ticker div{display:flex;gap:44px;width:max-content;animation:tick 30s linear infinite;font-family:'Fraunces',serif;font-style:italic;font-size:16px;letter-spacing:.06em;white-space:nowrap}
+@keyframes tick{to{transform:translateX(-50%)}}
+h2{font-size:clamp(30px,7.6vw,46px);color:#0b3b38}
+.sec{padding:66px 0 8px}
+.split .ph{border-radius:190px 190px 28px 28px;box-shadow:0 26px 50px rgba(11,59,56,.18)}
+.split .ph img,.split .ph video{aspect-ratio:4/4.6}
+.stats b{font-family:'Fraunces',serif;color:#c96f4a}
+.chip{border-color:#d9c8a8;background:transparent;letter-spacing:.03em}
+.chip.on{background:#0b3b38;border-color:#0b3b38}
+.grid{gap:30px 20px}
+.card{background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.card .im{border-radius:170px 170px 24px 24px;box-shadow:0 20px 42px rgba(11,59,56,.16)}
+.card .im img{aspect-ratio:4/4.4}
+.card:nth-child(even) .im{border-radius:24px 24px 170px 170px}
+@media(min-width:640px){.card:nth-child(even){transform:translateY(34px)}.grid{padding-bottom:44px}}
+.card .bd{padding:18px 6px 4px}
+.card .idx{font-family:'Fraunces',serif;font-style:italic;color:#b07d4f;font-size:15px}
+.card h3{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:#0b3b38}
+.price{font-size:20px;color:#0b3b38}
+.add{background:#0b3b38;color:#fbf6ee;padding:11px 22px;letter-spacing:.03em}
+.tag{background:rgba(251,246,238,.92);color:#0b3b38;backdrop-filter:blur(4px)}
+.strip figure{border-radius:160px 160px 24px 24px;box-shadow:0 18px 38px rgba(11,59,56,.18)}
+.strip img{aspect-ratio:3/3.9}
+.tcard{background:#fffdf8;border:1px solid #e7dbc6;border-radius:24px;box-shadow:none}
+.tcard p{font-family:'Fraunces',serif;font-size:18px;line-height:1.5;color:#0b3b38}
+.book{background:linear-gradient(150deg,#0e4a45,#082e2b);border-radius:36px}
+.book .big{background:#c96f4a;color:#fff}
+.chatpn{bottom:18px;border-radius:22px}
+.rv{transform:translateY(30px);filter:blur(4px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s}
+.rv.vis{filter:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .lt,.rv{opacity:1;transform:none;filter:none}}
 </style><script>
 window.__A=window.__A||{};
 (function(){
@@ -155,15 +204,17 @@ setInterval(window.__fixA,800);
 <script src="a1.js" defer></script>
 <script src="a2.js" defer></script>
 <script src="a3.js" defer></script>
+<script src="a4.js" defer></script>
+<script src="a5.js" defer></script>
 </head><body>
 <header id="hdr"><div class="bar">
 <a class="logo" href="#topo" id="logo"></a>
 <nav class="desk" id="dnav"></nav>
-<div class="hbtns"><a class="ghost" id="hcta" href="#marcar"></a>
-<button class="burger" onclick="document.getElementById('mm').classList.add('on')" aria-label="Menu">☰</button></div>
+<div class="hbtns"><button class="icobtn" id="cartBtn" aria-label="Cesto" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.8H8a1.8 1.8 0 0 1-1.8-1.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span class="n" id="cartN">0</span></button><button class="icobtn" id="chatBtn" aria-label="Conversar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg></button><a class="ghost" id="hcta" href="#marcar"></a>
+<button class="burger" onclick="document.getElementById('mm').classList.add('on')" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h16"/></svg></button></div>
 </div></header>
 <div class="mmenu" id="mm"><button class="x" onclick="this.parentElement.classList.remove('on')">✕</button><div id="mlinks"></div></div>
-<main id="topo"><section class="hero" id="hero"></section><div id="secs"></div>
+<main id="topo"><section class="hero" id="hero"></section><div class="ticker" aria-hidden="true"><div><span>Consultas calmas</span><span>·</span><span>Urgências 24 horas</span><span>·</span><span>Banho e beleza</span><span>·</span><span>Reabilitação</span><span>·</span><span>Exóticos</span><span>·</span><span>Consultas calmas</span><span>·</span><span>Urgências 24 horas</span><span>·</span><span>Banho e beleza</span><span>·</span><span>Reabilitação</span><span>·</span><span>Exóticos</span><span>·</span></div></div><div id="secs"></div>
 <section class="sec" id="catalogo"><div class="wrap"><div class="kick2" id="catKick"></div><h2 id="catTitle"></h2><p class="lead" id="catLead"></p></div>
 <div class="chips" id="chips"></div><div class="grid" id="grid"></div></section>
 <section class="sec" id="galeria"><div class="wrap"><div class="kick2" id="galKick"></div><h2 id="galTitle"></h2></div>
@@ -172,8 +223,6 @@ setInterval(window.__fixA,800);
 <div class="testi" id="testi"></div></section>
 <section class="book" id="marcar"></section></main>
 <footer id="foot"></footer>
-<div class="fab"><button id="cartBtn" aria-label="Cesto" style="display:none">🛍<span class="n" id="cartN">0</span></button>
-<button id="chatBtn" aria-label="Conversar">💬</button></div>
 <div class="drawer" id="drawer"><div class="bk" onclick="closeDrawer()"></div><div class="pn" id="drawerPn"></div></div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="chatpn" id="chatpn"><div class="hd"><span id="chatTitle"></span><button onclick="toggleChat(false)">✕</button></div>
@@ -189,7 +238,7 @@ function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");setTime
 function ls(k,d){try{return JSON.parse(localStorage.getItem(P+k))||d}catch(e){return d}}
 function lss(k,v){localStorage.setItem(P+k,JSON.stringify(v))}
 document.title=D.brand.name+" — "+D.brand.tagline;$("mdsc").content=D.brand.tagline;
-$("logo").innerHTML=(D.brand.logoImg?'<img src="'+esc(D.brand.logoImg)+'" alt="">':"")+esc(D.brand.logoText||D.brand.name);
+$("logo").innerHTML=(D.brand.logoImg?'<img src="'+esc(D.brand.logoImg)+'" alt="">':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="5.5" cy="10" r="1.9"/><circle cx="9.5" cy="5.8" r="2"/><circle cx="14.5" cy="5.8" r="2"/><circle cx="18.5" cy="10" r="1.9"/><path d="M12 11.2c3.1 0 5.6 2.5 5.6 5 0 1.9-1.4 3-3.2 3-1 0-1.5-.4-2.4-.4s-1.4.4-2.4.4c-1.8 0-3.2-1.1-3.2-3 0-2.5 2.5-5 5.6-5Z"/></svg>')+esc((D.brand.logoText||D.brand.name).replace(/[^\p{L}\p{N} ]/gu,"").trim());
 var NAV=[["Início","#topo"],["Sobre","#sobre"],["Serviços","#catalogo"],["Galeria","#galeria"],["Marcar","#marcar"],["Contacto","#foot"]];
 $("dnav").innerHTML=NAV.map(function(n){return '<a href="'+n[1]+'">'+n[0]+'</a>'}).join("");
 $("mlinks").innerHTML=NAV.map(function(n){return '<a href="'+n[1]+'" onclick="document.getElementById(\'mm\').classList.remove(\'on\')">'+n[0]+'</a>'}).join("");
@@ -197,7 +246,7 @@ $("hcta").textContent=D.hero.cta;
 var H=D.hero;
 $("hero").innerHTML=(H.video?'<video class="bg" autoplay muted loop playsinline poster="'+esc(H.poster||H.img)+'"><source src="'+esc(H.video)+'"></video>'
  :'<img class="bg" src="'+esc(H.img)+'" alt="" fetchpriority="high">')
- +'<div class="shade"></div><div class="in"><div class="kick">'+esc(H.kick)+'</div><h1>'+esc(H.title)+'</h1><p>'+esc(H.sub)+'</p>'
+ +'<div class="shade"></div><div class="in"><div class="kick">'+esc(H.kick)+'</div><h1 aria-label="'+esc(H.title)+'">'+esc(H.title).split("").map(function(c,i){return '<span class="lt" style="animation-delay:'+(0.15+i*0.09)+'s">'+(c===" "?"&nbsp;":c)+'</span>'}).join("")+'</h1><p>'+esc(H.sub)+'</p>'
  +'<a class="cta" href="'+esc(H.ctaLink||"#catalogo")+'">'+esc(H.cta)+'</a>'
  +'<div class="meta">'+esc(D.brand.hours)+' &nbsp;·&nbsp; '+esc(D.brand.addr)+'</div></div>';
 $("secs").innerHTML=D.sections.map(function(s,i){
@@ -218,9 +267,9 @@ function setCat(id){curCat=id;renderChips();renderGrid()}
 function catName(id){var c=D.cats.filter(function(x){return x.id===id})[0];return c?c.name:""}
 function renderGrid(){
  var items=D.items.filter(function(i){return curCat==="all"||i.cat===curCat});
- $("grid").innerHTML=items.length?items.map(function(i){
+ $("grid").innerHTML=items.length?items.map(function(i,ix){
   return '<article class="card rv vis"><div class="im" onclick="openItem(\''+i.id+'\')"><img src="'+esc(i.img)+'" alt="'+esc(i.name)+'" loading="lazy">'
-  +(i.tag?'<span class="tag">'+esc(i.tag)+'</span>':"")+'</div><div class="bd"><div class="kick2" style="font-size:10.5px">'+esc(catName(i.cat))+'</div>'
+  +(i.tag?'<span class="tag">'+esc(i.tag)+'</span>':"")+'</div><div class="bd"><div class="idx">'+String(ix+1).padStart(2,"0")+' — '+esc(catName(i.cat))+'</div>'
   +'<h3>'+esc(i.name)+'</h3><p class="ds">'+esc(i.desc)+'</p><div class="rw"><div class="price">'+mt(i.price)+(i.unit?' <small>'+esc(i.unit)+'</small>':"")+'</div>'
   +(MODE==="shop"?'<button class="add" onclick="addCart(\''+i.id+'\')">Adicionar</button>'
     :'<button class="add" onclick="bookService(\''+i.id+'\')">Marcar</button>')
