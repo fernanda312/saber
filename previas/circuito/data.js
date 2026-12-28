@@ -5,7 +5,7 @@ window.SITE_DEFAULT = {
   "name": "CIRCUITO",
   "logoText": "CIRCUITO",
   "logoImg": "",
-  "tagline": "Software feito em Moçambique.",
+  "tagline": "Software · Dados · Design",
   "whatsapp": "84 000 0000",
   "phone": "+258 84 000 0000",
   "email": "ola@circuito.co.mz",
@@ -14,21 +14,21 @@ window.SITE_DEFAULT = {
   "taxa": 0
  },
  "hero": {
-  "img": "__A2__",
+  "img": "__A0__",
   "video": "",
-  "poster": "__A2__",
-  "kicker": "Trabalhar · Aprender · Ligar · Crescer",
-  "title": "Construímos o seu próximo produto digital.",
-  "sub": "Equipas moçambicanas de software, dados e design — prontas para o seu projeto.",
-  "cta": "Pedir projeto",
-  "ctaLink": "#projeto"
+  "poster": "__A0__",
+  "kicker": "Moçambique",
+  "title": "CIRCUITO",
+  "sub": "",
+  "cta": "Ver serviços",
+  "ctaLink": "#servicos"
  },
  "intro": {
-  "kicker": "A experiência Circuito",
-  "title": "Talento local, padrão global.",
-  "text": "Ligamos empresas a programadores, designers e especialistas de dados verificados — e formamos a próxima geração em cursos práticos.",
-  "img": "__A3__",
-  "img2": "__A4__"
+  "kicker": "A Circuito",
+  "title": "Talento local. Padrão global.",
+  "text": "Programadores, designers e especialistas de dados verificados — para construir, lançar e manter o seu produto.",
+  "img": "__A1__",
+  "img2": ""
  },
  "stats": [
   {
@@ -50,7 +50,7 @@ window.SITE_DEFAULT = {
  ],
  "catsTitle": {
   "kicker": "Serviços",
-  "title": "Tudo o que a sua empresa precisa."
+  "title": "O que construímos."
  },
  "categories": [
   {
@@ -94,7 +94,7 @@ window.SITE_DEFAULT = {
    "price": 180000,
    "unit": "desde",
    "tag": "ERP · CRM",
-   "img": "__A5__",
+   "img": "__A2__",
    "desc": "Sistemas à medida para vendas, stock, clientes e relatórios.",
    "features": [
     "Análise de processos",
@@ -109,7 +109,7 @@ window.SITE_DEFAULT = {
    "price": 65000,
    "unit": "desde",
    "tag": "Rápido e bonito",
-   "img": "__A6__",
+   "img": "__A3__",
    "desc": "Sites que vendem: rápidos no telemóvel e fáceis de atualizar.",
    "features": [
     "Design próprio",
@@ -124,7 +124,7 @@ window.SITE_DEFAULT = {
    "price": 220000,
    "unit": "desde",
    "tag": "Android e iOS",
-   "img": "__A7__",
+   "img": "__A4__",
    "desc": "Apps para clientes e equipas, mesmo com internet fraca.",
    "features": [
     "Funciona offline",
@@ -139,7 +139,7 @@ window.SITE_DEFAULT = {
    "price": 150000,
    "unit": "desde",
    "tag": "Decisões claras",
-   "img": "__A8__",
+   "img": "__A5__",
    "desc": "Painéis, previsões e automações a partir dos seus dados.",
    "features": [
     "Dashboards ao vivo",
@@ -154,7 +154,7 @@ window.SITE_DEFAULT = {
    "price": 45000,
    "unit": "desde",
    "tag": "Sem paragens",
-   "img": "__A0__",
+   "img": "__A6__",
    "desc": "Migração, cópias de segurança e monitorização 24/7.",
    "features": [
     "Migração assistida",
@@ -169,7 +169,7 @@ window.SITE_DEFAULT = {
    "price": 80000,
    "unit": "desde",
    "tag": "Proteja a empresa",
-   "img": "__A9__",
+   "img": "__A7__",
    "desc": "Auditorias, testes de intrusão e formação anti-fraude.",
    "features": [
     "Auditoria completa",
@@ -184,7 +184,7 @@ window.SITE_DEFAULT = {
    "price": 55000,
    "unit": "desde",
    "tag": "UX e UI",
-   "img": "__A10__",
+   "img": "__A8__",
    "desc": "Interfaces simples que os seus clientes entendem à primeira.",
    "features": [
     "Pesquisa com utilizadores",
@@ -199,7 +199,7 @@ window.SITE_DEFAULT = {
    "price": 18000,
    "unit": "por mês",
    "tag": "Resposta rápida",
-   "img": "__A11__",
+   "img": "__A9__",
    "desc": "Uma equipa de plantão para os seus sistemas nunca pararem.",
    "features": [
     "Resposta em 2 horas",
@@ -214,7 +214,7 @@ window.SITE_DEFAULT = {
    "price": 95000,
    "unit": "por mês",
    "tag": "Programadores seus",
-   "img": "__A12__",
+   "img": "__A10__",
    "desc": "Programadores verificados a trabalhar só no seu produto.",
    "features": [
     "Seleção em 7 dias",
@@ -223,87 +223,43 @@ window.SITE_DEFAULT = {
    ]
   }
  ],
- "galleryTitle": {
-  "kicker": "Dentro da Circuito",
-  "title": "Onde o código ganha vida."
- },
- "gallery": [
-  {
-   "img": "__A13__",
-   "cap": "Laboratório de formação"
-  },
-  {
-   "img": "__A14__",
-   "cap": "Turma de programação"
-  },
-  {
-   "img": "__A15__",
-   "cap": "Centro de operações"
-  },
-  {
-   "img": "__A16__",
-   "cap": "Código à mão"
-  },
-  {
-   "img": "__A17__",
-   "cap": "Aula prática"
-  },
-  {
-   "img": "__A18__",
-   "cap": "Entregas à noite"
-  }
- ],
  "teamTitle": {
-  "kicker": "A rede",
-  "title": "Especialistas prontos a começar."
+  "kicker": "Especialistas",
+  "title": "Prontos a começar."
  },
  "team": [
   {
-   "name": "Nélia Mário",
-   "role": "Programadora sénior",
-   "img": "__A19__",
-   "desc": "8 anos a construir sistemas bancários e de pagamentos.",
-   "skills": "Java · React · APIs"
-  },
-  {
    "name": "Edson Tembe",
    "role": "Engenheiro de dados",
-   "img": "__A20__",
+   "img": "__A11__",
    "desc": "Transforma dados soltos em decisões de negócio.",
    "skills": "Python · IA · BI"
   },
   {
    "name": "Carla Nhaca",
    "role": "Designer de produto",
-   "img": "__A21__",
+   "img": "__A12__",
    "desc": "Interfaces que qualquer pessoa usa sem manual.",
    "skills": "UX · UI · Marca"
   },
   {
    "name": "Júlio Cossa",
    "role": "Programador mobile",
-   "img": "__A22__",
+   "img": "__A13__",
    "desc": "Apps rápidas mesmo em telemóveis simples.",
    "skills": "Flutter · Android"
   },
   {
-   "name": "Marta Sitoe",
-   "role": "Especialista cloud",
-   "img": "__A23__",
-   "desc": "Servidores seguros, custos sob controlo.",
-   "skills": "AWS · DevOps"
-  },
-  {
    "name": "Rui Mondlane",
    "role": "Segurança informática",
-   "img": "__A24__",
+   "img": "__A14__",
    "desc": "Encontra as falhas antes dos atacantes.",
    "skills": "Auditoria · Redes"
   }
  ],
  "extraTitle": {
-  "kicker": "Aprender e entrar",
-  "title": "Cursos e vagas abertas."
+  "kicker": "Aprender",
+  "title": "Cursos e vagas."
  },
  "extra": [
   {
@@ -311,7 +267,7 @@ window.SITE_DEFAULT = {
    "name": "Programação Web Completa",
    "meta": "Curso · 12 semanas · Online",
    "price": 15000,
-   "img": "__A25__",
+   "img": "__A15__",
    "desc": "HTML, JavaScript e um projeto real para o portfólio."
   },
   {
@@ -319,7 +275,7 @@ window.SITE_DEFAULT = {
    "name": "Dados e IA na Prática",
    "meta": "Curso · 8 semanas · Híbrido",
    "price": 22000,
-   "img": "__A26__",
+   "img": "__A16__",
    "desc": "Python, painéis e modelos de previsão com dados reais."
   },
   {
@@ -327,24 +283,8 @@ window.SITE_DEFAULT = {
    "name": "Programador Júnior — vaga",
    "meta": "Vaga · Tempo inteiro",
    "price": 0,
-   "img": "__A27__",
+   "img": "__A17__",
    "desc": "Para quem terminou o curso e quer o primeiro emprego."
-  },
-  {
-   "id": "c4",
-   "name": "Designer UX — vaga",
-   "meta": "Vaga · Remoto",
-   "price": 0,
-   "img": "__A28__",
-   "desc": "Portfólio forte e vontade de desenhar para Moçambique."
-  },
-  {
-   "id": "c5",
-   "name": "Suporte Técnico — vaga",
-   "meta": "Vaga · Turnos",
-   "price": 0,
-   "img": "__A29__",
-   "desc": "Atendimento a clientes empresariais, formação incluída."
   }
  ],
  "quote": {

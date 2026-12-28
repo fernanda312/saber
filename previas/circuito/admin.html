@@ -1,29 +1,29 @@
 <!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin</title><style>:root{--grad:linear-gradient(135deg,#07263d,#00a878)}*{margin:0;padding:0;box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#f4f5f4;color:#17211b}
+<title>Admin</title><style>:root{--grad:linear-gradient(135deg,#04222b,#075e63 58%,#12b5a5)}*{margin:0;padding:0;box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#eef6f5;color:#04222b}
 header{background:var(--grad);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
 header b{letter-spacing:.3em;font-size:20px}header small{display:block;letter-spacing:.2em;font-size:10px;opacity:.75;text-transform:uppercase}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--grad);color:#fff;border:0;padding:13px 24px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--grad);color:#fff;border:0;padding:13px 24px;border-radius:2px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
 .btn.ghost{background:#fff;color:#17211b;border:1.5px solid #cfd8d1}.btn.small{padding:9px 16px;font-size:13.5px}.btn.danger{background:#b3402e}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 16px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;border:1.5px solid #cfd8d1;background:#fff;padding:10px 18px;border-radius:99px;font-weight:700;cursor:pointer}
+.tabs button{flex:none;border:1.5px solid #cfd8d1;background:#fff;padding:10px 18px;border-radius:2px;font-weight:700;cursor:pointer}
 .tabs button.on{background:var(--grad);color:#fff;border-color:transparent}
-main{max-width:900px;margin:0 auto;padding:4px 16px 90px}.panel{display:none;background:#fff;border-radius:16px;padding:22px}
+main{max-width:900px;margin:0 auto;padding:4px 16px 90px}.panel{display:none;background:#fff;border-radius:2px;padding:22px}
 .panel h2{margin:22px 0 14px;font-size:21px}.panel h2:first-child{margin-top:0}.panel h3{margin-bottom:12px}
 .grid{display:grid;gap:14px}.fld{display:grid;gap:6px;font-weight:600;font-size:13.5px}
-.fld input,.fld select,.fld textarea{padding:12px;border:1.5px solid #d8dfd9;border-radius:9px;font-size:16px;font-family:inherit;width:100%;background:#fff}
+.fld input,.fld select,.fld textarea{padding:12px;border:1.5px solid #d8dfd9;border-radius:2px;font-size:16px;font-family:inherit;width:100%;background:#fff}
 .fld small{color:#77847b;font-weight:400;word-break:break-all}
-.fileRow{display:flex;gap:12px;align-items:center}.fileRow img{width:74px;height:56px;object-fit:cover;border-radius:8px}
-.rowCard{border:1px solid #e2e8e3;border-radius:13px;padding:18px;margin-bottom:16px}.rowCard .btn{margin-top:14px}
+.fileRow{display:flex;gap:12px;align-items:center}.fileRow img{width:74px;height:56px;object-fit:cover;border-radius:2px}
+.rowCard{border:1px solid #e2e8e3;border-radius:2px;padding:18px;margin-bottom:16px}.rowCard .btn{margin-top:14px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
 #login{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--grad)}
-#login form{background:#fff;border-radius:18px;padding:32px 26px;width:min(380px,100%);display:grid;gap:14px;text-align:center}
-#login h1{letter-spacing:.3em}#login input{padding:14px;border:1.5px solid #d8dfd9;border-radius:10px;font-size:16px;text-align:center}
+#login form{background:#fff;border-radius:2px;padding:32px 26px;width:min(380px,100%);display:grid;gap:14px;text-align:center}
+#login h1{letter-spacing:.3em}#login input{padding:14px;border:1.5px solid #d8dfd9;border-radius:2px;font-size:16px;text-align:center}
 #loginErr{color:#b3402e;min-height:18px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#17211b;color:#fff;padding:13px 22px;border-radius:99px;transition:.35s;z-index:99;max-width:92vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#17211b;color:#fff;padding:13px 22px;border-radius:2px;transition:.35s;z-index:99;max-width:92vw;text-align:center}
 #toast.show{transform:translate(-50%,0)}
 .chatAdmin{display:flex;flex-direction:column;gap:9px;margin-bottom:16px;max-height:420px;overflow-y:auto}
-.msg{max-width:82%;padding:10px 14px;border-radius:16px;line-height:1.45}.msg.user{align-self:flex-start;background:#eef1ee}.msg.admin{align-self:flex-end;background:#d9f2e4}
-.chatForm{display:flex;gap:8px}.chatForm input{flex:1;padding:13px 16px;border:1.5px solid #d8dfd9;border-radius:99px;font-size:15px;min-width:0}
+.msg{max-width:82%;padding:10px 14px;border-radius:2px;line-height:1.45}.msg.user{align-self:flex-start;background:#eef1ee}.msg.admin{align-self:flex-end;background:#d9f2e4}
+.chatForm{display:flex;gap:8px}.chatForm input{flex:1;padding:13px 16px;border:1.5px solid #d8dfd9;border-radius:2px;font-size:15px;min-width:0}
 @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}</style><script>
 window.__A=window.__A||{};
 (function(){
@@ -46,11 +46,14 @@ setInterval(window.__fixA,800);
 <script src="a3.js" defer></script>
 <script src="a4.js" defer></script>
 <script src="a5.js" defer></script>
+<script src="a6.js" defer></script>
+<script src="a7.js" defer></script>
+<script src="a8.js" defer></script>
 </head><body>
 <div id="login"><form id="loginForm"><h1 id="admBrand"></h1><p>Área do administrador</p><input id="pass" type="password" placeholder="Senha" autocomplete="current-password"><div id="loginErr"></div><button class="btn">Entrar</button></form></div>
 <div id="app" style="display:none"><header><div><b>ADMIN</b><small>Painel de gestão</small></div><button class="btn ghost small" id="logout">Sair</button></header>
-<nav class="tabs"><button data-tab="geral" class="on">Geral</button><button data-tab="categorias" class="">Categorias</button><button data-tab="itens" class="">Serviços/Pacotes</button><button data-tab="galeria" class="">Galeria</button><button data-tab="equipa" class="">Equipa</button><button data-tab="extra" class="">Cursos/Vagas</button><button data-tab="faq" class="">FAQ</button><button data-tab="pedidos" class="">Pedidos</button><button data-tab="chat" class="">Chat</button></nav>
-<main><section class="panel" id="panel-geral" style="display:block"></section><section class="panel" id="panel-categorias" style="display:none"></section><section class="panel" id="panel-itens" style="display:none"></section><section class="panel" id="panel-galeria" style="display:none"></section><section class="panel" id="panel-equipa" style="display:none"></section><section class="panel" id="panel-extra" style="display:none"></section><section class="panel" id="panel-faq" style="display:none"></section><section class="panel" id="panel-pedidos" style="display:none"></section><section class="panel" id="panel-chat" style="display:none"></section></main></div>
+<nav class="tabs"><button data-tab="geral" class="on">Geral</button><button data-tab="categorias" class="">Categorias</button><button data-tab="itens" class="">Serviços/Pacotes</button><button data-tab="equipa" class="">Equipa</button><button data-tab="extra" class="">Cursos/Vagas</button><button data-tab="faq" class="">FAQ</button><button data-tab="pedidos" class="">Pedidos</button><button data-tab="chat" class="">Chat</button></nav>
+<main><section class="panel" id="panel-geral" style="display:block"></section><section class="panel" id="panel-categorias" style="display:none"></section><section class="panel" id="panel-itens" style="display:none"></section><section class="panel" id="panel-equipa" style="display:none"></section><section class="panel" id="panel-extra" style="display:none"></section><section class="panel" id="panel-faq" style="display:none"></section><section class="panel" id="panel-pedidos" style="display:none"></section><section class="panel" id="panel-chat" style="display:none"></section></main></div>
 <div id="toast"></div><script src="data.js"></script><script>const KEY=window.SITE_DEFAULT.key;
 let D; try{D=JSON.parse(localStorage.getItem(KEY+'_data'))||structuredClone(window.SITE_DEFAULT)}catch(e){D=structuredClone(window.SITE_DEFAULT)}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -90,8 +93,8 @@ function renderAll(){
  <h2>Secções e textos</h2><div class="grid">
  ${field('Intro — texto pequeno',D.intro.kicker,'intro.kicker')}${field('Intro — título',D.intro.title,'intro.title')}
  ${area('Intro — texto',D.intro.text,'intro.text')}
- ${fileField('Intro — imagem 1',D.intro.img,'intro.img')}${fileField('Intro — imagem 2',D.intro.img2,'intro.img2')}
- ${field('Serviços — título',D.catsTitle.title,'catsTitle.title')}${field('Galeria — título',D.galleryTitle.title,'galleryTitle.title')}
+ ${fileField('Intro — imagem',D.intro.img,'intro.img')}
+ ${field('Serviços — título',D.catsTitle.title,'catsTitle.title')}
  ${field('Equipa — título',D.teamTitle.title,'teamTitle.title')}${field('Extra — título',D.extraTitle.title,'extraTitle.title')}
  ${field('FAQ — título',D.faqTitle.title,'faqTitle.title')}${field('Formulário — título',D.formTitle.title,'formTitle.title')}
  ${area('Citação',D.quote.text,'quote.text')}${field('Autor da citação',D.quote.author,'quote.author')}
@@ -99,7 +102,7 @@ function renderAll(){
  <h2>Números</h2>${D.stats.map((s,i)=>`<div class="rowCard"><div class="grid">${field('Número',s.n,'stats.'+i+'.n')}${field('Legenda',s.l,'stats.'+i+'.l')}</div></div>`).join('')}
  <div class="actions"><button class="btn" onclick="exportData()">Exportar data.js</button><button class="btn danger" onclick="resetData()">Repor original</button><a class="btn ghost" href="index.html" target="_blank">Ver site</a></div>`;
  bind($('#panel-geral'));
- renderCats();renderItems();renderGallery();renderTeam();renderExtra();renderFaq();renderOrders();renderChat();
+ renderCats();renderItems();renderTeam();renderExtra();renderFaq();renderOrders();renderChat();
 }
 window.exportData=()=>{const blob=new Blob(['window.SITE_DEFAULT = '+JSON.stringify(D,null,1)+';'],{type:'text/javascript'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='data.js';a.click()};
 window.resetData=()=>{if(confirm('Repor todos os conteúdos originais?')){localStorage.removeItem(KEY+'_data');location.reload()}};
@@ -129,14 +132,6 @@ function renderItems(){
  el.querySelectorAll('[data-feat]').forEach(t=>t.onchange=()=>{D.items[t.dataset.feat].features=t.value.split('\n').filter(Boolean);save()});
  el.querySelectorAll('[data-delitem]').forEach(b=>b.onclick=()=>{D.items.splice(b.dataset.delitem,1);save();renderAll()});
  $('#addItem').onclick=()=>{D.items.push({id:'i'+Date.now(),cat:D.categories[0]?.id||'',name:'Novo item',price:0,unit:'desde',tag:'',desc:'',img:'',features:[]});save();renderAll()};
-}
-function renderGallery(){
- const el=$('#panel-galeria');
- el.innerHTML=`<h2>Galeria</h2>`+D.gallery.map((g,i)=>`<div class="rowCard"><div class="grid">${field('Legenda',g.cap,'gallery.'+i+'.cap')}${fileField('Imagem',g.img,'gallery.'+i+'.img')}</div><button class="btn small danger" data-delgal="${i}">Apagar</button></div>`).join('')
- +`<button class="btn" id="addGal">+ Nova imagem</button>`;
- bind(el);
- el.querySelectorAll('[data-delgal]').forEach(b=>b.onclick=()=>{D.gallery.splice(b.dataset.delgal,1);save();renderAll()});
- $('#addGal').onclick=()=>{D.gallery.push({img:'',cap:'Nova imagem'});save();renderAll()};
 }
 function renderTeam(){
  const el=$('#panel-equipa');
