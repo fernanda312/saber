@@ -154,7 +154,7 @@ window.SITE_DEFAULT = {
    "price": 45000,
    "unit": "desde",
    "tag": "Sem paragens",
-   "img": "__A1__",
+   "img": "__A0__",
    "desc": "Migração, cópias de segurança e monitorização 24/7.",
    "features": [
     "Migração assistida",
