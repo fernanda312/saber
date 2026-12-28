@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRIGO — Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--acc:#8a4b24;--acc2:#5d3013;--ink:#1c1a17;--mut:#7a7368;--line:#e7e1d6;--suave:#f6f2ea;--bg:#fbf9f5}
+:root{--acc:#a06f2a;--acc2:#17100a;--ink:#2c1c0e;--mut:#7d6c55;--line:#e4d7bd;--suave:#f2e8d5;--bg:#faf5ea}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
 header{background:linear-gradient(150deg,var(--acc),var(--acc2));color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:30}
-header .logo{font-family:'Fraunces',serif;font-size:24px;letter-spacing:.18em}
+header .logo{font-family:'Italiana',serif;font-size:26px;letter-spacing:.3em;text-transform:uppercase}
 header small{display:block;letter-spacing:.22em;text-transform:uppercase;font-size:10px;opacity:.75;margin-top:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(150deg,var(--acc),var(--acc2));color:#fff;border:0;padding:12px 22px;border-radius:999px;letter-spacing:.06em;font-size:13.5px;font-family:inherit;font-weight:600;cursor:pointer;text-decoration:none}
 .btn.ghost{background:transparent;border:1.5px solid var(--acc);color:var(--acc)}
@@ -26,7 +26,7 @@ main{max-width:920px;margin:0 auto;padding:14px 16px 120px}
 .panel{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 20px;box-shadow:0 10px 34px rgba(60,45,20,.06)}
 .panel.on{display:block;animation:up .35s ease}
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.panel h2{font-family:'Fraunces',serif;font-size:27px;margin-bottom:5px;font-weight:600}
+.panel h2{font-family:'Marcellus',serif;font-size:27px;margin-bottom:5px;font-weight:600}
 .panel .sub{color:var(--mut);font-weight:300;margin-bottom:20px;line-height:1.5}
 .grid{display:grid;gap:15px}
 @media(min-width:700px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:1fr 1fr 1fr}}
@@ -57,7 +57,7 @@ td select{padding:7px;font-size:13.5px;width:auto;border-radius:9px}
 .savebar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:13px 16px;display:flex;gap:10px;justify-content:center;z-index:30;flex-wrap:wrap}
 #login{position:fixed;inset:0;background:linear-gradient(160deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
 #login .box{background:#fff;border-radius:22px;padding:34px 28px;width:min(380px,100%);text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.3)}
-#login h1{font-family:'Fraunces',serif;font-size:34px;letter-spacing:.14em;margin-bottom:4px}
+#login h1{font-family:'Italiana',serif;font-size:38px;letter-spacing:.3em;text-transform:uppercase;font-weight:400;margin-bottom:4px}
 #login p{color:var(--mut);font-weight:300;margin-bottom:22px}
 #login input{text-align:center;margin-bottom:13px}
 #login .btn{width:100%}
@@ -92,7 +92,6 @@ setInterval(window.__fixA,800);
 <script src="a6.js" defer></script>
 <script src="a7.js" defer></script>
 <script src="a8.js" defer></script>
-<script src="a9.js" defer></script>
 </head>
 <body>
 <div id="login">
@@ -214,7 +213,7 @@ function panelMarca(){
 }
 function panelHero(){
   return '<h2>Hero</h2><p class="sub">O primeiro ecrã, inteiro no telemóvel. Pouco texto, imagem forte.</p><div class="grid">'+
-    imgField('Imagem principal','hero.img')+imgField('Vídeo de fundo (opcional)','hero.video',true)+
+    imgField('Imagem principal (sem vídeo)','hero.img')+imgField('Vídeo do arco do forno','hero.video',true)+imgField('Capa do vídeo (foto Pinterest)','hero.poster')+
     '</div><div class="grid two" style="margin-top:15px">'+
     field('Título grande','hero.title')+field('Frase curta','hero.sub')+
     field('Texto do botão','hero.cta')+field('Destino do botão (ex.: #menu)','hero.ctaLink')+

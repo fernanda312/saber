@@ -10,23 +10,23 @@ window.SITE_DEFAULT = {
     instagram: "https://instagram.com"
   },
   hero: {
-    img: "__A0__", video: "", poster: "__A0__",
-    title: "Trigo", sub: "Pão de fermentação lenta, todas as manhãs.",
+    img: "__A0__", video: "__A1__", poster: "__A0__",
+    title: "Trigo", sub: "Fermentação lenta, forno de pedra.",
     cta: "Ver o menu", ctaLink: "#menu"
   },
   intro: {
     kicker: "Desde a madrugada",
     title: "Farinha, água,\nsal e tempo.",
     text: "A massa descansa dezoito horas antes de ver o forno. É esse tempo — e não nenhum truque — que faz a côdea cantar e o miolo ficar leve.",
-    img: "__A1__", img2: "__A2__",
+    img: "__A2__", img2: "__A3__",
     cta: "Encomendar", ctaLink: "#menu"
   },
   sections: {
     capsTitle: "Saiu do forno", capsSub: "O que está quente agora, na prateleira.",
     shopTitle: "Menu", shopSub: "Feito hoje. Quando acaba, só amanhã — encomende e guardamos o seu.",
     craftTitle: "As mãos", craftText: "Somos quatro padeiros e uma massa-mãe com nome próprio. Amassamos à mão, formamos um a um e coze­mos em forno de pedra, em fornadas pequenas ao longo do dia.",
-    craftImg: "__A3__", craftImg2: "__A4__",
-    craftVideo: "__A5__", craftPoster: "__A6__",
+    craftImg: "__A4__", craftImg2: "__A5__",
+    craftVideo: "__A1__", craftPoster: "__A6__",
     galleryTitle: "A prateleira", visitTitle: "Visite-nos",
     visitText: "Café, um croissant ainda morno e a montra cheia. Venha cedo — o pão de centeio não espera.",
     footerText: "Trigo — padaria artesanal. Pão a sério, sem pressas."
