@@ -99,6 +99,19 @@ h2 em{color:var(--amber);font-style:normal}
 .live{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:8px 16px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.28em}
 .live i{width:8px;height:8px;border-radius:50%;background:#FF3B30;animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.25}}
+.central video{width:100%;height:78svh;object-fit:cover;display:block}
+.livegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.cam{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.cam.main{grid-column:1/-1;aspect-ratio:16/10}
+.cam.small{aspect-ratio:4/5}.cam.small:last-child{margin-top:38px}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.14) 3px 4px);pointer-events:none}
+.cam .rec{position:absolute;z-index:2;top:14px;left:14px;display:flex;gap:8px;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.26em}
+.cam .rec i{width:9px;height:9px;border-radius:50%;background:#FF3B30;animation:pulse 1.2s infinite}
+.cam .clock{position:absolute;z-index:2;top:14px;right:14px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em}
+.cam .cap{position:absolute;z-index:2;left:14px;bottom:14px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;background:rgba(5,11,22,.72);padding:7px 12px;border-radius:99px}
+.cam .corner{position:absolute;z-index:2;width:26px;height:26px;border:2px solid var(--amber)}
+.cam .c1{left:10px;top:38px;border-right:0;border-bottom:0}.cam .c2{right:10px;bottom:10px;border-left:0;border-top:0}
 /* planos */
 .planos{display:grid;gap:18px}
 .plano{background:#0A1626;border:1px solid var(--line);border-radius:24px;padding:34px 28px;position:relative}
@@ -198,10 +211,22 @@ footer p{color:#8FA3BC;font-size:13.5px}
 <div class="step rv c"><b class="num">04</b><h3>Relatório mensal</h3><p>Recebe o resumo de ocorrências, testes do sistema e estado das baterias, todos os meses.</p></div>
 </div></section>
 
-<section class="central"><img id="centralImg" alt="Central de monitorização VIGIA">
+<section class="central"><video id="centralVid" muted loop playsinline preload="metadata" poster="" data-autoplay><source src="https://assets.mixkit.co/videos/23268/23268-720.mp4" type="video/mp4"></video>
 <div class="central-in rv a"><span class="live"><i></i> CENTRAL ACTIVA · 24 HORAS</span>
 <h2 style="margin-top:22px">Enquanto dorme,<br><em>nós vigiamos.</em></h2>
 <p class="lead" style="color:#D7E2F0">Operadores reais, ecrãs reais, resposta real. Cada alarme é confirmado por uma pessoa antes de qualquer deslocação.</p></div></section>
+
+<section class="sec" style="padding-top:30px"><div class="sec-head rv a">
+<p class="mono">Ao vivo · Central VIGIA</p><h2>Veja como <em>vigiamos</em></h2>
+<p class="lead">Imagens reais do trabalho da central: câmaras que seguem o movimento e operadores atentos, 24 horas por dia.</p></div>
+<div class="livegrid">
+<div class="cam main rv d"><video muted loop playsinline preload="metadata" data-autoplay><source src="https://assets.mixkit.co/videos/48922/48922-720.mp4" type="video/mp4"></video>
+<span class="rec"><i></i>REC</span><span class="clock" data-clock></span><span class="corner c1"></span><span class="corner c2"></span><span class="cap">CAM 01 · Entrada principal</span></div>
+<div class="cam small rv b"><video muted loop playsinline preload="metadata" data-autoplay><source src="https://assets.mixkit.co/videos/22997/22997-720.mp4" type="video/mp4"></video>
+<span class="rec"><i></i>REC</span><span class="clock" data-clock></span><span class="cap">CAM 02 · Central</span></div>
+<div class="cam small rv c"><video muted loop playsinline preload="metadata" data-autoplay><source src="https://assets.mixkit.co/videos/23103/23103-720.mp4" type="video/mp4"></video>
+<span class="rec"><i></i>REC</span><span class="clock" data-clock></span><span class="cap">CAM 03 · Resposta</span></div>
+</div></section>
 
 <section class="sec" id="planos"><div class="sec-head rv a">
 <p class="mono">03 · Planos mensais</p><h2>Um plano para <em>cada casa</em></h2>
@@ -287,7 +312,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');se
 function render(){
  $('#logoTxt').innerHTML=S.brand+'<i>.</i>';document.title=S.brand+' — Segurança monitorizada 24 horas';
  $('#heroEyebrow').textContent=S.heroEyebrow;$('#heroTitle').textContent=S.heroTitle;
- $('#heroImg').src=imgOf(S.heroImg);$('#centralImg').src=imgOf(S.centralImg);
+ $('#heroImg').src=imgOf(S.heroImg);const cv=$('#centralVid');if(cv)cv.poster=imgOf(S.centralImg);
  const contact=[S.morada,S.cidade,'WhatsApp +'+S.whatsapp].filter(Boolean).join(' · ');
  $('#menuContact').textContent=contact;$('#footContact').textContent=contact;
  $('#taxaTxt').textContent='Taxa de deslocação para avaliação: '+fmt(S.taxa)+' (descontada na instalação).';
@@ -412,5 +437,9 @@ function resetAll(){if(!confirm('Repor o site como veio de fábrica?'))return;S=
 function orderState(x){S.orders[x].estado='Tratado';save();renderAdmin()}
 function adminChat(){const v=$('#adminReply').value.trim();if(!v)return;S.chat.push({from:'loja',text:v});save();renderChat();renderAdmin()}
 if(location.hash==='#admin')setTimeout(openAdmin,400);
+
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
+document.querySelectorAll('video[data-autoplay]').forEach(v=>vio.observe(v));
+setInterval(()=>{const d=new Date(),s=d.toLocaleTimeString('pt-PT');document.querySelectorAll('[data-clock]').forEach(e=>e.textContent=s)},1000);
 render();
 </script></body></html>
