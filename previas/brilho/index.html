@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BRILHO — Limpeza sem stress</title>
+<meta name="description" content="Limpeza doméstica profissional, equipas verificadas e agendamento simples.">
+<link rel="preconnect" href="https://i.pinimg.com">
+<link rel="preload" as="image" href="https://i.pinimg.com/originals/0a/e2/2f/0ae22f730d51061a42c2755d94f76d92.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#07332e;--teal:#0a6b5e;--mint:#d8f5e8;--lime:#b8e62e;--coral:#ff7a45;--mut:#5c716c;--line:#e2eee9;--grad:linear-gradient(115deg,#063f3a,#0a7a66 55%,#57b96a)}
+html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+img{display:block;max-width:100%}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.disp{font-family:Sora,sans-serif;letter-spacing:-.02em}
+.price{font-family:"Space Grotesk",monospace;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--teal)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
+.wrap{width:min(1180px,100% - 40px);margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--grad);color:#fff;font-weight:600;font-size:14px;padding:14px 22px;border-radius:999px;transition:transform .18s,box-shadow .18s;box-shadow:0 10px 24px rgba(6,63,58,.22)}
+.btn:hover{transform:translateY(-2px)} .btn.light{background:#fff;color:var(--ink);box-shadow:none}
+.btn.coral{background:linear-gradient(115deg,#ff7a45,#ffb03a)}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:60;transition:background .2s,box-shadow .2s}
+header.scrolled{background:rgba(255,255,255,.96);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(10px)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-family:Sora;font-weight:800;letter-spacing:.14em;font-size:17px;color:#fff}
+header.scrolled .logo{color:var(--ink)} .logo img{height:34px;width:auto}
+.spark{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#fff;flex:none}
+.links{display:none;gap:26px;font-size:13.5px;font-weight:500;color:#fff}header.scrolled .links{color:var(--ink)}
+.nav .btn{padding:11px 18px;font-size:13px}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;background:#063f3a}
+.hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,43,39,.42),transparent 30%,transparent 46%,rgba(4,43,39,.86) 88%)}
+.hero-in{position:relative;z-index:2;padding:110px 0 26px;width:min(1180px,100% - 40px);margin:auto}
+.hero h1{font-size:clamp(52px,15vw,118px);line-height:.95;font-weight:800;letter-spacing:.04em;display:flex}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(34px) rotate(3deg);animation:rise .55s cubic-bezier(.2,.9,.3,1.2) forwards}
+.hero h1 span:nth-child(2){animation-delay:.06s}.hero h1 span:nth-child(3){animation-delay:.12s}.hero h1 span:nth-child(4){animation-delay:.18s}.hero h1 span:nth-child(5){animation-delay:.24s}.hero h1 span:nth-child(6){animation-delay:.3s}
+@keyframes rise{to{opacity:1;transform:none}}
+.hero-sub{font-family:Sora;font-size:clamp(19px,5vw,30px);font-weight:600;margin:8px 0 20px}
+.hero-sub em{font-style:normal;color:var(--lime)}
+.search{display:flex;background:#fff;border-radius:999px;padding:5px;max-width:520px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:0 16px;font-size:14px;color:var(--ink);background:transparent}
+.search .btn{flex:none;padding:13px 20px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:12.5px;font-weight:500}
+.trust b{color:var(--lime)}
+/* marquee */
+.marquee{overflow:hidden;padding:18px 0 4px;background:#fff}
+.mtrack{display:flex;gap:14px;width:max-content;animation:slide 38s linear infinite}
+.mtrack img{width:190px;height:240px;object-fit:cover;border-radius:18px}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:64px 0}
+.sec-head{max-width:620px;margin-bottom:30px}
+.sec-head h2{font-size:clamp(28px,7vw,44px);line-height:1.08;margin:10px 0 10px}
+.sec-head p{color:var(--mut);font-size:15px;line-height:1.6}
+/* how */
+.steps{display:grid;gap:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
+.step .n{font-family:Sora;font-size:40px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.step h3{font-size:19px;margin-bottom:6px}.step p{color:var(--mut);font-size:14px;line-height:1.6;max-width:480px}
+/* services */
+#servicos{background:linear-gradient(180deg,#fff,#f2fbf6)}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;background:#fff;transition:.15s}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
+.card{cursor:pointer}
+.card .ph{overflow:hidden;border-radius:18px;aspect-ratio:4/5;background:var(--mint)}
+.card img,.card video{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.card:hover img{transform:scale(1.04)}
+.card h3{font-size:15px;line-height:1.25;margin:12px 0 4px}
+.card .meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card .dur{font-size:11.5px;color:var(--mut)}
+.card .go{margin-top:9px;font-size:12.5px;font-weight:700;color:var(--teal);display:inline-flex;gap:6px;align-items:center}
+/* included */
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:20px}.tabs::-webkit-scrollbar{display:none}
+.incl{display:grid;gap:22px}
+.incl .ph{border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:var(--mint)}
+.incl .ph img{width:100%;height:100%;object-fit:cover}
+.checks{list-style:none;display:grid;gap:11px;align-content:start}
+.checks li{display:flex;gap:11px;font-size:14.5px;line-height:1.45}
+.checks svg{flex:none;margin-top:2px}
+/* extras + benefits */
+.band{background:var(--ink);color:#fff;border-radius:28px;padding:34px 24px;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;inset:auto -20% -70% 30%;height:340px;background:radial-gradient(circle,rgba(184,230,46,.35),transparent 65%)}
+.band h2{font-size:clamp(26px,6.5vw,40px);margin:10px 0}
+.band .eyebrow{color:var(--lime)} .band p{color:#cfe6de;font-size:14.5px;line-height:1.6;max-width:520px;position:relative}
+.extras{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0;position:relative}
+.extra{border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:10px 15px;font-size:13px;font-weight:600;transition:.15s}
+.extra.on{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:8px}
+.benefit{display:flex;gap:11px;font-size:14px;font-weight:500;line-height:1.45}.benefit svg{flex:none;margin-top:2px}
+.split{display:grid;gap:26px;align-items:center}
+.split .ph{border-radius:22px;overflow:hidden;aspect-ratio:4/3}.split .ph img{width:100%;height:100%;object-fit:cover}
+/* reviews faq */
+.reviews{display:grid;gap:16px}
+.review{border-top:2px solid var(--ink);padding-top:18px}
+.review p{font-family:Sora;font-size:17px;line-height:1.5;font-weight:600}
+.review small{display:block;margin-top:12px;color:var(--mut);font-size:12.5px}
+.review .who{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.faq{border-top:1px solid var(--line)}
+.faq button{width:100%;display:flex;justify-content:space-between;gap:16px;text-align:left;padding:19px 0;font-family:Sora;font-weight:600;font-size:15.5px;border-bottom:1px solid var(--line)}
+.faq .a{display:none;padding:0 0 19px;color:var(--mut);font-size:14px;line-height:1.65;border-bottom:1px solid var(--line)}
+.faq .open + .a{display:block}.faq .plus{color:var(--teal);font-size:20px;line-height:1}
+/* cta footer */
+.cta{background:var(--grad);color:#fff;text-align:center;padding:70px 20px}
+.cta h2{font-size:clamp(30px,8vw,52px);line-height:1.05;margin-bottom:14px}
+.cta p{color:#dff3e8;font-size:15px;margin-bottom:26px}
+footer{background:#042b27;color:#cfe6de;padding:48px 0 96px;font-size:13.5px;line-height:1.7}
+.foot{display:grid;gap:26px}.foot h4{color:#fff;font-family:Sora;margin-bottom:8px;font-size:14px}
+.foot a{display:block}.foot a:hover{color:var(--lime)}
+/* modal / chat */
+.overlay{position:fixed;inset:0;background:rgba(4,43,39,.62);z-index:90;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(3px)}
+.overlay.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92svh;overflow:auto;border-radius:24px 24px 0 0;animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet .ph{aspect-ratio:16/9;overflow:hidden}.sheet .ph img,.sheet .ph video{width:100%;height:100%;object-fit:cover}
+.sheet-in{padding:22px}
+.sheet h3{font-size:22px;margin:6px 0}.sheet .desc{color:var(--mut);font-size:14px;line-height:1.6;margin-bottom:16px}
+.close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.rel{position:relative}
+form.book{display:grid;gap:12px}
+form.book label{font-size:12px;font-weight:700;letter-spacing:.04em}
+form.book input,form.book select,form.book textarea{width:100%;margin-top:5px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;outline:0;font-size:14px;background:#fff}
+form.book input:focus,form.book select:focus,form.book textarea:focus{border-color:var(--teal)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.total{display:flex;justify-content:space-between;align-items:center;background:#f2fbf6;border-radius:14px;padding:14px 16px;font-size:13px}
+.total b{font-family:"Space Grotesk";font-size:17px;color:var(--teal)}
+.ok{text-align:center;padding:14px 0}.ok .big{font-size:44px;color:var(--teal)}
+.chatbtn{position:fixed;right:16px;bottom:16px;z-index:80;background:var(--ink);color:#fff;border-radius:999px;padding:14px 20px;font-weight:700;font-size:13.5px;box-shadow:0 14px 30px rgba(4,43,39,.35);display:flex;gap:8px;align-items:center}
+.chatpanel{position:fixed;right:12px;bottom:74px;z-index:85;width:min(350px,calc(100vw - 24px));height:460px;max-height:70svh;background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden}
+.chatpanel.on{display:flex}
+.chathead{background:var(--grad);color:#fff;padding:16px;font-family:Sora;font-weight:700}
+.chathead small{display:block;font-family:Inter;font-weight:400;font-size:12px;opacity:.85;margin-top:2px}
+.chatmsgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#f6fbf8}
+.msg{max-width:82%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.45;background:#fff;border:1px solid var(--line)}
+.msg.me{align-self:flex-end;background:var(--ink);color:#fff;border:0}
+.chatform{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.chatform input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:11px 15px;outline:0;font-size:13.5px}
+.chatform button{background:var(--teal);color:#fff;border-radius:999px;padding:0 18px;font-weight:700;font-size:13px}
+/* admin */
+#admin{position:fixed;inset:0;z-index:120;background:#f4f8f6;display:none;overflow:auto}
+#admin.on{display:block}
+.admin-login{min-height:100svh;display:grid;place-items:center;padding:20px}
+.admin-login .box{background:#fff;border-radius:22px;padding:34px 26px;width:min(380px,100%);box-shadow:0 20px 50px rgba(4,43,39,.12);text-align:center}
+.admin-login input{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;margin:16px 0 12px;outline:0}
+.admin-top{position:sticky;top:0;background:#042b27;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.admin-top b{font-family:Sora;letter-spacing:.1em}
+.admin-top button{color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600}
+.admin-tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;scrollbar-width:none}.admin-tabs::-webkit-scrollbar{display:none}
+.admin-main{padding:16px;max-width:980px;margin:auto}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.stat{background:#fff;border-radius:16px;padding:18px}.stat b{font-family:Sora;font-size:26px;display:block}.stat span{font-size:12px;color:var(--mut)}
+.panel{background:#fff;border-radius:18px;padding:20px;margin-bottom:16px}
+.panel h3{font-size:17px;margin-bottom:14px}
+.afield{margin-bottom:12px}.afield label{font-size:12px;font-weight:700;display:block;margin-bottom:5px}
+.afield input,.afield select,.afield textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;outline:0;font-size:13.5px;background:#fff}
+.item{display:flex;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.item img{width:54px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+.item .grow{flex:1;min-width:0}.item b{font-size:14px;display:block}.item small{color:var(--mut);font-size:12px;line-height:1.5;display:block}
+.mini{font-size:12px;font-weight:700;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;flex:none}
+.mini.danger{color:#c0392b}.mini.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:13px 20px;border-radius:999px;font-size:13.5px;font-weight:600;z-index:200;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(min-width:760px){
+ .links{display:flex}.grid{grid-template-columns:repeat(4,1fr);gap:26px 18px}
+ .steps{grid-template-columns:repeat(3,1fr);gap:28px;border:0}.step{grid-template-columns:1fr;border:0;border-top:2px solid var(--ink);padding-top:22px}
+ .incl{grid-template-columns:1.1fr 1fr}.checks{grid-template-columns:1fr 1fr}
+ .split{grid-template-columns:1fr 1fr}.reviews{grid-template-columns:repeat(3,1fr)}
+ .benefits{grid-template-columns:repeat(4,1fr)}.foot{grid-template-columns:2fr 1fr 1fr 1fr}
+ .overlay{align-items:center;padding:20px}.sheet{border-radius:24px}.stats{grid-template-columns:repeat(4,1fr)}
+ .band{padding:48px}.mtrack img{width:240px;height:300px}
+}
+</style>
+</head>
+<body>
+<header id="header"><div class="wrap nav">
+ <a class="logo" href="#top" id="logoBox"></a>
+ <nav class="links"><a href="#como">Como funciona</a><a href="#servicos">Serviços</a><a href="#incluido">O que inclui</a><a href="#equipa">Equipa</a><a href="#faq">Perguntas</a></nav>
+ <button class="btn coral" data-book="">Agendar</button>
+</div></header>
+
+<main id="top">
+ <div class="hero" id="heroBox"></div>
+ <div class="marquee" aria-hidden="true"><div class="mtrack" id="marquee"></div></div>
+
+ <section id="como"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Como funciona</div><h2>Limpeza sem complicação</h2></div>
+  <div class="steps" id="steps"></div>
+ </div></section>
+
+ <section id="servicos"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Serviços</div><h2 id="servTitle"></h2><p>Escolha, agende em segundos e pague só no fim. Sem contratos, sem dinheiro vivo a circular.</p></div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="serviceGrid"></div>
+ </div></section>
+
+ <section id="incluido"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">O que está incluído</div><h2>Vamos além do básico</h2><p>Um padrão pensado ao detalhe, divisão a divisão. Veja exatamente o que a equipa faz em cada espaço.</p></div>
+  <div class="tabs" id="inclTabs"></div>
+  <div class="incl" id="inclBox"></div>
+ </div></section>
+
+ <section style="padding-top:0"><div class="wrap"><div class="band">
+  <div class="eyebrow">Tarefas extra</div><h2>Personalize a sua limpeza</h2>
+  <p>Forno, frigorífico, lavandaria, engomar, vidros ou loiça — adicione o que precisar e nós tratamos do resto.</p>
+  <div class="extras" id="extras"></div>
+  <button class="btn light" data-book="">Agendar com extras</button>
+ </div></div></section>
+
+ <section style="padding-top:0"><div class="wrap split">
+  <div class="ph"><img id="whyImg" alt="Profissional de limpeza sorridente" loading="lazy"></div>
+  <div>
+   <div class="eyebrow">Porquê a BRILHO</div>
+   <h2 style="font-size:clamp(28px,7vw,42px);line-height:1.1;margin:10px 0 12px" id="whyTitle"></h2>
+   <p style="color:var(--mut);font-size:15px;line-height:1.65;margin-bottom:24px" id="whyText"></p>
+   <div class="benefits" id="benefits" style="grid-template-columns:1fr 1fr"></div>
+  </div>
+ </div></section>
+
+ <section id="equipa" style="background:#f2fbf6"><div class="wrap split">
+  <div>
+   <div class="eyebrow">A nossa equipa</div>
+   <h2 style="font-size:clamp(28px,7vw,42px);line-height:1.1;margin:10px 0 22px">Profissionais de confiança</h2>
+   <div id="teamPoints" style="display:grid;gap:20px"></div>
+  </div>
+  <div class="ph"><img id="teamImg" alt="Equipa de limpeza" loading="lazy"></div>
+ </div></section>
+
+ <section><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Avaliações</div><h2>Quem já brilha connosco</h2></div>
+  <div class="reviews" id="reviews"></div>
+ </div></section>
+
+ <section id="faq" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><div class="eyebrow">Perguntas</div><h2>Dúvidas frequentes</h2></div>
+  <div class="faq" id="faqBox"></div>
+ </div></section>
+
+ <div class="cta"><h2 id="ctaTitle"></h2><p id="ctaText"></p>
+  <button class="btn light" data-book="">Encontrar a minha equipa</button>
+ </div>
+</main>
+
+<footer><div class="wrap foot" id="footer"></div></footer>
+
+<div class="overlay" id="overlay"><div class="sheet rel" id="sheet"></div></div>
+<button class="chatbtn" id="chatBtn">Falar connosco</button>
+<div class="chatpanel" id="chatPanel">
+ <div class="chathead">BRILHO<small>Respondemos todos os dias, 07h–21h</small></div>
+ <div class="chatmsgs" id="chatMsgs"></div>
+ <form class="chatform" id="chatForm"><input id="chatInput" placeholder="Escreva a sua mensagem…" autocomplete="off"><button>Enviar</button></form>
+</div>
+<div id="admin"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const IMG={
+ hero:"https://i.pinimg.com/originals/0a/e2/2f/0ae22f730d51061a42c2755d94f76d92.jpg",
+ couple:"https://i.pinimg.com/1200x/81/78/9d/81789dd6f1cdc6e14eacdefbbdef41b4.jpg",
+ bucket:"https://i.pinimg.com/736x/cc/3e/0e/cc3e0e68cd6b2a7181adac337024ccf1.jpg",
+ duster:"https://i.pinimg.com/originals/28/75/ec/2875ec8bb98196476d7afe0ca67e36ab.png",
+ shelves:"https://i.pinimg.com/736x/d3/34/fc/d334fc158b87aad3bf5026029a6cd72b.jpg",
+ kitchen1:"https://i.pinimg.com/originals/d9/88/b7/d988b716646316fd7bf1855301963912.jpg",
+ kitchen2:"https://i.pinimg.com/originals/65/e2/40/65e240cade5547c2f6c122b628dbf10e.jpg",
+ kitchen3:"https://i.pinimg.com/originals/13/b8/dc/13b8dceb4e959c25d9bfbb2485d66c8f.jpg",
+ bath1:"https://i.pinimg.com/originals/9e/40/ca/9e40ca93e0e178ac5a0077abde65a467.jpg",
+ bath2:"https://i.pinimg.com/originals/b1/28/48/b1284843952db8bc6347c83addb8db59.jpg",
+ living1:"https://i.pinimg.com/originals/0c/26/c9/0c26c9a850ebe442ab6333b59afad975.jpg",
+ living2:"https://i.pinimg.com/736x/9d/af/da/9dafdade7723315b2ca04f0bf02ba934.jpg",
+ bed:"https://i.pinimg.com/originals/30/cb/64/30cb640f496e7efcbc31fd2e1535baee.jpg",
+ laundry:"https://i.pinimg.com/originals/95/3c/83/953c83dd93ae6aca6b8883aee2ba6342.jpg",
+ laundry2:"https://i.pinimg.com/originals/ba/c9/31/bac9318add1b999f3517546adc8d420c.jpg",
+ iron:"https://i.pinimg.com/736x/78/c8/5e/78c85ee59134391d02537d8b92213d07.jpg",
+ towels:"https://i.pinimg.com/originals/73/75/fd/7375fde47525bfc971ca283feaf2622e.jpg",
+ closet:"https://i.pinimg.com/736x/60/2b/45/602b45c4eed434085e0083e64b18d000.jpg",
+ office:"https://i.pinimg.com/originals/56/cf/ca/56cfcae6f3f4fd920e71833620fba648.jpg",
+ empty:"https://i.pinimg.com/736x/5c/58/cf/5c58cfa8a5d7699bf2c9009b7fb4ced8.jpg",
+ sofa:"https://i.pinimg.com/originals/53/8a/f9/538af9c9b6979c63a789fb4c74109f7a.jpg",
+ stove:"https://i.pinimg.com/originals/13/f7/4f/13f74f8012a9d333dc941ffda9505bc1.jpg",
+ window:"https://i.pinimg.com/originals/d7/09/b1/d709b13786423bc7d8a663d4327893be.jpg",
+ flowers:"https://i.pinimg.com/originals/8e/c7/04/8ec704496b6c1bdf34e8bb12e86e49bb.jpg"
+};
+const DEFAULTS={
+ brand:"BRILHO",logoImg:"",heroImg:IMG.hero,heroVideo:"",
+ heroSub:"Limpeza sem stress.",heroAccent:"Casa a brilhar.",
+ searchPh:"O seu bairro…",searchBtn:"Encontrar equipa",
+ trust:["4,9/5 em avaliações","Equipas verificadas","Sem contratos"],
+ steps:[
+  {t:"Combinamos",p:"Diga-nos o bairro e o que precisa. Juntamos-lhe a melhor equipa perto de si, com preço fechado à partida."},
+  {t:"Agende",p:"Personalize e marque a limpeza — todas as semanas ou só quando lhe der jeito. Está no controlo."},
+  {t:"Encante-se",p:"Com a casa impecável e zero stress. E sem dinheiro vivo: paga no fim, quando estiver tudo a brilhar."}],
+ servTitle:"Limpezas para cada casa",
+ categories:[{id:"casa",name:"Casa"},{id:"profunda",name:"Profunda"},{id:"extras",name:"Extras"},{id:"empresas",name:"Empresas"}],
+ services:[
+  {id:"s1",name:"Limpeza regular",cat:"casa",price:1450,dur:"2–3 horas",img:IMG.living2,video:"",desc:"A limpeza completa do dia a dia: cozinha, casas de banho, salas e quartos, com aspirar e lavar o chão em todas as divisões."},
+  {id:"s2",name:"Limpeza profunda",cat:"profunda",price:3900,dur:"4–6 horas",img:IMG.kitchen1,video:"",desc:"De cima a baixo, sem deixar canto por tocar: dentro de armários, rodapés, eletrodomésticos e todos os detalhes esquecidos."},
+  {id:"s3",name:"Cozinha completa",cat:"casa",price:1250,dur:"1–2 horas",img:IMG.kitchen3,video:"",desc:"Bancadas, fogão, lava-loiça, frentes de armários e eletrodomésticos a brilhar, com o lixo tratado e reciclado."},
+  {id:"s4",name:"Casas de banho",cat:"casa",price:950,dur:"1 hora",img:IMG.bath1,video:"",desc:"Sanita, duche, banheira, lavatório, espelhos e torneiras desinfetados e sem marcas de calcário."},
+  {id:"s5",name:"Quartos e cama feita",cat:"casa",price:850,dur:"1 hora",img:IMG.bed,video:"",desc:"Pó retirado de todas as superfícies, espelhos limpos e a cama feita com lençóis frescos, se os deixar preparados."},
+  {id:"s6",name:"Lavandaria",cat:"extras",price:750,dur:"por carga",img:IMG.laundry,video:"",desc:"Lavar, secar e dobrar a sua roupa com cuidado, pronta a arrumar quando voltar a casa."},
+  {id:"s7",name:"Engomar",cat:"extras",price:650,dur:"1 hora",img:IMG.iron,video:"",desc:"Camisas, vestidos e roupa de casa engomados e pendurados, sem vincos e sem pressas."},
+  {id:"s8",name:"Vidros e janelas",cat:"extras",price:900,dur:"1–2 horas",img:IMG.window,video:"",desc:"Vidros por dentro, caixilharia e peitoris limpos até a luz entrar sem filtros."},
+  {id:"s9",name:"Forno e fogão",cat:"profunda",price:700,dur:"45 min",img:IMG.stove,video:"",desc:"Gordura e resíduos removidos do forno, grelhas e bicos, com produtos seguros para a sua cozinha."},
+  {id:"s10",name:"Frigorífico e despensa",cat:"extras",price:600,dur:"45 min",img:IMG.shelves,video:"",desc:"Prateleiras lavadas, prazos verificados e tudo arrumado por ordem, para encontrar o que precisa num instante."},
+  {id:"s11",name:"Sofás e tapetes",cat:"profunda",price:1600,dur:"2 horas",img:IMG.sofa,video:"",desc:"Aspiração profunda e limpeza de manchas em sofás, cadeiras e tapetes, com secagem rápida."},
+  {id:"s12",name:"Organização de roupeiros",cat:"extras",price:1800,dur:"2–3 horas",img:IMG.closet,video:"",desc:"Roupa dobrada, pendurada e ordenada por tipo e cor. Um roupeiro que finalmente respira."},
+  {id:"s13",name:"Mudança: entrada e saída",cat:"profunda",price:4500,dur:"meio dia",img:IMG.empty,video:"",desc:"Casa vazia limpa ao detalhe antes de entrar ou depois de sair, pronta para a próxima etapa."},
+  {id:"s14",name:"Escritórios e lojas",cat:"empresas",price:2900,dur:"por visita",img:IMG.office,video:"",desc:"Espaços de trabalho limpos fora de horas ou em horário combinado, com plano à medida da sua empresa."}],
+ included:[
+  {name:"Cozinha",img:IMG.kitchen2,items:["Lavar a loiça ou encher a máquina","Limpar o pó e todas as superfícies","Limpar as frentes dos armários","Limpar o micro-ondas","Interruptores e puxadores","Esfregar o fogão","Bancadas a brilhar","Lava-loiça impecável","Arrumar a loiça limpa","Lixo e reciclagem tratados","Aspirar e lavar o chão"]},
+  {name:"Casa de banho",img:IMG.bath2,items:["Limpar e desinfetar a sanita","Esfregar duche, banheira e lavatório","Armários, espelhos e torneiras","Interruptores e puxadores","Esvaziar os baldes","Aspirar e lavar o chão"]},
+  {name:"Sala de estar",img:IMG.living1,items:["Pó de todas as superfícies acessíveis","Interruptores e puxadores","Espelhos limpos","Esvaziar os baldes","Aspirar e lavar o chão"]},
+  {name:"Quartos",img:IMG.towels,items:["Pó de todas as superfícies acessíveis","Interruptores e puxadores","Espelhos limpos","Cama feita, com lençóis frescos se os deixar","Aspirar e lavar o chão"]}],
+ extras:[{name:"Forno",price:700},{name:"Frigorífico",price:600},{name:"Lavandaria",price:750},{name:"Engomar",price:650},{name:"Vidros",price:900},{name:"Loiça extra",price:350}],
+ whyTitle:"Finalmente, a casa tratada como deve ser",
+ whyText:"Sem confusões de calendário, sem dinheiro vivo, sem stress — e sem sujidade. Só uma experiência simples, apoio rápido e uma equipa experiente e verificada.",
+ whyImg:IMG.bucket,
+ benefits:["Agende online ou pelo telemóvel","Pagamento sem dinheiro vivo","Chave guardada em segurança","Personalize cada limpeza","Altere ou cancele em segundos","Sem contratos","Avaliações após cada visita","Equipas experientes e verificadas","Serviço consistente e fiável","Apoio 7 dias por semana"],
+ teamImg:IMG.duster,
+ team:[
+  {t:"Provadas e fiáveis",p:"Todas as profissionais têm pelo menos 6 meses de experiência em limpeza e engomadoria profissional."},
+  {t:"Verificadas",p:"Confirmamos identidade, referências e experiência antes de qualquer pessoa entrar na sua casa."},
+  {t:"Avaliadas a cada visita",p:"Recolhemos a sua opinião depois de cada limpeza para manter o padrão sempre no topo."},
+  {t:"Perto de si",p:"Juntamos-lhe equipas da sua zona: chegam a horas e conhecem bem o bairro."}],
+ reviews:[
+  {q:"«Muito simpática e profissional. Deixou a casa de banho impecável e chegou mesmo a horas. Quero-a de volta!»",who:"Esperança, Polana",img:IMG.bucket},
+  {q:"«Incrível! Limpou a minha casa como se fosse a dela. Pontual e sempre em contacto comigo desde a manhã da marcação.»",who:"Tânia, Sommerschield",img:IMG.shelves},
+  {q:"«A melhor de sempre. Limpa coisas que eu nem sonhava limpar! E sem eu ter de pedir nada. Recomendo muito.»",who:"Elisa, Alto Maé",img:IMG.couple}],
+ faqs:[
+  {q:"Posso ter sempre a mesma equipa?",a:"Sim. Recomendamos marcar um serviço regular para garantir o seu dia e hora preferidos, com a mesma equipa de confiança."},
+  {q:"E se eu não ficar satisfeita?",a:"Fale connosco no próprio dia e voltamos para corrigir, sem custo. Pode também trocar de equipa quando quiser."},
+  {q:"Como é calculado o preço?",a:"É uma tarifa simples por serviço, fechada antes da visita. Peça uma estimativa gratuita pelo botão Agendar."},
+  {q:"Posso cancelar ou remarcar?",a:"Pode alterar ou cancelar sem custos até às 12h do dia anterior, pelo telemóvel ou pelo chat aqui do site."},
+  {q:"Preciso de estar em casa?",a:"Não. Com o nosso sistema de chave guardada em segurança, a equipa entra, limpa e fecha tudo ao sair."}],
+ ctaTitle:"Pronta para uma casa a brilhar?",
+ ctaText:"Agende em segundos. A primeira limpeza sem stress começa aqui.",
+ phone:"+258 84 000 0000",whatsapp:"258840000000",email:"ola@brilho.co.mz",
+ address:"Av. Julius Nyerere, nº 123",city:"Moçambique",hours:"Seg–Sex 08h–18h · Fim de semana 08h–17h",
+ grad1:"#063f3a",grad2:"#57b96a",adminPass:"admin123",
+ orders:[],clients:[],chats:[{id:"c1",name:"Visitante",msgs:[{from:"them",text:"Olá! Como podemos ajudar com a sua limpeza?"}]}]
+};
+let S;
+try{S=JSON.parse(localStorage.getItem("brilho_v1"))||structuredClone(DEFAULTS)}catch(e){S=structuredClone(DEFAULTS)}
+for(const k in DEFAULTS) if(S[k]===undefined) S[k]=structuredClone(DEFAULTS[k]);
+const save=()=>{try{localStorage.setItem("brilho_v1",JSON.stringify(S))}catch(e){toast("Armazenamento cheio: imagem demasiado grande.")}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mt=n=>Number(n||0).toLocaleString("pt-MZ")+" MT";
+let filter="all", inclIdx=0, chosenExtras=new Set(), bookService=null;
+const check='<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#0a6b5e"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");setTimeout(()=>el.classList.remove("on"),2600)}
+function catName(id){const c=S.categories.find(c=>c.id===id);return c?c.name:"Sem categoria"}
+
+function render(){
+ document.documentElement.style.setProperty("--grad",`linear-gradient(115deg,${S.grad1},#0a7a66 55%,${S.grad2})`);
+ document.title=S.brand+" — Limpeza sem stress";
+ $("#logoBox").innerHTML=(S.logoImg?`<img src="${S.logoImg}" alt="${esc(S.brand)}">`:`<span class="spark"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span>`)+esc(S.brand);
+ const letters=[...S.brand].map(c=>`<span>${esc(c)}</span>`).join("");
+ $("#heroBox").innerHTML=`
+  ${S.heroVideo?`<video class="hero-media" src="${S.heroVideo}" autoplay muted loop playsinline poster="${S.heroImg}"></video>`:`<img class="hero-media" src="${S.heroImg}" alt="${esc(S.brand)} — limpeza profissional" fetchpriority="high">`}
+  <div class="hero-in">
+   <h1>${letters}</h1>
+   <p class="hero-sub">${esc(S.heroSub)} <em>${esc(S.heroAccent)}</em></p>
+   <form class="search" id="searchForm"><input id="bairro" placeholder="${esc(S.searchPh)}" aria-label="Bairro"><button class="btn">${esc(S.searchBtn)}</button></form>
+   <div class="trust">${S.trust.map(t=>`<span><b>✦</b> ${esc(t)}</span>`).join("")}</div>
+  </div>`;
+ $("#searchForm").onsubmit=e=>{e.preventDefault();const b=$("#bairro").value.trim();openBook("",b);};
+ const mImgs=[IMG.kitchen1,IMG.bath1,IMG.living1,IMG.bed,IMG.laundry,IMG.flowers,IMG.closet,IMG.window];
+ $("#marquee").innerHTML=[...mImgs,...mImgs].map(u=>`<img src="${u}" alt="" loading="lazy">`).join("");
+ $("#steps").innerHTML=S.steps.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p></div></div>`).join("");
+ $("#servTitle").textContent=S.servTitle;
+ $("#filters").innerHTML=[{id:"all",name:"Todos"},...S.categories].map(c=>`<button class="chip ${filter===c.id?"on":""}" data-filter="${c.id}">${esc(c.name)}</button>`).join("");
+ $$("[data-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
+ const list=S.services.filter(s=>filter==="all"||s.cat===filter);
+ $("#serviceGrid").innerHTML=list.length?list.map(s=>`
+  <article class="card" data-service="${s.id}" tabindex="0">
+   <div class="ph">${s.video?`<video src="${s.video}" muted loop playsinline preload="metadata" poster="${s.img}"></video>`:`<img src="${s.img}" alt="${esc(s.name)}" loading="lazy">`}</div>
+   <h3>${esc(s.name)}</h3>
+   <div class="meta"><span class="price">desde ${mt(s.price)}</span><span class="dur">${esc(s.dur)}</span></div>
+   <span class="go">Reservar <span>→</span></span>
+  </article>`).join(""):`<p style="color:var(--mut)">Sem serviços nesta categoria.</p>`;
+ $$("[data-service]").forEach(c=>{c.onclick=()=>openService(c.dataset.service);c.onkeydown=e=>{if(e.key==="Enter")openService(c.dataset.service)}});
+ $("#inclTabs").innerHTML=S.included.map((t,i)=>`<button class="chip ${i===inclIdx?"on":""}" data-incl="${i}">${esc(t.name)}</button>`).join("");
+ $$("[data-incl]").forEach(b=>b.onclick=()=>{inclIdx=+b.dataset.incl;render()});
+ const inc=S.included[inclIdx]||S.included[0];
+ if(inc)$("#inclBox").innerHTML=`<div class="ph"><img src="${inc.img}" alt="${esc(inc.name)} limpa" loading="lazy"></div>
+  <ul class="checks">${inc.items.map(i=>`<li>${check}<span>${esc(i)}</span></li>`).join("")}</ul>`;
+ $("#extras").innerHTML=S.extras.map((x,i)=>`<button class="extra ${chosenExtras.has(i)?"on":""}" data-extra="${i}">${esc(x.name)} · ${mt(x.price)}</button>`).join("");
+ $$("[data-extra]").forEach(b=>b.onclick=()=>{const i=+b.dataset.extra;chosenExtras.has(i)?chosenExtras.delete(i):chosenExtras.add(i);render()});
+ $("#whyImg").src=S.whyImg;$("#whyTitle").textContent=S.whyTitle;$("#whyText").textContent=S.whyText;
+ $("#benefits").innerHTML=S.benefits.map(b=>`<div class="benefit">${check}<span>${esc(b)}</span></div>`).join("");
+ $("#teamImg").src=S.teamImg;
+ $("#teamPoints").innerHTML=S.team.map(t=>`<div><h3 style="font-size:17px;margin-bottom:5px">${esc(t.t)}</h3><p style="color:var(--mut);font-size:14px;line-height:1.6">${esc(t.p)}</p></div>`).join("");
+ $("#reviews").innerHTML=S.reviews.map(r=>`<div class="review"><div class="who"><img class="avatar" src="${r.img}" alt="" loading="lazy"><b style="font-size:13.5px">${esc(r.who)}</b></div><p>${esc(r.q)}</p><small>Limpeza verificada · hoje</small></div>`).join("");
+ $("#faqBox").innerHTML=S.faqs.map(f=>`<div><button class="faq-q">${esc(f.q)}<span class="plus">+</span></button><div class="a">${esc(f.a)}</div></div>`).join("");
+ $$(".faq-q").forEach(b=>b.onclick=()=>{const open=b.classList.contains("open");$$(".faq-q").forEach(x=>{x.classList.remove("open");x.querySelector(".plus").textContent="+"});if(!open){b.classList.add("open");b.querySelector(".plus").textContent="–"}});
+ $("#ctaTitle").textContent=S.ctaTitle;$("#ctaText").textContent=S.ctaText;
+ $("#footer").innerHTML=`
+  <div><h4>${esc(S.brand)}</h4><p>${esc(S.address)}<br>${esc(S.city)}<br>${esc(S.hours)}</p></div>
+  <div><h4>Serviços</h4>${S.categories.map(c=>`<a href="#servicos">${esc(c.name)}</a>`).join("")}</div>
+  <div><h4>Empresa</h4><a href="#como">Como funciona</a><a href="#equipa">A equipa</a><a href="#faq">Perguntas</a><a href="#admin">Área da equipa</a></div>
+  <div><h4>Contacto</h4><a href="tel:${esc(S.phone.replace(/\s/g,""))}">${esc(S.phone)}</a><a href="mailto:${esc(S.email)}">${esc(S.email)}</a><a href="https://wa.me/${esc(S.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a></div>`;
+ $$("[data-book]").forEach(b=>b.onclick=()=>openBook(b.dataset.book));
+ renderChat();
+}
+
+/* booking */
+function extrasTotal(){return [...chosenExtras].reduce((a,i)=>a+(S.extras[i]?.price||0),0)}
+function openService(id){
+ const s=S.services.find(x=>x.id===id);if(!s)return;bookService=s;
+ $("#sheet").innerHTML=`<button class="close" onclick="closeSheet()">×</button>
+  <div class="ph">${s.video?`<video src="${s.video}" controls playsinline poster="${s.img}"></video>`:`<img src="${s.img}" alt="${esc(s.name)}">`}</div>
+  <div class="sheet-in"><div class="eyebrow">${esc(catName(s.cat))} · ${esc(s.dur)}</div>
+  <h3>${esc(s.name)}</h3><p class="desc">${esc(s.desc)}</p>
+  <div class="total"><span>Preço fechado, pago no fim</span><b>${mt(s.price)}</b></div>
+  <button class="btn" style="width:100%;margin-top:16px" onclick="openBook('${s.id}')">Agendar este serviço</button></div>`;
+ $("#overlay").classList.add("on");
+}
+function openBook(id="",bairro=""){
+ bookService=S.services.find(x=>x.id===id)||S.services[0];
+ const today=new Date().toISOString().slice(0,10);
+ $("#sheet").innerHTML=`<button class="close" onclick="closeSheet()">×</button><div class="sheet-in">
+  <div class="eyebrow">Agendamento</div><h3>Marque a sua limpeza</h3>
+  <p class="desc">Sem contratos. Altere ou cancele até às 12h do dia anterior.</p>
+  <form class="book" id="bookForm">
+   <label>Serviço<select id="bService">${S.services.map(s=>`<option value="${s.id}" ${bookService&&s.id===bookService.id?"selected":""}>${esc(s.name)} — ${mt(s.price)}</option>`).join("")}</select></label>
+   <div class="row2"><label>Data<input type="date" id="bDate" min="${today}" required></label>
+   <label>Hora<select id="bTime"><option>08:00</option><option>10:00</option><option>13:00</option><option>15:00</option></select></label></div>
+   <div class="row2"><label>Nome<input id="bName" required placeholder="O seu nome"></label>
+   <label>Telemóvel<input id="bPhone" required placeholder="84 000 0000"></label></div>
+   <label>Bairro<input id="bBairro" value="${esc(bairro)}" placeholder="Ex.: Polana, Alto Maé…"></label>
+   <label>Notas para a equipa<textarea id="bNotes" rows="2" placeholder="Animais em casa, prioridades, onde está a chave…"></textarea></label>
+   <div class="total"><span id="bExtrasLabel"></span><b id="bTotal"></b></div>
+   <button class="btn coral" style="width:100%">Confirmar agendamento</button>
+  </form></div>`;
+ $("#overlay").classList.add("on");
+ const upd=()=>{const s=S.services.find(x=>x.id===$("#bService").value);bookService=s;
+  $("#bExtrasLabel").textContent=chosenExtras.size?`Total com ${chosenExtras.size} extra(s)`:"Total a pagar no fim";
+  $("#bTotal").textContent=mt((s?s.price:0)+extrasTotal())};
+ $("#bService").onchange=upd;upd();
+ $("#bookForm").onsubmit=e=>{e.preventDefault();
+  const order={id:"P"+Date.now().toString().slice(-6),service:bookService.name,price:bookService.price+extrasTotal(),
+   extras:[...chosenExtras].map(i=>S.extras[i].name),date:$("#bDate").value,time:$("#bTime").value,
+   name:$("#bName").value.trim(),phone:$("#bPhone").value.trim(),bairro:$("#bBairro").value.trim(),
+   notes:$("#bNotes").value.trim(),status:"Novo",created:new Date().toLocaleString("pt-PT")};
+  S.orders.unshift(order);
+  if(!S.clients.some(c=>c.phone===order.phone))S.clients.unshift({name:order.name,phone:order.phone,bairro:order.bairro});
+  save();
+  const wa=`https://wa.me/${S.whatsapp}?text=${encodeURIComponent(`Olá ${S.brand}! Agendei ${order.service} para ${order.date} às ${order.time} (${order.id}).`)}`;
+  $("#sheet").innerHTML=`<button class="close" onclick="closeSheet()">×</button><div class="sheet-in ok">
+   <div class="big">✦</div><h3>Está agendado!</h3>
+   <p class="desc">Pedido <b>${order.id}</b> · ${esc(order.service)}<br>${esc(order.date)} às ${esc(order.time)} · ${mt(order.price)} no fim.<br>Vamos confirmar por telemóvel em breve.</p>
+   <a class="btn" style="width:100%" href="${wa}" target="_blank" rel="noopener">Confirmar também no WhatsApp</a>
+   <button class="btn light" style="width:100%;margin-top:10px;border:1px solid var(--line)" onclick="closeSheet()">Fechar</button></div>`;
+ };
+}
+function closeSheet(){$("#overlay").classList.remove("on")}
+$("#overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeSheet()});
+addEventListener("scroll",()=>$("#header").classList.toggle("scrolled",scrollY>40),{passive:true});
+
+/* chat */
+function myChat(){let c=S.chats.find(c=>c.id==="c1");if(!c){c={id:"c1",name:"Visitante",msgs:[]};S.chats.push(c)}return c}
+function renderChat(){const c=myChat();$("#chatMsgs").innerHTML=c.msgs.map(m=>`<div class="msg ${m.from==="me"?"me":""}">${esc(m.text)}</div>`).join("");$("#chatMsgs").scrollTop=1e6}
+$("#chatBtn").onclick=()=>{$("#chatPanel").classList.toggle("on");renderChat()};
+$("#chatForm").onsubmit=e=>{e.preventDefault();const v=$("#chatInput").value.trim();if(!v)return;
+ myChat().msgs.push({from:"me",text:v});$("#chatInput").value="";save();renderChat();
+ setTimeout(()=>{myChat().msgs.push({from:"them",text:"Obrigada pela mensagem! Respondemos já já. Se for urgente, toque em Agendar ou fale connosco no WhatsApp."});save();renderChat()},700)};
+
+/* admin */
+let adminTab="pedidos", editService=null;
+function checkAdmin(){if(location.hash==="#admin"){$("#admin").classList.add("on");renderAdmin()}else $("#admin").classList.remove("on")}
+addEventListener("hashchange",checkAdmin);
+function field(label,id,val,type="text"){return `<div class="afield"><label>${label}</label><input id="${id}" type="${type}" value="${esc(val)}"></div>`}
+function area(label,id,val){return `<div class="afield"><label>${label}</label><textarea id="${id}" rows="3">${esc(val)}</textarea></div>`}
+function fileField(label,id){return `<div class="afield"><label>${label} (ficheiro)</label><input id="${id}" type="file" accept="image/*,video/*"></div>`}
+function readFile(input,cb){const f=input.files[0];if(!f)return cb(null);const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)}
+function renderAdmin(){
+ const A=$("#admin");
+ if(sessionStorage.getItem("brilho_admin")!=="1"){
+  A.innerHTML=`<div class="admin-login"><div class="box"><div class="eyebrow">${esc(S.brand)}</div>
+   <h2 style="margin-top:8px">Área da equipa</h2><p style="color:var(--mut);font-size:13.5px;margin-top:6px">Introduza a palavra-passe para gerir o site.</p>
+   <form id="loginForm"><input type="password" id="loginPass" placeholder="Palavra-passe" autocomplete="current-password">
+   <button class="btn" style="width:100%">Entrar</button></form>
+   <a href="#top" style="display:block;margin-top:16px;font-size:13px;color:var(--mut)">← Voltar ao site</a></div></div>`;
+  $("#loginForm").onsubmit=e=>{e.preventDefault();
+   if($("#loginPass").value===S.adminPass){sessionStorage.setItem("brilho_admin","1");renderAdmin()}
+   else toast("Palavra-passe incorreta.")};
+  return;
+ }
+ const tabs=[["pedidos","Pedidos"],["clientes","Clientes"],["chat","Chat"],["servicos","Serviços"],["categorias","Categorias"],["conteudo","Conteúdo"],["definicoes","Definições"]];
+ let body="";
+ if(adminTab==="pedidos"){
+  body=`<div class="stats">
+   <div class="stat"><b>${S.orders.length}</b><span>Pedidos</span></div>
+   <div class="stat"><b>${S.clients.length}</b><span>Clientes</span></div>
+   <div class="stat"><b>${S.services.length}</b><span>Serviços</span></div>
+   <div class="stat"><b>${mt(S.orders.reduce((a,o)=>a+o.price,0))}</b><span>Valor agendado</span></div></div>
+  <div class="panel"><h3>Pedidos de limpeza</h3>${S.orders.length?S.orders.map((o,i)=>`
+   <div class="item"><div class="grow"><b>${esc(o.id)} · ${esc(o.service)}</b>
+   <small>${esc(o.name)} · ${esc(o.phone)} · ${esc(o.bairro||"")}<br>${esc(o.date)} às ${esc(o.time)} · ${mt(o.price)}${o.extras?.length?" · Extras: "+esc(o.extras.join(", ")):""}${o.notes?"<br>"+esc(o.notes):""}</small></div>
+   <select class="mini" data-status="${i}">${["Novo","Confirmado","Feito","Cancelado"].map(st=>`<option ${o.status===st?"selected":""}>${st}</option>`).join("")}</select>
+   <button class="mini danger" data-del-order="${i}">Apagar</button></div>`).join(""):"<p style='color:var(--mut);font-size:14px'>Ainda sem pedidos. Os agendamentos do site aparecem aqui.</p>"}</div>`;
+ }
+ if(adminTab==="clientes"){
+  body=`<div class="panel"><h3>Clientes</h3>${S.clients.length?S.clients.map((c,i)=>`
+   <div class="item"><div class="grow"><b>${esc(c.name)}</b><small>${esc(c.phone)} · ${esc(c.bairro||"")}</small></div>
+   <a class="mini" href="https://wa.me/${esc(c.phone.replace(/\D/g,""))}" target="_blank" rel="noopener">WhatsApp</a>
+   <button class="mini danger" data-del-client="${i}">Apagar</button></div>`).join(""):"<p style='color:var(--mut);font-size:14px'>Ainda sem clientes.</p>"}</div>`;
+ }
+ if(adminTab==="chat"){
+  body=S.chats.map((c,ci)=>`<div class="panel"><h3>${esc(c.name)}</h3>
+   <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">${c.msgs.map(m=>`<div class="msg ${m.from==="them"?"me":""}" style="align-self:${m.from==="them"?"flex-end":"flex-start"}">${esc(m.text)}</div>`).join("")}</div>
+   <form class="chatform" data-reply="${ci}" style="padding:0;border:0"><input placeholder="Responder ao cliente…"><button>Enviar</button></form></div>`).join("");
+ }
+ if(adminTab==="servicos"){
+  const e=editService||{id:"",name:"",cat:S.categories[0]?.id||"",price:"",dur:"",img:"",video:"",desc:""};
+  body=`<div class="panel"><h3>${editService?"Editar serviço":"Novo serviço"}</h3><form id="svcForm">
+   ${field("Nome","svName",e.name)}
+   <div class="row2"><div class="afield"><label>Categoria</label><select id="svCat">${S.categories.map(c=>`<option value="${c.id}" ${e.cat===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select></div>
+   ${field("Preço (MT)","svPrice",e.price,"number")}</div>
+   ${field("Duração","svDur",e.dur)}${area("Descrição","svDesc",e.desc)}
+   ${fileField("Imagem do serviço","svImg")}${fileField("Vídeo do serviço","svVideo")}
+   <button class="btn" style="width:100%">${editService?"Guardar alterações":"Adicionar serviço"}</button>
+   ${editService?`<button type="button" class="mini" id="svcCancel" style="width:100%;margin-top:10px">Cancelar edição</button>`:""}</form></div>
+  <div class="panel"><h3>Todos os serviços (${S.services.length})</h3>${S.services.map(s=>`
+   <div class="item"><img src="${s.img}" alt=""><div class="grow"><b>${esc(s.name)}</b><small>${esc(catName(s.cat))} · ${mt(s.price)} · ${esc(s.dur)}</small></div>
+   <button class="mini" data-edit-svc="${s.id}">Editar</button><button class="mini danger" data-del-svc="${s.id}">Apagar</button></div>`).join("")}</div>`;
+ }
+ if(adminTab==="categorias"){
+  body=`<div class="panel"><h3>Nova categoria</h3><form id="catForm" style="display:flex;gap:9px">
+   <input id="catName" placeholder="Nome da categoria" style="flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:11px;outline:0">
+   <button class="btn">Adicionar</button></form></div>
+  <div class="panel"><h3>Categorias</h3>${S.categories.map((c,i)=>`
+   <div class="item"><div class="grow"><b>${esc(c.name)}</b><small>${S.services.filter(s=>s.cat===c.id).length} serviço(s)</small></div>
+   <button class="mini" data-ren-cat="${i}">Renomear</button><button class="mini danger" data-del-cat="${i}">Apagar</button></div>`).join("")}
+   <p style="color:var(--mut);font-size:12.5px;margin-top:12px">Ao apagar uma categoria, os serviços passam para a primeira categoria restante. Atribua categorias em Serviços → Editar.</p></div>`;
+ }
+ if(adminTab==="conteudo"){
+  body=`<div class="panel"><h3>Marca e hero</h3><form id="contentForm">
+   ${field("Nome da marca","ctBrand",S.brand)}${fileField("Logótipo","ctLogo")}
+   ${field("Frase do hero","ctSub",S.heroSub)}${field("Destaque do hero","ctAccent",S.heroAccent)}
+   ${fileField("Imagem do hero","ctHeroImg")}${fileField("Vídeo do hero","ctHeroVideo")}
+   ${field("Texto da caixa de bairro","ctSearchPh",S.searchPh)}${field("Botão de procura","ctSearchBtn",S.searchBtn)}
+   ${field("Título dos serviços","ctServTitle",S.servTitle)}
+   ${area("Confiança no hero (uma por linha)","ctTrust",S.trust.join("\n"))}
+   <h3 style="margin:20px 0 12px">Secções</h3>
+   ${field("Título «Porquê»","ctWhyTitle",S.whyTitle)}${area("Texto «Porquê»","ctWhyText",S.whyText)}
+   ${fileField("Imagem «Porquê»","ctWhyImg")}${fileField("Imagem da equipa","ctTeamImg")}
+   ${area("Benefícios (um por linha)","ctBenefits",S.benefits.join("\n"))}
+   ${field("Título final","ctCtaTitle",S.ctaTitle)}${field("Texto final","ctCtaText",S.ctaText)}
+   <h3 style="margin:20px 0 12px">Como funciona (título | texto, um por linha)</h3>
+   ${area("Passos","ctSteps",S.steps.map(s=>s.t+" | "+s.p).join("\n"))}
+   <h3 style="margin:20px 0 12px">Perguntas (pergunta | resposta, uma por linha)</h3>
+   ${area("Perguntas frequentes","ctFaqs",S.faqs.map(f=>f.q+" | "+f.a).join("\n"))}
+   <button class="btn" style="width:100%">Guardar conteúdo</button></form></div>`;
+ }
+ if(adminTab==="definicoes"){
+  body=`<div class="panel"><h3>Contactos e botões</h3><form id="settingsForm">
+   ${field("Telefone","stPhone",S.phone)}${field("WhatsApp (só números, com indicativo)","stWhats",S.whatsapp)}
+   ${field("Email","stEmail",S.email)}${field("Morada","stAddress",S.address)}
+   ${field("Cidade / país","stCity",S.city)}${field("Horário","stHours",S.hours)}
+   <div class="row2">${field("Cor do degradê (início)","stGrad1",S.grad1,"color")}${field("Cor do degradê (fim)","stGrad2",S.grad2,"color")}</div>
+   ${field("Nova palavra-passe do admin","stPass","")}
+   <button class="btn" style="width:100%">Guardar definições</button></form></div>
+  <div class="panel"><h3>Dados</h3>
+   <button class="mini" id="exportBtn">Exportar dados (JSON)</button>
+   <button class="mini danger" id="resetBtn" style="margin-left:8px">Repor site de origem</button></div>`;
+ }
+ A.innerHTML=`<div class="admin-top"><b>${esc(S.brand)} · ADMIN</b>
+  <div style="display:flex;gap:8px"><button onclick="location.hash='top'">Ver site</button>
+  <button id="logoutBtn">Sair</button></div></div>
+  <div class="admin-tabs">${tabs.map(([id,n])=>`<button class="chip ${adminTab===id?"on":""}" data-tab="${id}">${n}</button>`).join("")}</div>
+  <div class="admin-main">${body}</div>`;
+ $("#logoutBtn").onclick=()=>{sessionStorage.removeItem("brilho_admin");renderAdmin()};
+ $$("[data-tab]").forEach(b=>b.onclick=()=>{adminTab=b.dataset.tab;editService=null;renderAdmin()});
+ $$("[data-status]").forEach(sel=>sel.onchange=()=>{S.orders[+sel.dataset.status].status=sel.value;save();toast("Estado atualizado.")});
+ $$("[data-del-order]").forEach(b=>b.onclick=()=>{S.orders.splice(+b.dataset.delOrder,1);save();renderAdmin()});
+ $$("[data-del-client]").forEach(b=>b.onclick=()=>{S.clients.splice(+b.dataset.delClient,1);save();renderAdmin()});
+ $$("[data-reply]").forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=f.querySelector("input").value.trim();if(!v)return;
+  S.chats[+f.dataset.reply].msgs.push({from:"them",text:v});save();renderAdmin();renderChat();toast("Resposta enviada.")});
+ $$("[data-edit-svc]").forEach(b=>b.onclick=()=>{editService=S.services.find(s=>s.id===b.dataset.editSvc);renderAdmin();scrollTo(0,0)});
+ $$("[data-del-svc]").forEach(b=>b.onclick=()=>{S.services=S.services.filter(s=>s.id!==b.dataset.delSvc);save();render();renderAdmin();toast("Serviço apagado.")});
+ const svcForm=$("#svcForm");
+ if(svcForm)svcForm.onsubmit=e=>{e.preventDefault();
+  readFile($("#svImg"),img=>readFile($("#svVideo"),vid=>{
+   const data={name:$("#svName").value.trim(),cat:$("#svCat").value,price:+$("#svPrice").value||0,
+    dur:$("#svDur").value.trim(),desc:$("#svDesc").value.trim()};
+   if(!data.name)return toast("Dê um nome ao serviço.");
+   if(editService){Object.assign(editService,data);if(img)editService.img=img;if(vid)editService.video=vid}
+   else S.services.push({id:"s"+Date.now(),img:img||IMG.living1,video:vid||"",...data});
+   editService=null;save();render();renderAdmin();toast("Serviço guardado e visível no site.")}))};
+ const svcCancel=$("#svcCancel");if(svcCancel)svcCancel.onclick=()=>{editService=null;renderAdmin()};
+ const catForm=$("#catForm");
+ if(catForm)catForm.onsubmit=e=>{e.preventDefault();const n=$("#catName").value.trim();if(!n)return;
+  S.categories.push({id:"c"+Date.now(),name:n});save();render();renderAdmin();toast("Categoria adicionada.")};
+ $$("[data-ren-cat]").forEach(b=>b.onclick=()=>{const c=S.categories[+b.dataset.renCat];const n=prompt("Novo nome da categoria:",c.name);
+  if(n&&n.trim()){c.name=n.trim();save();render();renderAdmin()}});
+ $$("[data-del-cat]").forEach(b=>b.onclick=()=>{if(S.categories.length<2)return toast("É preciso manter pelo menos uma categoria.");
+  const [gone]=S.categories.splice(+b.dataset.delCat,1);
+  S.services.forEach(s=>{if(s.cat===gone.id)s.cat=S.categories[0].id});
+  save();render();renderAdmin();toast("Categoria apagada; serviços reatribuídos.")});
+ const contentForm=$("#contentForm");
+ if(contentForm)contentForm.onsubmit=e=>{e.preventDefault();
+  const files=[["#ctLogo","logoImg"],["#ctHeroImg","heroImg"],["#ctHeroVideo","heroVideo"],["#ctWhyImg","whyImg"],["#ctTeamImg","teamImg"]];
+  let pending=files.length;const done=()=>{if(--pending>0)return;save();render();renderAdmin();toast("Conteúdo guardado e visível no site.")};
+  S.brand=$("#ctBrand").value.trim()||S.brand;S.heroSub=$("#ctSub").value;S.heroAccent=$("#ctAccent").value;
+  S.searchPh=$("#ctSearchPh").value;S.searchBtn=$("#ctSearchBtn").value;S.servTitle=$("#ctServTitle").value;
+  S.trust=$("#ctTrust").value.split("\n").map(x=>x.trim()).filter(Boolean);
+  S.whyTitle=$("#ctWhyTitle").value;S.whyText=$("#ctWhyText").value;
+  S.benefits=$("#ctBenefits").value.split("\n").map(x=>x.trim()).filter(Boolean);
+  S.ctaTitle=$("#ctCtaTitle").value;S.ctaText=$("#ctCtaText").value;
+  S.steps=$("#ctSteps").value.split("\n").filter(Boolean).map(l=>{const[t,...p]=l.split("|");return{t:t.trim(),p:p.join("|").trim()}});
+  S.faqs=$("#ctFaqs").value.split("\n").filter(Boolean).map(l=>{const[q,...a]=l.split("|");return{q:q.trim(),a:a.join("|").trim()}});
+  files.forEach(([sel,key])=>readFile($(sel),v=>{if(v)S[key]=v;done()}))};
+ const settingsForm=$("#settingsForm");
+ if(settingsForm)settingsForm.onsubmit=e=>{e.preventDefault();
+  S.phone=$("#stPhone").value;S.whatsapp=$("#stWhats").value.replace(/\D/g,"");S.email=$("#stEmail").value;
+  S.address=$("#stAddress").value;S.city=$("#stCity").value;S.hours=$("#stHours").value;
+  S.grad1=$("#stGrad1").value;S.grad2=$("#stGrad2").value;
+  if($("#stPass").value.trim())S.adminPass=$("#stPass").value.trim();
+  save();render();renderAdmin();toast("Definições guardadas.")};
+ const exportBtn=$("#exportBtn");
+ if(exportBtn)exportBtn.onclick=()=>{const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.download="brilho-dados.json";a.click()};
+ const resetBtn=$("#resetBtn");
+ if(resetBtn)resetBtn.onclick=()=>{if(confirm("Repor o site de origem? Pedidos e alterações serão apagados.")){
+  S=structuredClone(DEFAULTS);save();render();renderAdmin();toast("Site reposto.")}};
+}
+render();checkAdmin();
+</script>
+</body>
+</html>
