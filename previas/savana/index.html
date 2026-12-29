@@ -157,6 +157,58 @@ footer a{color:#e8dcc4}
 table{width:100%;border-collapse:collapse;font-size:13px}
 td,th{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .login{max-width:380px;margin:16svh auto;background:#fff;border:1px solid var(--line);padding:36px 28px;text-align:center}
+</style><style>
+/*motion-leva4*/
+@keyframes mFade{from{opacity:0}}
+@keyframes mUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes mSheet{from{opacity:0;transform:translateY(28px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes mPop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes mHdr{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),box-shadow .35s ease}
+.rv.in{opacity:1;transform:none}
+header{animation:mHdr .7s .15s cubic-bezier(.2,.7,.2,1) both}
+.btn,.chip{transition:transform .25s cubic-bezier(.2,.7,.2,1),background-color .25s,color .25s,border-color .25s,opacity .25s}
+.chip:active{transform:scale(.96)}
+.btn:active{transform:scale(.97)}
+.chips .chip{animation:mUp .45s cubic-bezier(.2,.7,.2,1) both}
+.chips .chip:nth-child(2){animation-delay:40ms}.chips .chip:nth-child(3){animation-delay:80ms}
+.chips .chip:nth-child(4){animation-delay:120ms}.chips .chip:nth-child(5){animation-delay:160ms}
+.chips .chip:nth-child(n+6){animation-delay:200ms}
+.modal.open{animation:mFade .25s ease both}
+@media(hover:hover){.btn:hover{transform:translateY(-1px)}.chip:hover{transform:translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0ms!important}.rv,.reveal{opacity:1!important;transform:none!important}}
+
+.hero .bg{animation:heroIn 2.2s cubic-bezier(.2,.7,.2,1) both}
+.hero .shade{animation:mFade 1.2s ease both}
+.hero-c{animation:none}
+.hero-c h1{animation:mUp .9s .35s cubic-bezier(.2,.7,.2,1) both}
+.hero-c p{animation:mUp .9s .55s cubic-bezier(.2,.7,.2,1) both}
+.scroll-hint{transform-origin:top;animation:mHint 2.2s ease-in-out infinite alternate}
+@keyframes mHint{from{opacity:.35;transform:scaleY(.65)}to{opacity:1;transform:scaleY(1)}}
+.linkbtn{display:inline-block;transition:transform .25s cubic-bezier(.2,.7,.2,1),opacity .25s}
+.hdr-res,nav a{transition:opacity .25s,transform .25s}
+.hdr-res:active{transform:scale(.96)}
+.fullbleed{overflow:hidden}
+.fullbleed img,.fullbleed video{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.fullbleed.rv img,.fullbleed.rv video{transform:scale(1.04)}
+.fullbleed.rv.in img,.fullbleed.rv.in video{transform:none}
+.call .ph img,.pillars img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.call .ph.rv img,.pillars article.rv img{transform:scale(1.025)}
+.call .ph.rv.in img,.pillars article.rv.in img{transform:none}
+.lodge .ph img,.lodge .ph video{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.exp-row img,.exp-row video{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.sheet{animation:mSheet .38s cubic-bezier(.2,.8,.2,1) both}
+.chat-panel.open{animation:mPop .3s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom right}
+.chat-fab{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.chat-fab:active{transform:scale(.95)}
+.x{transition:transform .25s}.x:active{transform:scale(.92)}
+@media(hover:hover){.linkbtn:hover{transform:translateX(3px)}nav a:hover,.hdr-res:hover{opacity:.75}
+.fullbleed.rv.in:hover img,.fullbleed.rv.in:hover video{transform:scale(1.02)}
+.pillars article.rv.in:hover img{transform:scale(1.02)}
+.lodge.rv.in:hover{transform:translateY(-4px)}.lodge:hover .ph img,.lodge:hover .ph video{transform:scale(1.045)}
+.exp-row:hover img,.exp-row:hover video{transform:scale(1.03)}.chat-fab:hover{transform:translateY(-2px)}}
+.lodge .ph:active img,.lodge .ph:active video{transform:scale(1.03)}
+@media(prefers-reduced-motion:reduce){.scroll-hint{animation:none!important}}
 </style></head>
 <body>
 <header id="hdr">
@@ -486,4 +538,11 @@ function admSendChat(){const v=$("admChat").value.trim();if(!v)return;DB.chat.pu
 function admChangePass(){const a=$("newPass").value,b=$("newPass2").value;if(!a||a!==b){toast("As senhas não coincidem.");return}DB.password=a;save();toast("Senha alterada.")}
 checkAdmin();
 </script>
+
+<script>/*motion-leva4*/(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window))return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'99999px 0px -6% 0px'});
+const sel='.story>*,.fullbleed,.call>*,.cons>.eyebrow,.cons>h2,.cons>p,.pillars article,.sec-h,.chips,#lodgeList .lodge,#expList .exp-row,.plan>*,.quote p,footer>*',arm=root=>root.querySelectorAll(sel).forEach(el=>{if(el.classList.contains('rv'))return;
+const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;
+el.classList.remove('reveal','in');el.style.setProperty('--d',Math.min(sib,5)*70+'ms');el.classList.add('rv');io.observe(el)});
+arm(document);document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));['lodgeList','expList'].forEach(id=>{const n=document.getElementById(id);if(n)new MutationObserver(()=>arm(n)).observe(n,{childList:true})});})();</script>
 </body></html>
