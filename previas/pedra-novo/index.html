@@ -28,32 +28,32 @@ a{color:inherit;text-decoration:none}
 #bar nav button{letter-spacing:.14em;font-weight:700;font-size:9.5px;font-family:Inter}
 #bar .orc{color:#d84e1f}
 
-/* 01 hero opção 2 */
-#inicio{position:relative;height:100svh;min-height:700px;max-height:920px;background:#f2f3f3;overflow:hidden}
-#inicio .logo{position:absolute;top:28px;left:26px;font-size:17px;letter-spacing:.34em;z-index:3}
-#inicio .col{position:absolute;top:96px;right:22px;display:flex;flex-direction:column;gap:34px;align-items:center;z-index:3}
-#inicio .col button{writing-mode:vertical-rl;font-family:Inter;font-size:9.5px;letter-spacing:.3em;font-weight:600;color:#7a7a72;padding:2px 0}
-#inicio .col button.on{color:#1d1d1b;border-right:2px solid #1d1d1b;padding-right:7px}
-#inicio .photo{position:absolute;top:84px;left:26px;width:min(300px,74vw);animation:heroIn 1.1s ease both}
+/* 02 opção 2 logo abaixo do hero */
+#betao{position:relative;background:#f2f3f3;overflow:hidden;padding:28px 26px 52px}
+#betao .logo{font-size:17px;letter-spacing:.34em}
+#betao .col{position:absolute;top:96px;right:22px;display:flex;flex-direction:column;gap:34px;align-items:center;z-index:3}
+#betao .col button{writing-mode:vertical-rl;font-family:Inter;font-size:9.5px;letter-spacing:.3em;font-weight:600;color:#7a7a72;padding:2px 0}
+#betao .col button.on{color:#1d1d1b;border-right:2px solid #1d1d1b;padding-right:7px}
+#betao .photo{margin-top:56px;width:min(300px,74vw);animation:heroIn 1.1s ease both}
 @keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-#inicio .rule{position:absolute;left:26px;bottom:196px;width:44px;height:2px;background:#1d1d1b}
-#inicio h1{position:absolute;left:26px;right:26px;bottom:118px;font-size:33px;line-height:1.18;font-weight:400;white-space:pre-line;animation:heroIn 1.1s .15s ease both}
-#inicio .cta{position:absolute;left:26px;bottom:52px;font-family:Inter;font-size:10.5px;letter-spacing:.22em;font-weight:700;border:1.5px solid #1d1d1b;padding:14px 22px;background:transparent;transition:background .25s,color .25s}
-#inicio .cta:active{background:#1d1d1b;color:#fff}
-#inicio .num{position:absolute;right:26px;bottom:56px;font-family:Inter;font-size:10px;letter-spacing:.2em;color:#7a7a72;font-weight:600}
+#betao .rule{width:44px;height:2px;background:#1d1d1b;margin:30px 0 16px}
+#betao h1{font-size:33px;line-height:1.18;font-weight:400;white-space:pre-line;animation:heroIn 1.1s .15s ease both}
+#betao .cta{margin-top:28px;font-family:Inter;font-size:10.5px;letter-spacing:.22em;font-weight:700;border:1.5px solid #1d1d1b;padding:14px 22px;background:transparent;transition:background .25s,color .25s}
+#betao .cta:active{background:#1d1d1b;color:#fff}
+#betao .num{position:absolute;right:26px;bottom:68px;font-family:Inter;font-size:10px;letter-spacing:.2em;color:#7a7a72;font-weight:600}
 
-/* 02 opção 3 logo abaixo */
-#obra{position:relative;height:100svh;min-height:700px;max-height:920px;background:#fff;overflow:hidden;font-family:"Barlow Condensed"}
-#obra .mast{position:absolute;top:0;left:0;right:0;padding:26px 0 0;text-align:center;z-index:3;background:#fff}
-#obra .logo{font-size:42px;font-weight:600;letter-spacing:.34em;text-indent:.34em;line-height:1}
-#obra .tag{font-family:Inter;font-size:8.5px;letter-spacing:.34em;color:#8a8a84;font-weight:600;margin-top:8px}
-#obra .menu{display:flex;justify-content:center;gap:26px;margin-top:16px;padding:12px 0;border-top:1px solid #191919;border-bottom:1px solid #e3e3de;font-family:Inter}
-#obra .menu button{font-size:9.5px;letter-spacing:.24em;font-weight:600;font-family:Inter}
-#obra .menu button.hot{color:#d84e1f}
-#obra .photo{position:absolute;left:0;bottom:0;width:100%}
-#obra .veil{position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(transparent,rgba(10,14,18,.62));z-index:1}
-#obra h2{position:absolute;left:24px;right:24px;bottom:118px;color:#fff;font-size:35px;line-height:1.08;font-weight:600;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 2px 18px rgba(0,0,0,.45);z-index:2;white-space:pre-line}
-#obra .cta{position:absolute;left:24px;bottom:48px;background:#d84e1f;color:#fff;font-family:Inter;font-size:10.5px;letter-spacing:.2em;font-weight:700;padding:15px 22px;z-index:2}
+/* 01 hero opção 3 */
+#inicio{position:relative;height:100svh;min-height:700px;max-height:920px;background:#fff;overflow:hidden;font-family:"Barlow Condensed"}
+#inicio .mast{position:absolute;top:0;left:0;right:0;padding:26px 0 0;text-align:center;z-index:3;background:#fff}
+#inicio .logo{font-size:42px;font-weight:600;letter-spacing:.34em;text-indent:.34em;line-height:1}
+#inicio .tag{font-family:Inter;font-size:8.5px;letter-spacing:.34em;color:#8a8a84;font-weight:600;margin-top:8px}
+#inicio .menu{display:flex;justify-content:center;gap:26px;margin-top:16px;padding:12px 0;border-top:1px solid #191919;border-bottom:1px solid #e3e3de;font-family:Inter}
+#inicio .menu button{font-size:9.5px;letter-spacing:.24em;font-weight:600;font-family:Inter}
+#inicio .menu button.hot{color:#d84e1f}
+#inicio .photo{position:absolute;left:0;bottom:0;width:100%}
+#inicio .veil{position:absolute;left:0;right:0;bottom:0;height:360px;background:linear-gradient(transparent,rgba(10,14,18,.78));z-index:1}
+#inicio h2{position:absolute;left:24px;right:24px;bottom:118px;color:#fff;font-size:35px;line-height:1.08;font-weight:600;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 2px 18px rgba(0,0,0,.45);z-index:2;white-space:pre-line}
+#inicio .cta{position:absolute;left:24px;bottom:48px;background:#d84e1f;color:#fff;font-family:Inter;font-size:10.5px;letter-spacing:.2em;font-weight:700;padding:15px 22px;z-index:2}
 
 /* 03 projetos */
 #projetos{background:#f2f3f3;padding:44px 26px 40px}
@@ -227,6 +227,20 @@ a{color:inherit;text-decoration:none}
 </nav></header>
 
 <section id="inicio">
+  <div class="mast">
+    <div class="logo" data-bind="name">PEDRA</div>
+    <div class="tag" data-bind="tag">CONSTRUÇÃO CIVIL</div>
+    <div class="menu">
+      <button data-go="inicio">INÍCIO</button><button data-go="projetos">OBRAS</button><button data-go="orcamento">ORÇAMENTO</button><button class="hot" data-go="contactos">CONTACTO</button>
+    </div>
+  </div>
+  <div class="photo"><img id="obraImg" alt="Obra com grua"></div><div class="veil"></div>
+  <h2 data-bind="obraTitle">Obra acompanhada,
+prazo respeitado.</h2>
+  <button class="cta" id="obraCta" data-bind="obraCta">FALAR COM A EQUIPA</button>
+</section>
+
+<section id="betao">
   <div class="logo" data-bind="name">PEDRA</div>
   <div class="col">
     <button class="on" data-go="projetos">PROJETOS</button>
@@ -239,20 +253,6 @@ a{color:inherit;text-decoration:none}
 acabamento cuidado.</h1>
   <button class="cta" data-go="projetos" data-bind="heroCta">VER PROJETOS</button>
   <div class="num" data-bind="heroNum">EST. OBRA — 01</div>
-</section>
-
-<section id="obra">
-  <div class="mast">
-    <div class="logo" data-bind="name">PEDRA</div>
-    <div class="tag" data-bind="tag">CONSTRUÇÃO CIVIL</div>
-    <div class="menu">
-      <button data-go="inicio">INÍCIO</button><button data-go="projetos">OBRAS</button><button data-go="orcamento">ORÇAMENTO</button><button class="hot" data-go="contactos">CONTACTO</button>
-    </div>
-  </div>
-  <div class="photo"><img id="obraImg" alt="Obra com grua"></div><div class="veil"></div>
-  <h2 data-bind="obraTitle">Obra acompanhada,
-prazo respeitado.</h2>
-  <button class="cta" id="obraCta" data-bind="obraCta">FALAR COM A EQUIPA</button>
 </section>
 
 <section id="projetos">
@@ -577,8 +577,8 @@ function renderAdmin(){
  if(admTab==="Conteúdo"){
   P.innerHTML=`<h3>Textos do site</h3>
   ${fld("NOME / LOGO","aName",C.name)}${fld("ASSINATURA","aTag",C.tag)}
-  ${fld("TÍTULO DO HERO","aHeroTitle",C.heroTitle,1)}${fld("BOTÃO DO HERO","aHeroCta",C.heroCta)}${fld("NOTA DO HERO","aHeroNum",C.heroNum)}
-  ${fld("TÍTULO DA SECÇÃO OBRA","aObraTitle",C.obraTitle,1)}${fld("BOTÃO DA SECÇÃO OBRA","aObraCta",C.obraCta)}
+  ${fld("TÍTULO DA SECÇÃO BETÃO","aHeroTitle",C.heroTitle,1)}${fld("BOTÃO DA SECÇÃO BETÃO","aHeroCta",C.heroCta)}${fld("NOTA DA SECÇÃO BETÃO","aHeroNum",C.heroNum)}
+  ${fld("TÍTULO DO HERO","aObraTitle",C.obraTitle,1)}${fld("BOTÃO DO HERO","aObraCta",C.obraCta)}
   ${fld("TÍTULO PROJETOS","aProjTitle",C.projTitle,1)}${fld("SUBTÍTULO PROJETOS","aProjSub",C.projSub)}${fld("NOTA PROJETOS","aProjNote",C.projNote,1)}
   ${fld("TÍTULO COMO TRABALHAMOS","aComoTitle",C.comoTitle)}${fld("BOTÃO COMO TRABALHAMOS","aComoCta",C.comoCta)}
   ${fld("TÍTULO ORÇAMENTO","aOrcTitle",C.orcTitle,1)}${fld("SUBTÍTULO ORÇAMENTO","aOrcSub",C.orcSub,1)}${fld("NOTA ORÇAMENTO","aOrcFine",C.orcFine)}
@@ -586,7 +586,7 @@ function renderAdmin(){
   <h3>Números</h3>${C.stats.map((s,i)=>`<div class="row2"><div>${fld("VALOR "+(i+1),"aStatV"+i,s.v)}</div><div>${fld("RÓTULO "+(i+1),"aStatL"+i,s.l)}</div></div>`).join("")}
   <h3>Fases da obra</h3>${C.phases.map((f,i)=>`${fld("FASE "+(i+1),"aPhaseT"+i,f.t)}${fld("DESCRIÇÃO "+(i+1),"aPhaseD"+i,f.d,1)}`).join("")}
   <h3>Imagens (por ficheiro)</h3>
-  ${[["hero","HERO"],["obra","SECÇÃO OBRA"],["fund","COMO TRABALHAMOS"],["contact","CONTACTO"]].map(([k,l])=>
+  ${[["obra","HERO (OBRA)"],["hero","SECÇÃO BETÃO"],["fund","COMO TRABALHAMOS"],["contact","CONTACTO"]].map(([k,l])=>
    `<div class="card"><img src="${C.images[k]}" alt=""><label>${l}</label><input class="file" type="file" accept="image/*" data-img="${k}"></div>`).join("")}
   <button class="btn" id="aSaveContent">GUARDAR CONTEÚDO</button>`;
   $$("#apane [data-img]").forEach(inp=>inp.onchange=()=>fileToData(inp,d=>{C.images[inp.dataset.img]=d;persist();renderAdmin();toast("Imagem guardada.")}));
