@@ -82,8 +82,7 @@ img{display:block;max-width:100%}button,input,select,textarea{font:inherit}butto
 .sheet img{width:100%;height:auto;margin-bottom:20px}.sheet h3{font-family:Prata,serif;font-weight:400;font-size:30px;margin-bottom:8px}
 .sheet p{font-size:14px;line-height:1.6;color:#7a4a2b}.sheet .mprice{display:flex;justify-content:space-between;margin:20px 0;font-size:12px;letter-spacing:.18em}
 .sheet .mprice b{width:118px;text-align:right;font-variant-numeric:tabular-nums;font-size:16px}
-#chatFab{position:fixed;right:18px;bottom:150px;z-index:45;width:52px;height:52px;border-radius:50%;border:0;background:#7a4a2b;color:#fff;font-size:20px;box-shadow:0 8px 24px rgba(43,26,16,.3)}
-#chatBox{position:fixed;right:14px;left:14px;bottom:214px;z-index:65;background:#fff;border:1px solid #e6d5c3;box-shadow:0 18px 50px rgba(43,26,16,.25);display:none;max-height:62svh;flex-direction:column}
+#chatBox{position:fixed;right:14px;left:14px;bottom:84px;z-index:65;background:#fff;border:1px solid #e6d5c3;box-shadow:0 18px 50px rgba(43,26,16,.25);display:none;max-height:62svh;flex-direction:column}
 #chatBox.open{display:flex}#chatBox header{background:#4a2c1a;color:#fff;padding:14px 18px;letter-spacing:.24em;font-size:11px;font-weight:700;display:flex;justify-content:space-between}
 #chatBox header button{background:none;border:0;color:#fff;font-size:18px}
 #chatMsgs{padding:16px;overflow:auto;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5}
@@ -158,17 +157,16 @@ img{display:block;max-width:100%}button,input,select,textarea{font:inherit}butto
   <button class="btn btn-brown" type="submit">CONFIRMAR RESERVA</button>
  </form>
  <div id="bookOk"></div>
- <div class="foot"><span id="footInfo"></span><br><a id="footWhats" target="_blank" rel="noopener">WHATSAPP</a><br>
+ <div class="foot"><span id="footInfo"></span><br><a id="footWhats" target="_blank" rel="noopener">WHATSAPP</a> · <a href="#" id="openChatFoot">CHAT</a><br>
  <button class="adminlink" id="openAdmin" type="button">ÁREA DA LOJA</button></div>
 </section>
 
 <div id="bar"><span class="bname" id="barBrand">NUVA</span><a href="#reservar">RESERVAR</a><button id="openMenu" aria-label="Abrir menu">☰</button></div>
 <div class="overlay" id="menuOv"><button class="x" data-close="menuOv" aria-label="Fechar">×</button><small>MENU</small>
- <nav><a href="#inicio">Início</a><a href="#pausa">Pausa</a><a href="#rosto">Rosto</a><a href="#tratamentos">Tratamentos</a><a href="#reservar">Reservar</a></nav></div>
+ <nav><a href="#inicio">Início</a><a href="#pausa">Pausa</a><a href="#rosto">Rosto</a><a href="#tratamentos">Tratamentos</a><a href="#reservar">Reservar</a><a href="#" id="openChatMenu">Chat</a></nav></div>
 
 <div class="sheet" id="modal"><button class="x" data-close="modal" aria-label="Fechar">×</button><div id="modalBody"></div></div>
 
-<button id="chatFab" aria-label="Abrir chat">✦</button>
 <div id="chatBox"><header><span id="chatBrand">NUVA</span><button data-close="chatBox" aria-label="Fechar chat">×</button></header>
  <div id="chatMsgs"></div>
  <div class="quick"><button data-q="Preços">Preços</button><button data-q="Horário">Horário</button><button data-q="Reservar">Reservar</button></div>
@@ -247,7 +245,7 @@ function reply(q){q=q.toLowerCase();
 function sendChat(t){if(!t.trim())return;S.chats.push({from:"cliente",text:t.trim()});S.chats.push({from:"loja",text:reply(t)});save();renderChat()}
 $("chatForm").onsubmit=e=>{e.preventDefault();sendChat($("chatInput").value);$("chatInput").value=""};
 document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>sendChat(b.dataset.q));
-$("chatFab").onclick=()=>{$("chatBox").classList.toggle("open");renderChat()};
+const openChat=e=>{e.preventDefault();$("menuOv").classList.remove("open");$("chatBox").classList.add("open");renderChat()};$("openChatMenu").onclick=openChat;$("openChatFoot").onclick=openChat;
 $("openMenu").onclick=()=>$("menuOv").classList.add("open");
 document.querySelectorAll("#menuOv a").forEach(a=>a.onclick=()=>$("menuOv").classList.remove("open"));
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove("open"));
