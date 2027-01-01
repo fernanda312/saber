@@ -33,6 +33,9 @@ h2 b{font-weight:600}
 .nav{position:absolute;top:0;left:0;right:0;padding:26px 24px;display:flex;justify-content:space-between;align-items:center;z-index:5}
 .logo{font-size:14px;letter-spacing:.42em;font-weight:600;background:none;border:0;color:inherit;padding:0;text-align:left}
 .logo img{height:30px;width:auto}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand svg{width:27px;height:27px;flex:none}
+.brand img.logoimg{height:30px;width:auto;max-width:110px;object-fit:contain}
 #inicio .logo{text-shadow:0 1px 10px rgba(0,0,0,.4)}
 .pill{font-size:10px;letter-spacing:.2em;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid rgba(16,32,26,.35);background:transparent;color:inherit;display:inline-block}
 #inicio .pill{background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border-color:rgba(255,255,255,.45);color:#fff}
@@ -441,17 +444,17 @@ const IMG={
 const DEFAULT={
  nome:"BRILHO",logoImg:"",
  heroKick:"CASAS E ESCRITÓRIOS",
- heroTitle:"Chegas a casa|e está **tudo a brilhar.**",
+ heroTitle:"Limpeza de casas|e **escritórios.**",
  heroBtn:"MARCAR LIMPEZA",heroNote:"Preço fechado|antes de começar",heroImg:"",
  svcKick:"SERVIÇOS E PREÇOS",svcTitle:"Escolhe o tipo|de **limpeza.**",
  svcNote:"Vidros e fim de obra: preço fechado depois de vermos o espaço.",
- baKick:"ANTES E DEPOIS",baTitle:"Arrasta o feixe|e vê a **diferença.**",
- baHint:"O feixe de luz segue o teu dedo e revela a casa limpa.",baNote:"Preço fechado|antes de começar",baImg:"",
+ baKick:"ANTES E DEPOIS",baTitle:"Antes e depois|da **limpeza.**",
+ baHint:"Arrasta para comparar antes e depois da limpeza.",baNote:"Preço fechado|antes de começar",baImg:"",
  steps:[
   {t:"Marcas o dia",p:"Escolhes o tipo de limpeza e a hora."},
-  {t:"Chegamos com tudo",p:"Equipa e produtos incluídos no preço."},
+  {t:"Equipa e produtos",p:"Levamos equipa e produtos incluídos no preço."},
   {t:"Confirmas no fim",p:"Só pagas depois de veres o resultado."}],
- bookKick:"AGENDAMENTO",bookTitle:"Marca em menos|de **um minuto.**",
+ bookKick:"AGENDAMENTO",bookTitle:"Agenda a tua|**limpeza.**",
  bookFine:"Sem pagamento agora. Confirmamos contigo no WhatsApp.",bookImg:"",
  ctKick:"CONTACTOS",ctTitle:"Fala **connosco.**",teamImg:"",
  horario:"Segunda a sábado · 07:00–19:00",atendimento:"Ao domicílio",resposta:"No mesmo dia",
@@ -466,11 +469,11 @@ const DEFAULT={
  servicos:[
   {id:"regular",nome:"Casa regular",curto:"Casa regular",cat:"casas",preco:1500,unidade:"/ visita",
    desc:"Semanal ou quinzenal. Cozinha, casas de banho, quartos e sala.",
-   longo:"Limpeza de manutenção para a casa estar sempre pronta: cozinha, casas de banho, quartos, sala, vidros por dentro e chão em toda a casa. Escolhe semanal ou quinzenal e mantém sempre a mesma equipa.",
+   longo:"Limpeza de manutenção regular da casa: cozinha, casas de banho, quartos, sala, vidros por dentro e chão em toda a casa. Escolhe semanal ou quinzenal e mantém sempre a mesma equipa.",
    incl:["Cozinha e casas de banho","Quartos e sala","Chão aspirado e lavado","Produtos incluídos"],img:"casa"},
   {id:"profunda",nome:"Limpeza profunda",curto:"Profunda",cat:"casas",preco:3500,unidade:"",
    desc:"Para mudanças, festas e casas fechadas há muito tempo.",
-   longo:"Limpeza completa de cima a baixo para mudanças, depois de festas ou casas fechadas há muito tempo. Inclui armários por fora, eletrodomésticos, rodapés, vidros e caixilharia.",
+   longo:"Limpeza completa para mudanças, depois de festas ou casas fechadas há muito tempo. Inclui armários por fora, eletrodomésticos, rodapés, vidros e caixilharia.",
    incl:["Toda a casa, de cima a baixo","Cozinha e eletrodomésticos","Vidros e caixilharia","Produtos incluídos"],img:"profunda"},
   {id:"escritorio",nome:"Escritórios",curto:"Escritório",cat:"escritorios",preco:4500,unidade:"/ mês",
    desc:"Antes ou depois do horário de trabalho, sem interromper a equipa.",
@@ -482,6 +485,7 @@ const LS="brilho_data_v1",LSO="brilho_pedidos_v1",LSC="brilho_chat_v1";
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast("Sem espaço no aparelho para guardar.")}}
 let D=Object.assign({},DEFAULT,load(LS,{}));
+[["heroTitle","Chegas a casa|e está **tudo a brilhar.**","Limpeza de casas|e **escritórios.**"],["baTitle","Arrasta o feixe|e vê a **diferença.**","Antes e depois|da **limpeza.**"],["baHint","O feixe de luz segue o teu dedo e revela a casa limpa.","Arrasta para comparar antes e depois da limpeza."],["bookTitle","Marca em menos|de **um minuto.**","Agenda a tua|**limpeza.**"]].forEach(([k,o,n])=>{if(D[k]===o)D[k]=n});
 let pedidos=load(LSO,[]),chat=load(LSC,[]);
 let filtro="todos",selSvc=null,selSize="T2",admTab="conteudo";
 const $=id=>document.getElementById(id);
@@ -495,7 +499,8 @@ function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clear
 /* ---------- render site ---------- */
 function render(){
  document.title=D.nome+" — Limpeza de casas e escritórios";
- const logo=D.logoImg?`<img src="${D.logoImg}" alt="${esc(D.nome)}">`:esc(D.nome);
+ const MARK='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 20 20 37 5 20Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 3v34M5 20h30" stroke="#7fc7ab" stroke-width="2"/><circle cx="20" cy="20" r="3" fill="#7fc7ab"/></svg>';
+ const logo='<span class="brand">'+(D.logoImg?`<img class="logoimg" src="${D.logoImg}" alt="">`:MARK)+'<span>'+esc(D.nome)+'</span></span>';
  ["logoHero","logoBar","logoMenu","logoFoot"].forEach(id=>$(id).innerHTML=logo);
  $("admTitle").textContent=D.nome+" · PAINEL";
  const hero=imgSrc(D.heroImg)||IMG.hero;
@@ -706,7 +711,7 @@ function fileToImg(file,cb){
 function admConteudo(){
  $("admBody").innerHTML=`
  <div class="card"><h4>MARCA E HERO</h4>
-  ${fld("NOME DA LOJA","nome",D.nome)}${imgFld("LOGÓTIPO (opcional)","logoImg",D.logoImg)}
+  ${fld("NOME DA LOJA","nome",D.nome)}${imgFld("LOGÓTIPO (opcional)","logoImg",D.logoImg)}<div class="rowBtns" style="margin:-4px 0 14px"><button class="abtn ghost" id="resetLogo">REPÔR LOGO PADRÃO</button></div>
   ${fld("TEXTO PEQUENO DO HERO","heroKick",D.heroKick)}
   ${fld("FRASE DO HERO (| = nova linha, ** = negrito)","heroTitle",D.heroTitle,1)}
   ${fld("BOTÃO DO HERO","heroBtn",D.heroBtn)}${fld("NOTA DO HERO","heroNote",D.heroNote)}
@@ -731,7 +736,8 @@ function admConteudo(){
  D.trust.forEach((s,i)=>{Object.defineProperty(proxy,"tt"+i,{get:()=>s.t,set:v=>s.t=v});Object.defineProperty(proxy,"tp"+i,{get:()=>s.p,set:v=>s.p=v})});
  $("admBody").querySelectorAll("[data-k]").forEach(i=>i.oninput=()=>{
    if(i.dataset.k in proxy)proxy[i.dataset.k]=i.value;else D[i.dataset.k]=i.value;save(LS,D)});
- $("admBody").querySelectorAll("[data-img]").forEach(i=>i.onchange=()=>fileToImg(i.files[0],url=>{D[i.dataset.img]=url;save(LS,D);renderAdmin();toast("Imagem guardada.")}));
+ $("admBody").querySelectorAll("[data-img]").forEach(i=>i.onchange=()=>fileToImg(i.files[0],url=>{D[i.dataset.img]=url;save(LS,D);render();renderAdmin();toast("Imagem guardada.")}));
+ $("resetLogo").onclick=()=>{D.logoImg="";save(LS,D);render();renderAdmin();toast("Logo padrão reposto.")};
 }
 function admServicos(){
  $("admBody").innerHTML=D.servicos.map((s,i)=>`
