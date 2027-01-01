@@ -309,7 +309,7 @@ h2{font-family:Kanit;font-weight:700}
 </style></head><body>
 <header class="top" id="top">
 <a class="logo" href="#inicio">TORQUE<b>.</b></a>
-<div class="topr"><button class="pedidoBtn" onclick="openSheet('pedido')">Pedido<span id="cartN">0</span></button>
+<div class="topr"><button class="pedidoBtn" id="pedidoBtn" style="display:none" onclick="openSheet('pedido')">Pedido<span id="cartN">0</span></button>
 <button class="burger" aria-label="Abrir menu" onclick="toggleMenu(true)"><i></i><i></i><i></i></button></div>
 </header>
 
@@ -485,7 +485,7 @@ function toggleCart(id){
  save();renderSvc();renderCart();
 }
 function renderCart(){
- $("cartN").textContent=cart.length;
+ $("cartN").textContent=cart.length;$("pedidoBtn").style.display=cart.length?"":"none";
  const items=cart.map(svc).filter(Boolean);
  $("cartItems").innerHTML=items.length?items.map(s=>`<div class="item"><div><b>${s.name}</b><small>${s.cat}</small><button class="rm" onclick="toggleCart('${s.id}')">REMOVER</button></div><span class="pr">${fmt(s.price)}</span></div>`).join(""):'<p class="empty">Ainda não escolheu serviços. Veja a lista e toque em «Adicionar ao pedido».</p>';
  $("cartTotal").textContent=fmt(items.reduce((a,s)=>a+s.price,0));
