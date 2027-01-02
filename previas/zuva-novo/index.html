@@ -308,6 +308,22 @@ label.f input:focus,label.f select:focus,label.f textarea:focus{border-bottom-co
 .faq p{font-size:12.5px;line-height:1.6;margin-top:10px;max-width:92%}
 .cta{background:linear-gradient(165deg,#171410 0%,#000 58%,#241c10 130%);padding:64px 28px;text-align:left}
 .cta h2{font-size:30px;line-height:1.2;margin:14px 0 26px}
+/* navegação compacta — linha de rota que abre o recibo */
+.rotaBtn{position:relative;background:none;border:0;color:inherit;width:52px;height:34px;display:grid;place-items:center;padding:0}
+.rotaBtn .linha{position:relative;display:block;width:38px;height:1px;background:#c9a86a}
+.rotaBtn .linha:before,.rotaBtn .linha:after{content:'';position:absolute;top:50%;width:7px;height:7px;border-radius:50%;transform:translateY(-50%)}
+.rotaBtn .linha:before{left:0;border:1px solid #c9a86a;background:transparent}
+.rotaBtn .linha:after{right:0;background:#c9a86a}
+.rotaBtn .badge{position:absolute;top:-2px;right:-4px}
+.top .dir,.topbar .dir{display:flex;align-items:center;gap:16px}
+.recibo-nav{display:none;background:#fff;color:#000;border-radius:4px;padding:10px 18px 14px;box-shadow:0 26px 54px rgba(0,0,0,.5);animation:up .35s ease both}
+.recibo-nav.aberta{display:block}
+.hero .recibo-nav{position:absolute;top:70px;left:28px;right:28px;z-index:6}
+.topbar+.recibo-nav{margin:14px 28px 0;border:1px solid #e7e2d9}
+.recibo-nav .grade{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+.recibo-nav button{display:flex;align-items:baseline;gap:9px;width:100%;background:none;border:0;border-bottom:1px dashed #cfc8ba;color:#000;text-align:left;padding:12px 0;font-family:Marcellus,serif;font-size:15.5px;letter-spacing:.03em}
+.recibo-nav button small{font-family:"IBM Plex Mono",monospace;font-size:9px;color:#a07f45;letter-spacing:.08em}
+.recibo-nav button.cheio{grid-column:1/-1;justify-content:center;background:#000;color:#fff;border-bottom:0;border-radius:999px;padding:13px 10px;margin:6px 0 4px;font-family:Outfit,sans-serif;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
 @media(min-width:700px){.hero .ph img{width:auto}.car .ph{width:190px;flex-basis:190px}.car img{max-width:190px}}
 </style></head><body>
 <div class="wrap" id="app"></div>
@@ -326,7 +342,11 @@ function toast(m){const t=document.getElementById('toast');t.textContent=m;t.cla
 function go(r,p){route=r;param=p??null;render();window.scrollTo(0,0)}
 const orders=()=>S.orders||[];
 const badge=()=>orders().length?`<span class="badge on">${orders().length}</span>`:'';
-const topDark=back=>`<div class="topbar"><button class="brand" onclick="go('inicio')">${esc(S.brand)}</button>${back?`<button class="back" onclick="go('${back}')">← VOLTAR</button>`:`<button class="menuBtn" onclick="go('menu')">MENU ${badge()}</button>`}</div>`;
+const rotaBtn=()=>`<button class="rotaBtn" aria-label="Abrir navegação" aria-expanded="false" onclick="alternarRota(this)"><span class="linha"></span>${badge()}</button>`;
+const reciboNav=()=>{const items=[['inicio','Início'],['carros','Carros'],['precos','Preços'],['servicos','Serviços'],['como','Como funciona'],['motoristas','Motoristas'],['contacto','Contacto'],['chat','Chat'],['admin','Administração']];
+ return `<nav class="recibo-nav" aria-label="Navegação"><div class="grade"><button class="cheio" onclick="go('pedir')">Pedir viagem${orders().length?' · '+orders().length:''}</button>${items.map(([r,n],i)=>`<button onclick="go('${r}')"><small>${String(i+1).padStart(2,'0')}</small>${n}</button>`).join('')}</div></nav>`};
+function alternarRota(btn){const p=document.querySelector('.recibo-nav');if(!p)return;const aberto=p.classList.toggle('aberta');btn.setAttribute('aria-expanded',aberto);btn.setAttribute('aria-label',aberto?'Fechar navegação':'Abrir navegação')}
+const topDark=back=>`<div class="topbar"><button class="brand" onclick="go('inicio')">${esc(S.brand)}</button><span class="dir">${back?`<button class="back" onclick="go('${back}')">← VOLTAR</button>`:''}${rotaBtn()}</span></div>${reciboNav()}`;
 const foot=()=>`<footer class="foot"><span class="brand">${esc(S.brand)}</span>
 <p>${esc(S.tagline)}<br>${esc(S.city)}${S.address?' · '+esc(S.address):''}<br>${esc(S.hours)}</p>
 <nav><button onclick="go('carros')">CARROS</button><button onclick="go('precos')">PREÇOS</button><button onclick="go('servicos')">SERVIÇOS</button><button onclick="go('como')">COMO FUNCIONA</button><button onclick="go('motoristas')">MOTORISTAS</button><button onclick="go('contacto')">CONTACTO</button><button onclick="go('chat')">CHAT</button></nav>
@@ -336,9 +356,8 @@ const carRow=(c,i)=>`<button class="carEd ${i%2?'alt':''} rv" onclick="go('carro
 
 function pgInicio(){return `<section class="page on">
 <div class="hero"><div class="ph"><img src="${S.heroImg}" alt="Motorista"></div>
-<div class="top"><button class="brand" onclick="go('inicio')">${esc(S.brand)}</button><button class="menuBtn" onclick="go('menu')">MENU ${badge()}</button></div>
-<div class="hbottom"><div class="rule"></div><h1>${esc(S.heroTitle)}</h1><p>${esc(S.heroSub)}</p>
-<button class="btn" onclick="go('pedir')">PEDIR VIAGEM</button><button class="link" onclick="go('precos')">PREÇOS</button></div></div>
+<div class="top"><button class="brand" onclick="go('inicio')">${esc(S.brand)}</button>${rotaBtn()}</div>${reciboNav()}
+<div class="hbottom"><div class="rule"></div><h1>${esc(S.heroTitle)}</h1><p>${esc(S.heroSub)}</p></div></div>
 
 <div class="sec white"><div class="k">01 — CARROS</div><h2>Escolhe o carro</h2>
 ${S.cars.map(carRow).join('')}
