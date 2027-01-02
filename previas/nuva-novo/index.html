@@ -105,7 +105,99 @@ img{display:block;max-width:100%}button,input,select,textarea{font:inherit}butto
 .card b{font-size:14px}.muted{color:#a9744f}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
 @media(max-width:380px){#inicio h1{font-size:34px}#pausa h2{font-size:36px}.day{width:38px}}
-</style></head><body>
+</style><style>
+/* Aperfeiçoamento: movimento próprio da NUVA — respiração calma e rápida.
+   Arco do menu desenha-se, fotos revelam em véu, tratamentos em cascata,
+   dias e horas respondem ao toque. Só detalhes; desenho aprovado intacto. */
+:root{--ease:cubic-bezier(.22,1,.36,1);--pop:cubic-bezier(.34,1.4,.64,1)}
+.reveal{transform:translateY(28px);transition:opacity .48s var(--ease),transform .48s var(--ease)}
+/* hero: arco desenha-se da esquerda para a direita, nome assenta, botões sobem */
+.arcmenu .ring{stroke-dasharray:430;stroke-dashoffset:430;animation:nuva-arco 1s .1s var(--ease) forwards}
+.arcmenu .ring:nth-of-type(2){animation-delay:.22s}
+@keyframes nuva-arco{to{stroke-dashoffset:0}}
+.arcmenu .brand{animation:nuva-fade .6s .45s ease backwards}
+.arcmenu .dot{animation:nuva-ponto 2.4s ease-in-out infinite}
+@keyframes nuva-ponto{0%,100%{opacity:1}50%{opacity:.35}}
+.arcmenu a{animation:nuva-sobe .5s var(--ease) backwards}
+.arcmenu a:nth-of-type(1){animation-delay:.55s}
+.arcmenu a:nth-of-type(2){animation-delay:.68s}
+@keyframes nuva-fade{from{opacity:0}to{opacity:1}}
+@keyframes nuva-sobe{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#inicio small{animation:nuva-sobe .5s .25s var(--ease) backwards}
+#inicio h1{animation:nuva-titulo .6s .35s var(--ease) backwards}
+@keyframes nuva-titulo{from{opacity:0;transform:translateY(24px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+#inicio .btn{animation:nuva-sobe .5s .55s var(--ease) backwards}
+/* pausa: texto vertical desliza, título sobe com a palavra castanha a acender */
+#pausa .vert{animation:nuva-vert .7s var(--ease) backwards}
+@keyframes nuva-vert{from{opacity:0;transform:rotate(180deg) translateY(26px)}to{opacity:1;transform:rotate(180deg)}}
+#pausa .txt.reveal h2 span{transition:color .4s ease}
+#pausa .txt.reveal.in h2{animation:nuva-titulo .55s .08s var(--ease) backwards}
+#pausa .txt.reveal.in .btn{animation:nuva-sobe .45s .28s var(--ease) backwards}
+/* rosto: fotos revelam em véu de cima para baixo, sem zoom */
+#rosto .ph.reveal,#rosto .ph2.reveal,#tratamentos .ph.reveal{transform:none;clip-path:inset(0 0 100% 0);
+ transition:opacity .5s var(--ease),clip-path .65s var(--ease)}
+#rosto .ph.reveal.in,#rosto .ph2.reveal.in,#tratamentos .ph.reveal.in{clip-path:inset(0 0 0 0)}
+#rosto .line{position:relative}
+#rosto .line::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:100%;background:#7a4a2b;
+ transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+#rosto:has(.ph.in) .line::before{transform:scaleX(1)}
+/* tratamentos: linhas em cascata, preço desliza */
+#tratamentos:has(.ph.in) .trow{animation:nuva-linha .42s var(--ease) backwards}
+#tratamentos:has(.ph.in) .trow:nth-child(1){animation-delay:.05s}
+#tratamentos:has(.ph.in) .trow:nth-child(2){animation-delay:.12s}
+#tratamentos:has(.ph.in) .trow:nth-child(3){animation-delay:.19s}
+#tratamentos:has(.ph.in) .trow:nth-child(4){animation-delay:.26s}
+#tratamentos:has(.ph.in) .trow:nth-child(5){animation-delay:.33s}
+#tratamentos:has(.ph.in) .trow:nth-child(6){animation-delay:.4s}
+@keyframes nuva-linha{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+.trow{transition:background .22s ease,padding-left .22s var(--ease)}
+.trow:active{background:#faf3e8;padding-left:10px}
+.trow .tprice{transition:transform .22s var(--ease)}
+.trow:active .tprice{transform:translateX(-4px)}
+/* reservar: ponto do arco respira, dias e horas respondem ao toque */
+#reservar .arc span{animation:nuva-respira 2.6s ease-in-out infinite}
+@keyframes nuva-respira{0%,100%{transform:translateX(-50%) scale(1);opacity:1}50%{transform:translateX(-50%) scale(1.45);opacity:.65}}
+.day{transition:transform .2s var(--pop),background .22s ease,color .22s ease,border-color .22s ease}
+.day:active{transform:scale(.9)}
+.day.on{transform:scale(1.08)}
+.hour{transition:color .22s ease,border-color .22s ease,transform .2s var(--pop)}
+.hour:active{transform:scale(.94)}
+.hour.on{transform:translateY(-2px)}
+.field{transition:border-color .25s ease}
+.est b{transition:color .25s ease}
+.success{animation:nuva-pop .45s var(--pop) backwards}
+@keyframes nuva-pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+/* botões: toque firme + brilho que atravessa */
+.btn{position:relative;overflow:hidden;transition:transform .18s var(--ease),background .25s ease,color .25s ease}
+.btn:active{transform:scale(.96)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;
+ background:linear-gradient(100deg,transparent,rgba(230,213,195,.4),transparent);
+ transform:skewX(-18deg);transition:left .45s var(--ease)}
+.btn:active::after,.btn:hover::after{left:120%}
+/* barra, menu, folha, chat: entradas rápidas */
+#bar{transition:transform .38s var(--pop)}
+.overlay.open{animation:nuva-fade .26s ease backwards}
+#menuOv.open nav a{animation:nuva-menu .4s var(--ease) backwards}
+#menuOv.open nav a:nth-child(1){animation-delay:.03s}
+#menuOv.open nav a:nth-child(2){animation-delay:.09s}
+#menuOv.open nav a:nth-child(3){animation-delay:.15s}
+#menuOv.open nav a:nth-child(4){animation-delay:.21s}
+#menuOv.open nav a:nth-child(5){animation-delay:.27s}
+#menuOv.open nav a:nth-child(6){animation-delay:.33s}
+@keyframes nuva-menu{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.sheet.open{animation:nuva-folha .38s var(--ease) backwards}
+@keyframes nuva-folha{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+#chatBox.open{animation:nuva-pop .32s var(--pop) backwards;transform-origin:bottom center}
+#chatMsgs .msg{animation:nuva-sobe .3s var(--ease) backwards}
+.quick button{transition:transform .18s var(--ease),background .2s ease}
+.quick button:active{transform:scale(.94);background:#f3e9dc}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none;clip-path:none}
+ .arcmenu .ring{stroke-dashoffset:0}
+}
+</style>
+</head><body>
 <section class="panel" id="inicio">
  <img class="bg" id="heroBg" alt=""><img class="ph" id="heroImg" alt="Massagem na NUVA">
  <div class="veil"></div>
@@ -190,8 +282,8 @@ const save=()=>localStorage.setItem("nuva-v1",JSON.stringify(S));
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mt=v=>String(Math.round(Number(v||0))).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" MT";
 let selDay=null,selHour="14:30";
-const LOGO_PADRAO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C18 7 18 14 12 22C6 14 6 7 12 2Z" fill="none" stroke="#e6d5c3" stroke-width="1.5"/><path d="M12 6v12" stroke="#e6d5c3" stroke-width="1.2"/></svg>',LOGO_ARC='<g transform="translate(131,0) scale(1.58)"><path d="M12 2C18 7 18 14 12 22C6 14 6 7 12 2Z" fill="rgba(230,213,195,.18)" stroke="#e6d5c3" stroke-width="1.3"/><path d="M12 6v12" stroke="#e6d5c3" stroke-width="1"/></g>';function render(){
- document.title=S.brand+" — Spa";$("brandArc").textContent=S.brand;$("logoArc").innerHTML=S.logo?`<image href="${S.logo}" x="132" y="0" width="36" height="36" preserveAspectRatio="xMidYMid meet"/>`:LOGO_ARC;$("barBrand").innerHTML=(S.logo?`<img src="${S.logo}" alt="">`:LOGO_PADRAO)+`<span>${esc(S.brand)}</span>`;$("chatBrand").textContent=S.brand;
+function render(){
+ document.title=S.brand+" — Spa";$("brandArc").textContent=S.brand;$("logoArc").innerHTML=S.logo?`<image href="${S.logo}" x="132" y="0" width="36" height="36" preserveAspectRatio="xMidYMid meet"/>`:"";$("barBrand").innerHTML=(S.logo?`<img src="${S.logo}" alt="">`:"")+`<span>${esc(S.brand)}</span>`;$("chatBrand").textContent=S.brand;
  $("heroBg").src=S.images.hero;$("heroImg").src=S.images.hero;$("pausaImg").src=S.images.pausa;
  $("rostoImg").src=S.images.rosto;$("rostoImg2").src=S.images.rosto2;$("treatImg").src=S.images.treat;
  $("heroSmall").textContent=S.heroSmall;$("heroTitle").textContent=S.heroTitle;$("pausaTitle").innerHTML=S.pausaTitle;
@@ -263,7 +355,7 @@ function readFile(input,cb){const f=input.files[0];if(!f)return cb(null);const r
 function renderAdmin(){const tabs=["Conteúdo","Tratamentos","Categorias","Pedidos","Clientes","Chat","Definições"];
  let h=`<small style="letter-spacing:.38em;color:#7a4a2b;font-size:10px">ÁREA DA LOJA</small><h2>${esc(S.brand)}</h2>
  <div class="tabs">${tabs.map(t=>`<button data-tab="${t}" class="${adminTab===t?"on":""}">${t}</button>`).join("")}</div><div id="adminPane">`;
- if(adminTab==="Conteúdo"){h+=af("Nome","aBrand",S.brand)+fileAf("Logo","aLogo")+af("Hero pequeno","aHeroSmall",S.heroSmall)+af("Título hero","aHeroTitle",S.heroTitle)
+ if(adminTab==="Conteúdo"){h+=af("Nome","aBrand",S.brand)+fileAf("Logo opcional","aLogo")+`<button class="abtn alt" id="aLogoRemove">REMOVER LOGO</button>`+af("Hero pequeno","aHeroSmall",S.heroSmall)+af("Título hero","aHeroTitle",S.heroTitle)
   +af("Título massagem (HTML simples)","aPausa",S.pausaTitle)+af("Título rosto","aRosto",S.rostoTitle)+af("Título tratamentos","aTreatT",S.treatTitle)+af("Título reservar","aReserveT",S.reserveTitle)
   +fileAf("Foto hero","aImgHero")+fileAf("Foto pausa","aImgPausa")+fileAf("Foto rosto","aImgRosto")+fileAf("Foto rosto 2","aImgRosto2")+fileAf("Foto tratamentos","aImgTreat")
   +`<button class="abtn" id="aSaveContent">GUARDAR</button>`}
@@ -290,7 +382,8 @@ function renderAdmin(){const tabs=["Conteúdo","Tratamentos","Categorias","Pedid
  h+="</div>";$("adminBody").innerHTML=h;
  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{adminTab=b.dataset.tab;editId=null;renderAdmin()});
  const on=(id,fn)=>{const el=$(id);if(el)el.onclick=fn};
- on("aSaveContent",()=>{S.brand=$("aBrand").value||S.brand;S.heroSmall=$("aHeroSmall").value;S.heroTitle=$("aHeroTitle").value;
+ on("aLogoRemove",()=>{S.logo="";save();render();renderAdmin()});
+  on("aSaveContent",()=>{S.brand=$("aBrand").value||S.brand;S.heroSmall=$("aHeroSmall").value;S.heroTitle=$("aHeroTitle").value;
   S.pausaTitle=$("aPausa").value;S.rostoTitle=$("aRosto").value;S.treatTitle=$("aTreatT").value;S.reserveTitle=$("aReserveT").value;
   const jobs=[["aLogo","__logo"],["aImgHero","hero"],["aImgPausa","pausa"],["aImgRosto","rosto"],["aImgRosto2","rosto2"],["aImgTreat","treat"]];let pending=jobs.length;
   jobs.forEach(([id,key])=>readFile($(id),v=>{if(v&&key==="__logo")S.logo=v;else if(v)S.images[key]=v;if(--pending===0){save();render();renderAdmin();alert("Guardado.")}}))});
@@ -312,4 +405,44 @@ function renderAdmin(){const tabs=["Conteúdo","Tratamentos","Categorias","Pedid
  on("dReset",()=>{if(confirm("Repor tudo?")){S=structuredClone(DEF);save();render();renderAdmin()}});
 }
 render();
-</script></body></html>
+</script><script>
+/* Parallax leve das fotos do hero e da pausa (só deslocar, nunca zoom nem corte) */
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var els=['heroImg','pausaImg'].map(function(id){return document.getElementById(id)}).filter(Boolean);
+ if(!els.length)return;
+ var tick=false;
+ function move(){
+  tick=false;
+  var vh=innerHeight;
+  els.forEach(function(el){
+   var r=el.parentElement.getBoundingClientRect();
+   if(r.bottom<-60||r.top>vh+60)return;
+   var p=((r.top+r.height/2)-vh/2)/vh;
+   var y=Math.max(-14,Math.min(14,-p*26));
+   el.style.transform='translateY('+y.toFixed(1)+'px)';
+  });
+ }
+ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(move)}},{passive:true});
+ addEventListener('resize',move);
+ move();
+})();
+/* Véu das fotos: o clip-path esconde o elemento do IntersectionObserver,
+   por isso a abertura é confirmada pela posição real no ecrã. */
+(function(){
+ var imgs=['rostoImg','rostoImg2','treatImg'].map(function(id){return document.getElementById(id)}).filter(Boolean);
+ if(!imgs.length)return;
+ function check(){
+  imgs.forEach(function(el){
+   if(el.classList.contains('in'))return;
+   var r=el.getBoundingClientRect();
+   if(r.top<innerHeight*.88&&r.bottom>0)el.classList.add('in');
+  });
+ }
+ addEventListener('scroll',check,{passive:true});
+ addEventListener('resize',check);
+ check();
+ setTimeout(check,600);
+})();
+</script>
+</body></html>
