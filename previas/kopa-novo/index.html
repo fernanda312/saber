@@ -28,6 +28,7 @@ h1,h2,h3,.serif{font-family:'Viaoda Libre',serif;font-weight:400}
 .topo{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:24px 26px}
 .topo b{font-family:'Viaoda Libre',serif;font-weight:400;font-size:19px;letter-spacing:.42em;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.55)}
 .topo a{font-size:10px;font-weight:500;letter-spacing:.26em;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.topo .cartaoBtn{color:#fff;filter:drop-shadow(0 1px 8px rgba(0,0,0,.55))}
 .hero .baixo{padding:6px 26px 38px;text-align:center;margin-top:-26px;position:relative;z-index:2}
 .hero h1{font-size:38px;letter-spacing:.42em;text-indent:.42em;animation:nome 1.4s cubic-bezier(.2,.8,.2,1) both}
 .hero .filete{width:44px;height:1px;background:#b08d57;margin:16px auto}
@@ -79,6 +80,19 @@ h1,h2,h3,.serif{font-family:'Viaoda Libre',serif;font-weight:400}
 .foot nav{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:center;margin-top:20px;font-size:11px;font-weight:400}
 .foot p{font-size:10px;letter-spacing:.22em;margin-top:22px}
 .badge{background:#b08d57;color:#000;border-radius:999px;padding:1px 7px;font-size:10px;margin-left:5px}
+/* navegação compacta — cartão que abre o extrato */
+.cartaoBtn{position:relative;width:46px;height:32px;flex:0 0 46px;border:1px solid currentColor;border-radius:7px;background:transparent;color:inherit;cursor:pointer;padding:0}
+.cartaoBtn:before{content:'';position:absolute;left:7px;top:7px;width:11px;height:8px;border:1px solid #b08d57;border-radius:2px}
+.cartaoBtn:after{content:'';position:absolute;left:7px;right:7px;bottom:7px;height:1px;background:#b08d57}
+.barra .dir{display:flex;align-items:center;gap:16px}
+.extrato-nav{display:none;background:#000;color:#fff;border:1px solid #2b2b2b;padding:8px 20px 14px;box-shadow:0 26px 54px rgba(0,0,0,.45);animation:rise .35s ease both}
+.extrato-nav.aberta{display:block}
+.hero .foto .extrato-nav{position:absolute;top:68px;left:26px;right:26px;z-index:4}
+.barra+.extrato-nav{margin:14px 26px 0}
+.extrato-nav a{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-top:1px solid #2b2b2b;color:#fff}
+.extrato-nav a b{font-family:'Viaoda Libre',serif;font-weight:400;font-size:19px}
+.extrato-nav a span{font-size:9px;letter-spacing:.2em;color:#d8c39a;text-align:right}
+.extrato-nav a.cheio{justify-content:center;background:#fff;color:#000;border-top:0;border-radius:999px;padding:13px 10px;margin:10px 0 4px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
 /* menu */
 .menuPag{background:#000;color:#fff;min-height:100vh;padding-bottom:50px}
 .menuPag nav{padding:26px 26px 0;display:grid}
@@ -189,18 +203,33 @@ function foot(){
  ${n?`<a href="#/pedido">Pedido<span class="badge">${n}</span></a>`:""}
  </nav><p>PIN SECRETO · CONFIRMAÇÃO EM CADA ENVIO</p></footer>`;
 }
+function cartaoBtn(){
+ return `<button class="cartaoBtn" aria-label="Abrir navegação" aria-expanded="false" onclick="alternarExtrato(this)"></button>`;
+}
+function extratoNav(){
+ const n=D.pedidos.length;
+ return `<nav class="extrato-nav" aria-label="Navegação">
+ <a class="cheio" href="#/abrir-conta">Abrir conta</a>
+ <a href="#/servicos"><b>Serviços</b><span>ENVIAR · PAGAR · POUPAR</span></a>
+ <a href="#/precos"><b>Preços</b><span>TAXAS CLARAS</span></a>
+ <a href="#/perguntas"><b>Perguntas</b><span>RESPOSTAS CURTAS</span></a>
+ <a href="#/chat"><b>Chat</b><span>FALAR CONNOSCO</span></a>
+ <a href="#/contacto"><b>Contacto</b><span>${esc(D.horario.toUpperCase())}</span></a>
+ ${n?`<a href="#/pedido"><b>Pedido</b><span>${n} POR ENVIAR</span></a>`:""}
+ </nav>`;
+}
+function alternarExtrato(btn){const p=document.querySelector(".extrato-nav");if(!p)return;const aberto=p.classList.toggle("aberta");btn.setAttribute("aria-expanded",aberto);btn.setAttribute("aria-label",aberto?"Fechar navegação":"Abrir navegação")}
 function barra(voltar){
- return `<div class="barra"><a href="#/"><b>${esc(D.marca)}</b></a><a href="${voltar||"#/menu"}">${voltar?"← VOLTAR":"MENU"}</a></div>`;
+ return `<div class="barra"><a href="#/"><b>${esc(D.marca)}</b></a><span class="dir">${voltar?`<a href="${voltar}">← VOLTAR</a>`:""}${cartaoBtn()}</span></div>${extratoNav()}`;
 }
 function pagInicio(){
  const s=D.seccoes;
  app.innerHTML=`<main>
  <section class="hero">
-  <div class="foto"><div class="topo"><b>${esc(D.marca)}</b><a href="#/menu">MENU</a></div>
+  <div class="foto"><div class="topo"><b>${esc(D.marca)}</b>${cartaoBtn()}</div>${extratoNav()}
   <img src="${D.hero}" alt="Cliente ${esc(D.marca)} com o telemóvel"></div>
   <div class="baixo"><h1>${esc(D.marca)}</h1><div class="filete"></div>
-  <p>${esc(D.frase)}</p>
-  <div class="acts"><a class="btn wht" href="#/abrir-conta">Abrir conta</a><a class="btn ghost" href="#/precos">Preços</a></div></div>
+  <p>${esc(D.frase)}</p></div>
  </section>
 
  <div class="tres">
