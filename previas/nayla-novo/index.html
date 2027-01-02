@@ -11,23 +11,26 @@ button{font-family:inherit;cursor:pointer}img{display:block}
 .btn.line{border-color:#fff;color:#fff}.btn.dark{border-color:#14100a;color:#14100a}
 .btn:active{transform:scale(.97)}
 /* top bar */
-.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font-size:10px;letter-spacing:.3em;font-weight:700;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7)}
-.top button{background:rgba(12,10,8,.45);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:9px 16px;font-size:10px;letter-spacing:.28em;font-weight:700}
-.top .brand{font-family:"Cormorant Unicase",serif;font-size:12px;letter-spacing:.34em;color:#fff;background:rgba(12,10,8,.55);border-radius:999px;padding:7px 10px 7px 14px}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;color:#fff;mix-blend-mode:difference}
+.top button{background:none;color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:8px 14px;font-size:9px;letter-spacing:.26em;font-weight:700;margin-right:18px}
+.top .brand{font-family:"Cormorant Unicase",serif;font-size:11px;letter-spacing:.42em;color:#fff;padding:6px 0 6px 6px}
 #pedidoBtn{display:none}
 /* menu overlay */
-#menu{position:fixed;top:0;bottom:0;left:0;width:min(84vw,324px);z-index:60;background:radial-gradient(120% 60% at 85% 0%,#4a3a26 0%,transparent 55%),linear-gradient(180deg,#1a1712,#0c0a08 65%,#241b10);color:#fff;padding:84px 30px 34px;overflow-y:auto;transform:translateX(-104%);transition:transform .55s cubic-bezier(.7,0,.2,1),box-shadow .55s}
-.top .tagbtn{position:relative;width:48px;height:32px;background:#fff;border:1px solid rgba(185,141,69,.8);border-radius:3px;padding:0 9px 0 19px;display:flex;flex-direction:column;justify-content:center;gap:5px;transform:rotate(-2deg);box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.top .tagbtn i{position:absolute;left:6px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#0b0908;box-shadow:inset 0 0 0 1.4px #c9a45c}
-.top .tagbtn span{display:block;height:2px;background:#14100a}
-.top .tagbtn span:nth-child(2){width:18px}.top .tagbtn span:nth-child(3){width:12px;background:#8a6420}
+#menu{position:fixed;top:0;bottom:0;left:0;width:min(86vw,332px);z-index:60;background:radial-gradient(110% 46% at 100% 0%,rgba(185,141,69,.20) 0%,transparent 58%),linear-gradient(180deg,#14110d,#0b0908 70%);border-right:1px solid rgba(201,164,92,.28);color:#fff;padding:96px 34px 36px;overflow-y:auto;transform:translateX(-104%);transition:transform .6s cubic-bezier(.7,0,.2,1),box-shadow .6s;counter-reset:navlink}
+.top .navbtn{width:46px;height:46px;margin:-6px 0 -6px -10px;padding:0;border:none;border-radius:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}
+.top .navbtn span{display:block;height:1px;background:#fff;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.top .navbtn span:first-child{width:26px}
+.top .navbtn span:last-child{width:16px;position:relative}
+.top .navbtn span:last-child:after{content:"";position:absolute;right:-11px;top:50%;width:5px;height:5px;margin-top:-3px;border:1px solid #fff;border-radius:50%}
+.top .navbtn:active span:last-child{width:26px}
 #menu.open{transform:none;box-shadow:0 0 0 100vmax rgba(8,6,4,.55)}
 #menu.open a:nth-child(3){transition-delay:.06s}#menu.open a:nth-child(4){transition-delay:.12s}#menu.open a:nth-child(5){transition-delay:.18s}#menu.open a:nth-child(6){transition-delay:.24s}#menu.open a:nth-child(7){transition-delay:.3s}
-#menu .close{position:absolute;top:18px;right:22px;background:none;border:1px solid #fff;color:#fff;border-radius:999px;padding:9px 16px;font-size:10px;letter-spacing:.28em;font-weight:700}
-#menu a{display:block;color:#fff;text-decoration:none;font-family:"Cormorant Unicase",serif;font-size:30px;padding:15px 0;border-bottom:1px solid rgba(232,207,159,.35);opacity:0;transform:translateY(14px);transition:.5s}
+#menu .close{position:absolute;top:20px;right:24px;width:38px;height:38px;background:none;border:1px solid rgba(201,164,92,.55);color:#fff;border-radius:50%;font-size:17px;font-weight:300;line-height:1}
+#menu a{position:relative;display:block;color:#fff;text-decoration:none;font-family:"Cormorant Unicase",serif;font-size:25px;letter-spacing:.05em;padding:15px 0 15px 36px;border-bottom:1px solid rgba(255,255,255,.14);opacity:0;transform:translateY(12px);transition:.5s;counter-increment:navlink}
+#menu a:before{content:counter(navlink,decimal-leading-zero);position:absolute;left:0;top:22px;font-family:"Tenor Sans",sans-serif;font-size:9px;letter-spacing:.14em;color:#c9a45c}
 #menu.open a{opacity:1;transform:none}
-#menu small{display:block;font-family:Figtree;font-size:10px;letter-spacing:.3em;color:#e8cf9f;margin-top:3px}
-#menu .foot{margin-top:26px;font-size:13px;line-height:1.7;color:#fff}
+#menu small{display:block;font-family:Figtree;font-size:8.5px;letter-spacing:.3em;color:#e8cf9f;margin-top:4px}
+#menu .foot{margin-top:28px;font-size:12px;line-height:1.8;color:#e6dcc8}
 /* pages */
 .page{display:none;min-height:100vh}.page.active{display:block;animation:pageIn .55s cubic-bezier(.2,.8,.2,1)}
 @keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -129,9 +132,9 @@ footer .brand{font-family:"Cormorant Unicase",serif;font-size:26px;letter-spacin
 footer p{font-size:13px;line-height:1.8;margin-top:10px}
 footer button{background:none;border:none;color:#e8cf9f;font-size:10px;letter-spacing:.3em;font-weight:700;margin-top:18px}
 </style></head><body>
-<header class="top"><button class="tagbtn" onclick="openMenu()" aria-label="Abrir opções"><i></i><span></span><span></span></button><span style="flex:1"></span><button id="pedidoBtn" onclick="openPedido()">PEDIDO · <span id="pedidoN">0</span></button><span class="brand" id="brandTop">NAYLA</span></header>
+<header class="top"><button class="navbtn" onclick="openMenu()" aria-label="Abrir opções"><span></span><span></span></button><span style="flex:1"></span><button id="pedidoBtn" onclick="openPedido()">PEDIDO · <span id="pedidoN">0</span></button><span class="brand" id="brandTop">NAYLA</span></header>
 
-<nav id="menu"><button class="close" onclick="closeMenu()">FECHAR</button>
+<nav id="menu"><button class="close" onclick="closeMenu()" aria-label="Fechar">×</button>
 <a href="#" onclick="go('inicio');return false">Início<small>COLEÇÃO</small></a>
 <a href="#" onclick="go('pecas');return false">Peças<small>VESTIDOS · ALFAIATARIA · ACESSÓRIOS</small></a>
 <a href="#" onclick="go('precos');return false">Preços<small>ETIQUETAS DA LOJA</small></a>
