@@ -25,10 +25,10 @@ a{color:inherit;text-decoration:none}
 #bar.show{transform:translate(-50%,0)}
 #bar .logo{font-size:14px;letter-spacing:.34em}
 .brand{display:inline-flex;align-items:center;gap:.45em}
-.brand svg{width:1.05em;height:1.05em;flex:none}
+
 .brand img.logoimg{height:1.1em;width:auto;max-width:130px;object-fit:contain;flex:none}
 #inicio .brand{gap:16px}
-#inicio .brand svg{width:38px;height:38px}
+#inicio 
 .brand{flex:none;white-space:nowrap}
 .foot span.brand{font-size:inherit;letter-spacing:inherit;font-family:inherit}
 .foot .brand span{font-size:inherit;letter-spacing:inherit}
@@ -443,8 +443,7 @@ document.addEventListener("click",e=>{
 $("#menuBtn").onclick=()=>openOv("menuOv");
 
 function render(){
- const MARK='<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="26" width="32" height="8" fill="currentColor"/><rect x="9" y="16" width="22" height="8" fill="currentColor" opacity=".72"/><rect x="15" y="6" width="12" height="8" fill="#d84e1f"/></svg>';
- $$("[data-bind]").forEach(el=>{const k=el.dataset.bind;if(k==="name")el.innerHTML='<span class="brand">'+(C.logoImg?'<img class="logoimg" src="'+C.logoImg+'" alt="">':MARK)+'<span>'+esc(C.name)+'</span></span>';else if(C[k]!=null)el.textContent=C[k]});
+  $$("[data-bind]").forEach(el=>{const k=el.dataset.bind;if(k==="name")el.innerHTML='<span class="brand">'+(C.logoImg?'<img class="logoimg" src="'+C.logoImg+'" alt="">':'')+'<span>'+esc(C.name)+'</span></span>';else if(C[k]!=null)el.textContent=C[k]});
  document.title=C.name+" — Construção civil";
  if(!$("#mImg").src&&C.projects[0])$("#mImg").src=C.projects[0].img;
  $("#heroImg").src=C.images.hero;$("#obraImg").src=C.images.obra;$("#fundImg").src=C.images.fund;$("#contactImg").src=C.images.contact;
@@ -587,7 +586,7 @@ function renderAdmin(){
  const P=$("#apane");
  if(admTab==="Conteúdo"){
   P.innerHTML=`<h3>Textos do site</h3>
-  ${fld("NOME DA LOJA","aName",C.name)}<div class="card">${C.logoImg?`<img src="${C.logoImg}" alt="">`:""}<label>LOGO (POR FICHEIRO)</label><input class="file" type="file" accept="image/*" id="aLogoImg"><button class="btn ghost" id="resetLogo" type="button">REPÔR LOGO PADRÃO</button></div>${fld("ASSINATURA","aTag",C.tag)}
+  ${fld("NOME DA LOJA","aName",C.name)}<div class="card">${C.logoImg?`<img src="${C.logoImg}" alt="">`:""}<label>LOGO (OPCIONAL, POR FICHEIRO)</label><input class="file" type="file" accept="image/*" id="aLogoImg"><button class="btn ghost" id="resetLogo" type="button">REMOVER LOGO</button></div>${fld("ASSINATURA","aTag",C.tag)}
   ${fld("TÍTULO DA SECÇÃO BETÃO","aHeroTitle",C.heroTitle,1)}${fld("BOTÃO DA SECÇÃO BETÃO","aHeroCta",C.heroCta)}${fld("NOTA DA SECÇÃO BETÃO","aHeroNum",C.heroNum)}
   ${fld("TÍTULO DO HERO","aObraTitle",C.obraTitle,1)}${fld("BOTÃO DO HERO","aObraCta",C.obraCta)}
   ${fld("TÍTULO PROJETOS","aProjTitle",C.projTitle,1)}${fld("SUBTÍTULO PROJETOS","aProjSub",C.projSub)}${fld("NOTA PROJETOS","aProjNote",C.projNote,1)}
@@ -602,7 +601,7 @@ function renderAdmin(){
   <button class="btn" id="aSaveContent">GUARDAR CONTEÚDO</button>`;
   $$("#apane [data-img]").forEach(inp=>inp.onchange=()=>fileToData(inp,d=>{C.images[inp.dataset.img]=d;persist();renderAdmin();toast("Imagem guardada.")}));
    $("#aLogoImg").onchange=e=>fileToData(e.target,d=>{C.logoImg=d;persist();render();renderAdmin();toast("Logo guardado.")});
-   $("#resetLogo").onclick=()=>{C.logoImg="";persist();render();renderAdmin();toast("Logo padrão reposto.")};
+   $("#resetLogo").onclick=()=>{C.logoImg="";persist();render();renderAdmin();toast("Logo removido. Fica só o nome.")};
   $("#aSaveContent").onclick=()=>{
    const v=id=>$("#"+id).value.trim();
    C.name=v("aName")||C.name;C.tag=v("aTag");C.heroTitle=v("aHeroTitle");C.heroCta=v("aHeroCta");C.heroNum=v("aHeroNum");
@@ -714,4 +713,56 @@ function renderAdmin(){
 }
 render();
 if(location.hash==="#admin")showAdmin();
-</script></body></html>
+</script><!--enh-start--><style id="enh-css">
+html.enh {scroll-behavior:smooth}
+html.enh,html.enh body{overflow-x:clip}
+#enhProg{position:fixed;top:0;left:0;right:0;height:3px;background:#d84e1f;transform:scaleX(0);transform-origin:0 50%;z-index:200;pointer-events:none}
+html.enh .rev{transform:translateY(36px);transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1)}
+html.enh .rev.in{transform:none}
+html.enh .enh-img{clip-path:inset(0 0 100% 0);transition:clip-path .65s cubic-bezier(.22,1,.36,1)}
+html.enh .enh-img.enh-in{clip-path:inset(0 0 0 0)}
+html.enh section button,html.enh section a.btn,html.enh section a.cta{transition:transform .16s ease,background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease}
+html.enh section button:active,html.enh section a.btn:active,html.enh section a.cta:active{transform:scale(.965)}
+html.enh .enh-pop{animation:enhPop .38s cubic-bezier(.22,1,.36,1)}
+@keyframes enhPop{0%{transform:scale(1)}35%{transform:scale(1.07)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){html.enh *,html.enh *::before,html.enh *::after{animation:none!important;transition:none!important}html.enh .enh-img{clip-path:none}#enhProg{display:none}}
+
+/* PEDRA: a obra sobe — cortina de baixo para cima, escada nos projetos */
+html.enh .enh-img{clip-path:inset(100% 0 0 0)}
+html.enh .enh-img.enh-in{clip-path:inset(0 0 0 0)}
+html.enh #inicio h2,html.enh #betao h1{animation:enhRise .55s cubic-bezier(.22,1,.36,1) both}
+html.enh #betao h1{animation-delay:.12s}
+html.enh #inicio .cta,html.enh #betao .cta{animation:enhRise .55s .22s cubic-bezier(.22,1,.36,1) both}
+@keyframes enhRise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+html.enh .kick{position:relative}
+html.enh .kick::after{content:'';position:absolute;left:0;bottom:-8px;height:3px;width:44px;background:#d84e1f;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s .15s cubic-bezier(.22,1,.36,1)}
+html.enh .kick.in::after{transform:scaleX(1)}
+html.enh #projList>*{animation:enhStep .5s cubic-bezier(.22,1,.36,1) both}
+html.enh #projList>*:nth-child(2){animation-delay:.08s}html.enh #projList>*:nth-child(3){animation-delay:.16s}
+html.enh #projList>*:nth-child(4){animation-delay:.24s}html.enh #projList>*:nth-child(5){animation-delay:.32s}
+html.enh #projList>*:nth-child(n+6){animation-delay:.4s}
+@keyframes enhStep{from{opacity:0;transform:translateY(42px)}to{opacity:1;transform:none}}
+html.enh #fases>*{transition:transform .3s ease,opacity .3s ease}
+html.enh .rule{transform-origin:0 50%;animation:enhRule .7s .3s cubic-bezier(.22,1,.36,1) both}
+@keyframes enhRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+html.enh #bar{transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+</style><script id="enh-js">
+(function(){var d=document;d.documentElement.classList.add('enh');
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* stagger reveals por seccao */
+var revs=[].slice.call(d.querySelectorAll('.rev,.reveal,.rv'));
+var bySec={};revs.forEach(function(el){var s=el.closest('section')||d.body;(bySec[s.id||'x']=bySec[s.id||'x']||[]).push(el)});
+Object.keys(bySec).forEach(function(k){bySec[k].forEach(function(el,i){el.style.transitionDelay=Math.min(i*70,350)+'ms'})});
+/* fotos: revelacao por cortina, sem zoom */
+var imgs=[].slice.call(d.querySelectorAll('section img')).filter(function(im){return !im.closest('#admin,#adminOv,.overlay,[id*=Ov],[id*=modal]')&&im.id!=='heroBlur'});
+imgs.forEach(function(im){im.classList.add('enh-img')});
+if(rm){imgs.forEach(function(im){im.classList.add('enh-in')})}else{var pend=imgs.slice();
+var check=function(){pend=pend.filter(function(im){var r=im.getBoundingClientRect();if(r.top<innerHeight*.92&&r.bottom>0){im.classList.add('enh-in');return false}return true})};
+addEventListener('scroll',check,{passive:true});addEventListener('resize',check);requestAnimationFrame(check);setTimeout(check,400);setTimeout(check,1500);}
+/* barra de progresso de leitura */
+var bar=d.createElement('div');bar.id='enhProg';d.body.appendChild(bar);
+var tick=false;addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){var h=d.documentElement;var p=h.scrollTop/Math.max(1,h.scrollHeight-innerHeight);bar.style.transform='scaleX('+p+')';tick=false})},{passive:true});
+/* estimativa: pulso quando o valor muda */
+['estTotal','estVal','estimVal','estPlano'].forEach(function(id){var el=d.getElementById(id);if(!el)return;new MutationObserver(function(){el.classList.remove('enh-pop');void el.offsetWidth;el.classList.add('enh-pop')}).observe(el,{childList:true,characterData:true,subtree:true})});
+})();
+</script><!--enh-end--></body></html>
