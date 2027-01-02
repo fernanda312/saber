@@ -100,7 +100,7 @@ function render(){
  document.title=st.name+' — Jardinagem';
  document.getElementById('site').innerHTML=`
  <section class="hero" id="inicio"><div class="top">
-  <div class="logo"><span class="lgm">${st.logo?`<img src="${st.logo}" alt="Logo">`:'<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M7 30V18a11 11 0 0 1 22 0v12" stroke="currentColor" stroke-width="3"/><path d="M14 30V19.5a4.5 4.5 0 0 1 9 0V30" stroke="#5b8aa0" stroke-width="3"/><path d="M3.5 30h29" stroke="#5b8aa0" stroke-width="2.4"/></svg>'}</span><span>${esc(st.name)}<small>${esc(st.slogan)}</small></span></div>
+  <div class="logo">${st.logo?`<span class="lgm"><img src="${st.logo}" alt="Logo"></span>`:''}<span>${esc(st.name)}<small>${esc(st.slogan)}</small></span></div>
   <nav class="rail"><a href="#servicos">Serviços</a><a href="#jardins">Jardins</a><a href="#pedir">Pedir visita</a><button onclick="toggleMenu(true)">Menu</button></nav></div>
   <img class="hero-photo" src="${im.hero}" alt="Jardineira no viveiro">
   <div class="hero-copy"><div><h1>${esc(t.heroTitle)}</h1><p>${esc(t.heroText)}</p></div><a class="btn" href="#pedir">Pedir</a></div></section>
@@ -132,7 +132,7 @@ function render(){
    <button class="wa" type="submit">Pedir pelo WhatsApp</button></form>
   <div class="foot"><span>${esc(st.phone)}</span><span>${esc(st.hours)}</span></div></section>
 
- <footer><div class="footer-logo"><span class="lgm">${st.logo?`<img src="${st.logo}" alt="Logo">`:'<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M7 30V18a11 11 0 0 1 22 0v12" stroke="currentColor" stroke-width="3"/><path d="M14 30V19.5a4.5 4.5 0 0 1 9 0V30" stroke="#5b8aa0" stroke-width="3"/><path d="M3.5 30h29" stroke="#5b8aa0" stroke-width="2.4"/></svg>'}</span><span>${esc(st.name)}</span></div><p>${esc(st.zone)}<br>${esc(st.phone)} · ${esc(st.hours)}</p>
+ <footer><div class="footer-logo">${st.logo?`<span class="lgm"><img src="${st.logo}" alt="Logo"></span>`:''}<span>${esc(st.name)}</span></div><p>${esc(st.zone)}<br>${esc(st.phone)} · ${esc(st.hours)}</p>
   <div class="flinks"><a href="#servicos">Serviços</a><a href="#jardins">Jardins</a><a href="#pedir">Pedir</a><button onclick="toggleChat(true)">Chat</button><button onclick="openAdmin()">Área da loja</button></div></footer>`;
  renderChat();
 }
@@ -173,7 +173,7 @@ function renderAdmin(){const el=document.getElementById('adminIn');
  if(!logged){el.innerHTML=`<button class="abtn" onclick="closeAdmin()">Voltar ao site</button><h2 style="margin-top:34px">Área da loja</h2><form class="card" onsubmit="loginAdmin(event)"><label>Senha</label><input id="aPass" type="password"><br><br><button class="abtn">Entrar</button></form>`;return}
  const tabs=[['conteudo','Conteúdo'],['servicos','Serviços'],['categorias','Categorias'],['pedidos','Pedidos'],['clientes','Clientes'],['chat','Chat'],['definicoes','Definições']];
  let body='';
- if(tab==='conteudo'){body=`<div class="card"><label>Nome</label><input id="cName" value="${esc(S.settings.name)}"><label>Slogan</label><input id="cSlogan" value="${esc(S.settings.slogan)}"><label>Logo por ficheiro</label><input type="file" accept="image/*" onchange="fileToData(this,v=>{S.settings.logo=v;save();render()})"><br><button class="abtn" onclick="S.settings.logo='';save();render()">Repor logo padrão</button>
+ if(tab==='conteudo'){body=`<div class="card"><label>Nome</label><input id="cName" value="${esc(S.settings.name)}"><label>Slogan</label><input id="cSlogan" value="${esc(S.settings.slogan)}"><label>Logo por ficheiro (opcional)</label><input type="file" accept="image/*" onchange="fileToData(this,v=>{S.settings.logo=v;save();render()})"><br><button class="abtn" onclick="S.settings.logo='';save();render()">Remover logo</button>
  ${Object.entries(S.texts).map(([k,v])=>`<label>${k}</label><input data-text="${k}" value="${esc(v)}">`).join('')}
  ${Object.entries(S.images).map(([k,v])=>`<label>Foto ${k} por ficheiro</label><img src="${v}"><input type="file" accept="image/*" onchange="fileToData(this,v=>{S.images.${k}=v;save();render();renderAdmin()})">`).join('')}
  <br><button class="abtn" onclick="saveContent()">Guardar conteúdo</button></div>`}
@@ -203,4 +203,95 @@ function adminReply(){const v=document.getElementById('adminReply').value.trim()
 function saveSettings(){S.settings.phone=document.getElementById('dPhone').value;S.settings.whatsapp=document.getElementById('dWa').value;S.settings.hours=document.getElementById('dHours').value;S.settings.zone=document.getElementById('dZone').value;const p=document.getElementById('dPass').value;if(p)S.settings.password=p;save();render();alert('Guardado.')}
 function resetAll(){if(confirm('Repor tudo?')){S=structuredClone(DEF);save();render();renderAdmin()}}
 render();if(location.hash==='#admin')openAdmin();
-</script></body></html>
+</script>
+<style id="anim-nimba">
+/* Aperfeiçoamento: movimento próprio do jardim — brotar, crescer, enraizar. Sem redesenho. */
+.jardins .head h2{color:#fff}.jardins .eyebrow{color:#bcd3de}
+html.anim .rv{opacity:0;transition:opacity .55s ease var(--d,0ms),transform .6s cubic-bezier(.22,1,.36,1) var(--d,0ms),clip-path .75s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
+html.anim .rv.in{opacity:1;transform:none}
+.sp{display:inline-block;opacity:0;transform:translateY(.5em);transition:opacity .5s ease var(--d,0ms),transform .55s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
+.in .sp{opacity:1;transform:none}
+/* hero: nome assenta, atalhos entram da direita, foto brota de baixo */
+html.anim .logo{animation:nLogo .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes nLogo{from{opacity:0;letter-spacing:.62em;transform:translateX(-16px)}to{opacity:1}}
+html.anim .rail>*{animation:nRail .55s cubic-bezier(.22,1,.36,1) both}
+html.anim .rail>*:nth-child(2){animation-delay:.08s}html.anim .rail>*:nth-child(3){animation-delay:.16s}html.anim .rail>*:nth-child(4){animation-delay:.24s}
+@keyframes nRail{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}
+html.anim .hero-photo.rv{clip-path:inset(100% 0 0 0);opacity:1}
+html.anim .hero-photo.rv.in{clip-path:inset(0 0 0 0)}
+html.anim .hero-copy.rv,html.anim .pad>h2.rv,html.anim .jardins .head.rv{transform:translateY(30px)}
+/* eyebrow: fio cresce */
+.eyebrow{display:flex;align-items:center;gap:12px}
+.eyebrow:after{content:"";height:1px;flex:0 0 44px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .6s .15s cubic-bezier(.22,1,.36,1)}
+.in .eyebrow:after,.eyebrow.in:after{transform:scaleX(1)}
+/* serviços: linhas deslizam como ramos, seta avança */
+html.anim .row.rv{transform:translateX(-40px)}
+.row{transition:background .25s ease}.row:active{background:#f0f4f2}
+.row i{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.row:active i{transform:translateX(6px)}
+html.anim .serv-photo.rv,html.anim .pedir-photo.rv{clip-path:inset(0 100% 0 0);opacity:1}
+html.anim .serv-photo.rv.in,html.anim .pedir-photo.rv.in{clip-path:inset(0 0 0 0)}
+/* jardins: foto grande abre, figuras brotam em escada */
+html.anim .j-main.rv{clip-path:inset(0 0 100% 0);opacity:1}
+html.anim .j-main.rv.in{clip-path:inset(0 0 0 0)}
+html.anim .j-row figure.rv{transform:translateY(44px)}
+html.anim .j-row figure.rv figcaption{opacity:0;transition:opacity .5s .25s ease}
+html.anim .j-row figure.rv.in figcaption{opacity:1}
+/* processo: passos enraízam, ponto enche e pulsa uma vez */
+html.anim .step.rv{transform:translateY(34px)}
+.step .dot{position:relative;transition:background .4s .2s ease,border-color .4s .2s ease}
+.step.in .dot{background:#1f4d63;border-color:#1f4d63}
+.step.in .dot:after{content:"";position:absolute;inset:-1px;border:1px solid #1f4d63;border-radius:50%;animation:nRing .9s .25s ease-out both}
+@keyframes nRing{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
+html.anim .proc-photo.rv{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%);opacity:1}
+html.anim .proc-photo.rv.in{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+/* pedir: campos sobem, botão respira ao toque */
+html.anim .field.rv{transform:translateY(20px)}
+.field{transition:border-color .3s ease}.field:focus-within{border-bottom-color:#1f4d63}
+.btn,.wa{transition:transform .18s ease}.btn:active,.wa:active{transform:scale(.965)}
+.ok{animation:nPop .5s cubic-bezier(.22,1,.36,1)}
+@keyframes nPop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+/* menu, folha do serviço e chat rápidos */
+.overlay.open{animation:nOv .42s cubic-bezier(.22,1,.36,1)}
+@keyframes nOv{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.overlay.open .menu-links a{animation:nLink .5s cubic-bezier(.22,1,.36,1) both}
+.overlay.open .menu-links a:nth-child(2){animation-delay:.05s}.overlay.open .menu-links a:nth-child(3){animation-delay:.1s}
+.overlay.open .menu-links a:nth-child(4){animation-delay:.15s}.overlay.open .menu-links a:nth-child(5){animation-delay:.2s}
+.overlay.open .menu-links a:nth-child(6){animation-delay:.25s}
+@keyframes nLink{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.modal.open{background:rgba(0,0,0,.6);animation:nFade .3s ease}
+@keyframes nFade{from{opacity:0}to{opacity:1}}
+.modal.open .sheet{animation:nSheet .48s cubic-bezier(.22,1,.36,1)}
+@keyframes nSheet{from{transform:translateY(70px);opacity:.4}to{transform:none;opacity:1}}
+.chat.open{animation:nChat .42s cubic-bezier(.22,1,.36,1);transform-origin:bottom right}
+@keyframes nChat{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+.msg{animation:nPop .4s cubic-bezier(.22,1,.36,1)}
+html.anim .rv.in{transform:none!important}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}
+ html.anim .rv,html.anim .sp{opacity:1!important;transform:none!important;clip-path:none!important}}
+</style>
+<script>var GROUPS=['.hero-photo', '.hero-copy', '.pad > .eyebrow', '.pad > h2', '.row', '.serv-photo', '.jardins .head', '.j-main', '.j-row figure', '.step', '.proc-photo', '.pedir-photo', '.field'];var SPLITS=[['.hero h1', 'words']];var PARALLAX=null;var SCALE='1';</script>
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('anim');
+function split(el,mode){if(!el||el.dataset.split||!el.textContent.trim())return;el.dataset.split=1;
+ var parts=mode==='letters'?el.textContent.trim().split(''):el.textContent.trim().split(/\s+/);
+ el.innerHTML=parts.map(function(p,i){return '<span class="sp" style="--d:'+(i*55)+'ms">'+p.replace(/&/g,'&amp;')+'</span>'}).join(mode==='letters'?'':' ');}
+SPLITS.forEach(function(s){document.querySelectorAll(s[0]).forEach(function(e){split(e,s[1])})});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+function tag(){GROUPS.forEach(function(sel){document.querySelectorAll(sel).forEach(function(e,i){
+ if(e.classList.contains('rv'))return;e.classList.add('rv');e.style.setProperty('--d',((i%8)*70)+'ms');
+ if(RM)e.classList.add('in');else if(e.tagName==='IMG'){var io2=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){e.classList.add('in');io2.disconnect()}})},{threshold:0,rootMargin:'0px 0px -6% 0px'});io2.observe(e.closest('section')||e.parentElement);}else io.observe(e);});});
+ SPLITS.forEach(function(s){document.querySelectorAll(s[0]).forEach(function(e){split(e,s[1])})});}
+tag();
+var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(tag,60)}).observe(document.body,{childList:true,subtree:true});
+if(!RM&&PARALLAX){var tick=false;
+ addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;
+  document.querySelectorAll(PARALLAX).forEach(function(img){var r=img.parentElement.getBoundingClientRect();
+   if(r.bottom<0||r.top>innerHeight)return;var p=(r.top+r.height/2-innerHeight/2)/innerHeight;
+   img.style.transform='translateY('+(p*-16).toFixed(1)+'px) scale('+SCALE+')';});});},{passive:true});}
+})();
+</script>
+
+</body></html>
