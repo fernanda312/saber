@@ -130,7 +130,7 @@ form.campo textarea{min-height:84px;resize:vertical}
 /* FLUTUANTES */
 .flutuantes{position:fixed;right:16px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
 .flutuantes button{border:none;border-radius:999px;padding:12px 20px;font-size:12px;font-weight:700;letter-spacing:.06em;box-shadow:0 10px 28px rgba(11,6,3,.35)}
-#btnChat{background:#fff;color:var(--castanho)}#btnPedido{background:var(--areia);color:var(--preto);display:none}
+#btnPedido{background:var(--areia);color:var(--preto);display:none}
 .painel{position:fixed;inset:auto 0 0 0;z-index:70;background:#fff;max-height:88svh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 20px 34px;box-shadow:0 -18px 50px rgba(11,6,3,.35);display:none}
 .painel.aberto{display:block;animation:entraPagina .4s both}
 .painel h3{font-size:20px;margin-bottom:6px}.painel .fechar{float:right;border:1px solid var(--castanho);background:#fff;color:var(--castanho);border-radius:999px;padding:7px 14px;font-size:11px;font-weight:600}
@@ -179,9 +179,9 @@ h1,h2,h3{font-family:'Italiana',serif;font-weight:400;text-transform:uppercase;l
 .hero-menu.aberto .hero-menu-btn span:nth-child(3){width:16px;margin-right:0;transform:translateY(-6px) rotate(-45deg)}
 .hero-menu-lista{position:absolute;top:56px;right:0;width:196px;padding:8px;background:rgba(5,5,5,.82);border:1px solid rgba(201,168,118,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1),visibility .3s}
 .hero-menu.aberto .hero-menu-lista{opacity:1;visibility:visible;transform:none}
-.hero-menu-lista a{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;color:#fff;text-decoration:none;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.12)}
-.hero-menu-lista a:last-child{border-bottom:none}
-.hero-menu-lista a::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--areia);opacity:.85}
+.hero-menu-lista a,.hero-menu-lista button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 14px;color:#fff;text-decoration:none;font-family:inherit;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;text-align:left;background:none;border:none;border-bottom:1px solid rgba(255,255,255,.12);cursor:pointer}
+.hero-menu-lista>:last-child{border-bottom:none}
+.hero-menu-lista a::after,.hero-menu-lista button::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--areia);opacity:.85;flex:none}
 .hero-texto{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 20px 76px;text-align:center}
 .hero-texto h1{font-size:36px;letter-spacing:.34em;text-indent:.34em;margin:0;color:#fff}
 .hero-texto p{font-size:11px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:#fff;margin:12px auto 0;max-width:none}
@@ -230,7 +230,7 @@ h1,h2,h3{font-family:'Italiana',serif;font-weight:400;text-transform:uppercase;l
 form.campo label{color:#111;font-weight:500;letter-spacing:.18em;font-size:10px}
 form.campo input,form.campo select,form.campo textarea{border:1px solid #cfc8ba;border-radius:0;font-size:13px}
 .flutuantes button{padding:10px 18px;font-size:10.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.28)}
-#btnChat{background:#fff;color:#050505}#btnPedido{background:#050505;color:#fff}
+#btnPedido{background:#050505;color:#fff}
 .painel h3{font-size:17px}.chat-msgs .escola-msg{background:#050505}
 .chat-msgs .visitante{background:var(--areia-clara)}
 .admin h2{font-size:22px}.admin h3{font-size:15px}
@@ -238,7 +238,6 @@ form.campo input,form.campo select,form.campo textarea{border:1px solid #cfc8ba;
 <main id="app"></main>
 <div class="flutuantes">
   <button id="btnPedido" onclick="abrirPedido()">Pedido · <span id="pedidoN">0</span></button>
-  <button id="btnChat" onclick="abrirChat()">Chat</button>
 </div>
 <section class="painel" id="painelPedido"></section>
 <section class="painel" id="painelChat"></section>
@@ -285,8 +284,9 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setT
 function atualizarPedidoBtn(){const n=pedido.length;$("#pedidoN").textContent=n;$("#btnPedido").style.display=n?"block":"none"}
 function ir(rota){location.hash="#/"+rota}
 function alternarHeroMenu(btn){const m=btn.closest(".hero-menu");const aberto=m.classList.toggle("aberto");btn.setAttribute("aria-expanded",aberto?"true":"false");btn.setAttribute("aria-label",aberto?"Fechar opções":"Abrir opções")}
+function fecharHeroMenu(){const m=document.querySelector(".hero-menu");if(!m)return;m.classList.remove("aberto");const b=m.querySelector(".hero-menu-btn");if(b){b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Abrir opções")}}
 function topo(eyebrow,titulo,texto){return `<div class="topo-pagina"><button class="voltar" onclick="ir('')">← Voltar</button>${eyebrow?`<span class="eyebrow">${esc(eyebrow)}</span>`:""}<h2>${esc(titulo)}</h2>${texto?`<p>${esc(texto)}</p>`:""}</div>`}
-function rodape(){return `<footer class="rodape">${esc(DB.site.nome)} — ESCOLA DE MÚSICA<br><br><a href="#/admin">Painel da escola</a></footer>`}
+function rodape(){return `<footer class="rodape">${esc(DB.site.nome)} — ESCOLA DE MÚSICA<br><br><a href="#" onclick="abrirChat();return false">Chat</a> &nbsp;·&nbsp; <a href="#/admin">Painel da escola</a></footer>`}
 const videoCache={};
 async function ligarVideos(){for(const v of document.querySelectorAll("video[data-b64]")){
  const nome=v.dataset.b64;if(!nome)continue;
@@ -306,7 +306,7 @@ function vistaInicio(){const s=DB.site;
   <div class="hero-topo"><nav class="hero-menu" id="heroMenu">
     <button class="hero-menu-btn" type="button" aria-label="Abrir opções" aria-expanded="false" onclick="alternarHeroMenu(this)"><span></span><span></span><span></span></button>
     <div class="hero-menu-lista">
-      <a href="#/cursos">Cursos</a><a href="#/precos">Preços</a><a href="#/contacto">Contacto</a>
+      <a href="#/cursos" onclick="fecharHeroMenu()">Cursos</a><a href="#/precos" onclick="fecharHeroMenu()">Preços</a><a href="#/contacto" onclick="fecharHeroMenu()">Contacto</a><button type="button" onclick="fecharHeroMenu();abrirChat()">Chat</button>
     </div>
   </nav></div>
   <figure class="hero-foto"><img src="${s.heroImg}" alt="Aluna ao piano de cauda"></figure>
