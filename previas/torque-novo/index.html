@@ -177,7 +177,106 @@ footer button{margin-top:28px;background:none;border:1px solid rgba(255,255,255,
  .faixa{width:50px}
  .faixa span{font-size:13px}
 }
-</style></head><body>
+</style><style>
+/* Aperfeiçoamento: movimento próprio da TORQUE — diagnóstico em curso.
+   Fio âmbar acende, ficha entra de lado com as linhas em cascata,
+   faixa lateral com luz a descer, cartão de marcação balança e assenta.
+   Só detalhes; desenho aprovado intacto. */
+:root{--ease:cubic-bezier(.22,1,.36,1);--pop:cubic-bezier(.34,1.4,.64,1)}
+.rv{transform:translateY(34px);transition:opacity .48s var(--ease),transform .48s var(--ease)}
+/* hero: título abre o espaçamento, fio âmbar acende da esquerda */
+#p1 h1{animation:torque-titulo .6s .1s var(--ease) backwards}
+@keyframes torque-titulo{from{opacity:0;transform:translateY(22px);letter-spacing:.06em;filter:blur(5px)}to{opacity:1;transform:none;letter-spacing:normal;filter:none}}
+.fio{transform-origin:left}
+#p1 .baixo.on .fio,#p2 .baixo.on .fio{animation:torque-fio .45s .22s var(--ease) backwards}
+@keyframes torque-fio{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#p1 .btn-claro{animation:torque-sobe .5s .32s var(--ease) backwards}
+@keyframes torque-sobe{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.top{animation:torque-sobe .5s var(--ease) backwards}
+/* ficha de diagnóstico: entra de lado, linhas em cascata, pontos desenham */
+.ficha.rv{transform:translateX(-38px)}
+.ficha.rv.on{transform:none}
+.ficha.on .linha{animation:torque-linha .42s var(--ease) backwards}
+.ficha.on .linha:nth-child(1){animation-delay:.06s}
+.ficha.on .linha:nth-child(2){animation-delay:.13s}
+.ficha.on .linha:nth-child(3){animation-delay:.2s}
+.ficha.on .linha:nth-child(4){animation-delay:.27s}
+.ficha.on .linha:nth-child(5){animation-delay:.34s}
+.ficha.on .linha:nth-child(6){animation-delay:.41s}
+@keyframes torque-linha{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+.linha .pontos{transform-origin:left}
+.ficha.on .linha .pontos{animation:torque-pontos .5s var(--ease) backwards}
+.ficha.on .linha:nth-child(1) .pontos{animation-delay:.14s}
+.ficha.on .linha:nth-child(2) .pontos{animation-delay:.21s}
+.ficha.on .linha:nth-child(3) .pontos{animation-delay:.28s}
+.ficha.on .linha:nth-child(4) .pontos{animation-delay:.35s}
+.ficha.on .linha:nth-child(5) .pontos{animation-delay:.42s}
+.ficha.on .linha:nth-child(6) .pontos{animation-delay:.49s}
+@keyframes torque-pontos{from{transform:translateY(-4px) scaleX(0)}to{transform:translateY(-4px) scaleX(1)}}
+.linha{transition:background .22s ease,padding-left .22s var(--ease)}
+.linha:active{background:rgba(232,178,92,.1);padding-left:8px}
+.linha .preco{transition:transform .22s var(--ease)}
+.linha:active .preco{transform:translateX(-4px)}
+.cab span:last-child{animation:torque-pisca 2.6s ease-in-out infinite}
+@keyframes torque-pisca{0%,100%{opacity:1}50%{opacity:.45}}
+/* entra hoje: luz âmbar desce pela faixa lateral, ponto pulsa */
+.faixa{overflow:hidden}
+.faixa::after{content:"";position:absolute;left:0;right:0;top:-30%;height:30%;
+ background:linear-gradient(to bottom,transparent,rgba(232,178,92,.28),transparent);
+ animation:torque-varre 3.2s var(--ease) infinite}
+@keyframes torque-varre{0%{top:-30%}55%,100%{top:110%}}
+.faixa .ponto{animation:torque-ponto 1.8s ease-in-out infinite}
+@keyframes torque-ponto{0%,100%{box-shadow:0 0 0 0 rgba(232,178,92,.55)}50%{box-shadow:0 0 0 9px rgba(232,178,92,0)}}
+#p4 .base.on .hora{animation:torque-sobe .45s .1s var(--ease) backwards}
+#p4 .base.on .btn-pilula{animation:torque-sobe .45s .22s var(--ease) backwards}
+/* marcação: cartão pendurado balança e assenta direito (estado final aprovado) */
+.cartao.rv{transform:translateY(30px) rotate(-3deg);transform-origin:50% 0}
+.cartao.rv.on{transform:none;animation:torque-balanca 1.05s var(--ease) backwards}
+@keyframes torque-balanca{
+ 0%{transform:rotate(-3.4deg)}38%{transform:rotate(1.6deg)}
+ 62%{transform:rotate(-.9deg)}82%{transform:rotate(.4deg)}100%{transform:rotate(0)}}
+.campo{position:relative}
+.campo::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:#e8b25c;
+ transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.campo:focus-within::after{transform:scaleX(1)}
+.sucesso{border-left:3px solid #e8b25c}
+#sucesso:not(:empty){animation:torque-sobe .4s var(--ease) backwards}
+/* botões: toque firme + brilho que atravessa */
+.btn-claro,.btn-ambar,.btn-pilula,.btn-cartao{position:relative;overflow:hidden;
+ transition:transform .18s var(--ease),background .25s ease}
+.btn-claro:active,.btn-ambar:active,.btn-pilula:active,.btn-cartao:active{transform:scale(.96)}
+.btn-claro::after,.btn-ambar::after,.btn-pilula::after,.btn-cartao::after{content:"";position:absolute;top:0;bottom:0;
+ width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(232,178,92,.45),transparent);
+ transform:skewX(-18deg);transition:left .45s var(--ease)}
+.btn-claro:active::after,.btn-ambar:active::after,.btn-pilula:active::after,.btn-cartao:active::after,
+.btn-claro:hover::after,.btn-ambar:hover::after,.btn-pilula:hover::after,.btn-cartao:hover::after{left:120%}
+.menu-links a{position:relative}
+.menu-links a::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:100%;background:#e8b25c;
+ transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+.menu-links a:hover::after,.menu-links a:active::after{transform:scaleX(1);transform-origin:left}
+/* barra, menu, modal, chat: entradas rápidas */
+#barra{transition:transform .38s var(--pop)}
+#menu-overlay.on{animation:torque-fade .26s ease backwards}
+#menu-overlay.on a{animation:torque-menu .4s var(--ease) backwards}
+#menu-overlay.on a:nth-child(2){animation-delay:.04s}
+#menu-overlay.on a:nth-child(3){animation-delay:.1s}
+#menu-overlay.on a:nth-child(4){animation-delay:.16s}
+#menu-overlay.on a:nth-child(5){animation-delay:.22s}
+@keyframes torque-fade{from{opacity:0}to{opacity:1}}
+@keyframes torque-menu{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+#modal.on{animation:torque-fade .24s ease backwards}
+#modal.on .modal-caixa{animation:torque-folha .38s var(--ease) backwards}
+@keyframes torque-folha{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+#chat.on{animation:torque-folha .36s var(--ease) backwards}
+#chat-msgs .msg{animation:torque-sobe .3s var(--ease) backwards}
+.rapidas button{transition:transform .18s var(--ease),background .2s ease}
+.rapidas button:active{transform:scale(.94);background:#f3e7cf}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .rv{opacity:1;transform:none}
+}
+</style>
+</head><body>
 <main id="site">
 <section class="panel" id="p1">
   <img class="blur" id="blur-hero" alt="">
@@ -273,7 +372,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mt=n=>String(Math.round(Number(n||0))).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" MT";
 const guardar=()=>{try{localStorage.setItem("torque-v1",JSON.stringify(D))}catch(e){alert("Sem espaço no aparelho para guardar. Usa imagens mais leves.")}};
-const LOGO_PADRAO='<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2.5 20.2,7.2 20.2,16.8 12,21.5 3.8,16.8 3.8,7.2" fill="none" stroke="#e8b25c" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';function logoHTML(){const c=D.conteudo;return (c.logoImg?`<img src="${c.logoImg}" alt="">`:LOGO_PADRAO)+`<span>${esc(c.nome)}</span>`}
+function logoHTML(){const c=D.conteudo;return (c.logoImg?`<img src="${c.logoImg}" alt="">`:'')+`<span>${esc(c.nome)}</span>`}
 function render(){
  const c=D.conteudo;
  document.title=c.nome+" — Oficina";
@@ -488,5 +587,28 @@ function abaDefinicoes(){const c=D.conteudo;
 }
 render();renderChat();
 
+</script>
+<script>
+/* Parallax leve das fotos nítidas sobre o fundo desfocado (só deslocar, nunca zoom) */
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var els=['img-hero','img-preco','img-ficha','img-entra','img-marca'].map(function(id){return document.getElementById(id)}).filter(Boolean);
+ if(!els.length)return;
+ var tick=false;
+ function move(){
+  tick=false;
+  var vh=innerHeight;
+  els.forEach(function(el){
+   var r=el.parentElement.getBoundingClientRect();
+   if(r.bottom<-60||r.top>vh+60)return;
+   var p=((r.top+r.height/2)-vh/2)/vh;
+   var y=Math.max(-14,Math.min(14,-p*26));
+   el.style.transform='translateY('+y.toFixed(1)+'px)';
+  });
+ }
+ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(move)}},{passive:true});
+ addEventListener('resize',move);
+ move();
+})();
 </script>
 </body></html>
