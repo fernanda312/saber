@@ -237,7 +237,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fmt=n=>String(Math.round(Number(n||0))).replace(/\B(?=(\d{3})+(?!\d))/g," ");
 let sel=S.services[0]?.id;
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2400)}
-const LOGO_PADRAO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 19C12 19 11 7 16.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="18.6" cy="5.2" r="2.7" fill="#b3312a"/></svg>';function logoHTML(){return (S.content.logoImg?`<img src="${S.content.logoImg}" alt="">`:LOGO_PADRAO)+`<span>${esc(S.content.brand)}</span>`} function render(){ $$("[data-brand-logo]").forEach(e=>e.innerHTML=logoHTML());
+function logoHTML(){return (S.content.logoImg?`<img src="${S.content.logoImg}" alt="">`:'')+`<span>${esc(S.content.brand)}</span>`} function render(){ $$("[data-brand-logo]").forEach(e=>e.innerHTML=logoHTML());
  $$("[data-c]").forEach(e=>{const k=e.dataset.c;if(S.content[k]!=null)e.textContent=S.content[k]});
  document.title=S.content.brand+" — Recolhas e entregas";
  $("#heroImg").src=S.imgs.hero;$("#heroBlur").src=S.imgs.hero;
@@ -395,4 +395,57 @@ function drawAdmin(){
 }
 function closeAdmin(){$("#admin").classList.remove("open");history.replaceState(null,""," ")}
 render();if(location.hash==="#admin")drawAdmin();
-</script></body></html>
+</script><!--enh-start--><style id="enh-css">
+html.enh {scroll-behavior:smooth}
+html.enh,html.enh body{overflow-x:clip}
+#enhProg{position:fixed;top:0;left:0;right:0;height:3px;background:#b3312a;transform:scaleX(0);transform-origin:0 50%;z-index:200;pointer-events:none}
+html.enh .rv{transform:translateY(36px);transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1)}
+html.enh .rv.in{transform:none}
+html.enh .enh-img{clip-path:inset(0 0 100% 0);transition:clip-path .65s cubic-bezier(.22,1,.36,1)}
+html.enh .enh-img.enh-in{clip-path:inset(0 0 0 0)}
+html.enh section button,html.enh section a.btn,html.enh section a.cta{transition:transform .16s ease,background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease}
+html.enh section button:active,html.enh section a.btn:active,html.enh section a.cta:active{transform:scale(.965)}
+html.enh .enh-pop{animation:enhPop .38s cubic-bezier(.22,1,.36,1)}
+@keyframes enhPop{0%{transform:scale(1)}35%{transform:scale(1.07)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){html.enh *,html.enh *::before,html.enh *::after{animation:none!important;transition:none!important}html.enh .enh-img{clip-path:none}#enhProg{display:none}}
+
+/* ROTA: trajeto — paragens alternadas, linha tracejada a desenhar, ponto a caminho */
+#enhProg{background:repeating-linear-gradient(90deg,#b3312a 0 10px,transparent 10px 17px);height:4px}
+html.enh section:nth-of-type(even) .rv{transform:translateX(-38px)}
+html.enh section:nth-of-type(odd) .rv{transform:translateX(38px)}
+html.enh section .rv.in{transform:none}
+html.enh .hero-copy h1{animation:enhRise .5s cubic-bezier(.22,1,.36,1) both}
+html.enh .hero-copy .btn{animation:enhRise .5s .16s cubic-bezier(.22,1,.36,1) both}
+@keyframes enhRise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+html.enh .hero-copy::before{content:'';position:absolute;left:0;top:-26px;width:min(210px,58vw);border-top:3px dashed #b3312a;transform:scaleX(0);transform-origin:0 50%;animation:enhRoute .8s .25s cubic-bezier(.22,1,.36,1) both}
+@keyframes enhRoute{to{transform:scaleX(1)}}
+html.enh #priceList>*,html.enh #chips>*{animation:enhStop .45s cubic-bezier(.22,1,.36,1) both}
+html.enh #priceList>*:nth-child(2),html.enh #chips>*:nth-child(2){animation-delay:.07s}
+html.enh #priceList>*:nth-child(3),html.enh #chips>*:nth-child(3){animation-delay:.14s}
+html.enh #priceList>*:nth-child(4),html.enh #chips>*:nth-child(4){animation-delay:.21s}
+html.enh #priceList>*:nth-child(n+5),html.enh #chips>*:nth-child(n+5){animation-delay:.28s}
+@keyframes enhStop{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+html.enh .kicker{position:relative}
+html.enh .line{transform-origin:0 50%}
+html.enh .phrase.in .line{animation:enhRoute .6s .1s cubic-bezier(.22,1,.36,1) both}
+html.enh #top{transition:background .3s ease,box-shadow .3s ease}
+</style><script id="enh-js">
+(function(){var d=document;d.documentElement.classList.add('enh');
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* stagger reveals por seccao */
+var revs=[].slice.call(d.querySelectorAll('.rev,.reveal,.rv'));
+var bySec={};revs.forEach(function(el){var s=el.closest('section')||d.body;(bySec[s.id||'x']=bySec[s.id||'x']||[]).push(el)});
+Object.keys(bySec).forEach(function(k){bySec[k].forEach(function(el,i){el.style.transitionDelay=Math.min(i*70,350)+'ms'})});
+/* fotos: revelacao por cortina, sem zoom */
+var imgs=[].slice.call(d.querySelectorAll('section img')).filter(function(im){return !im.closest('#admin,#adminOv,.overlay,[id*=Ov],[id*=modal]')&&im.id!=='heroBlur'});
+imgs.forEach(function(im){im.classList.add('enh-img')});
+if(rm){imgs.forEach(function(im){im.classList.add('enh-in')})}else{var pend=imgs.slice();
+var check=function(){pend=pend.filter(function(im){var r=im.getBoundingClientRect();if(r.top<innerHeight*.92&&r.bottom>0){im.classList.add('enh-in');return false}return true})};
+addEventListener('scroll',check,{passive:true});addEventListener('resize',check);requestAnimationFrame(check);setTimeout(check,400);setTimeout(check,1500);}
+/* barra de progresso de leitura */
+var bar=d.createElement('div');bar.id='enhProg';d.body.appendChild(bar);
+var tick=false;addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){var h=d.documentElement;var p=h.scrollTop/Math.max(1,h.scrollHeight-innerHeight);bar.style.transform='scaleX('+p+')';tick=false})},{passive:true});
+/* estimativa: pulso quando o valor muda */
+['estTotal','estVal','estimVal','estPlano'].forEach(function(id){var el=d.getElementById(id);if(!el)return;new MutationObserver(function(){el.classList.remove('enh-pop');void el.offsetWidth;el.classList.add('enh-pop')}).observe(el,{childList:true,characterData:true,subtree:true})});
+})();
+</script><!--enh-end--></body></html>
