@@ -166,7 +166,65 @@ textarea{min-height:76px;resize:vertical}
 .pg-desc{font-size:11.5px;line-height:1.55;color:#1d2b29;font-weight:400;display:block;margin-top:3px}
 .view .pedir-form label{color:#14201f}
 @media (prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}}
-</style></head><body><div class="site">
+</style>
+<style data-anim="1">
+/* ===== animações VAYORA: rota de viagem ===== */
+@keyframes va-letra{0%{opacity:0;transform:translateY(30px) rotate(5deg);filter:blur(6px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+.hero-name span{animation:va-letra 1s cubic-bezier(.18,.9,.24,1) both}
+@keyframes va-horizonte{from{opacity:.3;clip-path:polygon(0 0,100% 0,100% 0,0 18%)}to{opacity:1;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+.hero-img{animation:va-horizonte 1.6s cubic-bezier(.2,.75,.2,1) both}
+@keyframes va-destino{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+.dest button{animation:va-destino .85s cubic-bezier(.18,.9,.24,1) both}
+.dest button:nth-child(1){animation-delay:.55s}.dest button:nth-child(2){animation-delay:.72s}.dest button:nth-child(3){animation-delay:.89s}
+.hero-body .eyebrow,.hero-body h2{animation:va-destino .9s .35s cubic-bezier(.18,.9,.24,1) both}
+.hero-actions .btn{animation:va-destino .85s cubic-bezier(.18,.9,.24,1) both}
+.hero-actions .btn:nth-child(1){animation-delay:1.02s}.hero-actions .btn:nth-child(2){animation-delay:1.16s}
+.reveal{transition:opacity .95s ease,transform 1s cubic-bezier(.18,.85,.24,1),filter .95s ease}
+.reveal.anim-l:not(.on){transform:translate(-42px,16px);filter:blur(4px)}
+.reveal.anim-r:not(.on){transform:translate(42px,16px);filter:blur(4px)}
+.reveal.on{filter:none}
+.anim-pre{opacity:0;clip-path:inset(12% 0 12% 0);transition:opacity .9s ease,clip-path 1.2s cubic-bezier(.2,.75,.2,1)}
+.anim-pre.anim-in{opacity:1;clip-path:inset(0 0 0 0)}
+.rule.anim-pre,.footline.anim-pre{clip-path:none;transform:scaleX(0);transform-origin:left;transition:transform 1.15s cubic-bezier(.2,.8,.2,1),opacity .8s ease}
+.rule.anim-pre.anim-in,.footline.anim-pre.anim-in{transform:scaleX(1)}
+@keyframes va-carimbo{0%{opacity:0;transform:scale(1.9) rotate(7deg)}60%{opacity:1}100%{opacity:1;transform:rotate(-4deg) scale(1)}}
+@keyframes va-carimbo2{0%{opacity:0;transform:scale(1.9) rotate(-8deg)}60%{opacity:1}100%{opacity:1;transform:rotate(3deg) scale(1)}}
+.stamp.anim-pre{clip-path:none;transition:none}
+.stamp.anim-in{animation:va-carimbo .55s cubic-bezier(.2,.9,.3,1.2) both}
+.stamp+.stamp.anim-in{animation:va-carimbo2 .55s .22s cubic-bezier(.2,.9,.3,1.2) both}
+svg.route.anim-pre{clip-path:none;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
+svg.route.anim-pre.anim-in{transform:none}
+svg.route.anim-in path{animation:va-rota 2.4s linear infinite}
+@keyframes va-rota{to{stroke-dashoffset:-32}}
+.btn{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+.btn:after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(105deg,transparent,rgba(201,163,92,.5),transparent);transform:skewX(-18deg);transition:left .65s ease;pointer-events:none}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(7,59,64,.25)}.btn:hover:after{left:125%}}
+.btn:active{transform:scale(.96)}.btn:active:after{left:125%}
+.dest button{transition:transform .3s ease,color .3s ease}
+@media(hover:hover){.dest button:hover{transform:translateX(7px);color:#0d5c63}}
+.dest button:active{transform:translateX(7px) scale(.98)}
+@keyframes va-pagina{from{opacity:0;transform:translateX(56px)}to{opacity:1;transform:none}}
+.view.on{animation:va-pagina .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes va-folha{from{opacity:0;transform:translateY(78px)}to{opacity:1;transform:none}}
+.overlay.on{animation:va-fade .35s ease both}
+.overlay.on .sheet{animation:va-folha .58s cubic-bezier(.18,.9,.24,1) both}
+@keyframes va-fade{from{opacity:0}to{opacity:1}}
+#menuOverlay.on nav button{animation:va-destino .65s cubic-bezier(.18,.9,.24,1) both}
+#menuOverlay.on nav button:nth-child(1){animation-delay:.06s}#menuOverlay.on nav button:nth-child(2){animation-delay:.13s}
+#menuOverlay.on nav button:nth-child(3){animation-delay:.20s}#menuOverlay.on nav button:nth-child(4){animation-delay:.27s}
+#menuOverlay.on nav button:nth-child(5){animation-delay:.34s}#menuOverlay.on nav button:nth-child(6){animation-delay:.41s}
+#menuOverlay.on nav button:nth-child(7){animation-delay:.48s}#menuOverlay.on nav button:nth-child(8){animation-delay:.55s}
+#menuOverlay.on nav button:nth-child(9){animation-delay:.62s}#menuOverlay.on nav button:nth-child(10){animation-delay:.69s}
+#chatBox{transition:opacity .35s ease,transform .45s cubic-bezier(.18,.9,.24,1)}
+.card,.listitem{transition:transform .3s ease}
+.card:active,.listitem:active{transform:scale(.99)}
+
+@media (prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
+ .anim-pre{opacity:1!important;clip-path:none!important;transform:none!important}
+}
+</style>
+</head><body><div class="site">
 
 <main id="mainView">
 <section class="hero" id="inicio">
@@ -569,4 +627,39 @@ $$(".reveal").forEach(el=>io.observe(el));
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
 const svEl=$("#siteVideo");if(svEl)vio.observe(svEl);
 const mq=document.querySelector(".marquee");if(mq&&!matchMedia("(prefers-reduced-motion: reduce)").matches){let dir=1;setInterval(()=>{if(document.hidden||$("#mainView").style.display==="none")return;mq.scrollLeft+=dir;if(mq.scrollLeft>=mq.scrollWidth-mq.clientWidth-2)dir=-1;if(mq.scrollLeft<=0)dir=1},40)}
-</script></body></html>
+</script>
+<script data-anim="1">
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* nome do hero letra a letra (quando ainda é texto simples) */
+ var nameEl=document.querySelector('#heroName');
+ if(nameEl && !nameEl.querySelector('span') && nameEl.textContent.trim()){
+   var txt=nameEl.textContent; nameEl.textContent='';
+   [...txt].forEach(function(c,i){var s=document.createElement('span');s.className='anim-letra';s.style.animationDelay=(i*90)+'ms';s.textContent=c===' '?'\u00a0':c;nameEl.appendChild(s);});
+ }
+ /* direcção alternada dos reveals existentes */
+ document.querySelectorAll('.rv,.reveal').forEach(function(el,i){el.classList.add(i%2?'anim-r':'anim-l');});
+ if(reduced) return;
+ /* elementos extra: fotos das secções, linhas e carimbos revelam no scroll.
+    Só se escondem os que estão abaixo do ecrã — escrita visível nunca some. */
+ var extras=[];
+ document.querySelectorAll('section img,.hair,.rule,.line,.stamp,.footline,svg.route').forEach(function(el){
+   if(el.closest('.ovl,.overlay'))return;
+   var v=el.closest('.view'); if(v && v.id!=='mainView')return;
+   if(el.closest('.hero'))return;
+   if(el.tagName==='IMG' && el.closest('section')===document.querySelector('section'))return;
+   var r=el.getBoundingClientRect();
+   if(r.top>innerHeight*0.92){el.classList.add('anim-pre');extras.push(el);}
+ });
+ if('IntersectionObserver' in window){
+   var io=new IntersectionObserver(function(es){es.forEach(function(e){
+     if(e.isIntersecting){e.target.classList.add('anim-in');io.unobserve(e.target);}
+   });},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+   extras.forEach(function(el){io.observe(el);});
+ }else{extras.forEach(function(el){el.classList.add('anim-in');});}
+ /* rede de segurança: nada fica escondido */
+ setTimeout(function(){document.querySelectorAll('.anim-pre:not(.anim-in)').forEach(function(el){
+   var r=el.getBoundingClientRect(); if(r.top<innerHeight)el.classList.add('anim-in');});},4000);
+})();
+</script>
+</body></html>
