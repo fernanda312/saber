@@ -59,11 +59,24 @@ h2{font-family:Marcellus,serif;font-weight:400;font-size:34px;margin:8px 0 6px;l
 .btn.dark{background:var(--choc);color:var(--ivory)}
 .btn.bronze{background:linear-gradient(120deg,var(--bronze),var(--gold));color:#fff}
 .btn.ghost{border:1px solid var(--bronze);color:var(--choc)}
-/* RIBBON */
-.ribbon{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;height:52px;background:rgba(20,11,8,.94);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-around;z-index:60;padding-bottom:env(safe-area-inset-bottom)}
-.ribbon button{font-size:9.5px;letter-spacing:.2em;font-weight:800;color:#c8a878;padding:14px 4px;text-transform:uppercase}
-.ribbon button.on{color:#ffe9c4}
-#cartChip{position:fixed;right:max(14px,calc(50% - 246px));bottom:64px;z-index:61;background:linear-gradient(120deg,var(--bronze),var(--gold));color:#fff;border-radius:999px;padding:11px 16px;font-size:11px;font-weight:800;letter-spacing:.1em;box-shadow:0 12px 26px rgba(0,0,0,.4);display:none}
+/* Navegação compacta — leque de arcos */
+#kTrig{position:fixed;right:max(16px,calc(50% - 244px));bottom:0;z-index:72;width:46px;height:58px;border-radius:23px 23px 0 0;background:#fff;border:1px solid #c9a06c;border-bottom:0;box-shadow:0 -8px 24px rgba(0,0,0,.28);display:flex;align-items:flex-end;justify-content:center;gap:5px;padding-bottom:15px}
+#kTrig i{display:block;width:2px;background:#14100c;transition:.35s}
+#kTrig i:nth-child(1){height:16px}#kTrig i:nth-child(2){height:24px;background:#a97c50}#kTrig i:nth-child(3){height:16px}
+#kTrig.open i:nth-child(1){transform:rotate(38deg) translate(4px,-2px);height:20px}
+#kTrig.open i:nth-child(2){opacity:0}
+#kTrig.open i:nth-child(3){transform:rotate(-38deg) translate(-4px,-2px);height:20px}
+#kPanel{position:fixed;left:50%;bottom:0;z-index:70;width:100%;max-width:520px;background:linear-gradient(180deg,rgba(0,0,0,.97),#000);border-top:1px solid #c9a06c;padding:20px 14px 68px;transform:translate(-50%,106%);visibility:hidden;transition:transform .55s cubic-bezier(.7,0,.2,1),visibility .55s}
+#kPanel.open{transform:translate(-50%,0);visibility:visible}
+#kPanel .archesNav{display:flex;align-items:flex-end;gap:8px}
+#kPanel .archNav{flex:1;min-width:0;border:1px solid #c9a06c;border-bottom:0;border-radius:999px 999px 0 0;background:linear-gradient(180deg,#1c130c,#000);color:#fff;font-family:"Tenor Sans",sans-serif;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:9px;padding:0 2px 15px;opacity:0;transform:translateY(18px);transition:.45s}
+#kPanel.open .archNav{opacity:1;transform:none}
+#kPanel .archNav b{width:5px;height:5px;border-radius:50%;background:#c9a06c}
+#kPanel .archNav.on{background:#fff;color:#000}
+#kPanel .archNav:nth-child(1){height:128px}#kPanel .archNav:nth-child(2){height:164px;transition-delay:.05s}
+#kPanel .archNav:nth-child(3){height:188px;transition-delay:.1s}#kPanel .archNav:nth-child(4){height:164px;transition-delay:.15s}
+#kPanel .archNav:nth-child(5){height:128px;transition-delay:.2s}
+#cartChip{position:fixed;right:max(14px,calc(50% - 246px));bottom:68px;z-index:61;background:linear-gradient(120deg,var(--bronze),var(--gold));color:#fff;border-radius:999px;padding:11px 16px;font-size:11px;font-weight:800;letter-spacing:.1em;box-shadow:0 12px 26px rgba(0,0,0,.4);display:none}
 #cartChip.show{display:block;animation:pg .3s ease both}
 /* HERO — exatamente a prévia */
 .hero{position:relative;height:100dvh;min-height:640px;overflow:hidden;background:linear-gradient(158deg,#2b140d 0%,#4a2114 34%,#7a4326 58%,#c99a63 82%,#eed9b8 100%);color:var(--ivory)}
@@ -148,7 +161,7 @@ h2{font-family:Marcellus,serif;font-weight:400;font-size:34px;margin:8px 0 6px;l
 .msg{max-width:82%;padding:11px 14px;border-radius:16px;font-size:13.5px;line-height:1.55;font-weight:500;white-space:pre-line}
 .msg.loja{background:#fffdf8;color:var(--choc);border-bottom-left-radius:4px;box-shadow:0 8px 20px rgba(74,33,20,.14);align-self:flex-start}
 .msg.eu{background:linear-gradient(120deg,var(--bronze),var(--gold));color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
-.chatbar{position:fixed;left:50%;transform:translateX(-50%);bottom:52px;width:100%;max-width:520px;display:flex;gap:8px;padding:10px 14px;background:rgba(255,250,241,.96);z-index:59}
+.chatbar{position:fixed;left:50%;transform:translateX(-50%);bottom:78px;width:100%;max-width:520px;display:flex;gap:8px;padding:10px 76px 14px 14px;background:rgba(255,250,241,.96);z-index:59}
 .chatbar input{flex:1;border-radius:999px}
 .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 /* ADMIN */
@@ -176,7 +189,6 @@ h2{font-size:26px;letter-spacing:.04em}
 .btn.bronze{background:#000;color:#fff}
 .chip{font-family:"Tenor Sans",sans-serif;font-weight:400;border-radius:0;border-color:#000;color:#000}
 .chip.on{background:#000;color:#fff}
-.ribbon{background:rgba(0,0,0,.96)} .ribbon button{font-family:"Tenor Sans",sans-serif;font-weight:400;color:#b9a58c}.ribbon button.on{color:#fff}
 .hero{height:auto;min-height:100dvh;background:#000;color:#fff;display:flex;flex-direction:column}
 .hero:before{display:none}
 .htop{display:flex;justify-content:space-between;align-items:center;padding:22px 24px 14px}
@@ -214,7 +226,7 @@ label.f{font-family:"Tenor Sans",sans-serif;font-weight:400}
 </style></head><body>
 <main id="app"></main>
 <button id="cartChip" onclick="go('pedido')"></button>
-<nav class="ribbon" id="ribbon"></nav>
+<nav id="kNav" aria-label="Navegação"></nav>
 <div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -245,15 +257,18 @@ const S=()=>DB.settings, prod=id=>DB.products.find(p=>p.id===id);
 const cartCount=()=>Object.values(cart).reduce((a,b)=>a+b,0);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
 function go(p,arg){page=p;if(arg!==undefined){if(p==='detalhe'){curProd=arg;qty=1}if(p==='produtos')curCat=arg}render();window.scrollTo(0,0)}
-function ribbon(){const items=[['inicio','Início'],['produtos','Produtos'],['precos','Preços'],['contacto','Contacto'],['chat','Chat']];
-$('#ribbon').innerHTML=items.map(([p,l])=>`<button class="${page===p||(p==='produtos'&&page==='detalhe')?'on':''}" onclick="go('${p}')">${l}</button>`).join('');
+let kOpen=false;
+function toggleK(){kOpen=!kOpen;navK()}
+function goK(p){kOpen=false;go(p)}
+function navK(){const items=[['inicio','Início'],['produtos','Produtos'],['precos','Preços'],['contacto','Contacto'],['chat','Chat']];
+$('#kNav').innerHTML=`<div id="kPanel" class="${kOpen?'open':''}"><div class="archesNav">${items.map(([p,l])=>`<button class="archNav ${page===p||(p==='produtos'&&page==='detalhe')?'on':''}" onclick="goK('${p}')"><b></b>${l}</button>`).join('')}</div></div><button id="kTrig" class="${kOpen?'open':''}" onclick="toggleK()" aria-label="${kOpen?'Fechar':'Abrir'} navegação" aria-expanded="${kOpen}"><i></i><i></i><i></i></button>`;
 const c=cartCount(),chip=$('#cartChip');chip.className=c>0?'show':'';chip.id='cartChip';chip.textContent='Pedido · '+c}
 function letters(t){return [...t].map((c,i)=>`<span style="animation-delay:${.15+i*.09}s">${esc(c)===' '?'&nbsp;':esc(c)}</span>`).join('')}
 function vInicio(){const s=S();const P=id=>prod(id);return `
 <section class="hero"><div class="htop"><span class="hn">${esc(s.nome)}</span><span class="hk">${esc(s.kicker)}</span></div>
 <div class="hphoto"><img src="${esc(s.heroImg)}" alt="Beleza ${esc(s.nome)}"></div>
 <div class="hbot"><h1>${letters(s.nome)}</h1><div class="rule"></div><p class="sub">${esc(s.sub)}</p>
-<div class="cta"><button class="btn solid" onclick="go('produtos')">Produtos</button><button class="btn line" onclick="go('precos')">Preços</button></div></div></section>
+</div></section>
 <section class="sec light reveal"><div class="eyebrow">PELE</div><h2>Brilho natural</h2>
 <div class="duo"><img src="${esc(P('serum').img)}" alt="Sérum"><img src="${esc(P('kit').img)}" alt="Kit de pele"></div>
 <div style="margin-top:22px"><button class="btn dark" onclick="go('produtos','Pele')">Ver pele</button></div></section>
@@ -298,7 +313,7 @@ function vDetalhe(){const p=prod(curProd);if(!p)return vProdutos();return `
 <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
 <button class="btn dark" onclick="chatAbout('${p.id}')">Pedir pelo chat</button>
 <button class="btn ghost" onclick="go('precos')">Ver preços</button></div></div>`}
-function addCart(id){cart[id]=(cart[id]||0)+qty;saveCart();ribbon();toast(prod(id).nome+' adicionado ao pedido.')}
+function addCart(id){cart[id]=(cart[id]||0)+qty;saveCart();navK();toast(prod(id).nome+' adicionado ao pedido.')}
 function cartRows(){return Object.entries(cart).map(([id,q])=>({p:prod(id),q})).filter(r=>r.p)}
 function vPedido(){const rows=cartRows();if(!rows.length)return `<div class="pg-light"><div class="eyebrow">PEDIDO</div><h2>O seu pedido</h2><p class="empty">Ainda não escolheu nenhuma peça.<br><br><button class="btn dark" onclick="go('produtos')">Ver produtos</button></p></div>`;
 const sub=rows.reduce((a,r)=>a+r.p.preco*r.q,0),taxa=Number(S().taxa||0);
@@ -345,7 +360,7 @@ function pushChat(de,texto){DB.chats.push({de,texto,data:new Date().toLocaleStri
 function chatAbout(id){const p=prod(id);pushChat('eu','Olá, quero pedir: '+p.nome+' ('+mt(p.preco)+').');go('chat');botReply('pedido '+p.nome)}
 function botReply(txt){const t=txt.toLowerCase();let r;
 const found=DB.products.find(p=>t.includes(p.nome.toLowerCase().split(' ')[0])&&t.length>3);
-if(/preç|preco|valor|quanto/.test(t))r='Os nossos preços:\n'+DB.products.map(p=>'· '+p.nome+' — '+mt(p.preco)).join('\n')+'\nToque em Preços no menu para ver com fotografia.';
+if(/preç|preco|valor|quanto/.test(t))r='Os nossos preços:\n'+DB.products.map(p=>'· '+p.nome+' — '+mt(p.preco)).join('\n')+'\nToque em Preços para ver com fotografia.';
 else if(/entrega|entregar|levar/.test(t))r=S().entrega+' Diga a sua cidade e o bairro, e combinamos aqui.';
 else if(/pag|mpesa|m-pesa|emola|e-mola|transfer/.test(t))r='O pagamento é combinado na confirmação do pedido, aqui no chat.';
 else if(/hor|abre|fecha|atendimento/.test(t))r='Atendemos '+S().horario+'.';
@@ -439,7 +454,7 @@ function exportDB(){const a=document.createElement('a');a.href=URL.createObjectU
 a.download='kessa-copia.json';a.click()}
 function importDB(input){const f=input.files[0];if(!f)return;f.text().then(t=>{try{DB=expand(JSON.parse(t));save();render();toast('Cópia importada.')}catch(e){toast('Ficheiro inválido.')}})}
 function render(){const v={inicio:vInicio,produtos:vProdutos,precos:vPrecos,detalhe:vDetalhe,pedido:vPedido,sucesso:vSucesso,contacto:vContacto,chat:vChat,admin:vAdmin}[page]||vInicio;
-$('#app').innerHTML=`<div class="page on">${v()}</div>`;ribbon();
+$('#app').innerHTML=`<div class="page on">${v()}</div>`;navK();
 document.querySelectorAll('video').forEach(vd=>{vd.play().catch(()=>{})});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
