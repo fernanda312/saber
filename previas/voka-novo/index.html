@@ -80,6 +80,55 @@ h2{font-family:'Cormorant SC',serif;font-size:23px;letter-spacing:.16em;line-hei
 .cat-row .nm{font-family:'Cormorant SC',serif;font-size:15px;font-weight:400;letter-spacing:.14em;flex:1}
 .cat-row .qt{font-size:10px;font-weight:300;letter-spacing:.18em;color:#17171f}
 .cat-row .arr{color:var(--gold);font-size:16px}
+
+/* SECÇÕES NOVAS — mesma identidade, peças ainda fora da principal */
+.cores{background:#fff;padding:6px 24px 52px}
+.cores .eyebrow,.ouve .eyebrow,.detalhes .eyebrow{color:var(--bordo)}
+.cores h2,.ouve h2,.detalhes h2{margin:10px 0 6px}
+.mini{text-align:left;padding:0;width:100%}
+.mini .im{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mini .im img{max-width:100%;max-height:100%;object-fit:contain}
+.mini .nm{display:block;font-family:'Cormorant SC',serif;font-size:12px;letter-spacing:.06em;margin-top:9px;line-height:1.4;color:#0b0b10}
+.mini .sp{display:block;font-size:8.5px;letter-spacing:.26em;margin-top:4px;color:#17171f}
+.cores .trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:24px;align-items:start}
+.cores .trio .mini:nth-child(2){margin-top:36px}
+.cores .trio .mini:nth-child(3){margin-top:72px}
+.cores .trio .im{height:134px}
+.cores .foot{margin-top:26px;display:flex;justify-content:space-between;align-items:center}
+.ouve{background:#fff;padding:46px 24px 48px}
+.ouve .wide{margin-top:22px}
+.ouve .wide .im{height:188px}
+.ouve .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;align-items:start}
+.ouve .duo .mini:nth-child(2){margin-top:42px}
+.ouve .duo .im{height:212px}
+.ouve .foot{margin-top:28px}
+.pulso{padding:46px 24px 48px}
+.pulso h2{margin:10px 0 6px;color:#fff}
+.pulso .mini .nm{color:#fff}
+.pulso .mini .sp{color:var(--champ)}
+.pulso .duo{display:grid;grid-template-columns:1.08fr .92fr;gap:16px;margin-top:24px;align-items:start}
+.pulso .duo .mini:nth-child(2){margin-top:52px}
+.pulso .duo .im{height:252px;}
+.pulso .duo .mini:nth-child(2) .im{height:192px;border:1px solid rgba(233,217,184,.4)}
+.pulso .wide{margin-top:30px}
+.pulso .wide .im{height:212px;border:1px solid rgba(233,217,184,.4)}
+.pulso .foot{margin-top:28px;display:flex;justify-content:space-between;align-items:center}
+.detalhes{background:#fff;padding:46px 0 48px 24px;overflow:hidden}
+.detalhes .strip{display:flex;gap:16px;margin-top:24px;overflow-x:auto;padding:0 24px 6px 0;scroll-snap-type:x mandatory;scrollbar-width:none}
+.detalhes .strip::-webkit-scrollbar{display:none}
+.detalhes .mini{flex:0 0 62%;scroll-snap-align:start}
+.detalhes .mini:nth-child(2){margin-top:34px}
+.detalhes .mini:nth-child(3){margin-top:68px}
+.detalhes .im{height:262px}
+.detalhes .foot{margin-top:24px;padding-right:24px}
+.passos{background:linear-gradient(165deg,#3d0f18 0%,#17060c 55%,#05070d 100%);color:#fff;padding:46px 24px 48px}
+.passos h2{margin:10px 0 8px;color:#fff}
+.passos .row{display:flex;gap:20px;align-items:baseline;padding:18px 0;border-top:1px solid rgba(233,217,184,.35)}
+.passos .row:first-of-type{margin-top:16px}
+.passos .n{font-family:'Cormorant SC',serif;font-size:15px;color:var(--champ);flex:none}
+.passos .row b{display:block;font-family:'Cormorant SC',serif;font-size:13px;letter-spacing:.18em;font-weight:400}
+.passos .row p{font-size:12.5px;line-height:1.6;font-weight:300;margin-top:4px}
+.passos .foot{margin-top:26px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 /* GARANTIA / RODAPÉ */
 .assure{padding:44px 24px 30px}
 .assure h2{margin:10px 0 20px;color:#fff}
@@ -271,6 +320,8 @@ const DEFAULT={
   precosEyebrow:"VALORES",precosTitulo:"PREÇOS",
   precosSub:"Preço final, em meticais.",
   precosNota:"Garantia da loja em todos os telemóveis.",
+  coresTitulo:"ESCOLHE A COR",ouveTitulo:"OUVE MELHOR",pulsoTitulo:"NO PULSO",
+  detalhesTitulo:"OS DETALHES",passosTitulo:"COMO COMPRAR",
   garantiaTitulo:"COMPRA SEGURA",
   garantia:[
    {t:"GARANTIA DA LOJA",p:"Em todos os telemóveis."},
@@ -369,6 +420,14 @@ function viewHome(){
  const s=S(),n=cartCount();
  const dest=ativos().filter(p=>p.destaque).slice(0,4);
  const cls=["cA","cB","cC","cD"];
+ const pick=(id,cat)=>{const p=prodById(id);return (p&&p.ativo!==false)?p:(ativos().find(x=>x.cat===cat&&!x.destaque)||ativos().find(x=>x.cat===cat))};
+ const mini=p=>p?`<button class="mini" onclick="go('#/produto/${p.id}')" aria-label="${esc(p.nome)}">
+   <span class="im" style="background:${esc(p.bg||"#111")}"><img src="${p.img}" alt="${esc(p.nome)}" loading="lazy"></span>
+   <span class="nm">${esc(p.nome)}</span><span class="sp">${esc(p.spec)}</span></button>`:"";
+ const cores=[pick("violeta","telemoveis"),pick("azul","telemoveis"),pick("branco","telemoveis")];
+ const ouveWide=pick("auscult","audio"),ouveDuo=[pick("auric3","audio"),pick("auric4","audio")];
+ const pulsoDuo=[pick("relogio2","relogios"),pick("relogio3","relogios")],pulsoWide=pick("relogio4","relogios");
+ const detalhes=[pick("capa","acessorios"),pick("carreg","acessorios"),pick("carteira","acessorios")];
  return `
  <section class="hero">
   <img class="ph" src="${s.heroImg}" alt="${esc(s.nome)} — telemóveis e acessórios">
@@ -388,6 +447,13 @@ function viewHome(){
   <div class="foot"><button class="btn dark" onclick="go('#/categoria/todos')">VER TODOS</button>
   <button class="link dark" onclick="go('#/precos')">PREÇOS</button></div>
  </section>
+ <section class="cores reveal">
+  <div class="eyebrow">TELEMÓVEIS</div>
+  <h2>${esc(s.coresTitulo||"ESCOLHE A COR")}</h2>
+  <p class="sub">Três tons. O mesmo cuidado.</p>
+  <div class="trio">${cores.map(mini).join("")}</div>
+  <div class="foot"><button class="btn dark" onclick="go('#/categoria/telemoveis')">VER TELEMÓVEIS</button></div>
+ </section>
  <section class="video-sec aurora reveal">
   <div class="eyebrow">${esc(s.videoEyebrow)}</div>
   <h2>${esc(s.videoTitulo)}</h2>
@@ -396,12 +462,45 @@ function viewHome(){
   <div class="cta"><button class="btn champ" onclick="go('#/categoria/audio')">VER ÁUDIO</button>
   <button class="link" onclick="go('#/chat')">FALAR COM A LOJA</button></div>
  </section>
+ <section class="ouve reveal">
+  <div class="eyebrow">ÁUDIO</div>
+  <h2>${esc(s.ouveTitulo||"OUVE MELHOR")}</h2>
+  <p class="sub">Som limpo, sem fios a prender.</p>
+  <div class="wide">${mini(ouveWide)}</div>
+  <div class="duo">${ouveDuo.map(mini).join("")}</div>
+  <div class="foot"><button class="btn dark" onclick="go('#/categoria/audio')">VER ÁUDIO</button></div>
+ </section>
  <section class="cats reveal">
   <div class="eyebrow">CATÁLOGO</div>
   <h2>CATEGORIAS</h2>
   ${DB.categorias.map((c,i)=>`<button class="cat-row" onclick="go('#/categoria/${c.id}')">
     <span class="num">0${i+1}</span><span class="nm">${esc(c.nome).toUpperCase()}</span>
     <span class="qt">${ativos().filter(p=>p.cat===c.id).length} PEÇAS</span><span class="arr">→</span></button>`).join("")}
+ </section>
+ <section class="pulso aurora reveal">
+  <div class="eyebrow">RELÓGIOS</div>
+  <h2>${esc(s.pulsoTitulo||"NO PULSO")}</h2>
+  <p class="sub">Horas, treino e chamadas.</p>
+  <div class="duo">${pulsoDuo.map(mini).join("")}</div>
+  <div class="wide">${mini(pulsoWide)}</div>
+  <div class="foot"><button class="btn champ" onclick="go('#/categoria/relogios')">VER RELÓGIOS</button>
+  <button class="link" onclick="go('#/precos')">PREÇOS</button></div>
+ </section>
+ <section class="detalhes reveal">
+  <div class="eyebrow">ACESSÓRIOS</div>
+  <h2>${esc(s.detalhesTitulo||"OS DETALHES")}</h2>
+  <p class="sub">Couro, carga rápida, bolso leve.</p>
+  <div class="strip">${detalhes.map(mini).join("")}</div>
+  <div class="foot"><button class="btn dark" onclick="go('#/categoria/acessorios')">VER ACESSÓRIOS</button></div>
+ </section>
+ <section class="passos reveal">
+  <div class="eyebrow">PEDIDO</div>
+  <h2>${esc(s.passosTitulo||"COMO COMPRAR")}</h2>
+  <div class="row"><span class="n">01</span><div><b>ESCOLHE</b><p>A peça e a cor, aqui ou no chat.</p></div></div>
+  <div class="row"><span class="n">02</span><div><b>TESTA</b><p>Na entrega, antes de pagar.</p></div></div>
+  <div class="row"><span class="n">03</span><div><b>LEVA</b><p>Com garantia da loja.</p></div></div>
+  <div class="foot"><button class="btn champ" onclick="go('#/categoria/todos')">VER TODOS</button>
+  <button class="link" onclick="go('#/chat')">FALAR COM A LOJA</button></div>
  </section>
  <section class="assure aurora reveal">
   <div class="eyebrow">GARANTIA</div>
@@ -816,6 +915,11 @@ function contentForm(){
   ${f("ct-pre-titulo","PREÇOS — TÍTULO",s.precosTitulo)}
   ${ta("ct-pre-sub","PREÇOS — TEXTO",s.precosSub)}
   ${f("ct-pre-nota","PREÇOS — NOTA FINAL",s.precosNota)}
+  ${f("ct-cores-titulo","CORES — TÍTULO",s.coresTitulo||"ESCOLHE A COR")}
+  ${f("ct-ouve-titulo","ÁUDIO — TÍTULO",s.ouveTitulo||"OUVE MELHOR")}
+  ${f("ct-pulso-titulo","RELÓGIOS — TÍTULO",s.pulsoTitulo||"NO PULSO")}
+  ${f("ct-det-titulo","DETALHES — TÍTULO",s.detalhesTitulo||"OS DETALHES")}
+  ${f("ct-passos-titulo","COMO COMPRAR — TÍTULO",s.passosTitulo||"COMO COMPRAR")}
   ${f("ct-gar-titulo","GARANTIA — TÍTULO",s.garantiaTitulo)}
   ${(s.garantia||[]).map((g,i)=>`${f("ct-gar-t"+i,"GARANTIA "+(i+1)+" — TÍTULO",g.t)}${ta("ct-gar-p"+i,"GARANTIA "+(i+1)+" — TEXTO",g.p)}`).join("")}
   ${f("ct-cidade","CIDADE",s.cidade)}
@@ -834,6 +938,8 @@ function saveConteudo(){
  s.destaqueEyebrow=v("ct-dest-eyebrow");s.destaqueTitulo=v("ct-dest-titulo");s.destaqueSub=v("ct-dest-sub");
  s.videoEyebrow=v("ct-vid-eyebrow");s.videoTitulo=v("ct-vid-titulo");s.videoSub=v("ct-vid-sub");
  s.precosEyebrow=v("ct-pre-eyebrow");s.precosTitulo=v("ct-pre-titulo");s.precosSub=v("ct-pre-sub");s.precosNota=v("ct-pre-nota");
+ s.coresTitulo=v("ct-cores-titulo");s.ouveTitulo=v("ct-ouve-titulo");s.pulsoTitulo=v("ct-pulso-titulo");
+ s.detalhesTitulo=v("ct-det-titulo");s.passosTitulo=v("ct-passos-titulo");
  s.garantiaTitulo=v("ct-gar-titulo");
  s.garantia=(s.garantia||[]).map((g,i)=>({t:v("ct-gar-t"+i),p:v("ct-gar-p"+i)}));
  s.cidade=v("ct-cidade");s.morada=v("ct-morada");s.horario=v("ct-horario");
