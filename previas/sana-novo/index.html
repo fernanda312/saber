@@ -110,8 +110,27 @@ input[type=file]{padding:10px 2px;font-size:12px}
 .cRow{padding:15px 0;border-bottom:1px solid var(--line)}
 .cRow small{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze);font-weight:600}
 .cRow b{display:block;font-family:Cardo,serif;font-weight:400;font-size:16px;margin-top:5px}
+/* navegação compacta: círculo com linha de pulso */
+.sinal{position:relative;flex:0 0 auto}
+.top{position:relative;z-index:60}
+.pageTop{position:relative;z-index:60}
+.footbar{position:relative;z-index:60}
+.footCompact{position:relative;z-index:60}
+.sinalBtn{width:44px;height:44px;border:1px solid var(--bronze);border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--petrol);transition:background .3s,color .3s}
+.sinalBtn svg{display:block}
+.sinal.open .sinalBtn{background:var(--petrol);color:#fff}
+.sinalPanel{position:absolute;right:0;top:calc(100% + 12px);width:248px;background:#fff;border:1px solid var(--line);border-top:2px solid var(--bronze);box-shadow:0 24px 48px rgba(16,20,24,.16);padding:8px 18px 16px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .35s,transform .35s,visibility .35s;z-index:50;text-align:left}
+.sinal.open .sinalPanel{opacity:1;visibility:visible;transform:none}
+.sinal.up .sinalPanel{top:auto;bottom:calc(100% + 12px);transform:translateY(8px)}
+.sinal.up.open .sinalPanel{transform:none}
+.sinalPanel a{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-family:Cardo,serif;font-size:16px;color:var(--ink)}
+.sinalPanel a small{font-family:Hanken,sans-serif;font-size:9px;letter-spacing:.2em;color:var(--bronze);font-weight:600}
+.sinalChat{display:block;width:100%;margin-top:14px;border:0;padding:13px;background:linear-gradient(170deg,#173d3c 0%,#0d2423 55%,#081716 100%);color:#fff;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;text-align:center}
+.pageTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.pageTop .onde{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--bronze);font-weight:600}
+.footRow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.footCompact{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:46px;padding-top:18px;border-top:1px solid var(--line)}
 /* chat */
-#chatBtn{position:fixed;right:18px;bottom:18px;z-index:40;background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:999px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;padding:12px 18px}
 #chatBox{position:fixed;right:14px;bottom:14px;z-index:41;width:min(340px,calc(100vw - 28px));background:#fff;border:1px solid var(--line);display:none;flex-direction:column;max-height:70svh;color:var(--ink)}
 #chatBox.open{display:flex}
 #chatBox header{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
@@ -134,7 +153,6 @@ input[type=file]{padding:10px 2px;font-size:12px}
 @media(min-width:700px){.page,.hero,.sec,.footbar,.top{max-width:480px;margin:0 auto}}
 </style></head><body>
 <div id="app"></div>
-<button id="chatBtn" onclick="toggleChat(true)">Chat</button>
 <div id="chatBox" aria-label="Chat">
  <header><b>SANA</b><button onclick="toggleChat(false)" aria-label="Fechar">×</button></header>
  <div id="chatMsgs"></div>
@@ -174,19 +192,24 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&l
 function precoFmt(n){return String(Math.round(Number(n||0))).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
 function waLink(txt){const n=(D.whatsapp||"").replace(/\D/g,"");return n?("https://wa.me/"+n+"?text="+encodeURIComponent(txt)):""}
 const app=document.getElementById("app");
-function nav(on){const L=[["#/","Início"],["#/medicos","Médicos"],["#/precos","Preços"],["#/marcar","Marcar"],["#/como","Como funciona"],["#/contactos","Contactos"]];
- return `<nav class="nav">${L.map(([h,t])=>`<a href="${h}" class="${on===t?"on":""}">${t}</a>`).join("")}</nav>`}
-function footlinks(){return `<div class="footlinks"><a href="#/medicos">Médicos</a><a href="#/precos">Preços</a><a href="#/marcar">Marcar consulta</a><a href="#/como">Como funciona</a><a href="#/contactos">Contactos</a><a href="#/painel">Painel</a></div>`}
+function sinal(up){const L=[["#/","Início"],["#/medicos","Médicos"],["#/precos","Preços"],["#/marcar","Marcar consulta"],["#/como","Como funciona"],["#/contactos","Contactos"],["#/painel","Painel"]];
+ return `<div class="sinal${up?" up":""}"><button class="sinalBtn" aria-label="Abrir navegação" aria-expanded="false" onclick="toggleSinal(this)"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><polyline points="1,7 6,7 9,2 13,12 16,7 23,7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></button><div class="sinalPanel">${L.map(([h,t],i)=>`<a href="${h}">${t}<small>0${i+1}</small></a>`).join("")}<button class="sinalChat" onclick="fecharSinal(this);toggleChat(true)">Chat</button></div></div>`}
+function toggleSinal(btn){const w=btn.parentElement;const open=w.classList.toggle("open");btn.setAttribute("aria-expanded",open);document.querySelectorAll(".sinal.open").forEach(x=>{if(x!==w){x.classList.remove("open");x.querySelector(".sinalBtn").setAttribute("aria-expanded","false")}})}
+function fecharSinal(el){const w=el.closest(".sinal");if(w){w.classList.remove("open");w.querySelector(".sinalBtn").setAttribute("aria-expanded","false")}}
+document.addEventListener("click",e=>{if(!e.target.closest(".sinal"))document.querySelectorAll(".sinal.open").forEach(x=>x.classList.remove("open"))});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".sinal.open").forEach(x=>x.classList.remove("open"))});
+function nav(on){return `<div class="pageTop"><span class="onde">${esc(on||"")}</span>${sinal(false)}</div>`}
+function footlinks(){return `<div class="footCompact"><button class="link" onclick="toggleChat(true)">Chat</button>${sinal(true)}</div>`}
 function page(on,inner){app.innerHTML=`<section class="page">${nav(on)}${inner}${footlinks()}</section>`;depois()}
 function home(){
  const med=D.medicos.slice(0,2).map((m,i)=>`<a class="${i?"b":"a"} rise d${i+1}" href="#/medico/${m.id}"><img src="${foto(m.foto)}" alt="${esc(m.nome)}"><b>${esc(m.nome)}</b><span>${esc(m.especialidade)}</span></a>`).join("");
  const serv=D.servicos.map(x=>`<a href="#/servico/${x.id}"><img src="${foto(x.foto)}" alt="${esc(x.nome)}"><b>${esc(x.nome)}</b><span>${esc(x.curto)}</span></a>`).join("");
  app.innerHTML=`
- <header class="top"><span class="brand">${esc(D.nome)}</span><nav><a href="#/medicos">Médicos</a><a href="#/precos">Preços</a><a href="#/marcar">Marcar</a></nav><a id="pedidoTag" href="#/marcar"></a></header>
+ <header class="top"><span class="brand">${esc(D.nome)}</span><span style="display:flex;align-items:center;gap:10px"><a id="pedidoTag" href="#/marcar"></a>${sinal(false)}</span></header>
  <section class="hero">
   <div class="photo"><img src="${foto(D.heroFoto)}" alt=""></div>
   <div class="panel"><div class="tag rise">${esc(D.tag)}</div><h1 class="rise d1">${esc(D.nome)}</h1><p class="rise d2">${esc(D.heroTexto)}</p>
-  <div class="btns rise d3"><a class="btn" href="#/marcar">Marcar consulta</a><a class="btn2" href="#/precos">Preços</a></div></div>
+  <div class="btns rise d3"><a class="btn" href="#/marcar">Marcar consulta</a></div></div>
  </section>
  <section class="sec"><div class="kicker">Médicos</div><h2>Quem te atende</h2><div class="rule"></div>
   <div class="duo">${med}</div>
@@ -212,8 +235,7 @@ function home(){
    <div><b>Como pago?</b><p>Preço fechado ao marcar.</p></div>
    <div><b>Atendem em casa?</b><p>Sim. Enfermagem ao domicílio.</p></div>
   </div></section>
- <footer class="footbar"><div class="brand">${esc(D.nome)}</div><p>${esc(D.horario)}<br>${esc(D.morada)}</p>
-  <div class="footlinks"><a href="#/medicos">Médicos</a><a href="#/precos">Preços</a><a href="#/marcar">Marcar</a><a href="#/como">Como funciona</a><a href="#/contactos">Contactos</a><a href="#/painel">Painel</a></div></footer>`;
+ <footer class="footbar"><div class="brand">${esc(D.nome)}</div><div class="footRow"><p>${esc(D.horario)}<br>${esc(D.morada)}</p>${sinal(true)}</div></footer>`;
  const t=document.getElementById("pedidoTag");
  if(D.pedidos.length){t.style.display="block";t.textContent="Pedido "+D.pedidos.length}
  ligarVideo();
@@ -294,7 +316,6 @@ function contactosPage(){
 /* chat */
 function toggleChat(open){
  const b=document.getElementById("chatBox");b.classList.toggle("open",open);
- document.getElementById("chatBtn").style.display=open?"none":"block";
  if(open){renderChat();document.getElementById("chatIn").focus()}
 }
 function renderChat(){
