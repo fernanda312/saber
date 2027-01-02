@@ -177,6 +177,111 @@ footer a{color:#fff}
 .menuBtn{border:1.5px solid #fff;padding:10px 15px}
 .footLinks button,.footLinks a{border:1px solid #555;padding:10px 14px}
 @media(max-width:380px){.heroBody h1{font-size:37px}#servicos h2{font-size:37px}.rec a{font-size:9px}}
+</style><style data-fx-style="aperfeicoar-2027-01-02">
+/* aperfeicoar-2027-01-02 ORIMBA: fita que avanca, faders que sobem, nota que cai na pauta, grelha que acende */
+:root{--fx-tape:cubic-bezier(.65,0,.2,1);--fx-spring:cubic-bezier(.22,1.35,.36,1)}
+button,.btn,a{transition:transform .17s ease,background-color .17s ease,color .17s ease,border-color .17s ease}
+button:active,.btn:active,a:active{transform:scale(.96)}
+:focus-visible{outline:2px solid #c8a24a;outline-offset:3px}
+[data-fx]{opacity:0;will-change:transform,opacity}
+[data-fx].fx-on{opacity:1;transform:none;transition:opacity .42s ease,transform .58s var(--fx-spring)}
+[data-fx="tape"]{transform:translateX(-42px)}
+[data-fx="rise"]{transform:translateY(30px)}
+[data-fx="drop"]{transform:translateY(-26px)}
+/* hero: foto avanca como fita, titulo revela, botoes REC em cascata */
+.hero .ph{clip-path:inset(0 100% 0 0)}
+#inicio.fx-on .ph{clip-path:inset(0 0 0 0);transition:clip-path .9s var(--fx-tape)}
+.heroTop{opacity:0;transform:translateY(-18px)}
+#inicio.fx-on .heroTop{opacity:1;transform:none;transition:opacity .38s ease .12s,transform .52s var(--fx-spring) .12s}
+.heroBody h1{opacity:0;transform:translateY(30px)}
+#inicio.fx-on .heroBody h1{opacity:1;transform:none;transition:opacity .42s ease .3s,transform .62s var(--fx-spring) .3s}
+.heroBody .rec a{opacity:0;transform:translateY(18px)}
+#inicio.fx-on .heroBody .rec a{opacity:1;transform:none;transition:opacity .32s ease,transform .46s var(--fx-spring)}
+#inicio.fx-on .heroBody .rec a:nth-child(1){transition-delay:.48s}
+#inicio.fx-on .heroBody .rec a:nth-child(2){transition-delay:.57s}
+#inicio.fx-on .heroBody .rec a:nth-child(3){transition-delay:.66s}
+.heroBody .btn{opacity:0;transform:translateY(18px)}
+#inicio.fx-on .heroBody .btn{opacity:1;transform:none;transition:opacity .34s ease .76s,transform .5s var(--fx-spring) .76s,background-color .17s ease,color .17s ease}
+/* servicos: equalizador mais vivo, lista entra em cascata e repete ao filtrar */
+#servicos .imgBox .phFull{clip-path:inset(0 0 100% 0)}
+#servicos.fx-on .imgBox .phFull{clip-path:inset(0 0 0 0);transition:clip-path .75s var(--fx-tape)}
+#servicos.fx-on .wave i{animation-duration:1.05s}
+#servicos .wave i.hot{filter:drop-shadow(0 0 5px rgba(179,58,43,.55))}
+#servicos .filters button{opacity:0;transform:translateY(14px) scale(.92)}
+#servicos.fx-on .filters button{opacity:1;transform:none;transition:opacity .3s ease,transform .42s var(--fx-spring),background-color .17s ease,color .17s ease}
+#servicos.fx-on .filters button:nth-child(2){transition-delay:.06s}
+#servicos.fx-on .filters button:nth-child(3){transition-delay:.12s}
+#servicos.fx-on .filters button:nth-child(4){transition-delay:.18s}
+#servicos.fx-on .filters button:nth-child(n+5){transition-delay:.24s}
+@keyframes orimbaSvc{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+#servicos.fx-on #svcList .svc{animation:orimbaSvc .48s var(--fx-spring) both}
+#servicos.fx-on #svcList .svc:nth-child(2){animation-delay:.07s}
+#servicos.fx-on #svcList .svc:nth-child(3){animation-delay:.14s}
+#servicos.fx-on #svcList .svc:nth-child(4){animation-delay:.21s}
+#servicos.fx-on #svcList .svc:nth-child(n+5){animation-delay:.28s}
+/* sala: grelha acende ponto a ponto, laterais entram */
+#sala .main .phFull{clip-path:inset(0 0 0 100%)}
+#sala.fx-on .main .phFull{clip-path:inset(0 0 0 0);transition:clip-path .78s var(--fx-tape)}
+#sala .grille i{opacity:0;transform:scale(.3)}
+#sala.fx-on .grille i{opacity:1;transform:none;transition:opacity .28s ease,transform .4s var(--fx-spring)}
+#sala.fx-on .grille i:nth-child(3n+2){transition-delay:.1s}
+#sala.fx-on .grille i:nth-child(3n){transition-delay:.2s}
+#sala.fx-on .grille i:nth-child(n+10){transition-delay:.3s}
+#sala .side span{opacity:0;transform:translateX(-20px)}
+#sala.fx-on .side span{opacity:1;transform:none;transition:opacity .32s ease,transform .46s var(--fx-spring)}
+#sala.fx-on .side span:nth-child(2){transition-delay:.12s}
+#sala.fx-on .side span:nth-child(3){transition-delay:.24s}
+#sala .cap{opacity:0;transform:translateY(26px)}
+#sala.fx-on .cap{opacity:1;transform:none;transition:opacity .4s ease .3s,transform .58s var(--fx-spring) .3s}
+/* producao: bobinas aceleram quando a seccao entra */
+#producao .imgBox .phFull{clip-path:inset(100% 0 0 0)}
+#producao.fx-on .imgBox .phFull{clip-path:inset(0 0 0 0);transition:clip-path .75s var(--fx-tape)}
+#producao.fx-on .reel{animation-duration:3.2s}
+#producao .tape{opacity:0;transform:translateY(24px)}
+#producao.fx-on .tape{opacity:1;transform:none;transition:opacity .38s ease .18s,transform .54s var(--fx-spring) .18s}
+/* mistura: faders sobem para a posicao (JS poe o destino) */
+#mistura .imgBox .phFull{clip-path:inset(0 100% 0 0)}
+#mistura.fx-on .imgBox .phFull{clip-path:inset(0 0 0 0);transition:clip-path .75s var(--fx-tape)}
+#mistura .fader{opacity:0;transform:translateY(22px)}
+#mistura.fx-on .fader{opacity:1;transform:none;transition:opacity .34s ease,transform .5s var(--fx-spring)}
+#mistura.fx-on .fader:nth-child(2){transition-delay:.1s}
+#mistura.fx-on .fader:nth-child(3){transition-delay:.2s}
+#mistura .knob{transition:top .65s var(--fx-spring)}
+/* horarios: notas caem na pauta */
+#horarios .imgBox .phFull{clip-path:inset(0 0 100% 0)}
+#horarios.fx-on .imgBox .phFull{clip-path:inset(0 0 0 0);transition:clip-path .75s var(--fx-tape)}
+#horarios .note{opacity:0}
+#horarios.fx-on .note{animation:orimbaNote .58s var(--fx-spring) both}
+#horarios.fx-on .note:nth-child(2){animation-delay:.14s}
+#horarios.fx-on .note:nth-child(3){animation-delay:.28s}
+@keyframes orimbaNote{0%{opacity:0;transform:translateY(-34px) rotate(-42deg)}60%{opacity:1;transform:translateY(4px) rotate(-12deg)}100%{opacity:1;transform:rotate(-18deg)}}
+#horarios .hours>*{opacity:0;transform:translateX(-24px)}
+#horarios.fx-on .hours>*{opacity:1;transform:none;transition:opacity .32s ease,transform .46s var(--fx-spring)}
+#horarios.fx-on .hours>*:nth-child(2){transition-delay:.1s}
+#horarios.fx-on .hours>*:nth-child(3){transition-delay:.2s}
+#horarios.fx-on .hours>*:nth-child(n+4){transition-delay:.3s}
+/* reservar: campos sobem em cascata */
+#reservar .field{opacity:0;transform:translateY(22px)}
+#reservar.fx-on .field{opacity:1;transform:none;transition:opacity .34s ease,transform .48s var(--fx-spring)}
+#reservar.fx-on .field:nth-of-type(2){transition-delay:.07s}
+#reservar.fx-on .field:nth-of-type(3){transition-delay:.14s}
+#reservar.fx-on .row2 .field{transition-delay:.21s}
+#reservar.fx-on .field:nth-of-type(5){transition-delay:.28s}
+/* folhas e menu */
+.overlay.open .sheet,.overlay.open .menuSheet,.overlay.open .chatSheet{animation:orimbaSheet .33s cubic-bezier(.22,1.25,.36,1)}
+@keyframes orimbaSheet{from{transform:translateY(58px);opacity:.35}to{transform:none;opacity:1}}
+#svcOv.open #mImg{animation:orimbaModalImg .52s var(--fx-tape)}
+@keyframes orimbaModalImg{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+#menuOv.open .menuSheet a{animation:orimbaMenu .44s var(--fx-spring) both}
+#menuOv.open .menuSheet a:nth-child(2){animation-delay:.06s}
+#menuOv.open .menuSheet a:nth-child(3){animation-delay:.12s}
+#menuOv.open .menuSheet a:nth-child(4){animation-delay:.18s}
+#menuOv.open .menuSheet a:nth-child(5){animation-delay:.24s}
+#menuOv.open .menuSheet a:nth-child(n+6){animation-delay:.3s}
+@keyframes orimbaMenu{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.fx-pop{animation:orimbaPop .3s var(--fx-spring)}
+@keyframes orimbaPop{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}[data-fx],.heroTop,.heroBody h1,.heroBody .rec a,.heroBody .btn,#servicos .filters button,#sala .grille i,#sala .side span,#sala .cap,#producao .tape,#mistura .fader,#horarios .note,#horarios .hours>*,#reservar .field{opacity:1!important;transform:none!important}.hero .ph,#servicos .imgBox .phFull,#sala .main .phFull,#producao .imgBox .phFull,#mistura .imgBox .phFull,#horarios .imgBox .phFull{clip-path:none!important}#horarios .note{transform:rotate(-18deg)!important}}
 </style></head><body>
 <div id="site">
 <header class="hero" id="inicio">
@@ -378,7 +483,7 @@ let curCat='Todas',curSvc=null;
 function render(){
  document.title=S.brand+' — Estúdio de gravação';
  $$('[data-brand]').forEach(e=>e.textContent=S.brand);
- $$('[data-logo]').forEach(e=>{e.innerHTML=S.logo?'<img src="'+S.logo+'" alt="Logo">':'<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><circle cx="18" cy="18" r="12.5" stroke="currentColor" stroke-width="2.6"/><path d="M18 5.5A12.5 12.5 0 0 1 29 12" stroke="#c8a24a" stroke-width="2.6" stroke-linecap="round"/><circle cx="18" cy="18" r="4" fill="#d63a2a"/></svg>'});
+ $$('[data-logo]').forEach(e=>{e.style.display=S.logo?'':'none';e.innerHTML=S.logo?'<img src="'+S.logo+'" alt="Logo">':''});
  $('#heroTitle').textContent=S.heroTitle;
  $('#heroImg').src=S.photos[4];$('#heroBlur').src=S.photos[4];if(!$('#mImg').src)$('#mImg').src=S.photos[4];
  $$('[data-photo]').forEach(e=>e.src=S.photos[+e.dataset.photo]);
@@ -485,7 +590,7 @@ function renderAdm(){
  const B=$('#admBody');
  if(admTab==='Conteúdo'){
   B.innerHTML='<div class="admCard"><h4>CONTEÚDO</h4>'+
-  fld('Nome da loja','cBrand',S.brand)+'<label>Logo por ficheiro</label><input type="file" accept="image/*" id="cLogo"><button class="admBtn alt" id="cLogoReset">REPÔR LOGO PADRÃO</button>'+fld('Frase do hero','cHero',S.heroTitle)+
+  fld('Nome da loja','cBrand',S.brand)+'<label>Logo opcional por ficheiro</label><input type="file" accept="image/*" id="cLogo"><button class="admBtn alt" id="cLogoReset">REMOVER LOGO</button>'+fld('Frase do hero','cHero',S.heroTitle)+
   fld('WhatsApp','cWa',S.whatsapp)+fld('Telefone','cPhone',S.phone)+
   fld('Horário','cHours',S.hours)+fld('Zona / morada','cZone',S.zone)+
   S.photos.map((p,i)=>'<label>FOTO '+(i+1)+'</label><img src="'+p+'" style="width:100%;height:150px;object-fit:contain;background:#111"><input type="file" accept="image/*" data-photo-file="'+i+'">').join('')+
@@ -567,4 +672,38 @@ function readImg(file,cb){
  r.readAsDataURL(file);
 }
 render();
+</script><script data-fx-script="aperfeicoar-2027-01-02">
+(function(){
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function tag(sel,kind){document.querySelectorAll(sel).forEach(function(e){if(!e.dataset.fx)e.dataset.fx=kind;});}
+ 
+ tag('#servicos .kicker,#servicos h2,#producao .kicker,#producao h2,#producao p,#producao .btn,#mistura .kicker,#mistura h2,#mistura .btn,#horarios .kicker,#horarios h2','tape');
+ tag('#reservar .kicker,#reservar h2,#reservar .estimate,#reservar .btn','rise');
+ tag('footer','rise');
+
+ var els=[].slice.call(document.querySelectorAll('[data-fx],section,header.hero'));
+ if(RM||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('fx-on')});}
+ else{
+   var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('fx-on');io.unobserve(x.target);if(window.__fxHook)window.__fxHook(x.target);}});},{threshold:.08,rootMargin:'0px 0px 10% 0px'});
+   els.forEach(function(e){io.observe(e)});
+   /* hero entra ja, sem esperar scroll */
+   requestAnimationFrame(function(){requestAnimationFrame(function(){
+     document.querySelectorAll('#inicio,[data-fx-hero]').forEach(function(e){e.classList.add('fx-on')});
+   });});
+ }
+ 
+ /* faders: partem de baixo e sobem para a posicao aprovada quando a mistura entra */
+ var knobs=[].slice.call(document.querySelectorAll('#mistura .knob'));
+ if(!RM&&knobs.length){
+   knobs.forEach(function(k){k.dataset.top=k.style.top;k.style.top='78px';});
+   window.__fxHook=function(el){
+     if(el.id!=='mistura')return;
+     knobs.forEach(function(k,i){setTimeout(function(){k.style.top=k.dataset.top;},120+i*130);});
+   };
+ }
+ function pop(el){if(!el||RM)return;el.classList.remove('fx-pop');void el.offsetWidth;el.classList.add('fx-pop');}
+ var est=document.getElementById('bkEst');
+ if(est)new MutationObserver(function(){pop(est)}).observe(est,{childList:true,characterData:true,subtree:true});
+
+})();
 </script></body></html>
