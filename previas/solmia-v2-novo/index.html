@@ -22,9 +22,16 @@ h2.sec{font-family:'Gilda Display',serif;font-weight:400;font-size:22px;letter-s
 .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
 .btn:active{opacity:.75}
 .hero{background:#0a0a0a}
-.pauta{padding:18px 24px 14px}
-.pauta nav{display:flex;justify-content:space-between}
-.pauta button{color:#fff;font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;background:none;border:0;padding:4px 0}
+.pauta{padding:14px 24px 4px;position:relative;z-index:30}
+.pauta-btn{position:relative;width:54px;height:40px;background:none;border:0;padding:7px 2px;display:grid;gap:5px;cursor:pointer}
+.pauta-btn i{display:block;height:1px;background:rgba(255,255,255,.8)}
+.pauta-btn b{position:absolute;right:5px;top:50%;width:8px;height:8px;border-radius:50%;background:#b08d57;transform:translateY(-50%);transition:right .4s cubic-bezier(.2,.8,.2,1),background .3s}
+.pauta-menu.open .pauta-btn b{right:40px;background:#fff}
+.pauta-lista{position:absolute;left:24px;right:24px;top:60px;background:rgba(10,10,10,.94);border:1px solid rgba(176,141,87,.55);padding:4px 18px;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1),visibility .3s}
+.pauta-menu.open .pauta-lista{opacity:1;visibility:visible;transform:none}
+.pauta-lista button{display:flex;gap:16px;align-items:baseline;width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;padding:13px 0;font-family:inherit;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;text-align:left;cursor:pointer}
+.pauta-lista button:last-child{border-bottom:none}
+.pauta-lista span{color:#b08d57;font-size:9px;letter-spacing:.2em}
 .hero-img{background:#0a0a0a}
 .hero-img img{height:auto;max-height:62svh}
 .grad-hero{background:#0a0a0a;color:#fff;padding:26px 28px 36px}
@@ -75,7 +82,6 @@ footer{padding:36px 24px 96px;background:#0a0a0a;color:#fff;border-top:1px solid
 footer .fname{font-family:'Gilda Display',serif;letter-spacing:.22em;font-size:18px}
 footer p{font-size:12px;line-height:1.7;margin-top:12px}
 footer button.link{background:none;border:0;color:#fff;font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;padding:8px 0;margin-right:16px}
-.chatbtn{position:fixed;right:16px;bottom:16px;z-index:40;background:#fff;color:#0a0a0a;border:0;border-radius:999px;padding:11px 17px;font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
 #page{position:fixed;inset:0;z-index:60;background:#fff;color:#0a0a0a;overflow-y:auto;display:none}
 #page.open{display:block;animation:pageIn .4s ease both}
 .page-head{padding:24px;background:#0a0a0a;color:#fff}
@@ -126,7 +132,6 @@ form.f .btn{background:#0a0a0a;color:#fff;border-color:#0a0a0a;margin-top:22px}
 @media(min-width:700px){body{max-width:480px;margin:0 auto}}
 </style></head><body>
 <main id="home"></main>
-<button class="chatbtn" onclick="openPage('chat')">Chat</button>
 <section id="page" aria-live="polite"></section>
 <div class="toast" id="toast"></div>
 <script>
@@ -177,24 +182,29 @@ function courseMov(c,i){
    <span class="num">0${i+1}</span><h3>${esc(c.name)}</h3><p>${esc(c.short)}</p>
    <span class="ver">Ver curso</span></button>`;
 }
+function togglePauta(btn){const m=btn.closest('.pauta-menu');const aberto=m.classList.toggle('open');btn.setAttribute('aria-expanded',aberto?'true':'false');btn.setAttribute('aria-label',aberto?'Fechar opções':'Abrir opções')}
+function goPauta(name){const m=document.querySelector('.pauta-menu');if(m)m.classList.remove('open');openPage(name)}
 function renderHome(){
   const st=S.settings,cs=S.courses;
   const letters=st.name.split('').map((ch,i)=>`<span style="animation-delay:${i*0.09}s">${esc(ch)}</span>`).join('');
   $('#home').innerHTML=`
   <section class="hero">
-    <div class="pauta"><nav>
-      <button onclick="openPage('cursos')">Cursos</button>
-      <button onclick="openPage('precos')">Preços</button>
-      <button onclick="openPage('escola')">Vídeo</button>
-      <button onclick="openPage('inscricao')">Inscrição</button>
-    </nav></div>
+    <div class="pauta"><div class="pauta-menu" id="pautaMenu">
+      <button class="pauta-btn" type="button" aria-label="Abrir opções" aria-expanded="false" onclick="togglePauta(this)"><i></i><i></i><i></i><i></i><i></i><b></b></button>
+      <div class="pauta-lista">
+        <button onclick="goPauta('cursos')"><span>01</span>Cursos</button>
+        <button onclick="goPauta('precos')"><span>02</span>Preços</button>
+        <button onclick="goPauta('escola')"><span>03</span>Vídeo</button>
+        <button onclick="goPauta('inscricao')"><span>04</span>Inscrição</button>
+        <button onclick="goPauta('contactos')"><span>05</span>Contactos</button>
+        <button onclick="goPauta('chat')"><span>06</span>Chat</button>
+      </div>
+    </div></div>
     <div class="hero-img"><img src="${imgSrc(st.heroImg)}" alt="Aluna ao piano"></div>
     <div class="grad-hero">
       <div class="kicker-hero">${esc(st.kicker)}</div>
       <h1>${letters}</h1><div class="gold"></div>
       <p>${esc(st.heroText)}</p>
-      <div class="hero-row"><button class="btn-hero" onclick="openPage('cursos')">Ver cursos</button>
-      <button class="btn-hero alt" onclick="openPage('precos')">Preços</button></div>
     </div>
   </section>
   <section class="noite"><div class="secwrap">
@@ -240,6 +250,7 @@ function renderHome(){
       <button class="link" onclick="openPage('precos')">Preços</button>
       <button class="link" onclick="openPage('inscricao')">Inscrição</button>
       <button class="link" onclick="openPage('contactos')">Contactos</button>
+      <button class="link" onclick="openPage('chat')">Chat</button>
       <button class="link" onclick="openPage('admin')">Painel</button>
     </div>
   </footer>`;
