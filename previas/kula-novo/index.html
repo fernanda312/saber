@@ -110,6 +110,34 @@ h2{font-family:Newsreader,serif;font-weight:300;font-size:27px;margin-top:30px;l
 .anim>*:nth-child(2){animation-delay:.06s}.anim>*:nth-child(3){animation-delay:.12s}.anim>*:nth-child(4){animation-delay:.18s}.anim>*:nth-child(5){animation-delay:.24s}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
+
+/* início — secções da escola */
+.hero .kick{font-size:10px;letter-spacing:.28em;color:#5b2333;font-weight:500;margin-bottom:10px}
+.sec{padding:38px 28px 34px}
+.sec.dark{background:linear-gradient(180deg,#141414,#241016);color:#fff}
+.sec.dark .label{color:#e8c9d2}
+.sec.dark .note{color:#fff}
+.sec h2{margin-top:10px;font-size:26px}
+.sec .ph{margin-top:20px}
+.gal2{display:flex;gap:20px;margin-top:24px}
+.gal2 .col{flex:1;min-width:0}
+.gal2 .col.r{margin-top:34px}
+.citem{display:block;margin-bottom:26px}
+.citem img{width:100%;height:auto;object-fit:contain;background:#f8f6f3}
+.citem .n{font-family:Newsreader,serif;font-size:18px;font-weight:400;margin-top:10px;line-height:1.15}
+.citem .a{font-size:9.5px;letter-spacing:.14em;color:#5b2333;font-weight:500;margin-top:4px}
+.steps{margin-top:20px;border-top:1px solid #000}
+.steps .li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid #d8d8d8;font-size:13px;font-weight:300}
+.duo .t{font-family:Newsreader,serif;font-size:20px;margin-top:14px}
+.duo .d{font-size:12px;font-weight:300;line-height:1.65;margin-top:6px;max-width:300px}
+.duo .lk{display:inline-block;font-size:10.5px;font-weight:500;letter-spacing:.08em;color:#5b2333;margin-top:10px;border-bottom:1px solid #5b2333;padding-bottom:2px}
+.cert{display:flex;gap:22px;align-items:center;margin-top:36px}
+.cert img{width:46%;height:auto;object-fit:contain;background:#f8f6f3}
+.cert .t{font-family:Newsreader,serif;font-size:20px}
+.cert .d{font-size:12px;font-weight:300;line-height:1.65;margin-top:6px}
+.cert .lk{display:inline-block;font-size:10.5px;font-weight:500;letter-spacing:.08em;color:#5b2333;margin-top:10px;border-bottom:1px solid #5b2333;padding-bottom:2px}
+.cta{text-align:left}
+.cta .btn{background:#fff;color:#000}
 @media(min-width:700px){.page{box-shadow:0 0 0 1px #eee}}
 </style></head><body>
 <div class="page" id="app"></div>
@@ -194,18 +222,70 @@ function page(active,inner){return '<div class="pad anim">'+topBar(active)+inner
 
 /* ---------- páginas ---------- */
 function pgInicio(){
- const areas=D.cursos.map(c=>'<a class="li" href="#/curso/'+c.id+'"><span><b>'+esc(c.nome)+'</b></span><span class="s">'+c.aulas+' AULAS</span></a>').join("");
+ const gal=D.cursos.map((c,i)=>{
+   const foto=(c.id==="ingles"||c.id==="design")?(c.detImg||c.img):c.img;
+   return {c,foto,i};
+ });
+ const colA=gal.filter(x=>x.i%2===0),colB=gal.filter(x=>x.i%2===1);
+ const item=x=>'<a class="citem rv" href="#/curso/'+x.c.id+'">'+imgTag(x.foto,"","",x.c.nome)
+   +'<div class="n">'+esc(x.c.nome)+'</div><div class="a">'+x.c.aulas+' AULAS · CERTIFICADO</div></a>';
+ const faq=D.textos.faq.slice(0,3).map(q=>'<a class="li" href="#/perguntas"><span>'+esc(q[0])+'</span><span class="s">VER</span></a>').join("");
  return '<section class="hero anim">'+imgTag(D.heroImg,"photo","","Aluna a estudar no computador")
   +'<div class="top"><a class="logo" href="#/">'+esc(D.nome)+'</a><nav><a href="#/cursos">Cursos</a><a href="#/planos">Planos</a><a href="#/entrar">Entrar</a></nav></div>'
-  +'<div class="bottom"><div><div class="line"></div><h1>'+esc(D.fraseHero)+'</h1></div><a class="btn" href="#/cursos">'+esc(D.btnHero)+'</a></div></section>'
-  +'<div class="pad"><div class="label rv">Aulas gravadas</div><h2 class="rv">Vê uma aula.</h2>'
-  +'<p class="note rv">No telemóvel, onde estiveres.</p>'
+  +'<div class="bottom"><div><div class="kick">ESCOLA ONLINE</div><div class="line"></div><h1>'+esc(D.fraseHero)+'</h1></div><a class="btn" href="#/cursos">'+esc(D.btnHero)+'</a></div></section>'
+
+  +'<section class="sec"><div class="label rv" style="margin-top:0">Cursos online</div>'
+  +'<h2 class="rv">Escolhe o teu curso.</h2>'
+  +'<p class="note rv">Aulas gravadas. Vês no telemóvel.</p>'
+  +'<div class="gal2"><div class="col">'+colA.map(item).join("")+'</div>'
+  +'<div class="col r">'+colB.map(item).join("")+'</div></div>'
+  +'<div class="row rv"><a class="btn" href="#/cursos">Ver todos os cursos</a></div></section>'
+
+  +'<section class="sec dark"><div class="label rv" style="margin-top:0">Uma aula</div>'
+  +'<h2 class="rv">Vê como é.</h2>'
   +'<video class="vid rv" id="vid-inicio" poster="'+srcFor("poster-inicio")+'" muted loop playsinline preload="none"></video>'
-  +'<div class="row rv"><a class="btn" href="#/como-funciona">Como funciona</a><a class="btn2" href="#/planos">Planos e preços</a></div>'
-  +'<div class="label rv">Áreas</div><div class="list rv">'+areas+'</div>'
-  +'<div class="list rv" style="border-top:0">'
-  +'<a class="li" href="#/certificado"><span><b>Certificado</b></span><span class="s">INCLUÍDO</span></a>'
-  +'<a class="li" href="#/mentor"><span><b>Mentor pessoal</b></span><span class="s">PLANO PROFISSIONAL</span></a></div></div>'+foot();
+  +'<p class="note rv">Sem sair de casa. Sem horário fixo.</p></section>'
+
+  +'<section class="sec"><div class="label rv" style="margin-top:0">Como funciona</div>'
+  +'<h2 class="rv">Três passos.</h2>'
+  +'<div class="phwrap rv">'+imgTag(D.comoImg,"ph","","Aluna a ver aula")+'</div>'
+  +'<div class="steps rv">'
+  +'<div class="li"><span class="num">01</span><span>Escolhe o curso ou o plano</span></div>'
+  +'<div class="li"><span class="num">02</span><span>Vê as aulas no telemóvel</span></div>'
+  +'<div class="li"><span class="num">03</span><span>Recebe o certificado</span></div></div>'
+  +'<div class="row rv"><a class="btn2" href="#/como-funciona">Como funciona</a></div></section>'
+
+  +'<section class="sec" style="padding-top:6px"><div class="label rv" style="margin-top:0">Acompanhamento</div>'
+  +'<h2 class="rv">Não estudas sozinho.</h2>'
+  +'<div class="duo"><div class="rv"><div class="phwrap">'+imgTag(D.mentorImg,"ph","","Mentora com aluna")+'</div>'
+  +'<div class="t">Mentor pessoal</div><p class="d">Dúvidas e correções, no plano Profissional.</p>'
+  +'<a class="lk" href="#/mentor">VER O MENTOR</a></div>'
+  +'<div class="cert rv">'+imgTag(D.certificadoImg,"","","Aluna com certificado")
+  +'<div><div class="t">Certificado</div><p class="d">No fim de cada curso, pronto a mostrar.</p>'
+  +'<a class="lk" href="#/certificado">VER O CERTIFICADO</a></div></div>'
+  +'</div></section>'
+
+  +'<section class="sec"><div class="label rv" style="margin-top:0">Planos</div>'
+  +'<h2 class="rv">Um plano para ti.</h2>'
+  +'<div class="phwrap rv">'+imgTag((D.planos[1]||D.planos[0]).img,"ph","","Aluna a estudar em casa")+'</div>'
+  +'<p class="note rv">Um curso, todos os cursos, ou com mentor.</p>'
+  +'<div class="row rv"><a class="btn" href="#/planos">Planos e preços</a></div></section>'
+
+  +'<section class="sec" style="padding-top:6px"><div class="label rv" style="margin-top:0">Área do aluno</div>'
+  +'<h2 class="rv">As tuas aulas, guardadas.</h2>'
+  +'<div class="phwrap rv">'+imgTag(D.contaImg,"ph","","Aluno a estudar")+'</div>'
+  +'<p class="note rv">Continua onde paraste, em qualquer telemóvel.</p>'
+  +'<div class="row rv"><a class="btn2" href="#/entrar">Entrar</a><a class="btn2" href="#/chat">Falar connosco</a></div></section>'
+
+  +'<section class="sec" style="padding-top:6px"><div class="label rv" style="margin-top:0">Perguntas</div>'
+  +'<h2 class="rv">Antes de começar.</h2>'
+  +'<div class="list rv">'+faq+'</div></section>'
+
+  +'<section class="sec dark cta"><div class="label rv" style="margin-top:0">'+esc(D.nome)+'</div>'
+  +'<h2 class="rv">Começa hoje.</h2>'
+  +'<div class="rv">'+imgTag(D.inscricaoImg,"ph","","Aluna a inscrever-se")+'</div>'
+  +'<div class="row rv"><a class="btn" href="#/planos">Ver planos</a><a class="btn2" href="#/cursos" style="background:transparent;color:#fff;border-color:#fff">Ver cursos</a></div></section>'
+  +foot();
 }
 function pgCursos(){
  const left=D.cursos.filter((_,i)=>i%2===0),right=D.cursos.filter((_,i)=>i%2===1);
