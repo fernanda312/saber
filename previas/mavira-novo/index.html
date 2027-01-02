@@ -147,10 +147,30 @@ textarea.f{min-height:88px;resize:vertical}
 .chat-form button{background:linear-gradient(135deg,#454545,#000 70%);color:#fff;font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:0 18px}
 .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .quick button{border:1px solid #111;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:9px 12px}
-/* menu */
-.menu-list{margin-top:24px;border-top:1px solid #111}
-.menu-list button{display:flex;justify-content:space-between;width:100%;text-align:left;padding:18px 0;border-bottom:1px solid #111;font-family:'Playfair Display',serif;font-size:19px}
-.menu-list small{font-family:'Public Sans',sans-serif;font-size:9px;letter-spacing:.22em;text-transform:uppercase;align-self:center}
+/* navegação compacta: folha com linhas de documento */
+.folha{position:relative;flex:0 0 auto}
+.top{position:relative;z-index:60}
+.btn-row{position:relative;z-index:60}
+footer{z-index:60}
+.folhaBtn{width:46px;height:46px;border:1px solid #111;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 12px;transition:background .3s}
+.folhaBtn i{display:block;height:1px;background:#111;width:20px}
+.folhaBtn i:nth-child(2){width:13px;background:linear-gradient(90deg,#b08d57 0 6px,#111 6px)}
+.folha.open .folhaBtn{background:linear-gradient(135deg,#454545,#000 75%)}
+.folha.open .folhaBtn i{background:#fff}
+.folha.open .folhaBtn i:nth-child(2){background:linear-gradient(90deg,#b08d57 0 6px,#fff 6px)}
+.folha.dark .folhaBtn{background:transparent;border-color:#b08d57}
+.folha.dark .folhaBtn i{background:#fff}
+.folha.dark .folhaBtn i:nth-child(2){background:linear-gradient(90deg,#b08d57 0 6px,#fff 6px)}
+.folhaPanel{position:absolute;right:0;top:calc(100% + 12px);width:264px;background:linear-gradient(165deg,#2b2b2b 0%,#000 74%);color:#fff;border-top:2px solid #b08d57;box-shadow:0 26px 52px rgba(0,0,0,.34);padding:10px 20px 18px 36px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .35s,transform .35s,visibility .35s;z-index:70;text-align:left}
+.folhaPanel:before{content:"";position:absolute;left:18px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,#b08d57,transparent)}
+.folha.open .folhaPanel{opacity:1;visibility:visible;transform:none}
+.folha.up .folhaPanel{top:auto;bottom:calc(100% + 12px);transform:translateY(8px)}
+.folha.up.open .folhaPanel{transform:none}
+.folhaPanel button{display:flex;justify-content:space-between;align-items:baseline;gap:14px;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.22);font-family:'Playfair Display',serif;font-size:18px;color:#fff}
+.folhaPanel button small{font-family:'Public Sans',sans-serif;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:#d8bc8a;white-space:nowrap}
+.folhaPanel .folhaChat{display:block;text-align:center;margin-top:14px;border-bottom:0;background:linear-gradient(135deg,#ecd9ae 0%,#c9a468 42%,#b08d57 68%,#7d5f36 100%);color:#111;font-family:'Public Sans',sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:13px}
+.foot-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.btn-row .folha{align-self:center}
 /* admin */
 .admin-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}
 .admin-tabs button{border:1px solid #111;font-size:9px;letter-spacing:.16em;text-transform:uppercase;padding:9px 11px}
@@ -223,11 +243,26 @@ const cartCount=()=>Object.values(DB.carrinho).reduce((a,b)=>a+b,0);
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3200)}
 const nl=s=>esc(s).replace(/\n/g,'<br>');
 function pedidoLink(){const n=cartCount();return n?`<button data-open="pedido">Pedido (${n})</button>`:''}
+function folha(up,dark){const n=cartCount();
+ return `<div class="folha${up?' up':''}${dark?' dark':''}"><button class="folhaBtn" aria-label="Abrir navegação" aria-expanded="false"><i></i><i></i><i></i></button><div class="folhaPanel">
+  <button data-open="areas">Áreas <small>Actuação</small></button>
+  <button data-open="precos">Preços <small>Honorários</small></button>
+  <button data-open="consulta">Marcar consulta <small>Formulário</small></button>
+  <button data-open="equipa">A equipa <small>Conhecer</small></button>
+  <button data-open="processo">Processo <small>3 passos</small></button>
+  <button data-open="contactos">Contactos <small>Morada</small></button>
+  ${n?`<button data-open="pedido">Pedido <small>${n} item(ns)</small></button>`:''}
+  <button data-open="admin">Admin <small>Painel</small></button>
+  <button class="folhaChat" data-open="chat">Chat</button>
+ </div></div>`}
+function fecharFolhas(){$$('.folha.open').forEach(x=>{x.classList.remove('open');x.querySelector('.folhaBtn')?.setAttribute('aria-expanded','false')})}
+document.addEventListener('click',e=>{if(!e.target.closest('.folha'))fecharFolhas()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharFolhas()});
 function renderMain(){
  const s=S(),t=DB.textos;
  $('#main').innerHTML=`
  <section class="hero">
-  <div class="top"><div class="logo">${esc(s.nome)}</div><nav><button data-open="menu">Menu</button></nav></div>
+  <div class="top"><div class="logo">${esc(s.nome)}</div>${folha(false,false)}</div>
   <div class="rule"></div>
   <div class="hero-img rise"><img src="${imgSrc(DB.imagens.hero)}" alt="Advogado ${esc(s.nome)}"></div>
   <div class="hero-txt rise d1">
@@ -243,7 +278,7 @@ function renderMain(){
   <p class="sub">${esc(t.areasTexto)}</p>
   ${DB.areas.slice(0,2).map(a=>`<button class="area" data-area="${a.id}"><img src="${imgSrc(a.foto)}" alt="${esc(a.nome)}"><span><h3>${esc(a.nome)}</h3><p>${esc(a.desc)}</p><span class="link">Ver área</span></span></button>`).join('')}
   <button class="area wide" data-open="equipa"><img src="${imgSrc('equipa')}" alt="Equipa ${esc(s.nome)}"><span><h3>A equipa</h3><p>Atendimento directo, sem rodeios.</p><span class="link">Conhecer</span></span></button>
-  <div class="btn-row"><button class="btn light" data-open="areas">Todas as áreas</button><button class="btn light" data-open="menu">Menu</button></div>
+  <div class="btn-row"><button class="btn light" data-open="areas">Todas as áreas</button>${folha(false,false)}</div>
  </section>
  <section class="pad dark reveal">
   <div class="eyebrow">Processo</div>
@@ -299,11 +334,8 @@ function renderMain(){
   <div class="btn-row"><button class="btn" data-open="consulta">Marcar consulta</button><button class="btn light" data-open="contactos">Contactos</button></div>
  </section>
  <footer>
-  <div class="logo">${esc(s.nome)}</div>
-  <div class="foot-links">
-   <button data-open="menu">Menu</button><button data-open="areas">Áreas</button><button data-open="precos">Preços</button><button data-open="consulta">Consulta</button><button data-open="equipa">Equipa</button><button data-open="processo">Processo</button><button data-open="contactos">Contactos</button><button data-open="chat">Chat</button>${pedidoLink()}<button data-open="admin">Admin</button>
-  </div>
-  <p>${esc(s.morada)}<br>${esc(s.horario)}<br>${esc(s.email)}</p>
+  <div class="foot-top"><div class="logo">${esc(s.nome)}</div>${folha(true,true)}</div>
+  <p style="margin-top:22px">${esc(s.morada)}<br>${esc(s.horario)}<br>${esc(s.email)}</p>
  </footer>`;
  bindOpens($('#main'));observeReveals();observeVideos($('#main'));
 }
@@ -313,7 +345,7 @@ let pageStack=[];
 function openPage(id,html,cls=''){
  closePages(false);
  const d=document.createElement('section');d.className='page open '+cls;d.id='page-'+id;
- d.innerHTML=`<div class="page-bar"><button class="back" data-back>← Voltar</button><div class="logo">${esc(S().nome)}</div></div>${html}`;
+ d.innerHTML=`<div class="page-bar"><button class="back" data-back>← Voltar</button><div class="logo">${esc(S().nome)}</div>${folha(false,false)}</div>${html}`;
  $('#pages').appendChild(d);document.body.style.overflow='hidden';pageStack=[id];
  d.querySelector('[data-back]').onclick=()=>closePages(true);
  bindOpens(d);d.scrollTop=0;
@@ -323,9 +355,11 @@ function openPage(id,html,cls=''){
 }
 function closePages(restore){$('#pages').innerHTML='';document.body.style.overflow='';pageStack=[]}
 function bindOpens(root){
- root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>PAGES[b.dataset.open]&&PAGES[b.dataset.open]());
- root.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>areaDetail(b.dataset.area));
- root.querySelectorAll('[data-servico]').forEach(b=>b.onclick=()=>servicoDetail(b.dataset.servico));
+ root.querySelectorAll('.folhaBtn').forEach(b=>b.onclick=e=>{e.stopPropagation();const w=b.parentElement;const open=w.classList.toggle('open');b.setAttribute('aria-expanded',open);
+  $$('.folha.open').forEach(x=>{if(x!==w)x.classList.remove('open')})});
+ root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{fecharFolhas();PAGES[b.dataset.open]&&PAGES[b.dataset.open]()});
+ root.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{fecharFolhas();areaDetail(b.dataset.area)});
+ root.querySelectorAll('[data-servico]').forEach(b=>b.onclick=()=>{fecharFolhas();servicoDetail(b.dataset.servico)});
 }
 function whatsappBtn(texto){
  const n=(S().whatsapp||'').replace(/\D/g,'');
@@ -333,19 +367,6 @@ function whatsappBtn(texto){
         :`<button class="btn light" data-open="chat">WhatsApp</button>`;
 }
 const PAGES={
- menu(){const n=cartCount();openPage('menu',`<div class="page-body">
-  <div class="eyebrow">Menu</div><h2>Para onde quer ir?</h2>
-  <div class="menu-list">
-   <button data-open="areas">Áreas <small>Actuação</small></button>
-   <button data-open="precos">Preços <small>Honorários</small></button>
-   <button data-open="consulta">Marcar consulta <small>Formulário</small></button>
-   <button data-open="equipa">A equipa <small>Conhecer</small></button>
-   <button data-open="processo">Como trabalhamos <small>Processo</small></button>
-   <button data-open="contactos">Contactos <small>Morada</small></button>
-   <button data-open="chat">Chat <small>Perguntar</small></button>
-   ${n?`<button data-open="pedido">Pedido <small>${n} item(ns)</small></button>`:''}
-   <button data-open="admin">Admin <small>Painel</small></button>
-  </div></div>`)},
  areas(){openPage('areas',`<div class="page-body">
   <div class="eyebrow">Áreas de actuação</div><h2>${nl(DB.textos.areasTitulo)}</h2>
   <p class="sub">${esc(DB.textos.areasTexto)}</p>
