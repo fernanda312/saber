@@ -34,11 +34,9 @@ h2{font-family:'Cormorant SC',serif;font-size:23px;letter-spacing:.16em;line-hei
 .btn.block{display:block;width:100%}
 .link{color:var(--champ);font-size:10px;font-weight:500;letter-spacing:.24em;border-bottom:1px solid var(--gold);padding-bottom:4px}
 .link.dark{color:var(--bordo);border-color:var(--bordo)}
-.menu-btn{border:1px solid rgba(233,217,184,.7);color:#fff;border-radius:999px;padding:8px 16px;font-size:9px;letter-spacing:.32em;font-weight:400;background:rgba(5,7,13,.35)}
-.menu-btn.onlight{color:#0b0b10;border-color:#0b0b10;background:transparent}
-.pedido-btn{display:none;border:1px solid rgba(233,217,184,.85);color:#fff;border-radius:999px;padding:9px 14px;font-size:10px;letter-spacing:.2em;font-weight:500;background:rgba(5,7,13,.35)}
-.pedido-btn.show{display:inline-block}
-.pedido-btn.onlight{color:#0b0b10;border-color:#0b0b10;background:transparent}
+.sinalBtn{width:46px;height:46px;flex:none;border:1px solid rgba(233,217,184,.8);border-radius:50%;color:#fff;background:rgba(5,7,13,.35);display:flex;align-items:center;justify-content:center;padding:0}
+.sinalBtn svg{display:block}
+.sinalBtn.onlight{color:#0b0b10;border-color:rgba(11,11,16,.6);background:rgba(255,255,255,.4)}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 /* HERO — limpo: foto inteira, uma linha, botões */
@@ -46,8 +44,7 @@ h2{font-family:'Cormorant SC',serif;font-size:23px;letter-spacing:.16em;line-hei
 .hero .ph{display:block;width:100%;height:auto}
 .hero .top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;z-index:3;padding:22px 26px}
 .hero .word{font-family:'Cormorant SC',serif;font-size:19px;letter-spacing:.42em;color:#0b0b10}
-.hero .menu-btn{color:#0b0b10;border-color:rgba(11,11,16,.55);background:rgba(255,255,255,.35)}
-.hero .pedido-btn{color:#0b0b10;border-color:rgba(11,11,16,.55);background:rgba(255,255,255,.35)}
+.hero .sinalBtn{color:#0b0b10;border-color:rgba(11,11,16,.55);background:rgba(255,255,255,.4)}
 .hero .bottom{padding:30px 26px 38px;text-align:center;background:linear-gradient(180deg,#0a0d18,#05070d)}
 .hero .tag{font-family:'Cormorant SC',serif;font-size:19px;letter-spacing:.24em;line-height:1.7;color:#fff}
 .hero .rule{width:44px;height:1px;margin:20px auto 0;background:var(--gold)}
@@ -203,17 +200,22 @@ details p{font-size:13.5px;line-height:1.6;font-weight:500;margin-top:10px;color
 .chat-form{display:flex;gap:10px;padding:12px 0 6px;border-top:1px solid rgba(233,217,184,.35)}
 .chat-form input{flex:1;border:1px solid rgba(233,217,184,.5);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:13px 17px;font-family:Onest,sans-serif;font-size:14px;font-weight:500;min-width:0}
 .chat-form button{background:linear-gradient(92deg,var(--champ),#fff);color:var(--ink);border-radius:999px;padding:13px 20px;font-size:11px;font-weight:500;letter-spacing:.18em}
-/* MENU */
-#menu{position:fixed;inset:0;z-index:60;display:none;overflow-y:auto}
+/* navegação compacta — folha inferior em grelha, sem botão pendurado */
+#menu{position:fixed;inset:0;z-index:60;display:none;background:rgba(3,4,9,.55)}
 #menu.open{display:block}
-#menu .inner{max-width:430px;margin:0 auto;padding:26px 26px 44px;min-height:100%}
+#menu .inner{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(430px,100vw);max-height:88svh;overflow-y:auto;padding:14px 22px 30px;border:1px solid rgba(233,217,184,.55);border-bottom:0;border-radius:26px 26px 0 0;animation:folha .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes folha{from{transform:translate(-50%,46px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+#menu .pega{width:44px;height:4px;border-radius:999px;background:rgba(233,217,184,.75);margin:0 auto 16px}
 #menu .mhead{display:flex;justify-content:space-between;align-items:center}
 #menu .word{font-family:'Cormorant SC',serif;font-weight:400;font-size:15px;letter-spacing:.32em;color:#fff}
-#menu nav{margin-top:38px;display:grid}
-#menu nav button{display:flex;justify-content:space-between;align-items:baseline;text-align:left;padding:15px 0;border-bottom:1px solid rgba(233,217,184,.3);color:#fff}
-#menu nav .t{font-family:'Cormorant SC',serif;font-size:14px;font-weight:400;letter-spacing:.18em}
-#menu nav .n{font-family:'Cormorant SC',serif;font-size:14px;color:var(--champ)}
-#menu .mfoot{margin-top:30px;display:flex;gap:22px;flex-wrap:wrap}
+#menu .fechar{width:40px;height:40px;border:1px solid rgba(233,217,184,.7);border-radius:50%;background:none;color:#fff;font-size:16px;line-height:1;padding:0}
+#menu nav{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#menu nav button{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;padding:15px 15px 13px;border:1px solid rgba(233,217,184,.4);border-radius:16px;color:#fff;background:rgba(255,255,255,.04)}
+#menu nav button.destaque{background:linear-gradient(92deg,var(--champ),#fff);color:var(--ink);border-color:transparent}
+#menu nav .t{font-family:'Cormorant SC',serif;font-size:13.5px;font-weight:400;letter-spacing:.14em;line-height:1.35}
+#menu nav .n{font-family:'Cormorant SC',serif;font-size:12px;color:var(--champ)}
+#menu nav button.destaque .n{color:var(--bordo)}
+#menu .mfoot{margin-top:18px;display:flex;gap:22px;flex-wrap:wrap}
 #menu .mfoot button{font-size:10px;letter-spacing:.3em;font-weight:500;color:var(--champ);padding:4px 0}
 /* ADMIN */
 .admin-tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
@@ -243,7 +245,7 @@ details p{font-size:13.5px;line-height:1.6;font-weight:500;margin-top:10px;color
 </head>
 <body>
 <div id="app"></div>
-<div id="menu" class="aurora" role="dialog" aria-label="Menu"></div>
+<div id="menu" role="dialog" aria-label="Navegação" onclick="if(event.target===this)closeMenu()"></div>
 <div id="toast" role="status"></div>
 <script>
 "use strict";
@@ -325,10 +327,11 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");cl
 function go(hash){closeMenu();if(location.hash===hash)render();else location.hash=hash}
 function waLink(texto){const n=String(S().whatsapp||"").replace(/\D/g,"");return n?"https://wa.me/"+n+"?text="+encodeURIComponent(texto):null}
 function pedirWhats(texto){const l=waLink(texto);if(l){window.open(l,"_blank")}else{pushChat("cliente",texto);go("#/chat");setTimeout(()=>botReply(texto),500)}}
-function topbar(dark){const n=cartCount();return `<div class="topbar ${dark?"dark":"light"}">
+const sinalSvg=`<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="12" width="3" height="6" rx="1.5"/><rect x="8.5" y="8" width="3" height="10" rx="1.5"/><rect x="15" y="3" width="3" height="15" rx="1.5"/></svg>`;
+function sinalBtn(light){return `<button class="sinalBtn ${light?"onlight":""}" onclick="openMenu()" aria-label="Abrir navegação">${sinalSvg}</button>`}
+function topbar(dark){return `<div class="topbar ${dark?"dark":"light"}">
  <button class="word" onclick="go('#/inicio')" aria-label="Início">${esc(S().nome)}</button>
- <div class="acts"><button class="pedido-btn ${dark?"":"onlight"} ${n?"show":""}" onclick="go('#/pedido')">PEDIDO ${n}</button>
- <button class="menu-btn ${dark?"":"onlight"}" onclick="openMenu()">MENU</button></div></div>`}
+ <div class="acts">${sinalBtn(!dark)}</div></div>`}
 function footer(){const s=S();return `<footer>
  <div class="fname">${esc(s.nome)}</div>
  <div class="flinks">
@@ -343,9 +346,10 @@ function footer(){const s=S();return `<footer>
  <p>${esc(s.tagline)}${s.cidade?"<br>"+esc(s.cidade):""}${s.horario?"<br>"+esc(s.horario):""}</p>
 </footer>`}
 function openMenu(){const n=cartCount();const m=$("#menu");
- const item=(h,t,num)=>`<button onclick="go('${h}')"><span class="t">${t}</span><span class="n">${num}</span></button>`;
- m.innerHTML=`<div class="inner">
-  <div class="mhead"><span class="word">${esc(S().nome)}</span><button class="menu-btn" onclick="closeMenu()">FECHAR</button></div>
+ const item=(h,t,num,cls)=>`<button class="${cls||""}" onclick="go('${h}')"><span class="n">${num}</span><span class="t">${t}</span></button>`;
+ m.innerHTML=`<div class="inner aurora">
+  <div class="pega"></div>
+  <div class="mhead"><span class="word">${esc(S().nome)}</span><button class="fechar" onclick="closeMenu()" aria-label="Fechar">×</button></div>
   <nav>
    ${item("#/inicio","INÍCIO","01")}
    ${DB.categorias.map((c,i)=>item("#/categoria/"+c.id,esc(c.nome).toUpperCase(),"0"+(i+2))).join("")}
@@ -354,7 +358,7 @@ function openMenu(){const n=cartCount();const m=$("#menu");
    ${item("#/garantia","GARANTIA","0"+(DB.categorias.length+4))}
    ${item("#/contacto","CONTACTO","0"+(DB.categorias.length+5))}
    ${n?item("#/pedido","PEDIDO",String(n)):""}
-   ${item("#/chat","CHAT","→")}
+   ${item("#/chat","CHAT","FALAR","destaque")}
   </nav>
   <div class="mfoot"><button onclick="go('#/admin')">ADMIN</button><button onclick="pedirWhats('Olá ${esc(S().nome)}, quero saber mais.')">WHATSAPP</button></div>
  </div>`;
@@ -369,11 +373,8 @@ function viewHome(){
  <section class="hero">
   <img class="ph" src="${s.heroImg}" alt="${esc(s.nome)} — telemóveis e acessórios">
   <div class="top"><div class="word">${esc(s.nome)}</div>
-   <div class="acts" style="display:flex;gap:8px;align-items:center"><button class="pedido-btn ${n?"show":""}" onclick="go('#/pedido')">PEDIDO ${n}</button>
-   <button class="menu-btn" onclick="openMenu()">MENU</button></div></div>
-  <div class="bottom"><p class="tag">${esc(s.tagline)}</p><div class="rule"></div>
-   <div class="cta"><button class="btn" onclick="go('#/categoria/telemoveis')">VER TELEMÓVEIS</button>
-   <button class="link" onclick="go('#/precos')">PREÇOS</button></div></div>
+   <div class="acts" style="display:flex;gap:8px;align-items:center">${sinalBtn(true)}</div></div>
+  <div class="bottom"><p class="tag">${esc(s.tagline)}</p><div class="rule"></div></div>
  </section>
  <section class="prod reveal">
   <div class="eyebrow">${esc(s.destaqueEyebrow)}</div>
