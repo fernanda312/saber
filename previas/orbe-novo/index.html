@@ -67,14 +67,24 @@ h1,h2,.brand{font-family:Marcellus,serif;font-weight:400}
 .topright{display:flex;gap:8px}
 .menuBtn{font-size:9.5px;letter-spacing:.36em;font-weight:500;color:#fff;border:1px solid rgba(255,255,255,.55);padding:10px 17px 10px 21px;border-radius:999px;background:rgba(19,13,10,.55);backdrop-filter:blur(6px)}
 #pedidoBtn{display:none}
-/* menu */
-#menu{position:fixed;inset:0;left:0;right:0;max-width:480px;margin:0 auto;z-index:60;color:#fff;padding:96px 34px 34px;transform:translateY(-102%);transition:transform .65s cubic-bezier(.7,0,.2,1);background:radial-gradient(120% 60% at 85% 0%,rgba(210,154,99,.30),transparent 55%),linear-gradient(168deg,#2a170b,#130d0a 50%,#3d2010 85%,#150d08);overflow:auto}
-#menu.open{transform:none}
-#menu .close{position:absolute;top:24px;right:30px;background:rgba(19,13,10,.32);border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:999px;padding:10px 17px 10px 21px;font-size:9.5px;letter-spacing:.36em;font-weight:500}
-#menu a{display:block;color:#fff;text-decoration:none;font-family:Marcellus,serif;font-size:25px;letter-spacing:.04em;padding:16px 0;border-bottom:1px solid rgba(226,184,138,.35);opacity:0;transform:translateY(14px);transition:.5s}
-#menu.open a{opacity:1;transform:none}
-#menu small{display:block;font-family:"Work Sans",sans-serif;font-size:9px;letter-spacing:.34em;font-weight:500;color:#e2b88a;margin-top:5px}
-#menu .foot{margin-top:28px;font-size:12.5px;font-weight:300;line-height:1.8;color:#fff}
+/* navegação compacta — órbita */
+.orbitBtn{position:relative;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(19,13,10,.55);backdrop-filter:blur(6px);flex:0 0 auto}
+.orbitBtn .oring{position:absolute;left:50%;top:50%;width:34px;height:13px;border:1px solid #d29a63;border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg);transition:.45s}
+.orbitBtn .odot{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.orbitBtn.open .oring{transform:translate(-50%,-50%) rotate(24deg)}
+.orbitBtn.open .odot{background:#d29a63}
+#menu{position:fixed;top:88px;right:max(18px,calc(50% - 222px));z-index:60;width:min(308px,calc(100vw - 36px));color:#fff;padding:14px 22px 12px;border:1px solid rgba(226,184,138,.55);border-radius:28px 28px 28px 8px;background:radial-gradient(120% 70% at 88% 0%,rgba(210,154,99,.34),transparent 55%),linear-gradient(168deg,#2a170b,#130d0a 55%,#3d2010);box-shadow:0 24px 50px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-10px) scale(.96);transform-origin:top right;transition:.45s cubic-bezier(.2,.8,.2,1)}
+#menu.open{opacity:1;visibility:visible;transform:none}
+#menu:before{content:"";position:absolute;left:26px;top:26px;width:230px;height:262px;border:1px solid rgba(210,154,99,.34);border-radius:50%;transform:rotate(-14deg);pointer-events:none}
+#menu button.dest{position:relative;display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:none;border:none;color:#fff;font-family:Marcellus,serif;font-size:18px;letter-spacing:.04em;padding:8px 2px;opacity:0;transform:translateX(14px);transition:.4s}
+#menu.open button.dest{opacity:1;transform:none}
+#menu button.dest i{width:7px;height:7px;flex:0 0 auto;border-radius:50%;background:#d29a63;box-shadow:0 0 10px rgba(210,154,99,.9)}
+#menu button.dest:nth-child(1){margin-left:2px}#menu button.dest:nth-child(2){margin-left:30px;transition-delay:.04s}
+#menu button.dest:nth-child(3){margin-left:48px;transition-delay:.08s}#menu button.dest:nth-child(4){margin-left:30px;transition-delay:.12s}
+#menu button.dest:nth-child(5){margin-left:2px;transition-delay:.16s}
+#menu button.dest.chatDest{margin-left:18px;margin-top:8px;padding-top:16px;border-top:1px solid rgba(226,184,138,.4);transition-delay:.2s}
+#menu button.dest.chatDest i{background:#fff}
+#menu .foot{position:relative;margin-top:14px;padding-top:12px;border-top:1px solid rgba(226,184,138,.25);font-size:11px;font-weight:300;line-height:1.7;color:#fff}
 /* hero — prévia exacta */
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:radial-gradient(120% 60% at 85% 0%,rgba(210,154,99,.28),transparent 55%),linear-gradient(168deg,#2a170b 0%,#130d0a 45%,#3d2010 82%,#150d08 100%);color:#fff}
 .hero img.ph{position:absolute;inset:0;width:100%;height:68%;object-fit:contain;object-position:top center}
@@ -203,7 +213,6 @@ label{font-size:9.5px;letter-spacing:.28em;font-weight:500;display:grid;gap:8px}
 .lineitem .grow{flex:1}.lineitem b{font-size:13px;font-weight:500}.lineitem small{display:block;font-size:12px;font-weight:300;margin-top:3px}
 .lineitem .val{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:16px;color:#8a4b1f;white-space:nowrap}
 .total{display:flex;justify-content:space-between;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:20px;color:#8a4b1f;padding:18px 0}
-#chatBtn{position:fixed;right:max(18px,calc(50% - 222px));bottom:18px;z-index:50;background:#fff;color:#17100c;border:1px solid #c98a5a;border-radius:999px;padding:13px 20px;font-size:9.5px;letter-spacing:.28em;font-weight:500;box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .chatlog{display:grid;gap:10px;margin-bottom:16px}
 .msg{max-width:82%;padding:11px 14px;border-radius:14px;font-size:13px;font-weight:300;line-height:1.55}
 .msg.me{justify-self:end;background:#17100c;color:#fff}
@@ -219,14 +228,15 @@ footer button{background:none;border:none;color:#e2b88a;font-size:9.5px;letter-s
 </style></head><body>
 <header class="top"><button class="brand" id="brandTop" onclick="go('inicio')">ORBE</button>
 <div class="topright"><button class="menuBtn" id="pedidoBtn" onclick="openPedido()">PEDIDO · <span id="pedidoN">0</span></button>
-<button class="menuBtn" onclick="openMenu()">MENU</button></div></header>
+<button class="orbitBtn" id="orbitBtn" onclick="toggleMenu()" aria-label="Abrir navegação" aria-expanded="false"><span class="oring"></span><span class="odot"></span></button></div></header>
 
-<nav id="menu"><button class="close" onclick="closeMenu()">FECHAR</button>
-<a href="#" onclick="go('inicio');return false">Início<small>A CASA INTEIRA</small></a>
-<a href="#" onclick="go('produtos');return false">Produtos<small>COZINHA · LAVAGEM · CLIMA · SALA</small></a>
-<a href="#" onclick="go('precos');return false">Preços<small>PLANTA DA CASA</small></a>
-<a href="#" onclick="go('entrega');return false">Entrega<small>ENTREGA E INSTALAÇÃO</small></a>
-<a href="#" onclick="go('contactos');return false">Contactos<small>LOJA E HORÁRIOS</small></a>
+<nav id="menu" aria-label="Navegação">
+<button class="dest" onclick="go('inicio')"><i></i>Início</button>
+<button class="dest" onclick="go('produtos')"><i></i>Produtos</button>
+<button class="dest" onclick="go('precos')"><i></i>Preços</button>
+<button class="dest" onclick="go('entrega')"><i></i>Entrega</button>
+<button class="dest" onclick="go('contactos')"><i></i>Contactos</button>
+<button class="dest chatDest" onclick="closeMenu();openChat()"><i></i>Chat</button>
 <div class="foot" id="menuFoot"></div></nav>
 
 <main id="page-inicio" class="page active">
@@ -234,7 +244,6 @@ footer button{background:none;border:none;color:#e2b88a;font-size:9.5px;letter-s
 <div class="fade"></div>
 <div class="hero-copy rise">
 <h1 id="heroTitle"></h1>
-<button class="btn" onclick="go('precos')">VER PREÇOS</button>
 </div></section>
 
 <section class="sec white">
@@ -335,7 +344,6 @@ footer button{background:none;border:none;color:#e2b88a;font-size:9.5px;letter-s
 <footer><div class="brand" id="footBrand">ORBE</div><p id="footInfo"></p>
 <button onclick="openAdminLogin()">ÁREA DA LOJA</button></footer>
 
-<button id="chatBtn" onclick="openChat()">CHAT</button>
 
 <div class="sheet" id="pedidoSheet"><div class="panel"><h3>O teu pedido</h3><div id="pedidoItems"></div>
 <div class="total"><span>Total</span><span id="pedidoTotal"></span></div>
@@ -366,7 +374,8 @@ const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 function save(){try{localStorage.setItem('orbe-v2',JSON.stringify(DB))}catch(e){toast('Sem espaço no aparelho para guardar')}}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
 function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('#page-'+p).classList.add('active');closeMenu();window.scrollTo(0,0);observe()}
-function openMenu(){$('#menu').classList.add('open')}function closeMenu(){$('#menu').classList.remove('open')}
+function toggleMenu(){const m=$('#menu'),b=$('#orbitBtn');const o=m.classList.toggle('open');b.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',(o?'Fechar':'Abrir')+' navegação')}
+function closeMenu(){const m=$('#menu'),b=$('#orbitBtn');if(m)m.classList.remove('open');if(b){b.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Abrir navegação')}}
 function closeSheet(id){$('#'+id).classList.remove('open')}
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)s.classList.remove('open')}));
 function prod(id){return DB.products.find(p=>p.id===id)}
@@ -434,7 +443,7 @@ $('#pedidoForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
 $('#entregaForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
  orders.push({type:'Entrega',nome:f.get('nome'),tel:f.get('tel'),items:`${f.get('produto')} · ${f.get('servico')} · ${f.get('dia')} ${f.get('hora')}`,total:'—',when:new Date().toLocaleString('pt-PT')});
  localStorage.setItem('orbe-orders',JSON.stringify(orders));toast('Entrega marcada. Confirmamos no chat.');go('inicio')};
-function openChat(){renderChat();$('#chatSheet').classList.add('open')}
+function openChat(){closeMenu();renderChat();$('#chatSheet').classList.add('open')}
 function renderChat(){$('#chatLog').innerHTML=[{from:'loja',text:'Olá, bem-vindo à '+DB.name+'. Pergunta por aparelhos, preços ou entrega.'},...chats].map(m=>`<div class="msg ${m.from==='me'?'me':'loja'}">${esc(m.text)}</div>`).join('')}
 $('#chatForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);chats.push({from:'me',text:f.get('msg')});
  localStorage.setItem('orbe-chats',JSON.stringify(chats));e.target.reset();renderChat();toast('Mensagem enviada')};
