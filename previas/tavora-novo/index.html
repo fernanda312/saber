@@ -37,8 +37,6 @@ h1,h2,h3{font-family:News,serif;font-weight:400}
 .hero-full:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,.55),transparent 22%,transparent 58%,rgba(0,0,0,.88) 88%)}
 .h-top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:26px 28px;color:#000}
 .h-top b{font-family:Corm,serif;font-weight:500;font-size:21px;letter-spacing:.34em}
-.h-top nav{font-size:10px;letter-spacing:.16em;text-transform:uppercase;display:flex;gap:16px;font-weight:500}
-.h-top nav a{padding:4px 0}
 .h-vert{position:absolute;z-index:3;left:18px;bottom:215px;transform:rotate(180deg);writing-mode:vertical-rl;color:#fff;font-size:9px;letter-spacing:.34em;text-transform:uppercase}
 .h-bot{position:absolute;z-index:3;left:28px;right:28px;bottom:36px;color:#fff}
 .h-bot .lab{color:#fff;animation:rise .9s .2s ease both}
@@ -48,7 +46,6 @@ h1,h2,h3{font-family:News,serif;font-weight:400}
 /* barra das páginas internas */
 .topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #000;display:flex;justify-content:space-between;align-items:center;padding:16px 28px}
 .topbar b{font-family:Corm,serif;font-weight:500;font-size:18px;letter-spacing:.34em}
-.topbar nav{font-size:10px;letter-spacing:.16em;text-transform:uppercase;display:flex;gap:16px;font-weight:500}
 .back{display:inline-block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin-bottom:18px}
 /* serviços */
 .sv{display:flex;gap:18px;align-items:flex-start;margin-bottom:20px}
@@ -98,9 +95,10 @@ h1,h2,h3{font-family:News,serif;font-weight:400}
 .faq p{font-size:12.5px;margin-top:8px}
 .ct-linha{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #d8d8d8;font-size:12.5px}
 .ct-linha span:first-child{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding-top:2px}
-footer{background:#000;color:#fff;padding:36px 28px 110px}
+footer{background:#000;color:#fff;padding:36px 28px 48px}
 footer b{font-family:Corm,serif;font-weight:500;font-size:20px;letter-spacing:.34em;display:block;margin-bottom:14px}
 footer nav{display:flex;gap:18px;flex-wrap:wrap;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin-bottom:22px}
+footer nav button{background:none;border:0;color:#fff;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding:0}
 footer p{font-size:11px;line-height:1.6}
 footer .painel{margin-top:24px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:1;border-bottom:1px solid #fff;padding-bottom:2px;display:inline-block}
 /* formulário */
@@ -110,8 +108,22 @@ form input,form select,form textarea{width:100%;border:1px solid #000;background
 form textarea{min-height:96px;resize:vertical}
 .ok-box{border:1px solid #000;padding:22px;font-size:13px;line-height:1.6}
 .ok-box h3{font-size:19px;margin-bottom:8px}
+/* navegação compacta — cartão de livro de contas, sem botão pendurado */
+.livroBtn{width:46px;height:46px;flex:none;border:1px solid #000;background:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+.livroBtn svg{display:block}
+#nav{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.38);display:none}
+#nav.on{display:block}
+#nav .cartao{position:absolute;top:16px;right:max(16px,calc(50vw - 224px));width:min(308px,calc(100vw - 32px));background:#fff;color:#000;border:1px solid #000;box-shadow:8px 8px 0 #000;animation:cartao .4s cubic-bezier(.22,1,.36,1) both}
+@keyframes cartao{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+#nav .cab{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid #000}
+#nav .cab b{font-family:Corm,serif;font-weight:500;font-size:16px;letter-spacing:.34em}
+#nav .fechar{width:38px;height:38px;border:1px solid #000;background:#fff;color:#000;font-size:17px;line-height:1;padding:0}
+#nav nav{display:flex;flex-direction:column}
+#nav nav a,#nav nav button{display:flex;align-items:baseline;gap:16px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #d8d8d8;color:#000;padding:13px 18px;font-family:News,serif;font-size:17px}
+#nav nav a:last-child,#nav nav button:last-child{border-bottom:0}
+#nav nav .n{font-family:Corm,serif;font-size:14px;font-weight:500;width:26px;flex:none;border-right:1px solid #000;padding-right:12px}
+#nav nav .seta{margin-left:auto;font-family:DM,sans-serif;font-size:13px}
 /* chat */
-#chatBtn{position:fixed;right:18px;bottom:18px;z-index:40;background:#000;color:#fff;border:1px solid #fff;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding:12px 18px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 #chatBox{position:fixed;right:14px;bottom:14px;z-index:41;width:min(340px,calc(100vw - 28px));background:#fff;border:1px solid #000;display:none;flex-direction:column;max-height:70svh}
 #chatBox.open{display:flex}
 #chatBox header{background:#000;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
@@ -140,7 +152,7 @@ form textarea{min-height:96px;resize:vertical}
 @media(max-width:380px){.sv img{width:140px;height:174px}.sv.r img{width:126px;height:156px}.h-bot h1{font-size:27px}}
 </style></head><body>
 <div id="app"></div>
-<button id="chatBtn" onclick="toggleChat(true)">Chat</button>
+<div id="nav" onclick="if(event.target===this)fecharNav()"></div>
 <div id="chatBox" aria-label="Chat">
  <header><b>TAVORA</b><button onclick="toggleChat(false)" aria-label="Fechar">×</button></header>
  <div id="chatMsgs"></div>
@@ -178,9 +190,27 @@ function mt(n){return String(Math.round(Number(n||0))).replace(/\B(?=(\d{3})+(?!
 function waLink(txt){const n=(D.whatsapp||"").replace(/\D/g,"");return n?("https://wa.me/"+n+"?text="+encodeURIComponent(txt)):""}
 const app=document.getElementById("app");
 let filtroCat="Todos";
-function topbar(){return `<div class="topbar"><a href="#/"><b>${esc(D.nome)}</b></a><nav><a href="#/servicos">Serviços</a><a href="#/precos">Preços</a><a href="#/proposta">Proposta</a></nav></div>`}
+const livroSvg=`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3v18" stroke="#000"/><path d="M10 7h11M10 12h7M10 17h9" stroke="#000"/></svg>`;
+function livroBtn(){return `<button class="livroBtn" onclick="abrirNav()" aria-label="Abrir navegação">${livroSvg}</button>`}
+function abrirNav(){
+ const item=(n,href,rot)=>`<a href="${href}" onclick="fecharNav()"><span class="n">${n}</span>${rot}<span class="seta">→</span></a>`;
+ document.getElementById("nav").innerHTML=`<div class="cartao"><div class="cab"><b>${esc(D.nome)}</b><button class="fechar" onclick="fecharNav()" aria-label="Fechar">×</button></div>
+ <nav>
+  ${item("01","#/","Início")}
+  ${item("02","#/servicos","Serviços")}
+  ${item("03","#/precos","Preços")}
+  ${item("04","#/como","Como trabalhamos")}
+  ${item("05","#/proposta","Pedir proposta")}
+  ${item("06","#/contactos","Contactos")}
+  <button onclick="fecharNav();toggleChat(true)"><span class="n">07</span>Chat<span class="seta">→</span></button>
+  ${item("08","#/painel","Painel")}
+ </nav></div>`;
+ document.getElementById("nav").classList.add("on");document.body.style.overflow="hidden";
+}
+function fecharNav(){document.getElementById("nav").classList.remove("on");document.body.style.overflow=""}
+function topbar(){return `<div class="topbar"><a href="#/"><b>${esc(D.nome)}</b></a>${livroBtn()}</div>`}
 function footer(){return `<footer><b>${esc(D.nome)}</b>
-<nav><a href="#/servicos">Serviços</a><a href="#/precos">Preços</a><a href="#/como">Como trabalhamos</a><a href="#/contactos">Contactos</a></nav>
+<nav><a href="#/servicos">Serviços</a><a href="#/precos">Preços</a><a href="#/como">Como trabalhamos</a><a href="#/contactos">Contactos</a><button onclick="toggleChat(true)">Chat</button></nav>
 <p>${esc(D.horario)}${D.morada?"<br>"+esc(D.morada):""}${D.telefone?"<br>"+esc(D.telefone):""}${D.email?"<br>"+esc(D.email):""}</p>
 <a class="painel" href="#/painel">Painel</a></footer>`}
 function svHtml(s,i){return `<a class="sv ${i%2?"r":""} rv" href="#/servico/${s.id}"><img src="${foto(s.foto)}" alt="${esc(s.nome)}"><div><h3>${esc(s.nome)}</h3><p>${esc(s.curto)}</p><span class="mais">Ver serviço</span></div></a>${i<2?'<div class="rule"></div>':""}`}
@@ -193,11 +223,10 @@ function home(){
  app.innerHTML=`
  <section class="hero-full">
   <img src="${foto(D.heroFoto)}" alt="${esc(D.nome)}">
-  <div class="h-top"><b>${esc(D.nome)}</b><nav><a href="#/servicos">Serviços</a><a href="#/precos">Preços</a></nav></div>
+  <div class="h-top"><b>${esc(D.nome)}</b>${livroBtn()}</div>
   <div class="h-vert">${esc(D.vert)}</div>
   <div class="h-bot"><div class="lab">${esc(D.heroLab)}</div>
-  <h1>${esc(D.heroFrase)}</h1>
-  <div class="btns"><a class="btn wk" href="#/proposta">Pedir proposta</a><a class="btn w" href="#/precos">Preços</a></div></div>
+  <h1>${esc(D.heroFrase)}</h1></div>
  </section>
  <section><div class="pad"><div class="lab">Serviços</div><h2>O que tratamos</h2>
  ${D.servicos.slice(0,3).map(svHtml).join("")}
@@ -289,7 +318,6 @@ function contactosPage(){
 /* chat */
 function toggleChat(open){
  const b=document.getElementById("chatBox");b.classList.toggle("open",open);
- document.getElementById("chatBtn").style.display=open?"none":"block";
  if(open){renderChat();document.getElementById("chatIn").focus()}
 }
 function renderChat(){
@@ -418,6 +446,7 @@ function depois(){
  ligarVideo();
 }
 function route(){
+ fecharNav();
  const h=location.hash.replace(/^#\/?/,"");
  const [pag,arg]=h.split("/");
  if(pag==="servicos")servicosPage();
