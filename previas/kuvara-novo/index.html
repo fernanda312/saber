@@ -112,6 +112,72 @@ textarea.fieldL{border-radius:20px;resize:vertical;min-height:64px}
 .stepRow b{font-family:Cormorant,serif;font-weight:600;font-size:18px;color:#000;display:block}
 .stepRow p{margin-top:6px}
 @media(max-width:360px){.panel{padding:32px 22px 88px}h2{font-size:23px}}
+
+/* ===== ANIM 2027-01-02 · KUVARA respiração / passo — só movimento, final igual ao aprovado ===== */
+@keyframes kuSobe{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes kuNome{from{opacity:0;transform:translateY(28px) rotate(2deg)}to{opacity:1;transform:none}}
+@keyframes kuTab{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes kuFoto{from{opacity:0;clip-path:ellipse(36% 36% at 50% 50%);box-shadow:0 0 0 rgba(125,139,116,0)}to{opacity:1;clip-path:ellipse(76% 76% at 50% 50%);box-shadow:14px 14px 0 rgba(125,139,116,.28)}}
+@keyframes kuOnda{from{transform:translateY(0)}to{transform:translateY(5px)}}
+@keyframes kuPulso{0%,100%{transform:scale(1)}50%{transform:scale(1.6)}}
+@keyframes kuPontos{to{stroke-dashoffset:-28}}
+#inicio .tab{animation:kuTab .72s cubic-bezier(.2,.8,.2,1) .08s both}
+#inicio h1 .ltr{animation-name:kuNome;animation-duration:.85s}
+#inicio p{animation:kuSobe .75s cubic-bezier(.2,.8,.2,1) .58s both}
+#inicio img.shadow{animation:kuFoto 1.15s cubic-bezier(.2,.8,.2,1) .38s both}
+#inicio .wave{animation:kuOnda 7s ease-in-out infinite alternate}
+#inicio .foot .btn{animation:kuSobe .7s cubic-bezier(.2,.8,.2,1) both}
+#inicio .foot .btn:nth-child(1){animation-delay:1s}#inicio .foot .btn:nth-child(2){animation-delay:1.13s}
+#inicio .top{animation:kuSobe .65s cubic-bezier(.2,.8,.2,1) both}
+html.anim #reabilitacao .reveal:not(.in),html.anim #dor .reveal:not(.in),html.anim #clinica .reveal:not(.in),html.anim #video .reveal:not(.in),html.anim #marcacao .reveal:not(.in){transform:translateX(-28px)}
+html.anim #exercicio .reveal:not(.in),html.anim #idosos .reveal:not(.in),html.anim #desporto .reveal:not(.in),html.anim #processo .reveal:not(.in),html.anim #contactos .reveal:not(.in){transform:translateX(28px)}
+.panel h2 .w{display:inline-block}
+html.anim .panel h2 .w{opacity:0;transform:translateY(.55em) rotate(1.6deg);transition:opacity .62s ease,transform .68s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*68ms)}
+html.anim .panel.anim-in h2 .w{opacity:1;transform:none}
+.eyebrow:before{transform-origin:center}
+html.anim .panel.anim-in .eyebrow:before{animation:kuPulso 2.6s ease-in-out .45s 2}
+html.anim .panel img.shadow{box-shadow:0 0 0 rgba(125,139,116,0);transition:box-shadow .95s cubic-bezier(.2,.8,.2,1) .28s,opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+html.anim .panel img.shadow.w{box-shadow:0 0 0 rgba(255,255,255,0)}
+html.anim .panel.anim-in img.shadow{box-shadow:14px 14px 0 rgba(125,139,116,.28)}
+html.anim .panel.anim-in img.shadow.w{box-shadow:14px 14px 0 rgba(255,255,255,.16)}
+html.anim .path{clip-path:inset(0 102% 0 0);transition:clip-path 1.15s cubic-bezier(.7,0,.2,1) .3s}
+html.anim .panel.anim-in .path{clip-path:inset(0 0 0 0)}
+html.anim #idosos.anim-in svg path{animation:kuPontos 1.5s linear .35s both}
+#idosos svg circle{transform-box:fill-box;transform-origin:center}
+html.anim #idosos.anim-in svg circle{animation:kuPulso 1.6s ease-in-out .9s 2}
+html.anim .panel:not(#inicio) .foot>*{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .66s cubic-bezier(.2,.8,.2,1) .18s}
+html.anim .panel.anim-in:not(#inicio) .foot>*{opacity:1;transform:none}
+html.anim .panel.anim-in:not(#inicio) .foot>*:nth-child(2){transition-delay:.32s}
+html.anim .panel .faq h3,html.anim .panel .faq p{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .62s cubic-bezier(.2,.8,.2,1)}
+html.anim .panel.anim-in .faq h3,html.anim .panel.anim-in .faq p{opacity:1;transform:none}
+html.anim .panel.anim-in .faq>*:nth-child(2){transition-delay:.1s}html.anim .panel.anim-in .faq>*:nth-child(3){transition-delay:.2s}
+html.anim .panel.anim-in .faq>*:nth-child(4){transition-delay:.3s}html.anim .panel.anim-in .faq>*:nth-child(5){transition-delay:.4s}
+html.anim .panel.anim-in .faq>*:nth-child(6){transition-delay:.5s}html.anim .panel.anim-in .faq>*:nth-child(7){transition-delay:.6s}
+html.anim .panel.anim-in .faq>*:nth-child(8){transition-delay:.7s}
+html.anim #bookForm>.field,html.anim #bookForm>div:not(.foot){opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .62s cubic-bezier(.2,.8,.2,1)}
+html.anim .panel.anim-in #bookForm>.field,html.anim .panel.anim-in #bookForm>div:not(.foot){opacity:1;transform:none}
+html.anim .panel.anim-in #bookForm>*:nth-child(2){transition-delay:.12s}
+html.anim .panel.anim-in #bookForm>*:nth-child(3){transition-delay:.24s}
+html.anim .panel.anim-in #bookForm>*:nth-child(4){transition-delay:.36s}
+html.anim .panel.anim-in #bookForm>*:nth-child(5){transition-delay:.48s}
+.overlay.open>*{animation:kuSobe .58s cubic-bezier(.2,.8,.2,1) both}
+.overlay.open>*:nth-child(2){animation-delay:.1s}.overlay.open>*:nth-child(3){animation-delay:.2s}
+.overlay.open>*:nth-child(n+4){animation-delay:.3s}
+.overlay.open .navLink{animation:kuSobe .52s cubic-bezier(.2,.8,.2,1) both}
+.overlay.open .navLink:nth-child(2){animation-delay:.08s}.overlay.open .navLink:nth-child(3){animation-delay:.16s}
+.overlay.open .navLink:nth-child(4){animation-delay:.24s}.overlay.open .navLink:nth-child(5){animation-delay:.32s}
+.overlay.open .navLink:nth-child(n+6){animation-delay:.4s}
+.overlay.open .svcCard,.overlay.open .price,.overlay.open .pageBody>*{animation:kuSobe .55s cubic-bezier(.2,.8,.2,1) both}
+.overlay.open .svcCard:nth-child(2),.overlay.open .price:nth-child(2),.overlay.open .pageBody>*:nth-child(2){animation-delay:.1s}
+.overlay.open .svcCard:nth-child(3),.overlay.open .price:nth-child(3),.overlay.open .pageBody>*:nth-child(3){animation-delay:.2s}
+.overlay.open .svcCard:nth-child(n+4),.overlay.open .price:nth-child(n+4),.overlay.open .pageBody>*:nth-child(n+4){animation-delay:.3s}
+.modalWrap.open .modal>*{animation:kuSobe .5s cubic-bezier(.2,.8,.2,1) both}
+.modalWrap.open .modal>*:nth-child(2){animation-delay:.07s}.modalWrap.open .modal>*:nth-child(3){animation-delay:.14s}
+.modalWrap.open .modal>*:nth-child(4){animation-delay:.21s}.modalWrap.open .modal>*:nth-child(n+5){animation-delay:.28s}
+#chatBtn{animation:kuSobe .65s cubic-bezier(.2,.8,.2,1) 1.3s both}
+.btn:focus-visible,.menuBtn:focus-visible{outline:2px solid #7d8b74;outline-offset:3px}
+
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style></head><body>
 
 <main id="site">
@@ -701,4 +767,14 @@ function renderAdmin(){
 }
 function readFile(file,cb){if(!file)return;const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(file)}
 applyContent();renderChat();
-</script></body></html>
+</script>
+<script>/* ANIM 2027-01-02: só movimento; estado final igual ao aprovado */
+(()=>{document.documentElement.classList.add('anim');
+document.querySelectorAll('#site .panel h2').forEach(h=>{let i=0;[...h.childNodes].forEach(n=>{if(n.nodeType!==3)return;const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=w;f.appendChild(s)});h.replaceChild(f,n)})});
+const ps=document.querySelectorAll('.panel,.rodape');
+const solta=p=>{p.classList.add('anim-in');p.querySelectorAll('h2.rv,.rv-foto').forEach(el=>el.classList.add('in'))};
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){ps.forEach(solta);return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){solta(e.target);io.unobserve(e.target)}}),{threshold:.06,rootMargin:'0px 0px -5% 0px'});
+ps.forEach(p=>io.observe(p));})();
+</script>
+</body></html>
