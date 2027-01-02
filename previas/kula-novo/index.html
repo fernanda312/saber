@@ -80,6 +80,26 @@ h2{font-family:Newsreader,serif;font-weight:300;font-size:27px;margin-top:30px;l
 .msg.err{color:#5b2333;font-weight:500}
 .bar{height:3px;background:#e7e2de;margin-top:8px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#151515,#5b2333)}
+/* navegação compacta: cápsula com três degraus */
+.degraus{position:relative;flex:0 0 auto}
+.top{position:relative;z-index:60}
+.hero .top{z-index:60}
+.foot{position:relative;z-index:60}
+.degrausBtn{width:54px;height:40px;border:0;border-radius:999px;background:linear-gradient(135deg,#151515,#2a1218);display:flex;align-items:flex-end;justify-content:center;gap:4px;padding-bottom:11px;transition:transform .25s}
+.degrausBtn i{display:block;width:3px;background:#fff;border-radius:2px}
+.degrausBtn i:nth-child(1){height:8px}.degrausBtn i:nth-child(2){height:13px}.degrausBtn i:nth-child(3){height:18px;background:#e8c9d2}
+.degraus.open .degrausBtn{transform:scale(.94)}
+.degrausPanel{position:absolute;right:0;top:calc(100% + 12px);width:262px;background:linear-gradient(165deg,#171717 0%,#2a1218 78%);color:#fff;border-radius:24px;box-shadow:0 26px 52px rgba(21,21,21,.34);padding:12px 20px 18px;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .35s,transform .35s,visibility .35s;z-index:50;text-align:left}
+.degraus.open .degrausPanel{opacity:1;visibility:visible;transform:none}
+.degraus.up .degrausPanel{top:auto;bottom:calc(100% + 12px);transform:translateY(8px) scale(.98);transform-origin:bottom right}
+.degraus.up.open .degrausPanel{transform:none}
+.degrausPanel a{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.16);font-family:Newsreader,serif;font-size:19px;font-weight:400;color:#fff}
+.degrausPanel a small{font-family:Geologica,sans-serif;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:#e8c9d2;white-space:nowrap}
+.degrausChat{display:block;margin-top:14px;background:#fff;color:#000;border-radius:999px;padding:12px;text-align:center;font-family:Geologica,sans-serif;font-size:12px}
+.degrausPanel a.degrausChat{border-bottom:0;justify-content:center;color:#000;font-family:Geologica,sans-serif;font-size:12px}
+.foot .fl{align-items:center}
+.foot .slogan{font-size:10px;letter-spacing:.08em;margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+.foot .slogan a{font-size:11px;border-bottom:1px solid #d8d8d8;padding-bottom:2px}
 /* pedido flutuante — escondido a 0 */
 #cartpill{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:40;background:linear-gradient(135deg,#151515,#2a1218);color:#fff;border:0;border-radius:999px;padding:13px 24px;font-size:12px;box-shadow:0 10px 28px rgba(0,0,0,.28);display:none}
 /* chat */
@@ -203,17 +223,22 @@ function go(h){if(location.hash===h)render();else location.hash=h}
 function curso(id){return D.cursos.find(c=>c.id===id)}
 function plano(id){return D.planos.find(p=>p.id===id)}
 
+function degraus(up){
+ const L=[["#/","Início","Escola"],["#/cursos","Cursos",D.cursos.length+" áreas"],["#/planos","Planos e preços","Mensal"],["#/como-funciona","Como funciona","3 passos"],["#/certificado","Certificado","No fim"],["#/mentor","Mentor","Profissional"],["#/perguntas","Perguntas","Respostas"],["#/contacto","Contacto","Fala connosco"],["#/entrar","Entrar","A tua área"],["#/admin","Admin","Painel"]];
+ return '<div class="degraus'+(up?" up":"")+'"><button class="degrausBtn" aria-label="Abrir navegação" aria-expanded="false" onclick="toggleDegraus(this)"><i></i><i></i><i></i></button>'
+ +'<div class="degrausPanel">'+L.map(x=>'<a href="'+x[0]+'">'+x[1]+'<small>'+x[2]+'</small></a>').join("")
+ +'<a class="degrausChat" href="#/chat">Chat</a></div></div>';
+}
+function toggleDegraus(btn){const w=btn.parentElement;const open=w.classList.toggle("open");btn.setAttribute("aria-expanded",open);
+ document.querySelectorAll(".degraus.open").forEach(x=>{if(x!==w){x.classList.remove("open");x.querySelector(".degrausBtn").setAttribute("aria-expanded","false")}})}
+document.addEventListener("click",e=>{if(!e.target.closest(".degraus"))document.querySelectorAll(".degraus.open").forEach(x=>x.classList.remove("open"))});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".degraus.open").forEach(x=>x.classList.remove("open"))});
 function topBar(active){
- return '<div class="top"><a class="logo" href="#/">'+esc(D.nome)+'</a><nav>'
- +'<a href="#/cursos" class="'+(active==="cursos"?"on":"")+'">Cursos</a>'
- +'<a href="#/planos" class="'+(active==="planos"?"on":"")+'">Planos</a>'
- +'<a href="#/entrar" class="'+(active==="entrar"?"on":"")+'">Entrar</a></nav></div>';
+ return '<div class="top"><a class="logo" href="#/">'+esc(D.nome)+'</a>'+degraus(false)+'</div>';
 }
 function foot(){
- return '<div class="foot"><div class="fl"><span>'+esc(D.nome)+'</span><span>APRENDE AO TEU RITMO</span></div>'
- +'<div class="links"><a href="#/como-funciona">Como funciona</a><a href="#/certificado">Certificado</a>'
- +'<a href="#/mentor">Mentor</a><a href="#/contacto">Contacto</a><a href="#/perguntas">Perguntas</a>'
- +'<a href="#/chat">Chat</a><a href="#" onclick="whats(event)">WhatsApp</a><a href="#/admin">Admin</a></div></div>';
+ return '<div class="foot"><div class="fl"><span>'+esc(D.nome)+'</span>'+degraus(true)+'</div>'
+ +'<div class="slogan"><span>APRENDE AO TEU RITMO</span><a href="#/chat">Chat</a></div></div>';
 }
 function whats(e){e&&e.preventDefault();const n=(D.whatsapp||"").replace(/\D/g,"");
  if(n)window.open("https://wa.me/"+n+"?text="+encodeURIComponent("Olá, quero saber mais sobre os cursos da "+D.nome+"."),"_blank");
@@ -231,7 +256,7 @@ function pgInicio(){
    +'<div class="n">'+esc(x.c.nome)+'</div><div class="a">'+x.c.aulas+' AULAS · CERTIFICADO</div></a>';
  const faq=D.textos.faq.slice(0,3).map(q=>'<a class="li" href="#/perguntas"><span>'+esc(q[0])+'</span><span class="s">VER</span></a>').join("");
  return '<section class="hero anim">'+imgTag(D.heroImg,"photo","","Aluna a estudar no computador")
-  +'<div class="top"><a class="logo" href="#/">'+esc(D.nome)+'</a><nav><a href="#/cursos">Cursos</a><a href="#/planos">Planos</a><a href="#/entrar">Entrar</a></nav></div>'
+  +'<div class="top"><a class="logo" href="#/">'+esc(D.nome)+'</a>'+degraus(false)+'</div>'
   +'<div class="bottom"><div><div class="kick">ESCOLA ONLINE</div><div class="line"></div><h1>'+esc(D.fraseHero)+'</h1></div><a class="btn" href="#/cursos">'+esc(D.btnHero)+'</a></div></section>'
 
   +'<section class="sec"><div class="label rv" style="margin-top:0">Cursos online</div>'
