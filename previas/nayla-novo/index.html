@@ -16,8 +16,13 @@ button{font-family:inherit;cursor:pointer}img{display:block}
 .top .brand{font-family:"Cormorant Unicase",serif;font-size:12px;letter-spacing:.34em;color:#fff;background:rgba(12,10,8,.55);border-radius:999px;padding:7px 10px 7px 14px}
 #pedidoBtn{display:none}
 /* menu overlay */
-#menu{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 60% at 85% 0%,#4a3a26 0%,transparent 55%),linear-gradient(180deg,#1a1712,#0c0a08 65%,#241b10);color:#fff;padding:84px 34px 34px;transform:translateY(-102%);transition:transform .65s cubic-bezier(.7,0,.2,1)}
-#menu.open{transform:none}
+#menu{position:fixed;top:0;bottom:0;left:0;width:min(84vw,324px);z-index:60;background:radial-gradient(120% 60% at 85% 0%,#4a3a26 0%,transparent 55%),linear-gradient(180deg,#1a1712,#0c0a08 65%,#241b10);color:#fff;padding:84px 30px 34px;overflow-y:auto;transform:translateX(-104%);transition:transform .55s cubic-bezier(.7,0,.2,1),box-shadow .55s}
+.top .tagbtn{position:relative;width:48px;height:32px;background:#fff;border:1px solid rgba(185,141,69,.8);border-radius:3px;padding:0 9px 0 19px;display:flex;flex-direction:column;justify-content:center;gap:5px;transform:rotate(-2deg);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.top .tagbtn i{position:absolute;left:6px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#0b0908;box-shadow:inset 0 0 0 1.4px #c9a45c}
+.top .tagbtn span{display:block;height:2px;background:#14100a}
+.top .tagbtn span:nth-child(2){width:18px}.top .tagbtn span:nth-child(3){width:12px;background:#8a6420}
+#menu.open{transform:none;box-shadow:0 0 0 100vmax rgba(8,6,4,.55)}
+#menu.open a:nth-child(3){transition-delay:.06s}#menu.open a:nth-child(4){transition-delay:.12s}#menu.open a:nth-child(5){transition-delay:.18s}#menu.open a:nth-child(6){transition-delay:.24s}#menu.open a:nth-child(7){transition-delay:.3s}
 #menu .close{position:absolute;top:18px;right:22px;background:none;border:1px solid #fff;color:#fff;border-radius:999px;padding:9px 16px;font-size:10px;letter-spacing:.28em;font-weight:700}
 #menu a{display:block;color:#fff;text-decoration:none;font-family:"Cormorant Unicase",serif;font-size:30px;padding:15px 0;border-bottom:1px solid rgba(232,207,159,.35);opacity:0;transform:translateY(14px);transition:.5s}
 #menu.open a{opacity:1;transform:none}
@@ -114,7 +119,6 @@ label{font-size:10px;letter-spacing:.26em;font-weight:700}
 .lineitem .grow{flex:1}.lineitem b{font-size:13px}.lineitem small{display:block;font-size:12px}
 .lineitem .val{font-family:"Tenor Sans",sans-serif;font-size:14px}
 .total{display:flex;justify-content:space-between;font-family:"Tenor Sans",sans-serif;font-size:17px;padding:16px 0}
-#chatBtn{position:fixed;right:18px;bottom:18px;z-index:50;background:#fff;color:#14100a;border:1px solid #c9a45c;border-radius:999px;padding:13px 20px;font-size:10px;letter-spacing:.26em;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .chatlog{display:grid;gap:10px;margin-bottom:14px}.msg{max-width:82%;padding:11px 14px;border-radius:14px;font-size:13px;line-height:1.5}
 .msg.me{justify-self:end;background:#14100a;color:#fff}.msg.loja{background:#f4efe6;color:#14100a}
 .adminitem{border:1px solid #e7ddc9;padding:14px;margin-bottom:12px;display:grid;gap:8px}
@@ -125,7 +129,7 @@ footer .brand{font-family:"Cormorant Unicase",serif;font-size:26px;letter-spacin
 footer p{font-size:13px;line-height:1.8;margin-top:10px}
 footer button{background:none;border:none;color:#e8cf9f;font-size:10px;letter-spacing:.3em;font-weight:700;margin-top:18px}
 </style></head><body>
-<header class="top"><button onclick="openMenu()">MENU</button><span style="flex:1"></span><button id="pedidoBtn" onclick="openPedido()">PEDIDO · <span id="pedidoN">0</span></button><span class="brand" id="brandTop">NAYLA</span></header>
+<header class="top"><button class="tagbtn" onclick="openMenu()" aria-label="Abrir opções"><i></i><span></span><span></span></button><span style="flex:1"></span><button id="pedidoBtn" onclick="openPedido()">PEDIDO · <span id="pedidoN">0</span></button><span class="brand" id="brandTop">NAYLA</span></header>
 
 <nav id="menu"><button class="close" onclick="closeMenu()">FECHAR</button>
 <a href="#" onclick="go('inicio');return false">Início<small>COLEÇÃO</small></a>
@@ -133,13 +137,13 @@ footer button{background:none;border:none;color:#e8cf9f;font-size:10px;letter-sp
 <a href="#" onclick="go('precos');return false">Preços<small>ETIQUETAS DA LOJA</small></a>
 <a href="#" onclick="go('prova');return false">Prova<small>MARCAÇÃO</small></a>
 <a href="#" onclick="go('contactos');return false">Contactos<small>LOJA E HORÁRIOS</small></a>
+<a href="#" onclick="closeMenu();openChat();return false">Chat<small>FALAR COM A LOJA</small></a>
 <div class="foot" id="menuFoot"></div></nav>
 
 <main id="page-inicio" class="page active">
 <section class="hero"><img class="main" id="heroImg" alt="NAYLA"><div class="fade"></div>
 <div class="txt"><div class="kick" id="heroKick"></div><h1 id="heroName"></h1><div class="rule"></div>
 <p id="heroText"></p>
-<div class="btns"><button class="btn solid" onclick="go('pecas')">VER PEÇAS</button><button class="btn line" onclick="go('precos')">PREÇOS</button></div>
 </div></section>
 
 <section class="sec white"><div class="kick reveal">A COLEÇÃO</div><h2 class="reveal">Peças</h2>
@@ -229,8 +233,6 @@ footer button{background:none;border:none;color:#e8cf9f;font-size:10px;letter-sp
 
 <footer><div class="brand" id="footBrand">NAYLA</div><p id="footInfo"></p>
 <button onclick="openAdminLogin()">ÁREA DA LOJA</button></footer>
-
-<button id="chatBtn" onclick="openChat()">CHAT</button>
 
 <div class="sheet" id="pedidoSheet"><div class="panel"><h3>O teu pedido</h3><div id="pedidoItems"></div>
 <div class="total"><span>Total</span><span id="pedidoTotal"></span></div>
