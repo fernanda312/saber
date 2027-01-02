@@ -146,6 +146,85 @@ p{font-size:12.5px;line-height:1.65}
 .toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);z-index:120;background:#431a04;color:#fff;font-size:12.5px;padding:12px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:all .35s;max-width:88vw;text-align:center}
 .toast.mostra{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+/* ===== ANIM 2027-01-02 · VEKOR diagnóstico / scan — só movimento, final igual ao aprovado ===== */
+@keyframes vkSobe{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes vkNome{0%{opacity:0;transform:translateY(16px)}35%{opacity:1}45%{opacity:.25}55%{opacity:1}65%{opacity:.55}100%{opacity:1;transform:none}}
+@keyframes vkFoto{from{opacity:0;clip-path:inset(0 0 88% 0);filter:brightness(.55) saturate(.7)}to{opacity:1;clip-path:inset(0 0 0 0);filter:none}}
+@keyframes vkScan{0%{opacity:0;transform:translateY(0)}14%{opacity:1}86%{opacity:1}100%{opacity:0;transform:translateY(min(74svh,640px))}}
+@keyframes vkScanVideo{0%{opacity:0;transform:translateY(0)}12%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translateY(636px)}}
+@keyframes vkDaEsquerda{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@keyframes vkEnergia{from{background-position:200% 0}to{background-position:0 0}}
+#inicio{isolation:isolate}
+#inicio:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#eda26a,transparent);box-shadow:0 0 18px rgba(237,162,106,.85);z-index:3;pointer-events:none;animation:vkScan 1.65s cubic-bezier(.6,0,.3,1) .35s both}
+#inicio .hero-img{animation:vkFoto 1.12s cubic-bezier(.7,0,.2,1) .12s both}
+#inicio h1 span{animation-name:vkNome;animation-duration:.88s}
+#inicio .tag{animation:vkSobe .65s cubic-bezier(.2,.8,.2,1) .72s both}
+#inicio p{animation:vkSobe .7s cubic-bezier(.2,.8,.2,1) .88s both}
+#inicio .btn{animation:vkSobe .68s cubic-bezier(.2,.8,.2,1) 1.04s both}
+#inicio .duo2 img:nth-child(1){animation:vkDaEsquerda .85s cubic-bezier(.2,.8,.2,1) 1.18s both}
+#inicio .duo2 img:nth-child(2){animation:vkSobe .85s cubic-bezier(.2,.8,.2,1) 1.3s both}
+section.panel .tag{position:relative;display:inline-block}
+html.anim section.panel .tag:after{content:"";position:absolute;left:0;bottom:-7px;width:100%;height:1px;background:#c96a2e;transform-origin:left;transform:scaleX(0);opacity:1;transition:transform .85s cubic-bezier(.7,0,.2,1) .18s,opacity .45s ease 1.15s}
+html.anim section.panel.anim-in .tag:after{transform:scaleX(1);opacity:0}
+html.anim .panel h2.rv{clip-path:inset(0 0 102% 0);transform:translateY(26px) skewY(1.2deg);transition:opacity .7s ease,transform .85s cubic-bezier(.2,.8,.2,1),clip-path .92s cubic-bezier(.7,0,.2,1)}
+html.anim .panel h2.rv.in{clip-path:inset(0 0 0 0);transform:none}
+.panel p.rv{transition-delay:.12s}
+#telemoveis .a.rv-foto:not(.in){clip-path:inset(0 90% 0 0)}
+#telemoveis .b.rv-foto:not(.in){clip-path:inset(0 0 0 90%)}
+#computadores .frame.rv-foto:not(.in),#pedir .frame.rv-foto:not(.in){clip-path:inset(88% 0 0 0)}
+#loja .big.rv-foto:not(.in){clip-path:inset(0 0 90% 0)}
+#diagnostico .a.rv-foto:not(.in){clip-path:inset(0 90% 0 0)}
+#processo .wide.rv-foto:not(.in){clip-path:inset(0 0 0 90%)}
+html.anim .dk .frame{border-color:transparent;transition:border-color 1s ease .35s}
+html.anim .dk.anim-in .frame{border-color:rgba(237,162,106,.55)}
+html.anim .ask .frame{border-color:transparent;transition:border-color 1s ease .35s}
+html.anim .ask.anim-in .frame{border-color:rgba(255,255,255,.4)}
+.line{background-size:200% 100%;animation:vkEnergia 3.4s linear infinite}
+html.anim .prod .row>div{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .68s cubic-bezier(.2,.8,.2,1)}
+html.anim .prod.anim-in .row>div{opacity:1;transform:none}
+html.anim .prod.anim-in .row>div:nth-child(1){transition-delay:.2s}
+html.anim .prod.anim-in .row>div:nth-child(2){transition-delay:.34s}
+#bancada{isolation:isolate}
+#bancada:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#eda26a,transparent);box-shadow:0 0 18px rgba(237,162,106,.85);z-index:3;pointer-events:none;opacity:0}
+html.anim #bancada.anim-in:before{animation:vkScanVideo 1.85s cubic-bezier(.6,0,.3,1) .25s both}
+html.anim .panel .faq h3,html.anim .panel .faq p{opacity:0;transform:translateX(-16px);transition:opacity .55s ease,transform .62s cubic-bezier(.2,.8,.2,1)}
+html.anim .panel.anim-in .faq h3,html.anim .panel.anim-in .faq p{opacity:1;transform:none}
+html.anim .panel.anim-in .faq>*:nth-child(2){transition-delay:.1s}html.anim .panel.anim-in .faq>*:nth-child(3){transition-delay:.2s}
+html.anim .panel.anim-in .faq>*:nth-child(4){transition-delay:.3s}html.anim .panel.anim-in .faq>*:nth-child(5){transition-delay:.4s}
+html.anim .panel.anim-in .faq>*:nth-child(6){transition-delay:.5s}html.anim .panel.anim-in .faq>*:nth-child(7){transition-delay:.6s}
+html.anim .panel.anim-in .faq>*:nth-child(8){transition-delay:.7s}
+html.anim #formMarcar>div,html.anim #formMarcar>button{opacity:0;transform:translateX(-16px);transition:opacity .55s ease,transform .62s cubic-bezier(.2,.8,.2,1)}
+html.anim .panel.anim-in #formMarcar>div,html.anim .panel.anim-in #formMarcar>button{opacity:1;transform:none}
+html.anim .panel.anim-in #formMarcar>*:nth-child(2){transition-delay:.12s}
+html.anim .panel.anim-in #formMarcar>*:nth-child(3){transition-delay:.24s}
+html.anim .panel.anim-in #formMarcar>*:nth-child(4){transition-delay:.36s}
+html.anim .panel.anim-in #formMarcar>*:nth-child(5){transition-delay:.48s}
+html.anim .panel.anim-in #formMarcar>*:nth-child(6){transition-delay:.6s}
+.btn.solid{background-size:200% 100%;transition:transform .18s,background-position .55s ease}
+.btn.solid:hover,.btn.solid:active{background-position:100% 0}
+.menu-ov .line{transform-origin:left;transform:scaleX(0);transition:transform .8s cubic-bezier(.7,0,.2,1) .12s}
+.menu-ov.open .line{transform:scaleX(1)}
+.menu-ov.open .menu-nome{animation:vkNome .8s ease both}
+.menu-ov.open .tag{animation:vkSobe .6s cubic-bezier(.2,.8,.2,1) .12s both}
+.pagina.open>*:not(.voltar):not(.fechar){animation:vkDaEsquerda .56s cubic-bezier(.2,.8,.2,1) both}
+.pagina.open>*:nth-child(3){animation-delay:.08s}.pagina.open>*:nth-child(4){animation-delay:.16s}
+.pagina.open>*:nth-child(5){animation-delay:.24s}.pagina.open>*:nth-child(6){animation-delay:.32s}
+.pagina.open>*:nth-child(n+7){animation-delay:.4s}
+.pagina.open .item,.pagina.open .svcCard{animation:vkDaEsquerda .52s cubic-bezier(.2,.8,.2,1) both}
+.pagina.open .item:nth-child(2),.pagina.open .svcCard:nth-child(2){animation-delay:.1s}
+.pagina.open .item:nth-child(3),.pagina.open .svcCard:nth-child(3){animation-delay:.18s}
+.pagina.open .item:nth-child(4),.pagina.open .svcCard:nth-child(4){animation-delay:.26s}
+.pagina.open .item:nth-child(n+5),.pagina.open .svcCard:nth-child(n+5){animation-delay:.34s}
+.modal.open .modal-caixa>*{animation:vkDaEsquerda .5s cubic-bezier(.2,.8,.2,1) both}
+.modal.open .modal-caixa>*:nth-child(2){animation-delay:.07s}.modal.open .modal-caixa>*:nth-child(3){animation-delay:.14s}
+.modal.open .modal-caixa>*:nth-child(4){animation-delay:.21s}.modal.open .modal-caixa>*:nth-child(n+5){animation-delay:.28s}
+.chat-msgs>*{animation:vkDaEsquerda .36s cubic-bezier(.2,.8,.2,1) both}
+#chatBtn{animation:vkSobe .65s cubic-bezier(.2,.8,.2,1) 1.4s both}
+html.anim .rodape .nome{opacity:0;letter-spacing:.48em;transition:opacity .8s ease,letter-spacing .95s cubic-bezier(.2,.8,.2,1)}
+html.anim .rodape.anim-in .nome{opacity:1;letter-spacing:.22em}
+
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style></head><body>
 <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">MENU</button>
 <nav class="menu-ov" id="menuOv" aria-hidden="true">
@@ -657,5 +736,14 @@ window.renderAdmin=function(){
   $('#sairAdmin').onclick=()=>{adminOk=false;renderAdmin()};
  }
 };
+</script>
+
+<script>/* ANIM 2027-01-02: só movimento; estado final igual ao aprovado */
+(()=>{document.documentElement.classList.add('anim');
+const ps=document.querySelectorAll('.panel,.rodape');
+const solta=p=>{p.classList.add('anim-in');p.querySelectorAll('h2.rv,.rv-foto').forEach(el=>el.classList.add('in'))};
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){ps.forEach(solta);return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){solta(e.target);io.unobserve(e.target)}}),{threshold:.06,rootMargin:'0px 0px -5% 0px'});
+ps.forEach(p=>io.observe(p));})();
 </script>
 </body></html>
