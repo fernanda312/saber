@@ -124,7 +124,7 @@ footer button{color:#fff;font-size:11px;letter-spacing:.22em;font-weight:700;tex
 
 /* logo + botões */
 .brandLock{display:inline-flex;align-items:center;gap:11px}.heroimg .brandLock{filter:drop-shadow(0 1px 6px rgba(255,255,255,.8))}
-.lgm{display:inline-flex;align-items:center;flex:none}
+.lgm{display:inline-flex;align-items:center;flex:none}.lgm:empty{display:none}
 .lgm svg{width:28px;height:28px;display:block}
 .lgm img{height:32px;width:auto;max-width:88px;object-fit:contain}
 footer button{border:1px solid #46515c;padding:10px 14px;margin-bottom:12px}
@@ -265,7 +265,7 @@ let activeCat="Todas",modalSvc=null,admTab="conteudo",admAuthed=false;
 
 function render(){
  document.querySelectorAll("[data-brand]").forEach(e=>e.textContent=S.brand);
- document.querySelectorAll("[data-logo]").forEach(e=>{e.innerHTML=S.logo?'<img src="'+S.logo+'" alt="Logo">':'<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M7 8h22L13 28h16" stroke="currentColor" stroke-width="3.6" stroke-linejoin="miter"/><path d="M23.6 15.2 18.4 21.8" stroke="#d8b36a" stroke-width="3.6"/></svg>'});
+ document.querySelectorAll("[data-logo]").forEach(e=>{e.innerHTML=S.logo?'<img src="'+S.logo+'" alt="Logo">':''});
  $("marcaTitle").textContent=S.marcaTitle;
  $("contTitle").textContent=S.contTitle;$("planoTitle").textContent=S.planoTitle;$("pedirTitle").textContent=S.pedirTitle;
  for(let i=1;i<=6;i++){$("img"+i).src=photoSrc(i);$("blur"+i).src=photoSrc(i)}
@@ -373,11 +373,11 @@ function renderAdmin(){
   const fields=[["brand","Nome da agência"],["marcaTitle","Título marca"],["contTitle","Título conteúdo"],["planoTitle","Título plano"],["pedirTitle","Título pedir"]];
   B.innerHTML=`<div class="card"><h3>Textos</h3>${fields.map(f=>`<div class="afield"><label>${f[1]}</label><input data-f="${f[0]}" value="${esc(S[f[0]])}"></div>`).join("")}
    <div class="arow"><button class="abtn" id="saveContent">GUARDAR TEXTOS</button></div></div>
-   <div class="card"><h3>Logo (por ficheiro)</h3><div class="afield"><label>Logo</label><input type="file" accept="image/*" id="logoFile"></div><div class="arow"><button class="abtn line" id="logoReset">REPÔR LOGO PADRÃO</button></div></div>
+   <div class="card"><h3>Logo (opcional, por ficheiro)</h3><div class="afield"><label>Logo</label><input type="file" accept="image/*" id="logoFile"></div><div class="arow"><button class="abtn line" id="logoReset">REMOVER LOGO</button></div></div>
    <div class="card"><h3>Fotos do site (por ficheiro)</h3>${[1,2,3,4,5,6].map(i=>`<div class="afield"><label>Foto ${i}</label><input type="file" accept="image/*" data-photo="${i}"></div>`).join("")}</div>`;
   $("saveContent").onclick=()=>{B.querySelectorAll("[data-f]").forEach(i=>S[i.dataset.f]=i.value);save();render();toast("Textos guardados.")};
   $("logoFile").onchange=()=>fileToData($("logoFile"),d=>{S.logo=d;save();render();toast("Logo atualizado.")});
-  $("logoReset").onclick=()=>{S.logo="";save();render();toast("Logo padrão reposto.")};
+  $("logoReset").onclick=()=>{S.logo="";save();render();toast("Logo removido. Fica só o nome.")};
   B.querySelectorAll("[data-photo]").forEach(inp=>inp.onchange=()=>fileToData(inp,d=>{S.photos[inp.dataset.photo]=d;save();render();toast("Foto "+inp.dataset.photo+" atualizada.")}));
  }
  if(admTab==="servicos"){
@@ -444,4 +444,95 @@ function renderAdmin(){
  }
 }
 render();
-</script></body></html>
+</script>
+<style id="anim-zivano">
+/* Aperfeiçoamento: movimento próprio da agência — régua, grelha, calendário, lupa. Sem redesenho. */
+html.anim .rv{opacity:0;transition:opacity .55s ease var(--d,0ms),transform .55s cubic-bezier(.22,1,.36,1) var(--d,0ms),clip-path .7s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
+html.anim .rv.in{opacity:1;transform:none}
+.sp{display:inline-block;opacity:0;transform:translateY(.55em) rotate(2deg);transition:opacity .5s ease var(--d,0ms),transform .55s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
+.in .sp,html:not(.anim) .sp{opacity:1;transform:none}
+/* hero: nome assenta, menu entra da direita, foto abre de cima para baixo */
+html.anim .heroimg .brand{animation:zBrand .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes zBrand{from{opacity:0;letter-spacing:.7em;transform:translateX(-18px)}to{opacity:1}}
+html.anim .menubtn{animation:zMenu .6s .15s cubic-bezier(.22,1,.36,1) both}
+@keyframes zMenu{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+html.anim .phwrap .ph.rv{clip-path:inset(0 0 100% 0);opacity:1}
+html.anim .phwrap .ph.rv.in{clip-path:inset(0 0 0 0)}
+/* marca: régua dourada desenha-se sob o kick */
+.marcabody .kick{position:relative;display:inline-block;padding-bottom:8px}
+.marcabody .kick:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:#d8b36a;transform:scaleX(0);transform-origin:left;transition:transform .6s .2s cubic-bezier(.22,1,.36,1)}
+.marcabody.in .kick:after{transform:scaleX(1)}
+html.anim .marcabody.rv,html.anim .contin.rv,html.anim .planobody.rv,html.anim .pedirbody.rv{transform:translateY(34px)}
+/* serviços: linhas deslizam, seta avança ao toque */
+html.anim .svc.rv{transform:translateX(-42px)}
+.svc{transition:background .25s ease}.svc:active{background:#f4f1ea}
+.svc .arr{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.svc:active .arr{transform:translateX(6px)}
+/* conteúdo: grelha desenha-se, colunas sobem em escada */
+html.anim .gridlines i{transform:scaleY(0);transform-origin:top;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+html.anim #conteudo.in .gridlines i{transform:scaleY(1)}
+html.anim #conteudo.in .gridlines i:nth-child(2){transition-delay:.1s}
+html.anim #conteudo.in .gridlines i:nth-child(3){transition-delay:.2s}
+html.anim #conteudo.in .gridlines i:nth-child(4){transition-delay:.3s}
+html.anim .contcols div.rv{transform:translateY(26px)}
+/* plano: dias do calendário assentam um a um, dia escolhido vira */
+html.anim .cal button.rv{transform:translateY(18px) scale(.92)}
+.cal button{transition:background .25s ease,color .25s ease}
+.cal button.on{animation:zDay .45s cubic-bezier(.22,1,.36,1)}
+@keyframes zDay{0%{transform:scale(.9)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+/* pedir: lupa procura, devagar e sem parar */
+.lupa{animation:zLupa 3.4s ease-in-out infinite alternate}
+@keyframes zLupa{from{transform:translate(-5px,-4px) rotate(-5deg)}to{transform:translate(6px,10px) rotate(6deg)}}
+.lupabrand{animation:zBrand 1s cubic-bezier(.22,1,.36,1) both}
+/* botões: brilho rápido + pressão */
+.btn{position:relative;overflow:hidden;transition:transform .18s ease}
+.btn:active{transform:scale(.965)}
+.btn:after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);transition:left .5s ease;pointer-events:none}
+.btn:active:after{left:125%}
+/* formulário: linha acende ao focar */
+.field input,.field select{transition:border-color .3s ease}
+.field:focus-within input,.field:focus-within select{border-bottom-color:#d8b36a}
+html.anim .field.rv{transform:translateY(20px)}
+.okbox.show{animation:zPop .5s cubic-bezier(.22,1,.36,1)}
+@keyframes zPop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+/* overlays rápidos: sobem, links em escada */
+.overlay.show{animation:zOv .42s cubic-bezier(.22,1,.36,1)}
+@keyframes zOv{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
+.overlay.show .menuLinks a{animation:zLink .5s cubic-bezier(.22,1,.36,1) both}
+.overlay.show .menuLinks a:nth-child(2){animation-delay:.05s}.overlay.show .menuLinks a:nth-child(3){animation-delay:.1s}
+.overlay.show .menuLinks a:nth-child(4){animation-delay:.15s}.overlay.show .menuLinks a:nth-child(5){animation-delay:.2s}
+.overlay.show .menuLinks a:nth-child(6){animation-delay:.25s}.overlay.show .menuLinks a:nth-child(7){animation-delay:.3s}
+@keyframes zLink{from{opacity:0;transform:translateX(-38px)}to{opacity:1;transform:none}}
+.menuLinks a:active{color:#d8b36a}
+.overlay.show .modalbody>*{animation:zLink .5s .08s cubic-bezier(.22,1,.36,1) both}
+.msg{animation:zPop .4s cubic-bezier(.22,1,.36,1)}
+.toast.show{animation:zPop .4s cubic-bezier(.22,1,.36,1)}
+html.anim .rv.in{transform:none!important}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}
+ html.anim .rv,html.anim .sp{opacity:1!important;transform:none!important;clip-path:none!important}}
+</style>
+<script>var GROUPS=['.phwrap .ph', '.marcabody', '.svc', '#conteudo', '.contin', '.contcols div', '.planobody', '.cal button', '.pedirbody', '.field'];var SPLITS=[['#marcaTitle', 'words'], ['#contTitle', 'words'], ['#planoTitle', 'words'], ['#pedirTitle', 'words']];var PARALLAX='.phwrap .blur';var SCALE='1.2';</script>
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('anim');
+function split(el,mode){if(!el||el.dataset.split||!el.textContent.trim())return;el.dataset.split=1;
+ var parts=mode==='letters'?el.textContent.trim().split(''):el.textContent.trim().split(/\s+/);
+ el.innerHTML=parts.map(function(p,i){return '<span class="sp" style="--d:'+(i*55)+'ms">'+p.replace(/&/g,'&amp;')+'</span>'}).join(mode==='letters'?'':' ');}
+SPLITS.forEach(function(s){document.querySelectorAll(s[0]).forEach(function(e){split(e,s[1])})});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+function tag(){GROUPS.forEach(function(sel){document.querySelectorAll(sel).forEach(function(e,i){
+ if(e.classList.contains('rv'))return;e.classList.add('rv');e.style.setProperty('--d',((i%8)*70)+'ms');
+ if(RM)e.classList.add('in');else if(e.tagName==='IMG'){var io2=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){e.classList.add('in');io2.disconnect()}})},{threshold:0,rootMargin:'0px 0px -6% 0px'});io2.observe(e.closest('section')||e.parentElement);}else io.observe(e);});});
+ SPLITS.forEach(function(s){document.querySelectorAll(s[0]).forEach(function(e){split(e,s[1])})});}
+tag();
+var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(tag,60)}).observe(document.body,{childList:true,subtree:true});
+if(!RM&&PARALLAX){var tick=false;
+ addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;
+  document.querySelectorAll(PARALLAX).forEach(function(img){var r=img.parentElement.getBoundingClientRect();
+   if(r.bottom<0||r.top>innerHeight)return;var p=(r.top+r.height/2-innerHeight/2)/innerHeight;
+   img.style.transform='translateY('+(p*-16).toFixed(1)+'px) scale('+SCALE+')';});});},{passive:true});}
+})();
+</script>
+
+</body></html>
