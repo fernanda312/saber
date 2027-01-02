@@ -168,10 +168,21 @@ h1,h2,h3{font-family:'Italiana',serif;font-weight:400;text-transform:uppercase;l
 .hero-foto{position:absolute;inset:0;margin:0}
 .hero-foto img{width:100%;height:100%;object-fit:contain;object-position:center 42%}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#050505 0%,transparent 22%,transparent 58%,rgba(5,5,5,.88) 82%,#050505 100%)}
-.hero-topo{position:absolute;top:0;left:0;right:0;z-index:3;padding:22px 20px 0;display:flex;justify-content:center}
-.menu-linha{margin:0;padding:0;border:none;gap:30px;justify-content:center}
-.menu-linha a{font-size:10px;font-weight:500;letter-spacing:.26em;color:#fff}
-.hero-texto{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 20px 88px;text-align:center}
+.hero-topo{position:absolute;top:0;left:0;right:0;z-index:5;padding:18px 18px 0;display:flex;justify-content:flex-end}
+.hero-menu{position:relative}
+.hero-menu-btn{width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,168,118,.75);background:rgba(5,5,5,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;transition:background .3s,transform .3s}
+.hero-menu-btn span{display:block;height:1px;background:#fff;transition:width .35s cubic-bezier(.2,.8,.2,1),transform .35s,opacity .25s}
+.hero-menu-btn span:nth-child(1){width:18px}.hero-menu-btn span:nth-child(2){width:11px;margin-right:7px;background:var(--areia)}.hero-menu-btn span:nth-child(3){width:15px;margin-right:3px}
+.hero-menu.aberto .hero-menu-btn{background:rgba(5,5,5,.72)}
+.hero-menu.aberto .hero-menu-btn span:nth-child(1){width:16px;transform:translateY(6px) rotate(45deg)}
+.hero-menu.aberto .hero-menu-btn span:nth-child(2){opacity:0}
+.hero-menu.aberto .hero-menu-btn span:nth-child(3){width:16px;margin-right:0;transform:translateY(-6px) rotate(-45deg)}
+.hero-menu-lista{position:absolute;top:56px;right:0;width:196px;padding:8px;background:rgba(5,5,5,.82);border:1px solid rgba(201,168,118,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1),visibility .3s}
+.hero-menu.aberto .hero-menu-lista{opacity:1;visibility:visible;transform:none}
+.hero-menu-lista a{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;color:#fff;text-decoration:none;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.12)}
+.hero-menu-lista a:last-child{border-bottom:none}
+.hero-menu-lista a::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--areia);opacity:.85}
+.hero-texto{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 20px 76px;text-align:center}
 .hero-texto h1{font-size:36px;letter-spacing:.34em;text-indent:.34em;margin:0;color:#fff}
 .hero-texto p{font-size:11px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:#fff;margin:12px auto 0;max-width:none}
 .hero-texto p::before{content:"";display:block;width:34px;height:1px;background:var(--areia);margin:0 auto 14px}
@@ -273,6 +284,7 @@ function guardarPedido(){try{localStorage.setItem("solmia-pedido",JSON.stringify
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2600)}
 function atualizarPedidoBtn(){const n=pedido.length;$("#pedidoN").textContent=n;$("#btnPedido").style.display=n?"block":"none"}
 function ir(rota){location.hash="#/"+rota}
+function alternarHeroMenu(btn){const m=btn.closest(".hero-menu");const aberto=m.classList.toggle("aberto");btn.setAttribute("aria-expanded",aberto?"true":"false");btn.setAttribute("aria-label",aberto?"Fechar opções":"Abrir opções")}
 function topo(eyebrow,titulo,texto){return `<div class="topo-pagina"><button class="voltar" onclick="ir('')">← Voltar</button>${eyebrow?`<span class="eyebrow">${esc(eyebrow)}</span>`:""}<h2>${esc(titulo)}</h2>${texto?`<p>${esc(texto)}</p>`:""}</div>`}
 function rodape(){return `<footer class="rodape">${esc(DB.site.nome)} — ESCOLA DE MÚSICA<br><br><a href="#/admin">Painel da escola</a></footer>`}
 const videoCache={};
@@ -291,13 +303,14 @@ function vistaInicio(){const s=DB.site;
  const trilho=faixa.concat(faixa).map(f=>`<figure onclick="ir('curso/${f[0]}')"><img src="${f[1]}" alt="${f[2]}"><figcaption>${f[2]}</figcaption></figure>`).join("");
  app.innerHTML=`<div class="pagina">
  <header class="hero">
-  <div class="hero-topo"><nav class="menu-linha">
-    <a href="#/cursos">Cursos</a><a href="#/precos">Preços</a><a href="#/contacto">Contacto</a>
+  <div class="hero-topo"><nav class="hero-menu" id="heroMenu">
+    <button class="hero-menu-btn" type="button" aria-label="Abrir opções" aria-expanded="false" onclick="alternarHeroMenu(this)"><span></span><span></span><span></span></button>
+    <div class="hero-menu-lista">
+      <a href="#/cursos">Cursos</a><a href="#/precos">Preços</a><a href="#/contacto">Contacto</a>
+    </div>
   </nav></div>
   <figure class="hero-foto"><img src="${s.heroImg}" alt="Aluna ao piano de cauda"></figure>
-  <div class="hero-texto"><h1>${esc(s.nome)}</h1><p>${esc(s.heroTexto)}</p>
-  <div class="hero-acoes"><button class="btn btn-areia" onclick="ir('cursos')">Ver cursos</button>
-   <button class="btn btn-linha" onclick="ir('precos')">Preços</button></div></div>
+  <div class="hero-texto"><h1>${esc(s.nome)}</h1><p>${esc(s.heroTexto)}</p></div>
  </header>
  <section class="escola reveal"><h2>${esc(s.escolaTitulo)}</h2><p>${esc(s.escolaTexto)}</p>
   <figure class="escola-foto"><img src="${IMG.aula}" alt="Professor e aluno ao teclado">
