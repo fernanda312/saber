@@ -99,6 +99,105 @@ footer a,footer button{border:1px solid #555;padding:10px 13px;display:inline-bl
 #menuOv a,#menuOv button.mlink{border-bottom:1px solid #333}
 .wa{border:1.5px solid #16130f;padding:14px}
 @media(max-width:380px){#inicio h1{font-size:33px}.st .pr{font-size:16px}#modalidades h2{font-size:47px}}
+</style><style data-fx-style="aperfeicoar-2027-01-02">
+/* aperfeicoar-2027-01-02 NGUVU: golpe que entra, quadro que balanca, degraus que sobem, costura que cose, placar que vira */
+:root{--fx-hit:cubic-bezier(.16,1.35,.3,1)}
+button,.btn,a{transition:transform .16s ease,background-color .16s ease,color .16s ease,border-color .16s ease}
+button:active,.btn:active,a:active{transform:scale(.95)}
+:focus-visible{outline:2px solid #b5502a;outline-offset:3px}
+[data-fx]{opacity:0;will-change:transform,opacity}
+[data-fx].fx-on{opacity:1;transform:none;transition:opacity .38s ease,transform .52s var(--fx-hit)}
+[data-fx="hit"]{transform:translateX(52px) skewX(-6deg)}
+[data-fx="hitL"]{transform:translateX(-52px) skewX(6deg)}
+[data-fx="rise"]{transform:translateY(34px)}
+[data-fx="drop"]{transform:translateY(-30px)}
+/* hero: foto desce como cortina do ringue, titulo entra em golpe, avental sobe */
+#inicio .ph{clip-path:inset(0 0 100% 0)}
+#inicio.fx-on .ph{clip-path:inset(0 0 0 0);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
+#inicio .nm{opacity:0;transform:translateY(-18px)}
+#inicio.fx-on .nm{opacity:1;transform:none;transition:opacity .35s ease .1s,transform .5s var(--fx-hit) .1s}
+#inicio .foot h1{opacity:0;transform:translateX(-56px) skewX(5deg)}
+#inicio.fx-on .foot h1{opacity:1;transform:none;transition:opacity .4s ease .3s,transform .58s var(--fx-hit) .3s}
+#inicio .foot .btn{opacity:0;transform:translateY(22px)}
+#inicio.fx-on .foot .btn{opacity:1;transform:none;transition:opacity .35s ease .48s,transform .5s var(--fx-hit) .48s,background-color .16s ease,color .16s ease}
+#inicio .apron a{transform:translateY(105%)}
+#inicio.fx-on .apron a{transform:none;transition:transform .48s var(--fx-hit)}
+#inicio.fx-on .apron a:nth-child(2){transition-delay:.08s}
+#inicio.fx-on .apron a:nth-child(3){transition-delay:.16s}
+/* treino: quadro de giz balanca ate assentar, linhas escrevem-se */
+#treino .ph{clip-path:inset(0 100% 0 0)}
+#treino.fx-on .ph{clip-path:inset(0 0 0 0);transition:clip-path .72s cubic-bezier(.7,0,.2,1)}
+#treino .board{opacity:0}
+#treino.fx-on .board{animation:nguvuBoard .7s cubic-bezier(.3,1.4,.4,1) both}
+@keyframes nguvuBoard{0%{opacity:0;transform:rotate(-7deg) translateY(-26px)}55%{opacity:1;transform:rotate(1.5deg) translateY(3px)}78%{transform:rotate(-2.6deg)}100%{opacity:1;transform:rotate(-1.5deg)}}
+#treino #boardList>*{opacity:0;transform:translateX(-16px)}
+#treino.fx-on #boardList>*{opacity:1;transform:none;transition:opacity .32s ease,transform .44s var(--fx-hit)}
+#treino.fx-on #boardList>*:nth-child(2){transition-delay:.14s}
+#treino.fx-on #boardList>*:nth-child(3){transition-delay:.28s}
+#treino.fx-on #boardList>*:nth-child(4){transition-delay:.42s}
+#treino.fx-on #boardList>*:nth-child(n+5){transition-delay:.52s}
+/* precos: degraus sobem um a um */
+#precos .ph{clip-path:inset(100% 0 0 0)}
+#precos.fx-on .ph{clip-path:inset(0 0 0 0);transition:clip-path .72s cubic-bezier(.7,0,.2,1)}
+#precos .steps .st{clip-path:inset(100% 0 0 0)}
+#precos.fx-on .steps .st{clip-path:inset(0 0 0 0);transition:clip-path .55s cubic-bezier(.65,0,.2,1)}
+#precos.fx-on .steps .st:nth-child(2){transition-delay:.1s}
+#precos.fx-on .steps .st:nth-child(3){transition-delay:.2s}
+#precos.fx-on .steps .st:nth-child(4){transition-delay:.3s}
+#precos.fx-on .steps .st:nth-child(n+5){transition-delay:.4s}
+/* horarios: placar vira */
+#horarios .ph{clip-path:inset(0 0 100% 0)}
+#horarios.fx-on .ph{clip-path:inset(0 0 0 0);transition:clip-path .72s cubic-bezier(.7,0,.2,1)}
+#horarios .cards{perspective:640px}
+#horarios .cards .card{opacity:0;transform:rotateX(82deg);transform-origin:top}
+#horarios.fx-on .cards .card{opacity:1;transform:none;transition:opacity .3s ease,transform .55s var(--fx-hit)}
+#horarios.fx-on .cards .card:nth-child(2){transition-delay:.12s}
+#horarios.fx-on .cards .card:nth-child(3){transition-delay:.24s}
+#horarios.fx-on .cards .card:nth-child(n+4){transition-delay:.36s}
+/* modalidades: costura cose da esquerda para a direita */
+#modalidades .ph{clip-path:inset(0 50% 0 50%)}
+#modalidades.fx-on .ph{clip-path:inset(0 0 0 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+#modalidades .seam .line{transform:scaleX(0);transform-origin:left}
+#modalidades.fx-on .seam .line{transform:scaleX(1);transition:transform .55s cubic-bezier(.65,0,.2,1)}
+#modalidades .seam .l{opacity:0;transform:translateX(26px)}
+#modalidades.fx-on .seam .l{opacity:1;transform:none;transition:opacity .32s ease,transform .46s var(--fx-hit)}
+#modalidades.fx-on .seam:nth-child(2) .line,#modalidades.fx-on .seam:nth-child(2) .l{transition-delay:.13s}
+#modalidades.fx-on .seam:nth-child(3) .line,#modalidades.fx-on .seam:nth-child(3) .l{transition-delay:.26s}
+#modalidades.fx-on .seam:nth-child(4) .line,#modalidades.fx-on .seam:nth-child(4) .l{transition-delay:.39s}
+#modalidades.fx-on .seam:nth-child(n+5) .line,#modalidades.fx-on .seam:nth-child(n+5) .l{transition-delay:.5s}
+/* dojo: porta abre da direita, separadores entram em fila */
+#dojo .ph{clip-path:inset(0 0 0 100%)}
+#dojo.fx-on .ph{clip-path:inset(0 0 0 0);transition:clip-path .78s cubic-bezier(.7,0,.2,1)}
+#dojo #tabsDojo>*{opacity:0;transform:translateX(40px)}
+#dojo.fx-on #tabsDojo>*{opacity:1;transform:none;transition:opacity .32s ease,transform .48s var(--fx-hit)}
+#dojo.fx-on #tabsDojo>*:nth-child(2){transition-delay:.1s}
+#dojo.fx-on #tabsDojo>*:nth-child(3){transition-delay:.2s}
+#dojo.fx-on #tabsDojo>*:nth-child(n+4){transition-delay:.3s}
+/* entrar: campos sobem, chips saltam ao escolher */
+#entrar .field,#entrar .est{opacity:0;transform:translateY(24px)}
+#entrar.fx-on .field,#entrar.fx-on .est{opacity:1;transform:none;transition:opacity .34s ease,transform .48s var(--fx-hit)}
+#entrar.fx-on .field:nth-of-type(2){transition-delay:.07s}
+#entrar.fx-on .field:nth-of-type(3){transition-delay:.14s}
+#entrar.fx-on .field:nth-of-type(4){transition-delay:.21s}
+#entrar .chips .chip{transition:transform .16s ease,background-color .16s ease,color .16s ease,border-color .16s ease}
+#entrar .chips .chip.on{animation:nguvuChip .3s var(--fx-hit)}
+@keyframes nguvuChip{0%{transform:scale(.9)}55%{transform:scale(1.09)}100%{transform:scale(1)}}
+/* folhas e menu */
+.overlay.open .sheet{animation:nguvuSheet .32s cubic-bezier(.16,1.3,.3,1)}
+@keyframes nguvuSheet{from{transform:translateY(64px);opacity:.35}to{transform:none;opacity:1}}
+#modalOv.open #mImg{animation:nguvuModalImg .5s cubic-bezier(.7,0,.2,1)}
+@keyframes nguvuModalImg{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+#menuOv.open .sheet a,#menuOv.open .sheet .mlink{animation:nguvuMenu .42s var(--fx-hit) both}
+#menuOv.open .sheet a:nth-child(3){animation-delay:.05s}
+#menuOv.open .sheet a:nth-child(4){animation-delay:.1s}
+#menuOv.open .sheet a:nth-child(5){animation-delay:.15s}
+#menuOv.open .sheet a:nth-child(6){animation-delay:.2s}
+#menuOv.open .sheet a:nth-child(7){animation-delay:.25s}
+#menuOv.open .sheet .mlink{animation-delay:.3s}
+@keyframes nguvuMenu{from{opacity:0;transform:translateX(44px) skewX(-5deg)}to{opacity:1;transform:none}}
+.fx-pop{animation:nguvuPop .3s var(--fx-hit)}
+@keyframes nguvuPop{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}[data-fx],#inicio .nm,#inicio .foot h1,#inicio .foot .btn,#treino .board,#treino #boardList>*,#horarios .cards .card,#modalidades .seam .l,#dojo #tabsDojo>*,#entrar .field,#entrar .est{opacity:1!important;transform:none!important}#inicio .ph,#treino .ph,#precos .ph,#horarios .ph,#modalidades .ph,#dojo .ph,#precos .steps .st{clip-path:none!important}#inicio .apron a,#modalidades .seam .line{transform:none!important}#treino .board{transform:rotate(-1.5deg)!important}}
 </style></head><body>
 <div class="wrap" id="site">
 <section id="inicio">
@@ -211,9 +310,9 @@ let selMod=S.mods[0]?.id,modalMod=null;
 function imgSrc(m){return S.imgs[m.img]||m.img||IMGS.hero}
 function render(){
  document.title=S.nome+" — Artes Marciais";
- const mark=S.logo?`<img src="${S.logo}" alt="Logo">`:'<svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M7 29V7l16 22V7" stroke="currentColor" stroke-width="4.4" stroke-linejoin="miter"/><path d="M24 29h6" stroke="#b5502a" stroke-width="4.4"/></svg>';
- $("brand").innerHTML=`<span class="lgm">${mark}</span><span>${esc(S.nome)}</span>`;
- $("footBrand").innerHTML=`<span class="lgm">${mark}</span><span>${esc(S.nome)}</span>`;
+ const mark=S.logo?`<img src="${S.logo}" alt="Logo">`:'';
+ $("brand").innerHTML=`${mark?`<span class="lgm">${mark}</span>`:""}<span>${esc(S.nome)}</span>`;
+ $("footBrand").innerHTML=`${mark?`<span class="lgm">${mark}</span>`:""}<span>${esc(S.nome)}</span>`;
  const t=S.heroTitle.split("|");$("heroTitle").innerHTML=esc(t[0]||"")+(t[1]?`<br><b>${esc(t[1])}</b>`:"");
  document.querySelectorAll("[data-img]").forEach(i=>i.src=S.imgs[i.dataset.img]||IMGS[i.dataset.img]);
  $("boardList").innerHTML=S.mods.slice(0,3).map(m=>`<button data-mod="${m.id}">${esc(m.nome)} <span>${esc(m.dias)} ${esc(m.hora)}</span></button>`).join("");
@@ -285,7 +384,7 @@ function renderAdmin(){
  const B=$("adminBody");
  if(tab=="conteudo"){
   B.innerHTML=`<label>Nome</label><input id="aNome" value="${esc(S.nome)}">
-  <label>Logo por ficheiro</label><input type="file" accept="image/*" id="aLogo"><button class="btn outlinebtn small" id="aLogoReset" style="margin-top:10px">REPÔR LOGO PADRÃO</button>
+  <label>Logo opcional por ficheiro</label><input type="file" accept="image/*" id="aLogo"><button class="btn outlinebtn small" id="aLogoReset" style="margin-top:10px">REMOVER LOGO</button>
   <label>Título do hero (usa | para a segunda linha)</label><input id="aHero" value="${esc(S.heroTitle)}">
   ${Object.keys(IMGS).map(k=>`<label>Foto ${k} por ficheiro</label><input type="file" accept="image/*" data-imgfile="${k}">`).join("")}
   <button class="btn darkbtn" id="aSave">GUARDAR</button>`;
@@ -358,4 +457,30 @@ function renderAdmin(){
 }
 if(location.hash=="#admin")setTimeout(()=>$("adminBtn").click(),300);
 render();
+</script><script data-fx-script="aperfeicoar-2027-01-02">
+(function(){
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function tag(sel,kind){document.querySelectorAll(sel).forEach(function(e){if(!e.dataset.fx)e.dataset.fx=kind;});}
+ 
+ tag('#treino .foot,#horarios .foot,#dojo .foot','hitL');
+ tag('#precos .kick,#precos h2,#modalidades h2,#modalidades .btn','hit');
+ tag('#entrar h2,#entrar .sub,#entrar .big,#entrar .wa,#entrar .hrs','rise');
+ tag('footer','rise');
+
+ var els=[].slice.call(document.querySelectorAll('[data-fx],section,header.hero'));
+ if(RM||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('fx-on')});}
+ else{
+   var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('fx-on');io.unobserve(x.target);if(window.__fxHook)window.__fxHook(x.target);}});},{threshold:.08,rootMargin:'0px 0px 10% 0px'});
+   els.forEach(function(e){io.observe(e)});
+   /* hero entra ja, sem esperar scroll */
+   requestAnimationFrame(function(){requestAnimationFrame(function(){
+     document.querySelectorAll('#inicio,[data-fx-hero]').forEach(function(e){e.classList.add('fx-on')});
+   });});
+ }
+ 
+ function pop(el){if(!el||RM)return;el.classList.remove('fx-pop');void el.offsetWidth;el.classList.add('fx-pop');}
+ var ev=document.getElementById('estValor');
+ if(ev)new MutationObserver(function(){pop(ev)}).observe(ev,{childList:true,characterData:true,subtree:true});
+
+})();
 </script></body></html>
